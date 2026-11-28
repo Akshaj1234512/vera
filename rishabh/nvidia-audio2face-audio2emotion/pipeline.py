@@ -128,16 +128,13 @@ def retargeter(kind: str, rig, identity: str = "Claire", **kw):
 
 
 def corpus_features() -> np.ndarray:
-    """A2F landmark features over every cached run (the calibration corpus)."""
+    """A2F landmark features over the calibration corpus (experiments.corpus_items), cached."""
     path = HERE / "cache" / "calibration_features.npy"
     if path.exists():
         return np.load(path)
-    feats = []
-    for f in sorted(CACHE.glob("*.npz")):
-        with np.load(f) as z:
-            feats.append(z["features"])
-    if not feats:
-        raise RuntimeError("No cached A2F runs to calibrate from; run `python experiments.py corpus` first")
+    import experiments
+
+    feats = [analyze(wav, identity, emo)["features"] for _, wav, identity, emo in experiments.corpus_items()]
     allf = np.vstack(feats)
     np.save(path, allf)
     return allf

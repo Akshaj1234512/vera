@@ -1,0 +1,83 @@
+{
+  "summary": {
+    "precision": 0.06756756756756757,
+    "recall": 0.07228915662650602,
+    "random_precision_mean": 0.2011029411764706,
+    "random_recall_mean": 0.14411027568922308,
+    "tolerance_s": 0.5
+  },
+  "listeners": {
+    "V00_S0350_I00000489_P0469": {
+      "human_nods": 3,
+      "predicted": 17,
+      "precision": 0.058823529411764705,
+      "recall": 0.3333333333333333,
+      "random_precision": 0.058823529411764705,
+      "random_recall": 0.3333333333333333,
+      "listening_s": 150.0
+    },
+    "V00_S0350_I00000489_P0470": {
+      "human_nods": 19,
+      "predicted": 12,
+      "precision": 0.08333333333333333,
+      "recall": 0.05263157894736842,
+      "random_precision": 0.16666666666666666,
+      "random_recall": 0.10526315789473684,
+      "listening_s": 120.6
+    },
+    "V00_S1997_I00000190_P1247": {
+      "human_nods": 21,
+      "predicted": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "random_precision": 0.3333333333333333,
+      "random_recall": 0.047619047619047616,
+      "listening_s": 59.93333333333333
+    },
+    "V00_S1997_I00000190_P0399": {
+      "human_nods": 2,
+      "predicted": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "random_precision": 0.25,
+      "random_recall": 0.5,
+      "listening_s": 98.4
+    },
+    "V00_S0557_I00000495_P0108": {
+      "human_nods": 3,
+      "predicted": 7,
+      "precision": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "random_precision": 0.0,
+      "random_recall": 0.0,
+      "listening_s": 52.3
+    },
+    "V00_S0557_I00000495_P0043": {
+      "human_nods": 2,
+      "predicted": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "random_precision": 0.0,
+      "random_recall": 0.0,
+      "listening_s": 84.53333333333333
+    },
+    "V00_S0908_I00000372_P1009": {
+      "human_nods": 3,
+      "predicted": 21,
+      "precision": 0.0,
+      "recall": 0.0,
+      "random_precision": 0.0,
+      "random_recall": 0.0,
+      "listening_s": 128.66666666666666
+    },
+    "V00_S0908_I00000372_P1007": {
+      "human_nods": 30,
+      "predicted": 5,
+      "precision": 0.4,
+      "recall": 0.1,
+      "random_precision": 0.8,
+      "random_recall": 0.16666666666666666,
+      "listening_s": 85.33333333333333
+    }
+  }
+}

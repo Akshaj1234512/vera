@@ -95,6 +95,45 @@ class Overlay:
         return np.asarray(canvas)
 
 
+def plot(path: Path, title: str, result: dict, q: np.ndarray, arrays: dict, samples: np.ndarray) -> None:
+    """Trajectory figure: audio, A2F ARKit heatmap, A2F vs rig lip aperture, commanded vs measured joints."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fps = float(result["fps"])
+    t = np.arange(len(q)) / fps
+    fig, ax = plt.subplots(4, 1, figsize=(12, 10), sharex=True, gridspec_kw={"height_ratios": [1, 2, 1.2, 2]})
+    ax[0].plot(np.arange(len(samples)) / 16000, samples, lw=0.3, color="#64748b")
+    ax[0].plot(t, arrays["envelope"] / max(arrays["envelope"].max(), 1e-9) * np.abs(samples).max(), color="#0f766e")
+    ax[0].set_ylabel("audio")
+    w = result["blendshapes"]
+    top = np.argsort(-w.max(0))[:14]
+    ax[1].imshow(w[:, top].T, aspect="auto", extent=(0, t[-1], len(top), 0), cmap="magma", vmin=0, vmax=1)
+    ax[1].set_yticks(np.arange(len(top)) + 0.5, [ARKIT[i] for i in top], fontsize=7)
+    ax[1].set_ylabel("A2F ARKit")
+    a2f_ap = result["features"][:, 0]
+    rig_ap = arrays["rig_features"][:, 0] * 1e3
+    ax[2].plot(t, a2f_ap / max(np.abs(a2f_ap).max(), 1e-9), label="A2F lip aperture (norm.)", color="#7c3aed")
+    ax[2].plot(t, rig_ap / max(np.abs(rig_ap).max(), 1e-9), label=f"rig lip aperture (norm., max {rig_ap.max():.2f} mm)",
+               color="#db2777")
+    ax[2].legend(fontsize=7, loc="upper right")
+    span = np.maximum(np.abs(LOW), np.abs(HIGH))
+    for name, color in (("jaw_open", "#0ea5e9"), ("lower_lip_drop", "#f97316"), ("mouth_left_corner", "#22c55e"),
+                        ("left_brow_raise", "#a855f7"), ("left_eyelid_close", "#ef4444"), ("neck_pitch", "#64748b")):
+        c = CHANNELS.index(name)
+        ax[3].plot(t, q[:, c] / span[c], color=color, lw=0.8, ls="--")
+        ax[3].plot(t, arrays["measured"][:, c] / span[c], color=color, lw=1.2, label=name)
+    ax[3].set_ylabel("joint / range\n(dashed = command)")
+    ax[3].legend(fontsize=7, ncol=3, loc="upper right")
+    ax[3].set_xlabel("s")
+    fig.suptitle(title)
+    fig.tight_layout()
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("audio", type=Path)
@@ -149,11 +188,14 @@ def main(argv=None):
         title = f"A2F-3D v3.0 / {args.identity} / {method} retarget"
         video = args.out / f"{stem}-{method}.mp4"
         overlay = Overlay(title, result, samples, rig, args.size)
+        arrays = {}
         m = EX.rig_metrics(rig, result, q, samples, video=video, audio=wav, camera=args.camera, size=args.size,
-                           overlay=overlay)
+                           overlay=overlay, arrays=arrays)
+        plot(args.out / f"{stem}-{method}.png", title, result, q, arrays, samples)
         reports[method] = m
         videos.append(video)
-        np.savez_compressed(args.out / f"{stem}-{method}.npz", targets=q, blendshapes=result["blendshapes"],
+        np.savez_compressed(args.out / f"{stem}-{method}.npz", targets=q, measured=arrays["measured"],
+                            rig_features=arrays["rig_features"], blendshapes=result["blendshapes"],
                             features=result["features"], emotion=result["emotion"], fps=fps)
         print(f"{method}: {video}")
     if len(videos) > 1:

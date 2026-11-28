@@ -299,7 +299,7 @@ class LandmarkRetarget:
     same fraction of what Samhita's rig can physically do for that feature; sliders + jaw are then
     solved through the rig's landmark Jacobian (bounded, regularized, temporally smoothed)."""
 
-    def __init__(self, rig, gain: float = 0.85, reg: float = 0.05, smooth: float = 0.3,
+    def __init__(self, rig, gain: float = 0.85, reg: float = 0.05, smooth: float = 1.0,  # results/smoothing_sweep.json
                  weights: dict | None = None):
         mj, m, d = rig.mj, rig.model, rig.data
         self.vars = [c for c in range(len(CHANNELS)) if not CHANNELS[c].startswith(("neck", "left_eye_", "right_eye_"))]

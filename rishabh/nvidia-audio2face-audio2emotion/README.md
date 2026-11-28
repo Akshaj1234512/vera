@@ -62,9 +62,10 @@ Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share m
 | Question | Result |
 |---|---|
 | Speed on M4 CPU | 89 ms per 0.5 s window, 0.21x real time end to end; CoreML 2x slower (graph splits into 133 partitions) |
-| Latency | Lookahead 0.27-0.75 s by design (1 s windows, 0.5 s stride); measured real-time delay 0.68 s mean, 0.91 s p95. Cropping later frames to cut it destroys quality (`low_latency_crop.json`) |
+| Latency | Lookahead 0.27-0.75 s by design (1 s windows, 0.5 s stride); measured real-time delay 0.68 s mean, 0.91 s p95. Cropping later frames to cut it destroys quality (`low_latency_crop.json`). For the robot's own TTS this becomes a playback hold: delay the speaker by ~0.95 s (measured max frame delay 0.93 s) and face and voice stay in sync, at the cost of that much added response time |
 | Lip sync vs real people | On 8 unseen Seamless speakers' own audio, A2F jaw vs measured jaw-drop r = 0.50 (0.32-0.64); loudness alone 0.25. Mouth AUs 0.34-0.39; brow/lid/cheek AUs ~0 |
-| Retargeting (transfer r, A2F feature -> measured rig) | landmark 0.94-0.97 for every feature; geometry 0.40-0.84; direct 0.61-0.85; au 0.53-0.85 |
+| Retargeting (transfer r, A2F feature -> measured rig) | landmark 0.94-0.95 for every feature at the same jerk as the simple maps and zero clipping (after the smoothing sweep); geometry 0.40-0.84; direct 0.61-0.85; au 0.53-0.85 |
+| Listening (the part A2F lacks) | Pause-rule nods vs real Seamless listeners' nods: precision 0.07 / recall 0.07, below random timing (0.20 / 0.14). Head-motion statistics are matched to people, but *when* to nod is not solved by rules |
 | Rig physical limit | Max lip parting ~2.2 mm and mouth-corner travel 1.6 mm on Samhita's skin (jaw moves both lips together); brows 5 mm, lids 5.8 mm |
 | Emotion conditioning | Distinct and survives onto the rig (amazement brows +3 mm, anger/disgust lids -2 to -4 mm, joy corners at the rig's limit) |
 | Determinism | Diffusion noise has no practical effect (5 seeds, r > 0.999) |

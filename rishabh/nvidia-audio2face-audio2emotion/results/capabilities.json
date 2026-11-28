@@ -1,0 +1,197 @@
+{
+  "network_outputs": {
+    "skin_vertex_coords": 72006,
+    "tongue": 16806,
+    "jaw_points_xyz": 15,
+    "eye_angles": 4,
+    "head_pose": 0
+  },
+  "emotions": [
+    "amazement",
+    "anger",
+    "cheekiness",
+    "disgust",
+    "fear",
+    "grief",
+    "joy",
+    "outofbreath",
+    "pain",
+    "sadness"
+  ],
+  "identities": [
+    "Claire",
+    "James",
+    "Mark"
+  ],
+  "blinks_in_corpus": 0,
+  "corpus_minutes": 9.47,
+  "silence_jaw_std_deg": 0.006387781817466021,
+  "eye_rotation_std_deg_mean": 1.3403244018554688,
+  "rig_landmark_displacement_mm_at_full_range": {
+    "left_brow_raise@-0.004": {
+      "brow_left": 2.04,
+      "brow_right": 0.06
+    },
+    "left_brow_raise@+0.010": {
+      "brow_left": 5.1,
+      "brow_right": 0.16,
+      "lid_left": 0.06
+    },
+    "right_brow_raise@-0.004": {
+      "brow_left": 0.06,
+      "brow_right": 2.04
+    },
+    "right_brow_raise@+0.010": {
+      "brow_left": 0.16,
+      "brow_right": 5.1,
+      "lid_right": 0.06
+    },
+    "left_eyelid_close@-0.012": {
+      "brow_left": 0.35,
+      "lid_left": 5.75,
+      "lid_right": 0.07
+    },
+    "left_eyelid_close@+0.001": {
+      "lid_left": 0.48
+    },
+    "right_eyelid_close@-0.012": {
+      "brow_right": 0.35,
+      "lid_left": 0.07,
+      "lid_right": 5.75
+    },
+    "right_eyelid_close@+0.001": {
+      "lid_right": 0.48
+    },
+    "jaw_open@+0.420": {
+      "upper_lip": 1.73,
+      "lower_lip": 1.94,
+      "mouth_left": 2.35,
+      "mouth_right": 2.35,
+      "chin": 4.2
+    },
+    "mouth_left_corner@-0.006": {
+      "upper_lip": 0.09,
+      "lower_lip": 0.1,
+      "mouth_left": 1.36
+    },
+    "mouth_left_corner@+0.007": {
+      "upper_lip": 0.1,
+      "lower_lip": 0.11,
+      "mouth_left": 1.59
+    },
+    "mouth_right_corner@-0.006": {
+      "upper_lip": 0.09,
+      "lower_lip": 0.1,
+      "mouth_right": 1.36
+    },
+    "mouth_right_corner@+0.007": {
+      "upper_lip": 0.1,
+      "lower_lip": 0.11,
+      "mouth_right": 1.59
+    },
+    "upper_lip_raise@-0.004": {
+      "upper_lip": 1.09,
+      "lower_lip": 0.52,
+      "mouth_left": 0.21,
+      "mouth_right": 0.21
+    },
+    "upper_lip_raise@+0.005": {
+      "upper_lip": 1.37,
+      "lower_lip": 0.65,
+      "mouth_left": 0.26,
+      "mouth_right": 0.26
+    },
+    "upper_lip_left@-0.004": {
+      "upper_lip": 0.31,
+      "lower_lip": 0.17,
+      "mouth_left": 0.53
+    },
+    "upper_lip_left@+0.005": {
+      "upper_lip": 0.38,
+      "lower_lip": 0.21,
+      "mouth_left": 0.67
+    },
+    "upper_lip_right@-0.004": {
+      "upper_lip": 0.31,
+      "lower_lip": 0.17,
+      "mouth_right": 0.53
+    },
+    "upper_lip_right@+0.005": {
+      "upper_lip": 0.38,
+      "lower_lip": 0.21,
+      "mouth_right": 0.67
+    },
+    "lower_lip_drop@-0.006": {
+      "upper_lip": 0.34,
+      "lower_lip": 1.51,
+      "mouth_left": 0.28,
+      "mouth_right": 0.28,
+      "chin": 0.17
+    },
+    "lower_lip_drop@+0.004": {
+      "upper_lip": 0.23,
+      "lower_lip": 1.01,
+      "mouth_left": 0.19,
+      "mouth_right": 0.19,
+      "chin": 0.11
+    },
+    "lower_lip_left@-0.005": {
+      "upper_lip": 0.08,
+      "lower_lip": 0.35,
+      "mouth_left": 0.58
+    },
+    "lower_lip_left@+0.004": {
+      "upper_lip": 0.07,
+      "lower_lip": 0.28,
+      "mouth_left": 0.47
+    },
+    "lower_lip_right@-0.005": {
+      "upper_lip": 0.08,
+      "lower_lip": 0.35,
+      "mouth_right": 0.58
+    },
+    "lower_lip_right@+0.004": {
+      "upper_lip": 0.07,
+      "lower_lip": 0.28,
+      "mouth_right": 0.47
+    },
+    "left_cheek_raise@-0.002": {
+      "mouth_left": 0.06,
+      "lid_left": 0.11
+    },
+    "left_cheek_raise@+0.008": {
+      "upper_lip": 0.07,
+      "mouth_left": 0.23,
+      "lid_left": 0.43
+    },
+    "right_cheek_raise@-0.002": {
+      "mouth_right": 0.06,
+      "lid_right": 0.11
+    },
+    "right_cheek_raise@+0.008": {
+      "upper_lip": 0.07,
+      "mouth_right": 0.23,
+      "lid_right": 0.43
+    },
+    "left_nostril_flare@+0.006": {
+      "upper_lip": 0.38
+    },
+    "right_nostril_flare@+0.006": {
+      "upper_lip": 0.38
+    },
+    "left_nose_wrinkle@-0.003": {},
+    "left_nose_wrinkle@+0.005": {},
+    "right_nose_wrinkle@-0.003": {},
+    "right_nose_wrinkle@+0.005": {},
+    "chin_protrude@-0.002": {
+      "lower_lip": 0.07,
+      "chin": 0.86
+    },
+    "chin_protrude@+0.008": {
+      "lower_lip": 0.27,
+      "mouth_left": 0.12,
+      "mouth_right": 0.12,
+      "chin": 3.44
+    }
+  }
+}

@@ -145,7 +145,8 @@ def best_lag(x, y, fps, max_s=0.3):
     return best[1], best[0]
 
 
-def rig_metrics(rig: Rig, result: dict, q: np.ndarray, samples: np.ndarray, video=None, audio=None, **sim) -> dict:
+def rig_metrics(rig: Rig, result: dict, q: np.ndarray, samples: np.ndarray, video=None, audio=None,
+                arrays: dict | None = None, **sim) -> dict:
     fps = float(result["fps"])
     out = rig.simulate(q, fps, video=video, audio=audio, **sim)
     meas, lm = out["measured"], out["landmarks"]
@@ -153,6 +154,8 @@ def rig_metrics(rig: Rig, result: dict, q: np.ndarray, samples: np.ndarray, vide
     rf = RT.rig_features(lm, rest, rig.landmark_names)
     af = result["features"]
     env = envelope(samples, fps, len(q))
+    if arrays is not None:
+        arrays.update(measured=meas, rig_features=rf, envelope=env)
     span = np.maximum(np.abs(LOW), np.abs(HIGH))
     norm = meas / np.where(span > 0, span, 1)
     jerk = np.abs(np.diff(norm, 3, axis=0)).mean() * fps ** 3 if len(norm) > 3 else float("nan")
@@ -273,7 +276,19 @@ def dyaplex_compare() -> dict:
     return save("dyaplex_compare", out)
 
 
-def seamless_au(identity: str = "Claire", max_s: float = 120.0) -> dict:
+def seamless_identities() -> dict:
+    """seamless_au for all three identities -> results/seamless_au_<identity>.json + a comparison."""
+    out = {}
+    for identity in ("Claire", "James", "Mark"):
+        r = seamless_au(identity, name=f"seamless_au_{identity}")
+        out[identity] = {k: v for k, v in r.items() if k != "au_r_speaking_mean"}
+        out[identity]["mouth_au_r_mean"] = float(np.mean([r["au_r_speaking_mean"][a] for a in (
+            "jaw_drop", "lower_lip_depressor", "upper_lip_raiser", "lip_puckerer", "lip_stretcher", "chin_raiser")]))
+    print(json.dumps(out, indent=1))
+    return save("seamless_identities", out)
+
+
+def seamless_au(identity: str = "Claire", max_s: float = 120.0, name: str = "seamless_au") -> dict:
     """A2F vs measured human facial AUs on Seamless test speakers' own audio (real ground truth).
 
     For each participant: A2F on their own 16 kHz channel (first ``max_s`` s), ARKit -> the 16 AUs
@@ -322,7 +337,8 @@ def seamless_au(identity: str = "Claire", max_s: float = 120.0) -> dict:
     for k in ("a2f_jaw_vs_human_jaw_drop_r", "envelope_vs_human_jaw_drop_r", "envelope_vs_human_lower_lip_r",
               "a2f_mouth_std_listening_over_speaking", "human_jaw_std_listening_over_speaking"):
         summary[k] = float(np.nanmean([r[k] for r in rows.values()]))
-    return save("seamless_au", {"identity": identity, "max_s": max_s, "summary": summary, "participants": rows})
+    save(name, {"identity": identity, "max_s": max_s, "summary": summary, "participants": rows})
+    return summary
 
 
 def emotion_sweep() -> dict:
@@ -464,6 +480,199 @@ def head_motion(max_s: float = 120.0) -> dict:
     print(json.dumps(summ, indent=1))
     return save("head_motion", {"summary": summ, "participants": rows,
                                 "note": "rule-based component (behavior.py), not an NVIDIA output; A2F has no head motion"})
+
+
+def causal_lowpass(q: np.ndarray, fps: float, hz: float) -> np.ndarray:
+    """Critically damped 2nd-order causal low-pass (two cascaded one-pole filters at ``hz``)."""
+    if not hz:
+        return q
+    a = 1 - np.exp(-2 * np.pi * hz / fps)
+    y1, y2, out = q[0].copy(), q[0].copy(), np.empty_like(q)
+    for t in range(len(q)):
+        y1 += a * (q[t] - y1); y2 += a * (y1 - y2); out[t] = y2
+    return out
+
+
+def smoothing_sweep() -> dict:
+    """Landmark retarget: temporal-regularization weight x causal low-pass -> fidelity, jerk, lag."""
+    rig = Rig()
+    clips = [(SAMPLES / "Claire_neutral.wav", "Claire", None), (SAMPLES / "Mark_joy.wav", "Mark", "joy:1"),
+             (STIM / "tts_flo_us.wav", "Claire", None)]
+    rest = rig.simulate(np.zeros((30, 27)), 60.0)["landmarks"][-1]
+    rows = {}
+    for smooth in (0.3, 1.0, 3.0):
+        for hz in (0, 8, 5):
+            agg = []
+            for wav, identity, emo in clips:
+                r = P.analyze(wav, identity, emo)
+                q = causal_lowpass(P.targets(r, "landmark", rig, smooth=smooth), 60.0, hz)
+                out = rig.simulate(q, 60.0)
+                f = RT.rig_features(out["landmarks"], rest, rig.landmark_names)
+                span = np.maximum(np.abs(LOW), np.abs(HIGH))
+                norm = out["measured"] / span
+                tr = np.nanmean([_r(r["features"][:, i], f[:, i]) for i in range(len(RT.FEATURES))])
+                lag = best_lag(r["features"][:, 0], f[:, 0], 60.0, 0.3)[0]
+                agg.append((tr, np.abs(np.diff(norm, 3, axis=0)).mean() * 60 ** 3, lag,
+                            np.percentile(f[:, 0], 99) * 1e3))
+            m = np.mean(agg, 0)
+            rows[f"smooth{smooth}_lp{hz}"] = {"transfer_r_mean": float(m[0]), "jerk_norm_per_s3": float(m[1]),
+                                              "aperture_lag_s": float(m[2]), "rig_aperture_p99_mm": float(m[3])}
+            print(f"smooth {smooth} lowpass {hz}", {k: round(v, 3) for k, v in rows[f'smooth{smooth}_lp{hz}'].items()})
+    return save("smoothing_sweep", rows)
+
+
+def _label_png(text: str, width: int, path: Path) -> Path:
+    from PIL import Image, ImageDraw, ImageFont
+    from matplotlib import get_data_path
+
+    font = ImageFont.truetype(str(Path(get_data_path()) / "fonts/ttf/DejaVuSans.ttf"), 15)
+    im = Image.new("RGBA", (width, 26), (0, 0, 0, 170))
+    ImageDraw.Draw(im).text((8, 4), text, font=font, fill="white")
+    im.save(path)
+    return path
+
+
+def _grid(panels: list[tuple[Path, str]], audio: Path, out: Path, cols: int, size: int) -> Path:
+    args, filters = [], []
+    for k, (video, label) in enumerate(panels):
+        args += ["-i", str(video), "-i", str(_label_png(label, size, video.with_suffix(".png")))]
+        filters.append(f"[{2 * k}:v][{2 * k + 1}:v]overlay=0:{size - 26}[p{k}]")
+    n = len(panels)
+    layout = "|".join(f"{'+'.join(['w0'] * (k % cols)) or '0'}_{'+'.join(['h0'] * (k // cols)) or '0'}" for k in range(n))
+    filters.append("".join(f"[p{k}]" for k in range(n)) + f"xstack=inputs={n}:layout={layout}[v]")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *args, "-i", str(audio), "-filter_complex", ";".join(filters),
+                    "-map", "[v]", "-map", f"{2 * n}:a", "-c:v", "libx264", "-crf", "22", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-shortest", "-movflags", "+faststart", str(out)], check=True)
+    return out
+
+
+def demos(size: int = 400) -> dict:
+    """Team-facing videos in outputs/demos: emotions, identities, failure cases (labels say what is shown)."""
+    import behavior as BH
+
+    rig, out = Rig(), HERE / "outputs" / "demos"
+    out.mkdir(parents=True, exist_ok=True)
+    made = {}
+
+    def panel(wav, identity, emo, name, gated=None):
+        samples = load_audio(wav) if gated is None else gated
+        r = P.analyze(samples, identity, emo, tag=name)
+        q = P.targets(r, "landmark", rig, head=BH.prosody_head(load_audio(wav), 60.0, len(r["blendshapes"])))
+        q = BH.add_blinks(q, 60.0)
+        path = out / "panels" / f"{name}.mp4"
+        rig.simulate(q, 60.0, video=path, size=size)
+        return path
+
+    wav = STIM / "tts_daniel_gb.wav"
+    emos = [(None, "neutral"), ("joy:1", "joy"), ("anger:1", "anger"), ("sadness:1", "sadness"),
+            ("amazement:1", "amazement"), ("disgust:1", "disgust")]
+    made["emotions"] = str(_grid([(panel(wav, "Claire", e, f"emotion-{n}"), f"A2F emotion input: {n}") for e, n in emos],
+                                 wav, out / "emotions.mp4", 3, size))
+    wav = SAMPLES / "Mark_neutral.wav"
+    made["identities"] = str(_grid([(panel(wav, i, None, f"identity-{i}"), f"A2F identity: {i}") for i in ("Claire", "James", "Mark")],
+                                   wav, out / "identities.mp4", 3, size))
+    bleed = STIM / "turns_with_bleed.wav"
+    own = load_audio(STIM / "tts_daniel_gb.wav")
+    raw = load_audio(bleed)
+    partner_only = np.concatenate([np.zeros(len(own) + SR), raw[len(own) + SR:]])
+    gated = BH.gate_own_voice(raw, partner_only)
+    made["partner_bleed"] = str(_grid([(panel(bleed, "Claire", None, "bleed-raw"), "raw mic: A2F mouths the partner (2nd half)"),
+                                       (panel(bleed, "Claire", None, "bleed-gated", gated), "own-voice gated input")],
+                                      bleed, out / "partner_bleed.mp4", 2, size))
+    made["noise"] = str(_grid([(panel(STIM / "white_noise.wav", "Claire", None, "noise-white"), "white noise only: false mouth motion"),
+                               (panel(STIM / "silence.wav", "Claire", None, "silence"), "silence: still face")],
+                              STIM / "white_noise.wav", out / "noise_vs_silence.mp4", 2, size))
+    print(json.dumps(made, indent=1))
+    return made
+
+
+def listening_eval(tol: float = 0.5, max_s: float = 240.0) -> dict:
+    """behavior.listening_nods (partner audio -> nod times) vs the listener's measured nods, Seamless test pairs.
+
+    Human nods: head-pitch dips >= 3 deg (prominence) lasting <= 1.2 s while the listener is silent.
+    Baseline: the same number of nods at uniformly random times within the listener's silent frames.
+    """
+    import behavior as BH
+    from scipy.signal import find_peaks
+
+    rng = np.random.default_rng(0)
+    dirs = {d.name: d for d in SEAMLESS_TEST.iterdir() if (d / "audio-16k.wav").exists()}
+    pairs = {}
+    for name in dirs:
+        key = name.rsplit("_", 1)[0]
+        pairs.setdefault(key, []).append(name)
+    rows, tot = {}, np.zeros(4)
+    for key, members in pairs.items():
+        if len(members) != 2:
+            continue
+        for listener, speaker in (members, members[::-1]):
+            z = np.load(dirs[listener] / "teacher.npz")
+            t, valid = z["time_s"], z["human_valid"] > 0
+            keep = (t < max_s) & valid
+            pitch = z["human"][:, 1] * 30.0
+            own = load_audio(dirs[listener] / "audio-16k.wav")[: int(max_s * SR)]
+            partner = load_audio(dirs[speaker] / "audio-16k.wav")[: int(max_s * SR)]
+            _, own_act = BH.activity(own)
+            silent = ~own_act[np.minimum((t / 0.05).astype(int), len(own_act) - 1)] & keep
+            peaks, props = find_peaks(-np.where(keep, pitch, np.nan).astype(float), prominence=3.0, width=(1, 36))
+            human = t[peaks[silent[peaks]]]
+            _, pred = BH.listening_nods(partner, 30.0, int(max_s * 30))
+            pred = np.array([x for x in pred if x < max_s and silent[min(int(x * 30), len(silent) - 1)]])
+            rand = np.sort(rng.choice(t[silent], size=len(pred), replace=False)) if len(pred) else np.array([])
+
+            def score(times):
+                hit = sum(np.any(np.abs(human - x) <= tol) for x in times)
+                found = sum(np.any(np.abs(times - h) <= tol) for h in human) if len(times) else 0
+                return hit, len(times), found, len(human)
+
+            a, b = score(pred), score(rand)
+            rows[listener] = {"human_nods": len(human), "predicted": len(pred), "precision": a[0] / max(a[1], 1),
+                              "recall": a[2] / max(a[3], 1), "random_precision": b[0] / max(b[1], 1),
+                              "random_recall": b[2] / max(b[3], 1), "listening_s": float(silent.sum() / 30)}
+            tot += np.array([a[0], a[1], a[2], a[3]])
+            print(listener, {k: round(v, 3) for k, v in rows[listener].items()})
+    summary = {"precision": tot[0] / max(tot[1], 1), "recall": tot[2] / max(tot[3], 1),
+               "random_precision_mean": float(np.mean([r["random_precision"] for r in rows.values()])),
+               "random_recall_mean": float(np.mean([r["random_recall"] for r in rows.values()])), "tolerance_s": tol}
+    print(summary)
+    return save("listening_eval", {"summary": summary, "listeners": rows})
+
+
+def capabilities() -> dict:
+    """What A2F-3D v3.0 natively outputs (measured on the corpus) and what Samhita's rig can physically do."""
+    from scipy.signal import find_peaks
+
+    info = json.loads((P.MODEL_DIR / "network_info.json").read_text())
+    blinks, minutes, eye_std = 0, 0.0, []
+    for _, wav, identity, emo in corpus_items():
+        r = P.analyze(wav, identity, emo)
+        lid = r["features"][:, 7:9].mean(1)
+        blinks += len(find_peaks(-lid, prominence=0.25)[0])  # a blink moves the A2F upper lid ~0.8-1.1 cm
+        minutes += len(lid) / float(r["fps"]) / 60
+        eye_std.append(r["eyes"].std(0).mean())
+    silence = P.analyze(STIM / "silence.wav", "Claire")
+    rig = Rig()
+    base = rig.simulate(np.zeros((30, 27)), 60.0)["landmarks"][-1]
+    table = {}
+    for c, name in enumerate(CHANNELS):
+        if name.startswith(("neck", "left_eye_", "right_eye_")):
+            continue
+        for end in (LOW[c], HIGH[c]):
+            if abs(end) < 1e-9:
+                continue
+            q = np.zeros((45, 27)); q[:, c] = end
+            lm = rig.simulate(q, 60.0)["landmarks"][-1]
+            disp = np.linalg.norm(lm - base, axis=1) * 1e3
+            table[f"{name}@{end:+.3f}"] = {n: round(float(v), 2) for n, v in zip(rig.landmark_names, disp) if v > 0.05}
+    out = {"network_outputs": {"skin_vertex_coords": info["params"]["skin_size"], "tongue": info["params"]["tongue_size"],
+                               "jaw_points_xyz": info["params"]["jaw_size"], "eye_angles": info["params"]["eyes_size"],
+                               "head_pose": 0},
+           "emotions": info["params"]["emotions"], "identities": info["params"]["identities"],
+           "blinks_in_corpus": blinks, "corpus_minutes": round(minutes, 2),
+           "silence_jaw_std_deg": float(np.degrees(silence["jaw"].std())),
+           "eye_rotation_std_deg_mean": float(np.mean(eye_std)),
+           "rig_landmark_displacement_mm_at_full_range": table}
+    return save("capabilities", out)
 
 
 if __name__ == "__main__":

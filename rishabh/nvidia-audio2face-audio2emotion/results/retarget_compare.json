@@ -39,23 +39,23 @@
       "tracking_error_norm_mean": 0.007927456502884981
     },
     "landmark": {
-      "transfer_r_aperture": 0.9538197622708713,
-      "transfer_r_upper_lip": 0.958517759312449,
-      "transfer_r_lower_lip": 0.8674795974974802,
-      "transfer_r_mouth_left": 0.9668587806863621,
-      "transfer_r_mouth_right": 0.963487340745519,
-      "transfer_r_brow_left": 0.9309360925595367,
-      "transfer_r_brow_right": 0.9571383837178162,
-      "transfer_r_lid_left": 0.9699904750476039,
-      "transfer_r_lid_right": 0.9360898958198801,
-      "transfer_r_chin": 0.9644544769672665,
-      "aperture_vs_audio_r": 0.18772162815346383,
-      "jaw_vs_audio_r": 0.18844638059078428,
-      "rig_aperture_mm_p99": 2.692181408012203,
+      "transfer_r_aperture": 0.94761943167188,
+      "transfer_r_upper_lip": 0.9544499590015508,
+      "transfer_r_lower_lip": 0.8498887854990569,
+      "transfer_r_mouth_left": 0.9514730348105781,
+      "transfer_r_mouth_right": 0.948811347302338,
+      "transfer_r_brow_left": 0.9283898770276555,
+      "transfer_r_brow_right": 0.9542059864442053,
+      "transfer_r_lid_left": 0.9704328698338783,
+      "transfer_r_lid_right": 0.9369731255243687,
+      "transfer_r_chin": 0.9645576442849555,
+      "aperture_vs_audio_r": 0.19720927428391516,
+      "jaw_vs_audio_r": 0.1870110360901029,
+      "rig_aperture_mm_p99": 2.6065686099088343,
       "command_clipped_fraction": 0.0,
-      "rate_limited_fraction_mean": 0.048100000000000004,
-      "jerk_norm_per_s3": 1559.3694166014643,
-      "tracking_error_norm_mean": 0.013525766506540124
+      "rate_limited_fraction_mean": 0.037349074074074076,
+      "jerk_norm_per_s3": 1009.1782159472111,
+      "tracking_error_norm_mean": 0.00851098375503781
     },
     "geometry": {
       "transfer_r_aperture": 0.8431223985671437,
@@ -111,7 +111,7 @@
       "jerk_norm_per_s3": 691.5566848484592,
       "finite": true,
       "video": null,
-      "retarget_s": 0.4639899730682373
+      "retarget_s": 0.4630248546600342
     },
     "Claire_neutral|Claire|None|direct": {
       "transfer_r": {
@@ -146,42 +146,42 @@
       "jerk_norm_per_s3": 740.7188299851631,
       "finite": true,
       "video": null,
-      "retarget_s": 0.4694368839263916
+      "retarget_s": 0.45734119415283203
     },
     "Claire_neutral|Claire|None|landmark": {
       "transfer_r": {
-        "aperture": 0.9400453027384038,
-        "upper_lip": 0.9609370830989018,
-        "lower_lip": 0.8931691660341398,
-        "mouth_left": 0.9566500740105003,
-        "mouth_right": 0.9408110455243613,
-        "brow_left": 0.9983370170399773,
-        "brow_right": 0.9992566225828143,
-        "lid_left": 0.9848141864676215,
-        "lid_right": 0.9189448458606628,
-        "chin": 0.9756017960661715
+        "aperture": 0.9358227750959153,
+        "upper_lip": 0.9461458089414441,
+        "lower_lip": 0.8698878920457148,
+        "mouth_left": 0.9382356668695258,
+        "mouth_right": 0.9259263308156023,
+        "brow_left": 0.9977199676415188,
+        "brow_right": 0.9981808292015834,
+        "lid_left": 0.9854305353314424,
+        "lid_right": 0.9204120476568387,
+        "chin": 0.9763449340782335
       },
-      "aperture_vs_audio_r": 0.1295181990248239,
+      "aperture_vs_audio_r": 0.12724496771193972,
       "aperture_vs_audio_best_lag_s": -0.3,
-      "aperture_vs_audio_best_r": 0.1971910068058764,
-      "jaw_vs_audio_r": 0.25289572542432204,
+      "aperture_vs_audio_best_r": 0.2123281144664055,
+      "jaw_vs_audio_r": 0.2530563151503367,
       "a2f_aperture_vs_audio_r": 0.1679331013999252,
-      "rig_aperture_mm_p99": 2.509472097533782,
+      "rig_aperture_mm_p99": 2.4324888441160764,
       "utilization_p99": {
-        "jaw": 0.7867070702935068,
-        "lips": 1.0274173005497942,
-        "corners": 1.0334388875776284,
-        "brows": 0.2403884210408664,
-        "lids": 0.40931777636186245,
-        "eyes": 0.1530322970901097
+        "jaw": 0.802128879152205,
+        "lips": 1.0279049618474476,
+        "corners": 1.020445255628864,
+        "brows": 0.24011325605866898,
+        "lids": 0.40932625775774284,
+        "eyes": 0.15303234192675122
       },
       "command_clipped_fraction": 0.0,
-      "rate_limited_fraction_mean": 0.03885555555555556,
-      "tracking_error_norm_mean": 0.011114534705734506,
-      "jerk_norm_per_s3": 1308.9622570443216,
+      "rate_limited_fraction_mean": 0.029625925925925927,
+      "tracking_error_norm_mean": 0.006976716462847665,
+      "jerk_norm_per_s3": 840.3871188498714,
       "finite": true,
       "video": null,
-      "retarget_s": 0.520517110824585
+      "retarget_s": 0.5197770595550537
     },
     "Claire_neutral|Claire|None|geometry": {
       "transfer_r": {
@@ -216,7 +216,7 @@
       "jerk_norm_per_s3": 2247.4699298749947,
       "finite": true,
       "video": null,
-      "retarget_s": 5.824075222015381
+      "retarget_s": 5.766890048980713
     },
     "Mark_joy|Mark|joy:1|au": {
       "transfer_r": {
@@ -251,7 +251,7 @@
       "jerk_norm_per_s3": 1131.6271382047428,
       "finite": true,
       "video": null,
-      "retarget_s": 0.23375988006591797
+      "retarget_s": 0.23569822311401367
     },
     "Mark_joy|Mark|joy:1|direct": {
       "transfer_r": {
@@ -286,42 +286,42 @@
       "jerk_norm_per_s3": 1163.8903993332576,
       "finite": true,
       "video": null,
-      "retarget_s": 0.24115586280822754
+      "retarget_s": 0.23673796653747559
     },
     "Mark_joy|Mark|joy:1|landmark": {
       "transfer_r": {
-        "aperture": 0.9482211555271023,
-        "upper_lip": 0.9447193329133649,
-        "lower_lip": 0.8737379902473353,
-        "mouth_left": 0.9647734864383228,
-        "mouth_right": 0.9622914885714942,
-        "brow_left": 0.997086989328009,
-        "brow_right": 0.9974856145020847,
-        "lid_left": 0.9777251938778072,
-        "lid_right": 0.8788255801813749,
-        "chin": 0.9436784132761522
+        "aperture": 0.9423592236150843,
+        "upper_lip": 0.9621214690314279,
+        "lower_lip": 0.8535575825263659,
+        "mouth_left": 0.9523380267590353,
+        "mouth_right": 0.9510938842108615,
+        "brow_left": 0.9959331966158718,
+        "brow_right": 0.9961353077949154,
+        "lid_left": 0.9781588170702686,
+        "lid_right": 0.8805389609427451,
+        "chin": 0.9433525325225426
       },
-      "aperture_vs_audio_r": 0.1543576118296836,
+      "aperture_vs_audio_r": 0.16480203506036104,
       "aperture_vs_audio_best_lag_s": -0.03333333333333333,
-      "aperture_vs_audio_best_r": 0.1812391846455116,
-      "jaw_vs_audio_r": 0.07586267300392689,
+      "aperture_vs_audio_best_r": 0.1907100083346517,
+      "jaw_vs_audio_r": 0.07013382447955321,
       "a2f_aperture_vs_audio_r": 0.1212099976483054,
-      "rig_aperture_mm_p99": 2.4263725128199374,
+      "rig_aperture_mm_p99": 2.2939504114139955,
       "utilization_p99": {
-        "jaw": 0.6180491425546751,
-        "lips": 1.0344735644327256,
-        "corners": 1.0447133057735702,
-        "brows": 0.540106232808285,
-        "lids": 0.6243853627743944,
-        "eyes": 0.1544185718907783
+        "jaw": 0.6194733185280982,
+        "lips": 1.0308010641795329,
+        "corners": 1.0289966804466115,
+        "brows": 0.5388807731460309,
+        "lids": 0.6241800573219437,
+        "eyes": 0.15441860954720835
       },
       "command_clipped_fraction": 0.0,
-      "rate_limited_fraction_mean": 0.045566666666666665,
-      "tracking_error_norm_mean": 0.013981536506543083,
-      "jerk_norm_per_s3": 1708.1640541215825,
+      "rate_limited_fraction_mean": 0.0338,
+      "tracking_error_norm_mean": 0.008623282338505192,
+      "jerk_norm_per_s3": 1071.075325846552,
       "finite": true,
       "video": null,
-      "retarget_s": 0.26251220703125
+      "retarget_s": 0.25881195068359375
     },
     "Mark_joy|Mark|joy:1|geometry": {
       "transfer_r": {
@@ -356,7 +356,7 @@
       "jerk_norm_per_s3": 2394.5950964869285,
       "finite": true,
       "video": null,
-      "retarget_s": 2.46759295463562
+      "retarget_s": 2.44889497756958
     },
     "Mark_anger|James|anger:1|au": {
       "transfer_r": {
@@ -391,7 +391,7 @@
       "jerk_norm_per_s3": 1223.9580237437312,
       "finite": true,
       "video": null,
-      "retarget_s": 0.22579216957092285
+      "retarget_s": 0.22853779792785645
     },
     "Mark_anger|James|anger:1|direct": {
       "transfer_r": {
@@ -426,42 +426,42 @@
       "jerk_norm_per_s3": 1246.129396779225,
       "finite": true,
       "video": null,
-      "retarget_s": 0.23078393936157227
+      "retarget_s": 0.23035788536071777
     },
     "Mark_anger|James|anger:1|landmark": {
       "transfer_r": {
-        "aperture": 0.9391818463723095,
-        "upper_lip": 0.9499509371238315,
-        "lower_lip": 0.7987861241978452,
-        "mouth_left": 0.9598542121933004,
-        "mouth_right": 0.9646696990973397,
-        "brow_left": 0.7562122681883355,
-        "brow_right": 0.837747924875953,
-        "lid_left": 0.9589799771807415,
-        "lid_right": 0.9563404652866749,
-        "chin": 0.9582022199280232
+        "aperture": 0.9307067917589158,
+        "upper_lip": 0.9402429774289415,
+        "lower_lip": 0.7906508956970035,
+        "mouth_left": 0.9435532578091972,
+        "mouth_right": 0.9443436348985392,
+        "brow_left": 0.7549986098229275,
+        "brow_right": 0.8342092346110765,
+        "lid_left": 0.9596149999961067,
+        "lid_right": 0.9564470563405902,
+        "chin": 0.958463030892321
       },
-      "aperture_vs_audio_r": 0.13256604590559898,
+      "aperture_vs_audio_r": 0.14759320988448424,
       "aperture_vs_audio_best_lag_s": 0.3,
-      "aperture_vs_audio_best_r": 0.16308559456890734,
-      "jaw_vs_audio_r": 0.07275789426246802,
+      "aperture_vs_audio_best_r": 0.16020547584469993,
+      "jaw_vs_audio_r": 0.07298973003779763,
       "a2f_aperture_vs_audio_r": 0.09836561217471759,
-      "rig_aperture_mm_p99": 3.245603273854215,
+      "rig_aperture_mm_p99": 3.174468855393359,
       "utilization_p99": {
-        "jaw": 0.8498331232761395,
-        "lips": 1.0890761207983977,
-        "corners": 1.0435344120570142,
-        "brows": 0.3876700787300934,
-        "lids": 0.6325448297655464,
-        "eyes": 0.3905609694492478
+        "jaw": 0.8500920365228533,
+        "lips": 1.0840152164188552,
+        "corners": 1.0232778452298392,
+        "brows": 0.38652568170322804,
+        "lids": 0.6229232979903375,
+        "eyes": 0.39056092548523963
       },
       "command_clipped_fraction": 0.0,
-      "rate_limited_fraction_mean": 0.07227407407407407,
-      "tracking_error_norm_mean": 0.020688113293445016,
-      "jerk_norm_per_s3": 2124.4697563243635,
+      "rate_limited_fraction_mean": 0.056574074074074075,
+      "tracking_error_norm_mean": 0.012858389217256619,
+      "jerk_norm_per_s3": 1406.568996131222,
       "finite": true,
       "video": null,
-      "retarget_s": 0.24701595306396484
+      "retarget_s": 0.2516920566558838
     },
     "Mark_anger|James|anger:1|geometry": {
       "transfer_r": {
@@ -496,7 +496,7 @@
       "jerk_norm_per_s3": 3090.3248014738797,
       "finite": true,
       "video": null,
-      "retarget_s": 3.3146159648895264
+      "retarget_s": 3.3056719303131104
     },
     "Claire_sadness_16khz_20_sec|Claire|sadness:1|au": {
       "transfer_r": {
@@ -531,7 +531,7 @@
       "jerk_norm_per_s3": 663.6940599290234,
       "finite": true,
       "video": null,
-      "retarget_s": 0.7578821182250977
+      "retarget_s": 0.7669367790222168
     },
     "Claire_sadness_16khz_20_sec|Claire|sadness:1|direct": {
       "transfer_r": {
@@ -566,42 +566,42 @@
       "jerk_norm_per_s3": 706.0753154292321,
       "finite": true,
       "video": null,
-      "retarget_s": 0.7612760066986084
+      "retarget_s": 0.7791900634765625
     },
     "Claire_sadness_16khz_20_sec|Claire|sadness:1|landmark": {
       "transfer_r": {
-        "aperture": 0.9878307444456693,
-        "upper_lip": 0.9784636841136976,
-        "lower_lip": 0.9042251095106003,
-        "mouth_left": 0.9861573501033251,
-        "mouth_right": 0.9861771297888807,
-        "brow_left": 0.9721080956818247,
-        "brow_right": 0.9940633729104129,
-        "lid_left": 0.9584425426642452,
-        "lid_right": 0.9902486919508076,
-        "chin": 0.9803354785987192
+        "aperture": 0.9815889362176048,
+        "upper_lip": 0.9692895806043896,
+        "lower_lip": 0.8854587717271433,
+        "mouth_left": 0.9717651878045541,
+        "mouth_right": 0.9738815392843488,
+        "brow_left": 0.9649077340303044,
+        "brow_right": 0.9882985741692459,
+        "lid_left": 0.9585271269376957,
+        "lid_right": 0.9904944371573012,
+        "chin": 0.9800700796467254
       },
-      "aperture_vs_audio_r": 0.3344446558537488,
+      "aperture_vs_audio_r": 0.3491968844788756,
       "aperture_vs_audio_best_lag_s": -0.05,
-      "aperture_vs_audio_best_r": 0.4076917278721987,
-      "jaw_vs_audio_r": 0.3522692296724201,
+      "aperture_vs_audio_best_r": 0.4034724171849499,
+      "jaw_vs_audio_r": 0.35186427469272397,
       "a2f_aperture_vs_audio_r": 0.30875268255054855,
-      "rig_aperture_mm_p99": 2.587277747840877,
+      "rig_aperture_mm_p99": 2.525366328711907,
       "utilization_p99": {
-        "jaw": 0.8464262701520041,
-        "lips": 1.034731577789726,
-        "corners": 0.9926013786533542,
-        "brows": 0.12617506878438708,
-        "lids": 0.6068785193040261,
-        "eyes": 0.1957631357323289
+        "jaw": 0.8515908890840433,
+        "lips": 1.0249192180909001,
+        "corners": 0.9894482093510466,
+        "brows": 0.12588478636811384,
+        "lids": 0.6080648524634655,
+        "eyes": 0.19576320900047914
       },
       "command_clipped_fraction": 0.0,
-      "rate_limited_fraction_mean": 0.0357037037037037,
-      "tracking_error_norm_mean": 0.008318881520437887,
-      "jerk_norm_per_s3": 1095.8815989155905,
+      "rate_limited_fraction_mean": 0.029396296296296295,
+      "tracking_error_norm_mean": 0.005585547001541764,
+      "jerk_norm_per_s3": 718.6814229611991,
       "finite": true,
       "video": null,
-      "retarget_s": 0.8227839469909668
+      "retarget_s": 0.8282802104949951
     },
     "Claire_sadness_16khz_20_sec|Claire|sadness:1|geometry": {
       "transfer_r": {
@@ -636,7 +636,7 @@
       "jerk_norm_per_s3": 2114.5095265603695,
       "finite": true,
       "video": null,
-      "retarget_s": 7.7593019008636475
+      "retarget_s": 8.088879823684692
     }
   },
   "landmark_calibration": {
