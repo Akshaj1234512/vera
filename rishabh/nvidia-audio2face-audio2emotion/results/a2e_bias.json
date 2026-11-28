@@ -1,0 +1,28 @@
+{
+  "tts_neutral_text": {
+    "files": 6,
+    "inferences": 78,
+    "top_emotion_share": {
+      "angry": 0.11538461538461539,
+      "disgust": 0.0641025641025641,
+      "fear": 0.0641025641025641,
+      "happy": 0.0,
+      "neutral": 0.2564102564102564,
+      "sad": 0.5
+    },
+    "mean_strongest_a2f_emotion": 0.28250929713249207
+  },
+  "seamless_conversation": {
+    "files": 8,
+    "inferences": 936,
+    "top_emotion_share": {
+      "angry": 0.00641025641025641,
+      "disgust": 0.045940170940170943,
+      "fear": 0.10790598290598291,
+      "happy": 0.13782051282051283,
+      "neutral": 0.15064102564102563,
+      "sad": 0.5512820512820513
+    },
+    "mean_strongest_a2f_emotion": 0.2636096477508545
+  }
+}

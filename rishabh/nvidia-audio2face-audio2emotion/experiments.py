@@ -747,5 +747,27 @@ def a2e_eval() -> dict:
                              "note": "NVIDIA sample clips; small set (8 clips). Labels are the clip names."})
 
 
+def a2e_bias(max_s: float = 120.0) -> dict:
+    """Which emotion A2E reports on everyday speech: neutral-text TTS voices and Seamless conversation."""
+    import a2e as A2E
+
+    model = A2E.Audio2Emotion()
+    sets = {"tts_neutral_text": sorted(STIM.glob("tts_*.wav")),
+            "seamless_conversation": sorted(d / "audio-16k.wav" for d in SEAMLESS_TEST.iterdir() if (d / "audio-16k.wav").exists())}
+    out = {}
+    for name, files in sets.items():
+        tops, strength = [], []
+        for f in files:
+            audio = load_audio(f)[: int(max_s * SR)]
+            tr = model.track(audio, tuple(P.EMOTIONS), 30.0, int(len(audio) / SR * 30))
+            tops += [model.emotions[i] for i in tr["key_probs"].argmax(1)]
+            strength.append(tr["emotion"].max(1).mean())
+        counts = {e: tops.count(e) / len(tops) for e in model.emotions}
+        out[name] = {"files": len(files), "inferences": len(tops), "top_emotion_share": counts,
+                     "mean_strongest_a2f_emotion": float(np.mean(strength))}
+        print(name, {k: round(v, 2) for k, v in counts.items()}, round(float(np.mean(strength)), 3))
+    return save("a2e_bias", out)
+
+
 if __name__ == "__main__":
     globals()[sys.argv[1]]()
