@@ -44,6 +44,18 @@ joint meters, waveform cursor), an `.npz` with targets and A2F outputs, and a `.
 Emotions: amazement, anger, cheekiness, disgust, fear, grief, joy, outofbreath, pain, sadness.
 Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share mesh topology).
 
+## Demos (`demos/`, committed so they can be watched without running anything)
+
+| Video | Shows | Regenerate |
+|---|---|---|
+| `retarget_methods.mp4` | the four retargets on one clip (Mark, joy) with NVIDIA weights and measured joints | `run.py <clip> --compare --blink` |
+| `emotions.mp4` | one sentence, six A2F emotion inputs | `experiments.py demos` |
+| `identities.mp4` | Claire / James / Mark on the same audio | `experiments.py demos` |
+| `partner_bleed.mp4` | raw two-talker input (A2F mouths the partner) vs own-voice gating | `experiments.py demos` |
+| `noise_vs_silence.mp4` | white noise moves the mouth; silence does not | `experiments.py demos` |
+| `dyaplex_vs_a2f.mp4` | DyaPlex's e2e conversation: DyaPlex's rig render next to A2F + behaviors | `experiments.py dyaplex_demo` |
+| `trajectories_example.png` | the per-run inspection figure (audio, ARKit heatmap, apertures, joints) | written by every `run.py` |
+
 ## Files
 
 | File | What it does |

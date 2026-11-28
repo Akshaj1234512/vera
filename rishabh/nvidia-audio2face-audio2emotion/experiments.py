@@ -675,5 +675,26 @@ def capabilities() -> dict:
     return save("capabilities", out)
 
 
+def dyaplex_demo() -> Path:
+    """DyaPlex's e2e conversation (agent + partner) rendered by DyaPlex and by A2F + behaviors, side by side."""
+    import run as RUN
+
+    out = HERE / "outputs" / "conversation"
+    agent, partner = RISHABH / "runs/dyaplex-e2e/agent.wav", RISHABH / "runs/dyaplex-e2e/partner.wav"
+    RUN.main([str(agent), "--partner", str(partner), "--identity", "James", "--blink", "--camera", "three_quarter",
+              "--out", str(out)])
+    ours = out / "agent-James-neutral-landmark.mp4"
+    la = _label_png("DyaPlex (tiny e2e; this clip was in its overfit training set)", 720, out / "la.png")
+    lb = _label_png("NVIDIA A2F-3D v3.0 (zero-shot) + head / blink / listening rules", 840, out / "lb.png")
+    final = out / "dyaplex_vs_a2f.mp4"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(RISHABH / "runs/dyaplex-e2e/rig/rig.mp4"),
+                    "-i", str(ours), "-i", str(la), "-i", str(lb), "-filter_complex",
+                    "[0:v]fps=30,scale=720:480[a0];[a0][2:v]overlay=0:454[a];[1:v][3:v]overlay=0:454[b];[a][b]hstack=inputs=2[v]",
+                    "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                    "-shortest", "-movflags", "+faststart", str(final)], check=True)
+    print(final)
+    return final
+
+
 if __name__ == "__main__":
     globals()[sys.argv[1]]()
