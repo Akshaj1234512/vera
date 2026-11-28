@@ -1,0 +1,247 @@
+{
+  "summary": {
+    "top1_accuracy_on_labeled": 0.5714285714285714,
+    "n_labeled": 7,
+    "a2e_realtime_factor": 0.30195935021947434,
+    "mean_cosine_a2e_vs_label_on_rig": 0.8783725979994937
+  },
+  "clips": {
+    "Claire_anger": {
+      "label": "anger",
+      "a2e_top": "angry",
+      "a2e_probs": {
+        "angry": 0.8029999732971191,
+        "disgust": 0.03999999910593033,
+        "fear": 0.01899999938905239,
+        "happy": 0.10400000214576721,
+        "neutral": 0.023000000044703484,
+        "sad": 0.012000000104308128
+      },
+      "correct": true,
+      "a2f_emotion_mean": {
+        "amazement": 0.0,
+        "anger": 0.46700000762939453,
+        "cheekiness": 0.0,
+        "disgust": 0.023000000044703484,
+        "fear": 0.009999999776482582,
+        "grief": 0.0,
+        "joy": 0.05299999937415123,
+        "outofbreath": 0.0,
+        "pain": 0.0,
+        "sadness": 0.006000000052154064
+      },
+      "a2e_seconds": 2.403250959003344,
+      "audio_seconds": 7.6518125,
+      "rig_change_mm_a2e": 1.6092735160234892,
+      "rig_change_mm_label": 4.506298214652353,
+      "rig_direction_cosine_a2e_vs_label": 0.9790543512033285
+    },
+    "Claire_neutral": {
+      "label": "neutral",
+      "a2e_top": "happy",
+      "a2e_probs": {
+        "angry": 0.19300000369548798,
+        "disgust": 0.08900000154972076,
+        "fear": 0.027000000700354576,
+        "happy": 0.5720000267028809,
+        "neutral": 0.08100000023841858,
+        "sad": 0.039000000804662704
+      },
+      "correct": false,
+      "a2f_emotion_mean": {
+        "amazement": 0.0,
+        "anger": 0.11800000071525574,
+        "cheekiness": 0.0,
+        "disgust": 0.04399999976158142,
+        "fear": 0.014999999664723873,
+        "grief": 0.0,
+        "joy": 0.35100001096725464,
+        "outofbreath": 0.0,
+        "pain": 0.0,
+        "sadness": 0.01600000075995922
+      },
+      "a2e_seconds": 3.792377249978017,
+      "audio_seconds": 12.6825625,
+      "rig_change_mm_a2e": 0.44323886682999325
+    },
+    "Claire_sadness_16khz_20_sec": {
+      "label": "sadness",
+      "a2e_top": "neutral",
+      "a2e_probs": {
+        "angry": 0.02199999988079071,
+        "disgust": 0.04100000113248825,
+        "fear": 0.014000000432133675,
+        "happy": 0.019999999552965164,
+        "neutral": 0.8019999861717224,
+        "sad": 0.10199999809265137
+      },
+      "correct": false,
+      "a2f_emotion_mean": {
+        "amazement": 0.0,
+        "anger": 0.013000000268220901,
+        "cheekiness": 0.0,
+        "disgust": 0.023000000044703484,
+        "fear": 0.006000000052154064,
+        "grief": 0.0,
+        "joy": 0.010999999940395355,
+        "outofbreath": 0.0,
+        "pain": 0.0,
+        "sadness": 0.052000001072883606
+      },
+      "a2e_seconds": 6.227288459020201,
+      "audio_seconds": 20.86975,
+      "rig_change_mm_a2e": 0.18896980101851965,
+      "rig_change_mm_label": 2.2662452065671723,
+      "rig_direction_cosine_a2e_vs_label": 0.9296884037524297
+    },
+    "Mark_anger": {
+      "label": "anger",
+      "a2e_top": "angry",
+      "a2e_probs": {
+        "angry": 0.5989999771118164,
+        "disgust": 0.23499999940395355,
+        "fear": 0.07000000029802322,
+        "happy": 0.04500000178813934,
+        "neutral": 0.01600000075995922,
+        "sad": 0.03500000014901161
+      },
+      "correct": true,
+      "a2f_emotion_mean": {
+        "amazement": 0.0,
+        "anger": 0.33399999141693115,
+        "cheekiness": 0.0,
+        "disgust": 0.13099999725818634,
+        "fear": 0.03999999910593033,
+        "grief": 0.0,
+        "joy": 0.02500000037252903,
+        "outofbreath": 0.0,
+        "pain": 0.0,
+        "sadness": 0.019999999552965164
+      },
+      "a2e_seconds": 1.7933284580358304,
+      "audio_seconds": 5.910625,
+      "rig_change_mm_a2e": 1.4423321686895016,
+      "rig_change_mm_label": 4.2662992411791,
+      "rig_direction_cosine_a2e_vs_label": 0.9779721764935023
+    },
+    "Mark_joy": {
+      "label": "joy",
+      "a2e_top": "happy",
+      "a2e_probs": {
+        "angry": 0.1550000011920929,
+        "disgust": 0.032999999821186066,
+        "fear": 0.19599999487400055,
+        "happy": 0.527999997138977,
+        "neutral": 0.0430000014603138,
+        "sad": 0.04500000178813934
+      },
+      "correct": true,
+      "a2f_emotion_mean": {
+        "amazement": 0.0,
+        "anger": 0.09000000357627869,
+        "cheekiness": 0.0,
+        "disgust": 0.01899999938905239,
+        "fear": 0.10400000214576721,
+        "grief": 0.0,
+        "joy": 0.3009999990463257,
+        "outofbreath": 0.0,
+        "pain": 0.0,
+        "sadness": 0.024000000208616257
+      },
+      "a2e_seconds": 1.894096834002994,
+      "audio_seconds": 6.12775,
+      "rig_change_mm_a2e": 0.3208702941419902,
+      "rig_change_mm_label": 3.5818924355467137,
+      "rig_direction_cosine_a2e_vs_label": 0.8096204727768403
+    },
+    "Mark_neutral": {
+      "label": "neutral",
+      "a2e_top": "happy",
+      "a2e_probs": {
+        "angry": 0.11299999803304672,
+        "disgust": 0.026000000536441803,
+        "fear": 0.05000000074505806,
+        "happy": 0.6629999876022339,
+        "neutral": 0.11299999803304672,
+        "sad": 0.035999998450279236
+      },
+      "correct": false,
+      "a2f_emotion_mean": {
+        "amazement": 0.0,
+        "anger": 0.06400000303983688,
+        "cheekiness": 0.0,
+        "disgust": 0.014999999664723873,
+        "fear": 0.02800000086426735,
+        "grief": 0.0,
+        "joy": 0.35899999737739563,
+        "outofbreath": 0.0,
+        "pain": 0.0,
+        "sadness": 0.020999999716877937
+      },
+      "a2e_seconds": 1.4653304580133408,
+      "audio_seconds": 4.901875,
+      "rig_change_mm_a2e": 0.5434392876758392
+    },
+    "Mark_sadness": {
+      "label": "sadness",
+      "a2e_top": "sad",
+      "a2e_probs": {
+        "angry": 0.02800000086426735,
+        "disgust": 0.06800000369548798,
+        "fear": 0.027000000700354576,
+        "happy": 0.02800000086426735,
+        "neutral": 0.3630000054836273,
+        "sad": 0.48500001430511475
+      },
+      "correct": true,
+      "a2f_emotion_mean": {
+        "amazement": 0.0,
+        "anger": 0.014000000432133675,
+        "cheekiness": 0.0,
+        "disgust": 0.03500000014901161,
+        "fear": 0.013000000268220901,
+        "grief": 0.0,
+        "joy": 0.014999999664723873,
+        "outofbreath": 0.0,
+        "pain": 0.0,
+        "sadness": 0.2770000100135803
+      },
+      "a2e_seconds": 2.0479287919588387,
+      "audio_seconds": 6.38725,
+      "rig_change_mm_a2e": 1.089029295509825,
+      "rig_change_mm_label": 3.265512201867722,
+      "rig_direction_cosine_a2e_vs_label": 0.994704278890432
+    },
+    "Mark_outofbreath": {
+      "label": "outofbreath",
+      "a2e_top": "fear",
+      "a2e_probs": {
+        "angry": 0.03500000014901161,
+        "disgust": 0.03400000184774399,
+        "fear": 0.7419999837875366,
+        "happy": 0.023000000044703484,
+        "neutral": 0.020999999716877937,
+        "sad": 0.14499999582767487
+      },
+      "correct": null,
+      "a2f_emotion_mean": {
+        "amazement": 0.0,
+        "anger": 0.019999999552965164,
+        "cheekiness": 0.0,
+        "disgust": 0.01899999938905239,
+        "fear": 0.4189999997615814,
+        "grief": 0.0,
+        "joy": 0.013000000268220901,
+        "outofbreath": 0.0,
+        "pain": 0.0,
+        "sadness": 0.08900000154972076
+      },
+      "a2e_seconds": 2.618309333047364,
+      "audio_seconds": 9.127,
+      "rig_change_mm_a2e": 1.0868640722472604,
+      "rig_change_mm_label": 1.7389512095813104,
+      "rig_direction_cosine_a2e_vs_label": 0.5791959048804296
+    }
+  },
+  "note": "NVIDIA sample clips; small set (8 clips). Labels are the clip names."
+}

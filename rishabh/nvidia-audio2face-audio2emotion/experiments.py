@@ -696,5 +696,56 @@ def dyaplex_demo() -> Path:
     return final
 
 
+def a2e_eval() -> dict:
+    """Audio2Emotion v3.0 -> A2F -> rig: labels on NVIDIA's emotion-labeled clips, cost, rig effect.
+
+    Rig effect: mean landmark-feature change (vs the neutral-input run of the same clip) of the
+    A2E-driven run, compared with the run conditioned on the clip's true label at 1.0 (cosine).
+    """
+    import a2e as A2E
+
+    rig = Rig()
+    model = A2E.Audio2Emotion()
+    rest = rig.simulate(np.zeros((30, 27)), 60.0)["landmarks"][-1]
+    label_map = {"anger": "angry", "joy": "happy", "sadness": "sad", "neutral": "neutral", "outofbreath": None}
+    rows = {}
+
+    def rig_mean(r):
+        return RT.rig_features(rig.simulate(P.targets(r, "landmark", rig), 60.0)["landmarks"], rest,
+                               rig.landmark_names).mean(0)
+
+    for clip in ("Claire_anger", "Claire_neutral", "Claire_sadness_16khz_20_sec", "Mark_anger", "Mark_joy",
+                 "Mark_neutral", "Mark_sadness", "Mark_outofbreath"):
+        wav, identity = SAMPLES / f"{clip}.wav", clip.split("_")[0]
+        label = clip.split("_")[1]
+        t0 = time.perf_counter()
+        tr = model.track(load_audio(wav), tuple(P.EMOTIONS), 60.0, 10)
+        a2e_s = time.perf_counter() - t0
+        probs = tr["key_probs"].mean(0)
+        top = model.emotions[int(np.argmax(probs))]
+        neutral = P.analyze(wav, identity)
+        driven = P.analyze(wav, identity, use_a2e=True)
+        base = rig_mean(neutral)
+        d_a2e = rig_mean(driven) - base
+        row = {"label": label, "a2e_top": top, "a2e_probs": dict(zip(model.emotions, probs.round(3).tolist())),
+               "correct": label_map[label] == top if label_map[label] else None,
+               "a2f_emotion_mean": dict(zip(P.EMOTIONS, driven["emotion"].mean(0).round(3).tolist())),
+               "a2e_seconds": a2e_s, "audio_seconds": len(load_audio(wav)) / SR,
+               "rig_change_mm_a2e": float(np.linalg.norm(d_a2e) * 1e3)}
+        if label in ("anger", "joy", "sadness", "outofbreath"):
+            d_lab = rig_mean(P.analyze(wav, identity, f"{label}:1")) - base
+            row["rig_change_mm_label"] = float(np.linalg.norm(d_lab) * 1e3)
+            row["rig_direction_cosine_a2e_vs_label"] = float(d_a2e @ d_lab / (np.linalg.norm(d_a2e) * np.linalg.norm(d_lab) + 1e-12))
+        rows[clip] = row
+        print(clip, {k: v for k, v in row.items() if k not in ("a2e_probs", "a2f_emotion_mean")})
+    judged = [r["correct"] for r in rows.values() if r["correct"] is not None]
+    summary = {"top1_accuracy_on_labeled": float(np.mean(judged)), "n_labeled": len(judged),
+               "a2e_realtime_factor": float(sum(r["a2e_seconds"] for r in rows.values()) / sum(r["audio_seconds"] for r in rows.values())),
+               "mean_cosine_a2e_vs_label_on_rig": float(np.nanmean([r.get("rig_direction_cosine_a2e_vs_label", np.nan) for r in rows.values()]))}
+    print(summary)
+    return save("a2e_eval", {"summary": summary, "clips": rows,
+                             "note": "NVIDIA sample clips; small set (8 clips). Labels are the clip names."})
+
+
 if __name__ == "__main__":
     globals()[sys.argv[1]]()

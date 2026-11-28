@@ -4,12 +4,12 @@ NVIDIA's released Audio2Face-3D v3.0 network driving `samhita_sim/robotic_head_r
 unmodified rig) in MuJoCo, as an alternative to DyaPlex for VERA. Everything runs on a laptop CPU
 (Apple M4, no CUDA). Results are in `results/`, the continuation notes are in `CHECKPOINT.md`.
 
-**What is real.** The network is NVIDIA's own `network.onnx`, run unmodified by ONNX Runtime. The SDK
-around it (windowing, GRU state, skin/jaw/eye post-processing, blendshape solver; CUDA/TensorRT only)
-is ported to Python from NVIDIA/Audio2Face-3D-SDK @1ca0f02 (see `a2f.py` docstring). No mock or
-synthetic model output is used anywhere. **Audio2Emotion v3.0 has not run yet**: its Hugging Face repo
-is gated and the license has not been accepted on the account in use. `a2e.py` is a full port waiting
-for the weights.
+**What is real.** Both networks are NVIDIA's own `network.onnx` files (Audio2Face-3D v3.0 and
+Audio2Emotion v3.0), run unmodified by ONNX Runtime. The SDK around them (windowing, GRU state,
+skin/jaw/eye post-processing, blendshape solver, A2E post-processing; CUDA/TensorRT only) is ported to
+Python from NVIDIA/Audio2Face-3D-SDK @1ca0f02 (see the `a2f.py` / `a2e.py` docstrings). No mock or
+synthetic model output is used anywhere. Audio2Emotion's Hugging Face repo is gated: accept its license
+once with the account whose token is on the machine.
 
 ## Setup (from `rishabh/nvidia-audio2face-audio2emotion/`)
 
@@ -31,7 +31,8 @@ mkdir -p cache && git -C cache clone --depth 1 https://github.com/NVIDIA/Audio2F
 .venv/bin/python run.py speech.wav --compare                        # au / direct / landmark / geometry side by side
 .venv/bin/python run.py robot.wav --partner human.wav --blink        # conversation: listening nods, bleed gating
 .venv/bin/python run.py speech.wav --set saccade_strength=0 --set lower_face_strength=1.3 --jaw-gain 3
-.venv/bin/python run.py speech.wav --a2e                            # emotion from Audio2Emotion (needs weights)
+.venv/bin/python run.py speech.wav --a2e                            # emotion track from Audio2Emotion v3.0
+.venv/bin/python stream.py realtime --mic --a2e --seconds 15        # both models live from the microphone
 .venv/bin/python stream.py check speech.wav                         # streaming == offline, latency per frame
 .venv/bin/python stream.py realtime --mic --seconds 15              # microphone at wall-clock pace -> video
 .venv/bin/mjpython stream.py live --mic                             # live MuJoCo viewer (not tested from the agent)
@@ -50,6 +51,7 @@ Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share m
 |---|---|---|
 | `retarget_methods.mp4` | the four retargets on one clip (Mark, joy) with NVIDIA weights and measured joints | `run.py <clip> --compare --blink` |
 | `emotions.mp4` | one sentence, six A2F emotion inputs | `experiments.py demos` |
+| `a2e_anger.mp4` | Audio2Emotion v3.0 choosing the emotion (anger) that drives A2F on an angry clip | `run.py Claire_anger.wav --a2e --blink` |
 | `identities.mp4` | Claire / James / Mark on the same audio | `experiments.py demos` |
 | `partner_bleed.mp4` | raw two-talker input (A2F mouths the partner) vs own-voice gating | `experiments.py demos` |
 | `noise_vs_silence.mp4` | white noise moves the mouth; silence does not | `experiments.py demos` |
@@ -61,7 +63,7 @@ Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share m
 | File | What it does |
 |---|---|
 | `a2f.py` | A2F-3D v3.0: ONNX inference + SDK post-processing + 52-shape ARKit solve (fast warm-started bvls) |
-| `a2e.py` | Audio2Emotion v3.0 port (windowing, post-processing, keyframe interpolation); untested without weights |
+| `a2e.py` | Audio2Emotion v3.0: ONNX inference + SDK windowing and per-frame post-processing, resumable for streaming |
 | `rig.py` | Samhita's rig: speed-limited position control at 2 ms, rendering, skinned landmark measurement |
 | `retarget.py` | A2F -> 27 actuators: `au`, `direct`, `landmark` (default), `geometry` |
 | `behavior.py` | What A2F lacks: prosody head motion, blinks, listening nods, own-voice gating |
@@ -79,6 +81,7 @@ Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share m
 | Retargeting (transfer r, A2F feature -> measured rig) | landmark 0.94-0.95 for every feature at the same jerk as the simple maps and zero clipping (after the smoothing sweep); geometry 0.40-0.84; direct 0.61-0.85; au 0.53-0.85 |
 | Listening (the part A2F lacks) | Pause-rule nods vs real Seamless listeners' nods: precision 0.07 / recall 0.07, below random timing (0.20 / 0.14). Head-motion statistics are matched to people, but *when* to nod is not solved by rules |
 | Rig physical limit | Max lip parting ~2.2 mm and mouth-corner travel 1.6 mm on Samhita's skin (jaw moves both lips together); brows 5 mm, lids 5.8 mm |
+| Audio2Emotion v3.0 | Top-1 correct on 4/7 of NVIDIA's labeled clips (anger x2, joy, sadness right; both "neutral" clips read as happy, one sadness as neutral); 0.30x real time on CPU; A2E-driven rig motion points the same way as the true label (cosine 0.88) at about a third of its size (A2E output is capped at 0.6). Live causal variant (`stream.py realtime --a2e`) keeps real time: 0.67 s mean / 0.93 s max delay with both models |
 | Emotion conditioning | Distinct and survives onto the rig (amazement brows +3 mm, anger/disgust lids -2 to -4 mm, joy corners at the rig's limit) |
 | Determinism | Diffusion noise has no practical effect (5 seeds, r > 0.999) |
 | Native capabilities | Speaking face, lip sync, emotion-conditioned expression, eye saccades. No head motion, no blinks, no listening behavior; lip-syncs any audio including partner bleed and noise |
@@ -89,7 +92,7 @@ Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share m
 | Component | Source | Version used | License / access |
 |---|---|---|---|
 | A2F-3D v3.0 network + identity data | huggingface.co/nvidia/Audio2Face-3D-v3.0 | `network_info.json` type diffusion, version 3.2, 3 identities | NVIDIA Open Model License; ungated; commercial use allowed |
-| Audio2Emotion v3.0 | huggingface.co/nvidia/Audio2Emotion-v3.0 | not downloaded | gated (accept on HF); NVIDIA A2E license: only with Audio2Face, not for emotion recognition |
+| Audio2Emotion v3.0 | huggingface.co/nvidia/Audio2Emotion-v3.0 | wav2vec2-based, 6 emotions -> A2F's 10 | gated (accept on HF); NVIDIA A2E license: only with Audio2Face, not for emotion recognition |
 | A2F-3D SDK (ported, not built) | github.com/NVIDIA/Audio2Face-3D-SDK | 1ca0f02 (2025-07-29) | MIT; needs CUDA 12.8-12.9 + TensorRT, so not runnable on a Mac |
 | Training framework (read only) | github.com/NVIDIA/Audio2Face-3D-training-framework | 112c5eb (2025-09-25) | needs Linux, Docker, CUDA GPU >= 6 GB |
 | Sample audio | github.com/NVIDIA/Audio2Face-3D-Samples `example_audio/` | a2d0150 | used for the corpus only |

@@ -12,6 +12,8 @@ only for use with Audio2Face, not as a standalone emotion recognizer). Python po
              max_emotions largest -> scatter into A2F order via emotion_correspondence -> blend with
              the previous output (live_blend_coef) -> optional preferred emotion -> transition
              smoothing (fixed_dt / transition_smoothing) -> * emotion_strength.
+* frames     executor.cpp: each inference is followed by post-processing of all (skip + 1) frames,
+             so blending and transition smoothing advance at frame_rate (fixed_dt 0.033).
 * sampling   emotion_accumulator / animated_tensor: linear interpolation between keyframes,
              clamped at the ends, at each A2F frame time.
 """
@@ -72,16 +74,18 @@ class Audio2Emotion:
         return np.array(times), np.array(outs), {"inferences": k, "network_s_total": float(np.sum(secs)),
                                                  "network_s_mean": float(np.mean(secs))}
 
-    def postprocess(self, logits: np.ndarray, a2f_emotions: tuple[str, ...]) -> np.ndarray:
+    def postprocess(self, logits: np.ndarray, a2f_emotions: tuple[str, ...], state: dict | None = None):
+        """Per-frame post-processing. Returns [n, 10] (or ([n, 10], state) when ``state`` is passed, to resume)."""
         p = self.post
-        corr = np.array(p["emotion_correspondence"], int) if not isinstance(p["emotion_correspondence"], dict) else \
-            np.array([a2f_emotions.index(p["emotion_correspondence"][e]) if p["emotion_correspondence"].get(e) else -1
-                      for e in self.emotions])
+        spec = p["emotion_correspondence"]  # {a2e emotion: a2f index (-1 = unmapped)} or a list in a2e order
+        corr = np.array([spec.get(e, -1) for e in self.emotions] if isinstance(spec, dict) else spec, int)
         n_out = int(p.get("output_emotion_length", len(a2f_emotions)))
         begin = np.array(p.get("beginning_emotion", np.zeros(n_out)), np.float32)
         preferred = np.array(p.get("preferred_emotion", np.zeros(n_out)), np.float32)
-        out, prev, prev_blend = [], None, None
-        a2f = begin.copy()  # the SDK's working buffer persists: unmapped A2F emotions keep their last value
+        resume = state is not None
+        state = state or {}
+        out, prev, prev_blend = [], state.get("prev"), state.get("prev_blend")
+        a2f = state.get("a2f", begin).copy()  # the SDK's working buffer persists across frames
         for z in logits:
             x = z * p["emotion_contrast"]
             x = np.exp(x - x.max()); x /= x.sum()
@@ -101,12 +105,22 @@ class Audio2Emotion:
                 a2f = w * a2f + (1 - w) * prev_blend
             prev_blend = a2f.copy()
             out.append(a2f * p["emotion_strength"])
-        return np.array(out, np.float32)
+        out = np.array(out, np.float32).reshape(-1, n_out)
+        if resume:
+            return out, {"prev": prev, "prev_blend": prev_blend, "a2f": a2f}
+        return out
 
     def track(self, audio: np.ndarray, a2f_emotions: tuple[str, ...], fps: float, n_frames: int) -> dict:
         """Per-A2F-frame emotion vectors [n_frames, 10] plus the raw keyframes for inspection."""
         times, logits, timing = self.logits(audio)
-        keys = self.postprocess(logits, a2f_emotions)
+        # The SDK post-processes every output frame (executor.cpp: 1 inference + the skipped frames, each
+        # re-using that inference), so the blending / smoothing runs at frame_rate, not per inference.
+        reps = self.skip + 1
+        logits_f = np.repeat(logits, reps, axis=0)
+        times = (times[:, None] + np.arange(reps)[None] / self.frame_rate).reshape(-1)
+        keep = times < len(audio) / self.rate
+        keys = self.postprocess(logits_f, a2f_emotions)[keep]
+        times = times[keep]
         t = np.arange(n_frames) / fps
         per_frame = np.stack([np.interp(t, times, keys[:, j]) for j in range(keys.shape[1])], 1)
         probs = np.exp(logits - logits.max(1, keepdims=True)); probs /= probs.sum(1, keepdims=True)

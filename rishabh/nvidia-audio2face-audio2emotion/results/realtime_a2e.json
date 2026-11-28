@@ -1,0 +1,26 @@
+{
+  "source": "cache/Audio2Face-3D-Samples/example_audio/Claire_anger.wav",
+  "a2e": true,
+  "seconds": 7.5,
+  "frames": 450,
+  "wall_delay_s": {
+    "mean": 0.6725738275492424,
+    "p95": 0.8998324084716539,
+    "max": 0.9339603330008686
+  },
+  "compute_ms_per_window_mean": 199.99901936971582,
+  "kept_up": true,
+  "video": "outputs/realtime_a2e/realtime.mp4",
+  "a2e_emotion_mean": {
+    "amazement": 0.0,
+    "anger": 0.4169999957084656,
+    "cheekiness": 0.0,
+    "disgust": 0.039000000804662704,
+    "fear": 0.02199999988079071,
+    "grief": 0.0,
+    "joy": 0.06400000303983688,
+    "outofbreath": 0.0,
+    "pain": 0.0,
+    "sadness": 0.03099999949336052
+  }
+}

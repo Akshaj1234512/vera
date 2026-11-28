@@ -1,11 +1,14 @@
 # Continuation checkpoint (NVIDIA A2F-3D / A2E on Samhita's rig)
 
-Branch `dyaplex-rishabh-tests`, local commits only (push at the very end, as asked). Work only inside
+Branch `dyaplex-rishabh-tests`, local commits only (the user said not to push). Work only inside
 `rishabh/nvidia-audio2face-audio2emotion/`; everything else (DyaPlex, speech_ai, samhita_sim) is read-only
 and imported, never edited. Laptop only (M4, 16 GB, CPU). Lexi is allowed if reachable (own files only,
 home vs /data split) but ssh timed out on 2026-11-27 (likely needs the Berkeley VPN).
 
 ## Done and verified
+- Audio2Emotion v3.0 runs for real (license accepted 2026-11-27 on RishbobT): ONNX inference + SDK
+  windowing / per-frame post-processing (`a2e.py`), wired into `run.py --a2e` and live `stream.py --a2e`
+  (causal window; SDK centers it, which needs 1.9 s of future audio). Results: `results/a2e_eval.json`.
 - A2F-3D v3.0 runs for real: NVIDIA's `network.onnx` via ONNX Runtime CPU, SDK pipeline ported to Python
   (`a2f.py`). Fast ARKit solver = scipy bvls to 4e-9, ~19x faster than per-frame scipy (0.10 vs 1.9 ms/frame).
 - Rig sim (`rig.py`): 27 actuators, speed limits, 2 ms physics, time-based stepping (audio sync),
@@ -36,24 +39,27 @@ home vs /data split) but ssh timed out on 2026-11-27 (likely needs the Berkeley 
    jaw moves both lips together (upper lip carries jaw weight in the skin). Brows/lids are fine.
 5. Emotion conditioning (10 emotions) is strong and survives onto the rig; output is deterministic in
    practice (seeds r > 0.999).
-6. Listening: rule-based backchannel nods do not beat random timing against real listeners
+6. Audio2Emotion: right on 4/7 labeled clips, reads neutral speech as happy, 0.30x real time; its
+   effect on the rig points the right way (cosine 0.88 vs the true label) but is ~1/3 the size.
+7. Listening: rule-based backchannel nods do not beat random timing against real listeners
    (`listening_eval`: precision/recall 0.07/0.07 vs 0.20/0.14), matching VERA's earlier cue-rule result.
    This is the strongest argument for a hybrid: A2F for the speaking face, a learned dyadic model
    (DyaPlex's role) for listening.
-7. DyaPlex comparison: DyaPlex's only rig result (jaw r 0.31) is on a clip in its overfit training set
+8. DyaPlex comparison: DyaPlex's only rig result (jaw r 0.31) is on a clip in its overfit training set
    where the agent is silent 98% of the window; no fair quality comparison exists until DyaPlex is
    trained at scale. Role-wise, DyaPlex targets dyadic listening + speaking + body; A2F covers the
    speaking face (better than DyaPlex's tiny model can) and nothing else.
 
 ## Blockers
-- Audio2Emotion v3.0: gated on Hugging Face; account RishbobT has not accepted the license (the user
-  must click accept; I must not). `a2e.py` is ready; run `run.py --a2e` once weights exist.
 - Live MuJoCo viewer (`stream.py live`) could not be opened from the agent session (GUI); the
   headless `realtime` mode is the verified path.
+- NVIDIA fine-tuning (latency, robot-specific output) needs Linux + Docker + CUDA GPU; Lexi was
+  unreachable (ssh timeout, likely VPN).
 
 ## Next steps (priority order)
-1. After A2E access: download, run `experiments.py` with `use_a2e=True` on the corpus (emotion track vs
-   the clip's labeled emotion), compare A2E-driven vs manual emotion on the rig.
+1. A2E on more labeled speech (only 7 NVIDIA clips so far; it calls neutral speech "happy"): try
+   `emotion_contrast` / `max_emotions` / `emotion_strength` settings, and decide whether VERA should
+   take emotion from A2E or from its dialogue state (e.g. PersonaPlex text), which A2F accepts directly.
 2. Hybrid for VERA's full duplex: A2F for the robot's own TTS face + a *learned* listener model for
    when to nod/look (DyaPlex trained at scale, or G with PersonaPlex features). Rules failed
    (`listening_eval`); re-use that script as the benchmark (precision/recall vs real listener nods).
