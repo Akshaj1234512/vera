@@ -211,5 +211,119 @@ def retarget_compare() -> dict:
                                      "landmark_calibration": lm.calibrate(P.corpus_features())})
 
 
+def speech_envelope(audio: np.ndarray, rate: int, hz: float) -> np.ndarray:
+    """Identical to rishabh/dyaplex/data.py speech_envelope (re-implemented to avoid importing DyaPlex)."""
+    hop = int(round(rate / hz))
+    frames = len(audio) // hop
+    return np.sqrt((audio[: frames * hop].reshape(frames, hop) ** 2).mean(1) + 1e-12)
+
+
+def landmarks_from_q(rig: Rig, q: np.ndarray) -> np.ndarray:
+    """Skin landmarks for joint positions q [T, 27] by kinematics (no dynamics)."""
+    out = np.zeros((len(q), len(rig.landmark_names), 3))
+    for t in range(len(q)):
+        rig.mj.mj_resetData(rig.model, rig.data)
+        rig.data.qpos[rig.qadr] = q[t]
+        rig.mj.mj_kinematics(rig.model, rig.data)
+        out[t] = rig.skin_landmarks()
+    return out
+
+
+def motion_scores(rig: Rig, q20: np.ndarray, env20: np.ndarray) -> dict:
+    """Same scores for any realized 20 Hz rig trajectory (DyaPlex's or A2F's)."""
+    lm = landmarks_from_q(rig, q20)
+    rest = landmarks_from_q(rig, np.zeros((1, 27)))[0]
+    f = RT.rig_features(lm, rest, rig.landmark_names)
+    span = np.maximum(np.abs(LOW), np.abs(HIGH))
+    norm = q20 / span
+    face = [CHANNELS.index(c) for c in CHANNELS if not c.startswith(("neck", "left_eye_", "right_eye_"))]
+    n = min(len(env20), len(q20))
+    lag, lag_r = best_lag(env20[:n], f[:n, 0], 20.0, 0.4)
+    return {"jaw_speech_r": _r(env20[:n], q20[:n, CHANNELS.index("jaw_open")]),
+            "aperture_speech_r": _r(env20[:n], f[:n, 0]), "aperture_best_lag_s": lag, "aperture_best_r": lag_r,
+            "jaw_range_rad": float(np.ptp(q20[:, CHANNELS.index("jaw_open")])),
+            "aperture_p99_mm": float(np.percentile(f[:, 0], 99) * 1e3),
+            "face_motion_norm_std": float(norm[:, face].std(0).mean()),
+            "jerk_norm_per_s3": float(np.abs(np.diff(norm[:, face], 3, axis=0)).mean() * 20 ** 3)}
+
+
+def dyaplex_compare() -> dict:
+    """A2F vs DyaPlex on DyaPlex's own e2e demo clip (P0217, 30-50 s), scored identically on the rig."""
+    import soundfile as sf
+
+    rig = Rig()
+    audio, rate = sf.read(DYAPLEX_AGENT, dtype="float32")
+    audio = audio.reshape(len(audio), -1)[:, 0]
+    env20 = speech_envelope(audio, rate, 20.0)
+    dy = np.load(RISHABH / "runs" / "dyaplex-e2e" / "rig" / "realized-motion.npz")
+    out = {"clip": str(DYAPLEX_AGENT.relative_to(RISHABH)),
+           "dyaplex_reported": json.loads((RISHABH / "runs/dyaplex-e2e/report.json").read_text())
+           ["criteria"]["sim"]["jaw_open_correlates_with_agent_speech"],
+           "dyaplex_realized": motion_scores(rig, dy["robot_q"].astype(float), env20), "a2f": {}}
+    samples = load_audio(DYAPLEX_AGENT)
+    for identity in ("Claire", "James", "Mark"):
+        result = P.analyze(DYAPLEX_AGENT, identity)
+        for method in P.METHODS:
+            q = P.targets(result, method, rig)
+            meas = rig.simulate(q, float(result["fps"]))["measured"]
+            q20 = meas[: len(meas) // 3 * 3].reshape(-1, 3, 27).mean(1)  # 60 -> 20 Hz
+            out["a2f"][f"{identity}|{method}"] = motion_scores(rig, q20, env20)
+            print(identity, method, {k: round(v, 3) for k, v in out["a2f"][f"{identity}|{method}"].items()})
+    print("dyaplex", {k: round(v, 3) for k, v in out["dyaplex_realized"].items()})
+    return save("dyaplex_compare", out)
+
+
+def seamless_au(identity: str = "Claire", max_s: float = 120.0) -> dict:
+    """A2F vs measured human facial AUs on Seamless test speakers' own audio (real ground truth).
+
+    For each participant: A2F on their own 16 kHz channel (first ``max_s`` s), ARKit -> the 16 AUs
+    VERA uses (retarget.ARKIT_TO_AU), resampled to the teacher clock (30 Hz), and Pearson r against
+    the measured AUs on frames where they speak (adaptive VAD) and the tracking is valid. Baseline:
+    the speech envelope alone. A2F weights are absolute; human AUs are per-person normalized, so
+    only correlations (not magnitudes) are compared.
+    """
+    import behavior as BH
+    from speech_ai.human import AUS
+
+    rows = {}
+    for d in sorted(SEAMLESS_TEST.iterdir()):
+        wav = d / "audio-16k.wav"
+        if not wav.exists():
+            continue
+        z = np.load(d / "teacher.npz")
+        samples = load_audio(wav)[: int(max_s * SR)]
+        result = P.analyze(samples, identity, tag=f"seamless-{d.name}")
+        t = z["time_s"]
+        keep_t = t < len(samples) / SR
+        t, human, valid = t[keep_t], z["human"][keep_t], z["human_valid"][keep_t] > 0
+        a2f_t = np.arange(len(result["blendshapes"])) / float(result["fps"])
+        a2f_aus = RT.arkit_to_human(result["blendshapes"])[:, 5:]
+        a2f_on_t = np.column_stack([np.interp(t, a2f_t, a2f_aus[:, k]) for k in range(a2f_aus.shape[1])])
+        jaw_on_t = np.interp(t, a2f_t, result["jaw"])
+        _, active = BH.activity(samples)
+        speak = active[np.minimum((t / 0.05).astype(int), len(active) - 1)] & valid
+        listen = ~active[np.minimum((t / 0.05).astype(int), len(active) - 1)] & valid
+        env = np.interp(t, np.arange(len(samples) // 800) * 0.05 + 0.025,
+                        speech_envelope(samples, SR, 20.0)[: len(samples) // 800])
+        row = {"speaking_fraction": float(speak.sum() / max(valid.sum(), 1)),
+               "au_r_speaking": {a: _r(a2f_on_t[speak, k], human[speak, 5 + k]) for k, a in enumerate(AUS)},
+               "a2f_jaw_vs_human_jaw_drop_r": _r(jaw_on_t[speak], human[speak, 5 + AUS.index("jaw_drop")]),
+               "envelope_vs_human_jaw_drop_r": _r(env[speak], human[speak, 5 + AUS.index("jaw_drop")]),
+               "envelope_vs_human_lower_lip_r": _r(env[speak], human[speak, 5 + AUS.index("lower_lip_depressor")]),
+               "a2f_jaw_lag_vs_human_s": best_lag(human[valid, 5 + AUS.index("jaw_drop")], jaw_on_t[valid], 30.0, 0.5),
+               "a2f_mouth_std_listening_over_speaking": float(jaw_on_t[listen].std() / max(jaw_on_t[speak].std(), 1e-9)),
+               "human_jaw_std_listening_over_speaking": float(human[listen, 5 + AUS.index("jaw_drop")].std()
+                                                              / max(human[speak, 5 + AUS.index("jaw_drop")].std(), 1e-9))}
+        rows[d.name] = row
+        print(d.name, f"speak {row['speaking_fraction']:.2f}", "jaw_drop r", round(row["au_r_speaking"]["jaw_drop"], 3),
+              "A2F-jaw r", round(row["a2f_jaw_vs_human_jaw_drop_r"], 3), "envelope r", round(row["envelope_vs_human_jaw_drop_r"], 3),
+              "lip_corner r", round(row["au_r_speaking"]["lip_corner_puller"], 3))
+    summary = {"au_r_speaking_mean": {a: float(np.nanmean([r["au_r_speaking"][a] for r in rows.values()])) for a in AUS}}
+    for k in ("a2f_jaw_vs_human_jaw_drop_r", "envelope_vs_human_jaw_drop_r", "envelope_vs_human_lower_lip_r",
+              "a2f_mouth_std_listening_over_speaking", "human_jaw_std_listening_over_speaking"):
+        summary[k] = float(np.nanmean([r[k] for r in rows.values()]))
+    return save("seamless_au", {"identity": identity, "max_s": max_s, "summary": summary, "participants": rows})
+
+
 if __name__ == "__main__":
     globals()[sys.argv[1]]()

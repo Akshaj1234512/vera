@@ -1,0 +1,271 @@
+{
+  "identity": "Claire",
+  "max_s": 120.0,
+  "summary": {
+    "au_r_speaking_mean": {
+      "inner_brow_raiser": 0.041425188817353,
+      "outer_brow_raiser": 0.01647794783471605,
+      "brow_lowerer": -0.035818351303590394,
+      "upper_lid_raiser": 0.02425004927632097,
+      "cheek_raiser": 0.01482646407490303,
+      "lid_tightener": 0.05089764400955668,
+      "nose_wrinkler": -0.06234957551295939,
+      "upper_lip_raiser": 0.38738125707768667,
+      "lip_corner_puller": 0.13825240920778814,
+      "lip_corner_depressor": 0.05688755776506797,
+      "lower_lip_depressor": 0.33960396627687006,
+      "chin_raiser": 0.17531475588558437,
+      "lip_puckerer": 0.345439924610188,
+      "lip_stretcher": 0.1319145255637361,
+      "jaw_drop": 0.48635826942182403,
+      "eyes_closed": 0.008468039318566205
+    },
+    "a2f_jaw_vs_human_jaw_drop_r": 0.49650425162091316,
+    "envelope_vs_human_jaw_drop_r": 0.24976517776884438,
+    "envelope_vs_human_lower_lip_r": 0.04382844080531899,
+    "a2f_mouth_std_listening_over_speaking": 0.4116703299750854,
+    "human_jaw_std_listening_over_speaking": 0.6232227422297001
+  },
+  "participants": {
+    "V00_S0350_I00000489_P0469": {
+      "speaking_fraction": 0.48638888888888887,
+      "au_r_speaking": {
+        "inner_brow_raiser": 0.02460104856940088,
+        "outer_brow_raiser": 0.10638270287724368,
+        "brow_lowerer": -0.3006119452041966,
+        "upper_lid_raiser": 0.013831566369819628,
+        "cheek_raiser": 0.05180497426069885,
+        "lid_tightener": -0.022066552252992828,
+        "nose_wrinkler": -0.18127298597974337,
+        "upper_lip_raiser": 0.2724388984758449,
+        "lip_corner_puller": -0.0011710723772346613,
+        "lip_corner_depressor": 0.029707189504907965,
+        "lower_lip_depressor": 0.18930496706502115,
+        "chin_raiser": 0.2690700198865469,
+        "lip_puckerer": 0.37326009126859705,
+        "lip_stretcher": -0.012713258229231384,
+        "jaw_drop": 0.5359585004598182,
+        "eyes_closed": -0.23179857114879654
+      },
+      "a2f_jaw_vs_human_jaw_drop_r": 0.5454839280312686,
+      "envelope_vs_human_jaw_drop_r": 0.16933623869090997,
+      "envelope_vs_human_lower_lip_r": 0.004650793119914973,
+      "a2f_jaw_lag_vs_human_s": [
+        0.03333333333333333,
+        0.6295821581136511
+      ],
+      "a2f_mouth_std_listening_over_speaking": 0.4607899487723055,
+      "human_jaw_std_listening_over_speaking": 0.44528236985206604
+    },
+    "V00_S0350_I00000489_P0470": {
+      "speaking_fraction": 0.38529411764705884,
+      "au_r_speaking": {
+        "inner_brow_raiser": 0.24341995928406018,
+        "outer_brow_raiser": -0.003807848722949054,
+        "brow_lowerer": 0.13741086467789737,
+        "upper_lid_raiser": 0.02957699960448641,
+        "cheek_raiser": -0.07895706122418901,
+        "lid_tightener": 0.0517090363987361,
+        "nose_wrinkler": -0.2662789891777761,
+        "upper_lip_raiser": 0.33679708787773466,
+        "lip_corner_puller": 0.01987942530678262,
+        "lip_corner_depressor": -0.04753882781949246,
+        "lower_lip_depressor": 0.34135441021788016,
+        "chin_raiser": 0.22417826744246694,
+        "lip_puckerer": 0.2752137385933599,
+        "lip_stretcher": 0.06128329192697651,
+        "jaw_drop": 0.3347056252163463,
+        "eyes_closed": -0.03467233970089876
+      },
+      "a2f_jaw_vs_human_jaw_drop_r": 0.3191327936871041,
+      "envelope_vs_human_jaw_drop_r": 0.07698421460753233,
+      "envelope_vs_human_lower_lip_r": 0.017706609065806532,
+      "a2f_jaw_lag_vs_human_s": [
+        0.03333333333333333,
+        0.40097407892314607
+      ],
+      "a2f_mouth_std_listening_over_speaking": 0.41773331973547795,
+      "human_jaw_std_listening_over_speaking": 0.608407199382782
+    },
+    "V00_S0557_I00000495_P0043": {
+      "speaking_fraction": 0.34555555555555556,
+      "au_r_speaking": {
+        "inner_brow_raiser": -0.01225735353081262,
+        "outer_brow_raiser": 0.061704707566973896,
+        "brow_lowerer": -0.050850199443467414,
+        "upper_lid_raiser": -0.09389763885198774,
+        "cheek_raiser": -0.0895354844504513,
+        "lid_tightener": -0.015479090098261367,
+        "nose_wrinkler": -0.17207368912793755,
+        "upper_lip_raiser": 0.29796109815997013,
+        "lip_corner_puller": 0.12254933293859656,
+        "lip_corner_depressor": 0.0010773404777878893,
+        "lower_lip_depressor": 0.3454319688459618,
+        "chin_raiser": 0.17487941531305273,
+        "lip_puckerer": 0.3206864120163538,
+        "lip_stretcher": 0.13173943142088348,
+        "jaw_drop": 0.2857188473281354,
+        "eyes_closed": -0.05446064192362462
+      },
+      "a2f_jaw_vs_human_jaw_drop_r": 0.3184646492345411,
+      "envelope_vs_human_jaw_drop_r": 0.38098147664157533,
+      "envelope_vs_human_lower_lip_r": 0.07245109466104792,
+      "a2f_jaw_lag_vs_human_s": [
+        -0.06666666666666667,
+        0.5080101544472937
+      ],
+      "a2f_mouth_std_listening_over_speaking": 0.37197432321208673,
+      "human_jaw_std_listening_over_speaking": 0.269507497549057
+    },
+    "V00_S0557_I00000495_P0108": {
+      "speaking_fraction": 0.6108153544410199,
+      "au_r_speaking": {
+        "inner_brow_raiser": -0.0351188434334462,
+        "outer_brow_raiser": -0.014131007826498718,
+        "brow_lowerer": -0.033884034576206035,
+        "upper_lid_raiser": -0.037428945266506655,
+        "cheek_raiser": 0.005797520702427493,
+        "lid_tightener": 0.15184394793013306,
+        "nose_wrinkler": 0.11118960183146831,
+        "upper_lip_raiser": 0.4386465667705773,
+        "lip_corner_puller": 0.04232362827602445,
+        "lip_corner_depressor": -0.043751808096730654,
+        "lower_lip_depressor": 0.44411801708847315,
+        "chin_raiser": 0.18623693901516425,
+        "lip_puckerer": 0.12111903936166236,
+        "lip_stretcher": 0.06610052834706334,
+        "jaw_drop": 0.3438993958189288,
+        "eyes_closed": 0.09097696358331772
+      },
+      "a2f_jaw_vs_human_jaw_drop_r": 0.42712419089326514,
+      "envelope_vs_human_jaw_drop_r": 0.369753330061823,
+      "envelope_vs_human_lower_lip_r": 0.010150431778569243,
+      "a2f_jaw_lag_vs_human_s": [
+        -0.06666666666666667,
+        0.475496925837456
+      ],
+      "a2f_mouth_std_listening_over_speaking": 0.40011384782584014,
+      "human_jaw_std_listening_over_speaking": 0.6575179100036621
+    },
+    "V00_S0908_I00000372_P1007": {
+      "speaking_fraction": 0.8544642857142857,
+      "au_r_speaking": {
+        "inner_brow_raiser": -0.016059496538411194,
+        "outer_brow_raiser": 0.007753185307983628,
+        "brow_lowerer": -0.05222998767082838,
+        "upper_lid_raiser": -0.046666988513671015,
+        "cheek_raiser": -0.03364230589574808,
+        "lid_tightener": 0.10162229393261642,
+        "nose_wrinkler": -0.028438830920304657,
+        "upper_lip_raiser": 0.3951925511826409,
+        "lip_corner_puller": 0.31863702515070674,
+        "lip_corner_depressor": 0.3256160405913376,
+        "lower_lip_depressor": 0.44558102006981265,
+        "chin_raiser": 0.19180839608754421,
+        "lip_puckerer": 0.555412328267109,
+        "lip_stretcher": 0.11631895574517385,
+        "jaw_drop": 0.5717279253973967,
+        "eyes_closed": -0.05732346550111062
+      },
+      "a2f_jaw_vs_human_jaw_drop_r": 0.5680119884222781,
+      "envelope_vs_human_jaw_drop_r": -0.010144402294876183,
+      "envelope_vs_human_lower_lip_r": 0.03754627029709722,
+      "a2f_jaw_lag_vs_human_s": [
+        0.03333333333333333,
+        0.637870503468669
+      ],
+      "a2f_mouth_std_listening_over_speaking": 0.6570782685027278,
+      "human_jaw_std_listening_over_speaking": 1.0691710710525513
+    },
+    "V00_S0908_I00000372_P1009": {
+      "speaking_fraction": 0.1711111111111111,
+      "au_r_speaking": {
+        "inner_brow_raiser": NaN,
+        "outer_brow_raiser": -0.36050583605905745,
+        "brow_lowerer": 0.002788057713947127,
+        "upper_lid_raiser": 0.3967568971987923,
+        "cheek_raiser": 0.20316298887581588,
+        "lid_tightener": 0.07326845477323383,
+        "nose_wrinkler": -0.09172454779926625,
+        "upper_lip_raiser": 0.484835607987895,
+        "lip_corner_puller": 0.377785120414769,
+        "lip_corner_depressor": 0.054563022742681266,
+        "lower_lip_depressor": 0.2568521721279865,
+        "chin_raiser": 0.17004929139173436,
+        "lip_puckerer": 0.4315543373955727,
+        "lip_stretcher": 0.6225230660465924,
+        "jaw_drop": 0.5914549612977699,
+        "eyes_closed": 0.07399830155596074
+      },
+      "a2f_jaw_vs_human_jaw_drop_r": 0.6248094804058691,
+      "envelope_vs_human_jaw_drop_r": 0.40521189764022564,
+      "envelope_vs_human_lower_lip_r": 0.17381631852681367,
+      "a2f_jaw_lag_vs_human_s": [
+        -0.03333333333333333,
+        0.7317084041211536
+      ],
+      "a2f_mouth_std_listening_over_speaking": 0.21165012080572293,
+      "human_jaw_std_listening_over_speaking": 0.23592302203178406
+    },
+    "V00_S1997_I00000190_P0399": {
+      "speaking_fraction": 0.2135593220338983,
+      "au_r_speaking": {
+        "inner_brow_raiser": -0.010385976923923932,
+        "outer_brow_raiser": 0.21870594186959869,
+        "brow_lowerer": -0.05677142415680425,
+        "upper_lid_raiser": -0.04992413396128288,
+        "cheek_raiser": 0.10525236451328952,
+        "lid_tightener": -0.045633895520434724,
+        "nose_wrinkler": 0.2757569962880982,
+        "upper_lip_raiser": 0.42776112971276803,
+        "lip_corner_puller": 0.05774473906555204,
+        "lip_corner_depressor": 0.07430304864410671,
+        "lower_lip_depressor": 0.19721124701696383,
+        "chin_raiser": 0.23381163798157736,
+        "lip_puckerer": 0.5104213629483367,
+        "lip_stretcher": 0.08365128898146272,
+        "jaw_drop": 0.5852320424159774,
+        "eyes_closed": 0.21097873971306366
+      },
+      "a2f_jaw_vs_human_jaw_drop_r": 0.5603574211514767,
+      "envelope_vs_human_jaw_drop_r": 0.29591987369774525,
+      "envelope_vs_human_lower_lip_r": 0.024869189452715487,
+      "a2f_jaw_lag_vs_human_s": [
+        0.06666666666666667,
+        0.6086999846488436
+      ],
+      "a2f_mouth_std_listening_over_speaking": 0.11488091190301766,
+      "human_jaw_std_listening_over_speaking": 0.5358470678329468
+    },
+    "V00_S1997_I00000190_P1247": {
+      "speaking_fraction": 0.843859649122807,
+      "au_r_speaking": {
+        "inner_brow_raiser": 0.09577698429460388,
+        "outer_brow_raiser": 0.11572173766443371,
+        "brow_lowerer": 0.06760185823093501,
+        "upper_lid_raiser": -0.01824736236908228,
+        "cheek_raiser": -0.04527128418261912,
+        "lid_tightener": 0.11191695691342292,
+        "nose_wrinkler": -0.14595415921821372,
+        "upper_lip_raiser": 0.4454171164540627,
+        "lip_corner_puller": 0.16827107488710846,
+        "lip_corner_depressor": 0.06112445607594546,
+        "lower_lip_depressor": 0.496977927782861,
+        "chin_raiser": -0.04751592003341189,
+        "lip_puckerer": 0.17585208703051305,
+        "lip_stretcher": -0.013587099729032064,
+        "jaw_drop": 0.6421688574402195,
+        "eyes_closed": 0.07004532797061809
+      },
+      "a2f_jaw_vs_human_jaw_drop_r": 0.6086495611415025,
+      "envelope_vs_human_jaw_drop_r": 0.31007879310581965,
+      "envelope_vs_human_lower_lip_r": 0.009436819540586847,
+      "a2f_jaw_lag_vs_human_s": [
+        -0.03333333333333333,
+        0.6444103276674352
+      ],
+      "a2f_mouth_std_listening_over_speaking": 0.6591418990435045,
+      "human_jaw_std_listening_over_speaking": 1.1641258001327515
+    }
+  }
+}

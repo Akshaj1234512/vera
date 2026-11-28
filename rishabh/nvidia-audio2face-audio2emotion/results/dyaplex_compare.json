@@ -1,0 +1,141 @@
+{
+  "clip": "runs/dyaplex-e2e/agent.wav",
+  "dyaplex_reported": {
+    "pass": true,
+    "pearson_r": 0.3098370501862486,
+    "reference_ground_truth_jaw_r": 0.4410871720244857,
+    "video": "runs/dyaplex-e2e/rig/rig.mp4"
+  },
+  "dyaplex_realized": {
+    "jaw_speech_r": 0.3098370501862486,
+    "aperture_speech_r": 0.21567303384196168,
+    "aperture_best_lag_s": -0.3,
+    "aperture_best_r": 0.3082918823791913,
+    "jaw_range_rad": 0.11459278945781648,
+    "aperture_p99_mm": 1.2829522149944672,
+    "face_motion_norm_std": 0.14078941640944692,
+    "jerk_norm_per_s3": 1663.8325270172243
+  },
+  "a2f": {
+    "Claire|au": {
+      "jaw_speech_r": -0.07777188026537508,
+      "aperture_speech_r": -0.2603005104181213,
+      "aperture_best_lag_s": 0.4,
+      "aperture_best_r": -0.047751669647543044,
+      "jaw_range_rad": 0.1679598382721259,
+      "aperture_p99_mm": 0.2521228284276605,
+      "face_motion_norm_std": 0.011894525967141082,
+      "jerk_norm_per_s3": 19.209236901461193
+    },
+    "Claire|direct": {
+      "jaw_speech_r": -0.07777188052558302,
+      "aperture_speech_r": -0.0742842470119366,
+      "aperture_best_lag_s": -0.25,
+      "aperture_best_r": 0.1475203668956402,
+      "jaw_range_rad": 0.16795983745250168,
+      "aperture_p99_mm": 0.25894391930500915,
+      "face_motion_norm_std": 0.013207597242647737,
+      "jerk_norm_per_s3": 21.361825293569037
+    },
+    "Claire|landmark": {
+      "jaw_speech_r": 0.11524020715487489,
+      "aperture_speech_r": 0.017312470122591156,
+      "aperture_best_lag_s": -0.25,
+      "aperture_best_r": 0.21728879103912319,
+      "jaw_range_rad": 0.10132646472186362,
+      "aperture_p99_mm": 0.47008884270412377,
+      "face_motion_norm_std": 0.019423252240446172,
+      "jerk_norm_per_s3": 24.64265708774031
+    },
+    "Claire|geometry": {
+      "jaw_speech_r": -0.07777188391488493,
+      "aperture_speech_r": 0.042270950472516604,
+      "aperture_best_lag_s": -0.25,
+      "aperture_best_r": 0.2474314586198592,
+      "jaw_range_rad": 0.16795983840578455,
+      "aperture_p99_mm": 1.1325605579549218,
+      "face_motion_norm_std": 0.06211939679307047,
+      "jerk_norm_per_s3": 70.78676668313462
+    },
+    "James|au": {
+      "jaw_speech_r": 0.13513879338769463,
+      "aperture_speech_r": 0.25807707579592526,
+      "aperture_best_lag_s": 0.4,
+      "aperture_best_r": 0.4238140628873306,
+      "jaw_range_rad": 0.07111461172024852,
+      "aperture_p99_mm": 0.23821617424867658,
+      "face_motion_norm_std": 0.009120171112183485,
+      "jerk_norm_per_s3": 13.2319050002966
+    },
+    "James|direct": {
+      "jaw_speech_r": 0.13513879275770463,
+      "aperture_speech_r": 0.2980322600840837,
+      "aperture_best_lag_s": 0.4,
+      "aperture_best_r": 0.45398224714385516,
+      "jaw_range_rad": 0.07111461177289877,
+      "aperture_p99_mm": 0.23374127776152054,
+      "face_motion_norm_std": 0.011233763823707518,
+      "jerk_norm_per_s3": 19.04859221785185
+    },
+    "James|landmark": {
+      "jaw_speech_r": 0.13666582596836044,
+      "aperture_speech_r": 0.17272807789414885,
+      "aperture_best_lag_s": -0.2,
+      "aperture_best_r": 0.273948399907681,
+      "jaw_range_rad": 0.08277256337861606,
+      "aperture_p99_mm": 0.41228469435994725,
+      "face_motion_norm_std": 0.047847758220490116,
+      "jerk_norm_per_s3": 68.08975459950244
+    },
+    "James|geometry": {
+      "jaw_speech_r": 0.13513879308288904,
+      "aperture_speech_r": 0.19540183180435794,
+      "aperture_best_lag_s": -0.2,
+      "aperture_best_r": 0.32303808444491494,
+      "jaw_range_rad": 0.07111460780134089,
+      "aperture_p99_mm": 1.3198519370387582,
+      "face_motion_norm_std": 0.06812378008713811,
+      "jerk_norm_per_s3": 113.54483978338635
+    },
+    "Mark|au": {
+      "jaw_speech_r": -0.05623628194916185,
+      "aperture_speech_r": 0.01683662582350789,
+      "aperture_best_lag_s": -0.4,
+      "aperture_best_r": 0.20269591171455806,
+      "jaw_range_rad": 0.0406829021650605,
+      "aperture_p99_mm": 0.08110618006803681,
+      "face_motion_norm_std": 0.009703471340664979,
+      "jerk_norm_per_s3": 12.893865639257948
+    },
+    "Mark|direct": {
+      "jaw_speech_r": -0.05623626570610063,
+      "aperture_speech_r": -0.18295908332240154,
+      "aperture_best_lag_s": -0.35,
+      "aperture_best_r": 0.011778465664316888,
+      "jaw_range_rad": 0.04068290246684388,
+      "aperture_p99_mm": -0.009336951674359677,
+      "face_motion_norm_std": 0.01222755565713117,
+      "jerk_norm_per_s3": 16.60462706659722
+    },
+    "Mark|landmark": {
+      "jaw_speech_r": -0.041385445223265815,
+      "aperture_speech_r": 0.1787978117911793,
+      "aperture_best_lag_s": -0.2,
+      "aperture_best_r": 0.2647310802712165,
+      "jaw_range_rad": 0.047977047385567496,
+      "aperture_p99_mm": 0.11535124530871735,
+      "face_motion_norm_std": 0.043533134740386226,
+      "jerk_norm_per_s3": 61.819705222131276
+    },
+    "Mark|geometry": {
+      "jaw_speech_r": -0.056236217619492386,
+      "aperture_speech_r": 0.11189825198035554,
+      "aperture_best_lag_s": -0.2,
+      "aperture_best_r": 0.1973589286575827,
+      "jaw_range_rad": 0.04068290252504927,
+      "aperture_p99_mm": 0.6061358054131574,
+      "face_motion_norm_std": 0.048822439366806816,
+      "jerk_norm_per_s3": 47.49834898581578
+    }
+  }
+}

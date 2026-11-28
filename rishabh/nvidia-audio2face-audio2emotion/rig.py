@@ -25,7 +25,7 @@ LOW = SIM_LIMITS[:, 1].astype(np.float64)
 HIGH = SIM_LIMITS[:, 2].astype(np.float64)
 SPEED = SIM_LIMITS[:, 3].astype(np.float64)
 CAMERAS = {
-    "front": {"lookat": (0.06, 0.0, 0.47), "distance": 0.40, "azimuth": 180.0, "elevation": -4.0},
+    "front": {"lookat": (0.07, 0.0, 0.465), "distance": 0.30, "azimuth": 180.0, "elevation": -4.0},
     "three_quarter": {"lookat": (0.06, 0.0, 0.47), "distance": 0.42, "azimuth": 162.0, "elevation": -6.0},  # G/R demo view
     "mouth": {"lookat": (0.085, 0.0, 0.43), "distance": 0.20, "azimuth": 180.0, "elevation": -2.0},
 }
