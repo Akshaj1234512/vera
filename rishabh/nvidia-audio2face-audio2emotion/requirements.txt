@@ -1,0 +1,9 @@
+huggingface_hub==2.5.0
+matplotlib==3.11.2
+mujoco==4.0.1
+numpy==2.5.5
+onnxruntime==1.32.0
+pillow==13.0.0
+scipy==1.18.1
+sounddevice==0.5.6
+soundfile==0.14.0

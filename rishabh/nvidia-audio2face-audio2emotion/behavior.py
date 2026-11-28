@@ -27,6 +27,8 @@ from rig import CHANNELS, HIGH, LOW, channel
 
 HERE = Path(__file__).resolve().parent
 # Seamless naturalistic-test speakers, adaptive voice activity (cache/human_head_stats.json).
+# Gains tuned once so the output's std / speed match HUMAN_STD_DEG (results/head_motion.json).
+DRIFT_GAIN, NOD_GAIN = 1.0, 0.4
 HUMAN_STD_DEG = {"speak": np.array([5.40, 4.67, 4.04]), "listen": np.array([3.77, 3.80, 3.38])}
 
 
@@ -66,18 +68,18 @@ def prosody_head(samples: np.ndarray, fps: float, n: int, seed: int = 0, amplitu
     loud = _to_fps(np.convolve(db, np.ones(3) / 3, "same"), fps, n)
     onset = np.clip(np.gradient(loud) * fps, 0, None) * speak  # dB/s rises while speaking
     triggers = np.zeros(n)
-    refractory = int(0.6 * fps)
+    refractory = int(1.2 * fps)
     last = -refractory
-    thresh = np.percentile(onset[speak], 85) if speak.any() else np.inf
+    thresh = np.percentile(onset[speak], 90) if speak.any() else np.inf
     for t in range(n):
         if onset[t] > thresh and t - last >= refractory:
             triggers[t], last = 1.0, t
     nods = np.convolve(triggers, nod_kernel(fps), "full")[:n]
-    drift = np.column_stack([_ou(n, fps, tau, rng) for tau in (2.5, 1.2, 1.8)])
+    drift = np.column_stack([_ou(n, fps, tau, rng) for tau in (5.5, 3.0, 4.0)])
     out = np.zeros((n, 3))
     state_std = np.where(speak[:, None], HUMAN_STD_DEG["speak"], HUMAN_STD_DEG["listen"])
-    out[:] = drift * state_std * 0.6
-    out[:, 1] += nods * 0.8 * HUMAN_STD_DEG["speak"][1]
+    out[:] = drift * state_std * DRIFT_GAIN
+    out[:, 1] += nods * NOD_GAIN * HUMAN_STD_DEG["speak"][1]
     smooth = np.ones(int(0.15 * fps)) / int(0.15 * fps)
     out = np.column_stack([np.convolve(out[:, k], smooth, "same") for k in range(3)])
     rad = np.radians(out * amplitude)
@@ -123,3 +125,24 @@ def listening_nods(partner: np.ndarray, fps: float, n: int, min_turn_s: float = 
         k = nod_kernel(fps, depth_deg * rng.uniform(0.7, 1.2), 0.6)
         out[start:start + len(k)] += k[:max(0, n - start)]
     return np.radians(out), times
+
+
+def gate_own_voice(own: np.ndarray, partner: np.ndarray, margin_db: float = 6.0, rate: int = 16000) -> np.ndarray:
+    """Silence the robot-channel audio wherever the partner dominates it (bleed), 30 ms fades.
+
+    A2F lip-syncs any speech at any level (results/robustness.json: -12 dB partner bleed moves the
+    jaw as much as the robot's own voice), so on a two-channel recording only frames where the
+    own channel is at least ``margin_db`` louder than the partner channel are passed through.
+    In a robot that speaks with TTS, feed A2F the TTS signal and this is unnecessary.
+    """
+    n = min(len(own), len(partner))
+    db_own, act_own = activity(own[:n], rate)
+    db_par, _ = activity(partner[:n], rate)
+    keep = act_own & (db_own >= db_par + margin_db)
+    gain = np.repeat(keep.astype(float), int(FRAME_S * rate))[:n]
+    gain = np.pad(gain, (0, n - len(gain)))
+    fade = int(0.03 * rate)
+    gain = np.convolve(gain, np.ones(fade) / fade, "same")
+    out = own.copy()
+    out[:n] *= gain
+    return out.astype(np.float32)

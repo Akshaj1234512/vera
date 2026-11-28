@@ -1,0 +1,14 @@
+{
+  "clip": "runs/dyaplex-e2e/agent.wav + partner.wav (V00_S0152_I00000377 P0217 / P0216, 30-50 s)",
+  "voice_activity_fraction": {"agent": 0.02, "partner": 0.88, "both": 0.0},
+  "agent_vs_partner_envelope_r": -0.032,
+  "agent_median_dB": {"while_partner_only": -80.0, "while_agent_active": -68.0},
+  "bleed": "none measurable",
+  "a2f_on_own_voice_gated_audio_landmark": {
+    "Claire": {"jaw_speech_r": 0.389, "aperture_speech_r": 0.254},
+    "James": {"jaw_speech_r": -0.493, "aperture_speech_r": 0.379},
+    "Mark": {"jaw_speech_r": -0.541, "aperture_speech_r": 0.274}
+  },
+  "dyaplex_tower_training_examples_include_this_clip": true,
+  "conclusion": "The agent is silent 98% of this window, so jaw-speech r here is dominated by near-silence and is not a usable model comparison; use results/seamless_au.json (8 held-out speakers, 120 s each)."
+}

@@ -1,0 +1,72 @@
+# NVIDIA Audio2Face-3D v3.0 (+ Audio2Emotion v3.0) on Samhita's robotic head
+
+NVIDIA's released Audio2Face-3D v3.0 network driving `samhita_sim/robotic_head_rig.xml` (all 27 actuators,
+unmodified rig) in MuJoCo, as an alternative to DyaPlex for VERA. Everything runs on a laptop CPU
+(Apple M4, no CUDA). Results are in `results/`, the continuation notes are in `CHECKPOINT.md`.
+
+**What is real.** The network is NVIDIA's own `network.onnx`, run unmodified by ONNX Runtime. The SDK
+around it (windowing, GRU state, skin/jaw/eye post-processing, blendshape solver; CUDA/TensorRT only)
+is ported to Python from NVIDIA/Audio2Face-3D-SDK @1ca0f02 (see `a2f.py` docstring). No mock or
+synthetic model output is used anywhere. **Audio2Emotion v3.0 has not run yet**: its Hugging Face repo
+is gated and the license has not been accepted on the account in use. `a2e.py` is a full port waiting
+for the weights.
+
+## Setup (from `rishabh/nvidia-audio2face-audio2emotion/`)
+
+```sh
+/opt/homebrew/bin/python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -c "from huggingface_hub import snapshot_download as d; d('nvidia/Audio2Face-3D-v3.0', local_dir='models/Audio2Face-3D-v3.0')"
+# Audio2Emotion (after accepting the license at huggingface.co/nvidia/Audio2Emotion-v3.0, logged in with `hf auth login`):
+.venv/bin/python -c "from huggingface_hub import snapshot_download as d; d('nvidia/Audio2Emotion-v3.0', local_dir='models/Audio2Emotion-v3.0')"
+mkdir -p cache && git -C cache clone --depth 1 https://github.com/NVIDIA/Audio2Face-3D-Samples.git   # sample audio for the corpus
+```
+
+`.venv/`, `models/`, `cache/`, `data/` and `outputs/` are git-ignored and regenerable.
+
+## Use
+
+```sh
+.venv/bin/python run.py speech.wav                                  # Claire identity, landmark retarget -> outputs/
+.venv/bin/python run.py speech.m4a --identity Mark --emotion joy:0.8,amazement:0.3 --blink
+.venv/bin/python run.py speech.wav --compare                        # au / direct / landmark / geometry side by side
+.venv/bin/python run.py robot.wav --partner human.wav --blink        # conversation: listening nods, bleed gating
+.venv/bin/python run.py speech.wav --set saccade_strength=0 --set lower_face_strength=1.3 --jaw-gain 3
+.venv/bin/python run.py speech.wav --a2e                            # emotion from Audio2Emotion (needs weights)
+.venv/bin/python stream.py check speech.wav                         # streaming == offline, latency per frame
+.venv/bin/python stream.py realtime --mic --seconds 15              # microphone at wall-clock pace -> video
+.venv/bin/mjpython stream.py live --mic                             # live MuJoCo viewer (not tested from the agent)
+.venv/bin/python experiments.py stimuli && .venv/bin/python experiments.py corpus   # test audio + cached A2F runs
+.venv/bin/python experiments.py retarget_compare   # also: seamless_au dyaplex_compare emotion_sweep robustness seeds latency
+```
+
+Each `run.py` call writes a labeled video with audio (rig, NVIDIA's top ARKit weights, emotion, measured
+joint meters, waveform cursor), an `.npz` with targets and A2F outputs, and a `.json` of metrics.
+Emotions: amazement, anger, cheekiness, disgust, fear, grief, joy, outofbreath, pain, sadness.
+Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share mesh topology).
+
+## Files
+
+| File | What it does |
+|---|---|
+| `a2f.py` | A2F-3D v3.0: ONNX inference + SDK post-processing + 52-shape ARKit solve (fast warm-started bvls) |
+| `a2e.py` | Audio2Emotion v3.0 port (windowing, post-processing, keyframe interpolation); untested without weights |
+| `rig.py` | Samhita's rig: speed-limited position control at 2 ms, rendering, skinned landmark measurement |
+| `retarget.py` | A2F -> 27 actuators: `au`, `direct`, `landmark` (default), `geometry` |
+| `behavior.py` | What A2F lacks: prosody head motion, blinks, listening nods, own-voice gating |
+| `pipeline.py` | Cached analysis, calibration corpus, method dispatch |
+| `stream.py` | Incremental engine (bit-identical to offline), real-time and live modes |
+| `run.py` / `experiments.py` | CLI / experiments writing `results/*.json` |
+
+## Results (all measured in this folder; details in `results/*.json` and `CHECKPOINT.md`)
+
+| Question | Result |
+|---|---|
+| Speed on M4 CPU | 89 ms per 0.5 s window, 0.21x real time end to end; CoreML 2x slower (graph splits into 133 partitions) |
+| Latency | Lookahead 0.27-0.75 s by design (1 s windows, 0.5 s stride); measured real-time delay 0.68 s mean, 0.91 s p95. Cropping later frames to cut it destroys quality (`low_latency_crop.json`) |
+| Lip sync vs real people | On 8 unseen Seamless speakers' own audio, A2F jaw vs measured jaw-drop r = 0.50 (0.32-0.64); loudness alone 0.25. Mouth AUs 0.34-0.39; brow/lid/cheek AUs ~0 |
+| Retargeting (transfer r, A2F feature -> measured rig) | landmark 0.94-0.97 for every feature; geometry 0.40-0.84; direct 0.61-0.85; au 0.53-0.85 |
+| Rig physical limit | Max lip parting ~2.2 mm and mouth-corner travel 1.6 mm on Samhita's skin (jaw moves both lips together); brows 5 mm, lids 5.8 mm |
+| Emotion conditioning | Distinct and survives onto the rig (amazement brows +3 mm, anger/disgust lids -2 to -4 mm, joy corners at the rig's limit) |
+| Determinism | Diffusion noise has no practical effect (5 seeds, r > 0.999) |
+| Native capabilities | Speaking face, lip sync, emotion-conditioned expression, eye saccades. No head motion, no blinks, no listening behavior; lip-syncs any audio including partner bleed and noise |
+| vs DyaPlex on its e2e clip | DyaPlex jaw-speech r 0.31 on a clip it was overfit on; A2F zero-shot -0.08..0.14. Not a usable comparison: in that 20 s window the agent is silent 98% of the time (voice activity 2%, partner 88%), so r is dominated by near-silence and swings -0.54..0.39 across identities. The 8-speaker Seamless test above is the reliable comparison |

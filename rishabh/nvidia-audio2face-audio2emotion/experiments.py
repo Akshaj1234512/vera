@@ -431,5 +431,40 @@ def latency() -> dict:
     return save("latency", out)
 
 
+def head_motion(max_s: float = 120.0) -> dict:
+    """behavior.prosody_head vs the measured head motion of the same Seamless speakers (same audio)."""
+    import behavior as BH
+
+    rows = {}
+    for d in sorted(SEAMLESS_TEST.iterdir()):
+        if not (d / "audio-16k.wav").exists():
+            continue
+        samples = load_audio(d / "audio-16k.wav")[: int(max_s * SR)]
+        z = np.load(d / "teacher.npz")
+        t = z["time_s"]; keep = (t < len(samples) / SR) & (z["human_valid"] > 0)
+        human = z["human"][keep, :3] * 30.0  # degrees (speech_ai.human HEAD_SCALE_DEG)
+        gen = np.degrees(BH.prosody_head(samples, 30.0, int(len(samples) / SR * 30)))
+        idx = np.minimum((t[keep] * 30).astype(int), len(gen) - 1)
+        gen = gen[idx]
+        _, active = BH.activity(samples)
+        speak = active[np.minimum((t[keep] / 0.05).astype(int), len(active) - 1)]
+        db = np.interp(t[keep], np.arange(len(samples) // 800) * 0.05, BH.activity(samples)[0][: len(samples) // 800])
+        row = {}
+        for name, x in (("human", human), ("generated", gen)):
+            vel = np.abs(np.diff(x, axis=0)) * 30
+            sp = np.abs(np.gradient(x[:, 1])) * 30
+            row[name] = {"std_speak_deg": x[speak].std(0).round(2).tolist(), "std_listen_deg": x[~speak].std(0).round(2).tolist(),
+                         "abs_vel_speak_deg_s": vel[speak[1:]].mean(0).round(2).tolist(),
+                         "loudness_vs_pitch_speed_r": _r(np.convolve(db, np.ones(9) / 9, "same")[speak],
+                                                         np.convolve(sp, np.ones(9) / 9, "same")[speak])}
+        rows[d.name] = row
+        print(d.name, json.dumps(row)[:230])
+    summ = {who: {k: np.mean([r[who][k] for r in rows.values()], axis=0).round(3).tolist() for k in rows[next(iter(rows))][who]}
+            for who in ("human", "generated")}
+    print(json.dumps(summ, indent=1))
+    return save("head_motion", {"summary": summ, "participants": rows,
+                                "note": "rule-based component (behavior.py), not an NVIDIA output; A2F has no head motion"})
+
+
 if __name__ == "__main__":
     globals()[sys.argv[1]]()

@@ -108,6 +108,8 @@ def main(argv=None):
     ap.add_argument("--head", default="prosody", choices=("none", "prosody"),
                     help="neck motion: none (A2F has no head output) or the prosody-driven component")
     ap.add_argument("--blink", action="store_true", help="add the idle blink component")
+    ap.add_argument("--partner", type=Path, help="the other talker's audio: adds listening nods, gates partner "
+                                                 "bleed out of the A2F input and mixes both into the video")
     ap.add_argument("--seed", type=int, default=0, help="diffusion noise seed")
     ap.add_argument("--set", action="append", default=[], metavar="PARAM=VALUE",
                     help="A2F animator parameter (see a2f.FaceParams), e.g. saccade_strength=0")
@@ -116,16 +118,26 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, default=HERE / "outputs")
     args = ap.parse_args(argv)
     params = {k: float(v) for k, v in (s.split("=") for s in args.set)}
-    result = P.analyze(args.audio, args.identity, args.emotion, args.seed, use_a2e=args.a2e, **params)
     samples = load_audio(args.audio)
+    partner = load_audio(args.partner) if args.partner else None
+    a2f_input = BH.gate_own_voice(samples, partner) if partner is not None else args.audio
+    result = P.analyze(a2f_input, args.identity, args.emotion, args.seed, use_a2e=args.a2e,
+                       tag=f"gated-{args.audio.stem}", **params)
     rig = Rig()
     fps = float(result["fps"])
-    head = BH.prosody_head(samples, fps, len(result["blendshapes"])) if args.head == "prosody" else None
+    n = len(result["blendshapes"])
+    head = BH.prosody_head(samples, fps, n) if args.head == "prosody" else None
+    if partner is not None:
+        nods, nod_times = BH.listening_nods(partner, fps, n)
+        head = (np.zeros((n, 3)) if head is None else head)
+        head[:, 1] += nods
+        print(f"listening nods at {np.round(nod_times, 2).tolist()} s")
     args.out.mkdir(parents=True, exist_ok=True)
     stem = f"{args.audio.stem}-{args.identity}-{args.emotion or ('a2e' if args.a2e else 'neutral')}".replace(":", "")
     wav = args.out / f"{stem}.wav"
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(args.audio), "-ac", "1", "-ar", "16000", str(wav)],
-                   check=True)
+    mix = ["-i", str(args.partner), "-filter_complex", "amix=inputs=2:normalize=0"] if args.partner else []
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(args.audio), *mix, "-ac", "1", "-ar", "16000",
+                    str(wav)], check=True)
     methods = P.METHODS if args.compare else (args.method,)
     import experiments as EX
 
