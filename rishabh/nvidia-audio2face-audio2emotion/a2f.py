@@ -44,6 +44,15 @@ ARKIT = ("eyeBlinkLeft", "eyeLookDownLeft", "eyeLookInLeft", "eyeLookOutLeft", "
          "cheekSquintRight", "noseSneerLeft", "noseSneerRight", "tongueOut")
 
 
+def _slice(x: np.ndarray, start: int, n: int) -> np.ndarray:
+    """x[start:start+n] with zeros outside the array."""
+    out = np.zeros(n, np.float32)
+    lo, hi = max(start, 0), min(start + n, len(x))
+    if hi > lo:
+        out[lo - start:hi - start] = x[lo:hi]
+    return out
+
+
 def load_audio(path: str | Path, rate: int = 16000) -> np.ndarray:
     """Any audio file -> mono float32 at ``rate`` (ffmpeg resampling, as the SDK sample expects 16 kHz)."""
     import subprocess
@@ -164,10 +173,12 @@ class Audio2Face3D:
 
     # ------------------------------------------------------------------ network
     def run_network(self, audio: np.ndarray, emotion: np.ndarray | None = None, seed: int = 0,
-                    noise_scale: float = 1.0) -> tuple[np.ndarray, dict]:
+                    noise_scale: float = 1.0, crop_shift: int = 0) -> tuple[np.ndarray, dict]:
         """Raw network output [T, 88831] at 60 fps for mono 16 kHz ``audio``.
 
         ``emotion``: None (neutral), a [10] vector, or [T, 10] per output frame (A2F's 10 emotions).
+        ``crop_shift`` (experimental, not SDK behavior): keep window frames 15+k..44+k instead of
+        15..44 and shift the windows earlier by k frames, cutting lookahead by k/60 s.
         """
         audio = np.asarray(audio, dtype=np.float32) * self.params.input_strength
         total = int(np.floor((len(audio) - 1) * self.fps / self.rate)) + 1  # frames with target < len(audio)
@@ -186,8 +197,8 @@ class Audio2Face3D:
         spf = self.stride / self.center  # samples per output frame (266.67)
         window, written, seconds = 0, 0, []
         while written < total:
-            start = window * self.stride - self.pad_left  # first sample of this window (may be < 0)
-            first = start + self.target_offset             # target sample of center frame 0
+            start = window * self.stride - self.pad_left - int(round(crop_shift * spf))  # may be < 0
+            first = start + self.target_offset + crop_shift * spf  # target sample of the first kept frame
             m0 = int(round(first / spf))                   # global frame index of center frame 0
             frames = [m0 + j for j in range(self.center)]
             keep = [(j, m) for j, m in enumerate(frames) if 0 <= m < total]
@@ -198,11 +209,11 @@ class Audio2Face3D:
                                          dtype=np.float32) * noise_scale)
             t0 = time.perf_counter()
             pred, latents = self.session.run(None, {
-                "window": padded[start + self.pad_left:start + self.pad_left + self.buffer][None],
+                "window": _slice(padded, start + self.pad_left, self.buffer)[None],
                 "identity": identity, "emotion": emo, "input_latents": latents, "noise": noise})
             seconds.append(time.perf_counter() - t0)
             for j, m in keep:
-                out[m] = pred[0, self.left + j]
+                out[m] = pred[0, self.left + crop_shift + j]
                 written = max(written, m + 1)
             window += 1
         timing = {"windows": window, "network_s_mean": float(np.mean(seconds)), "network_s_max": float(np.max(seconds)),
@@ -212,7 +223,8 @@ class Audio2Face3D:
         return out, timing
 
     # ------------------------------------------------------------------ SDK post-processing
-    def postprocess(self, raw: np.ndarray, timing: dict | None = None) -> A2FResult:
+    def postprocess(self, raw: np.ndarray, timing: dict | None = None, state: dict | None = None) -> A2FResult:
+        """``state`` (returned in result.timing['state']) continues smoothing / saccades across chunks."""
         p = self.params
         skin_n, tongue_n, jaw_n, eyes_n = self.sizes
         skin_raw = raw[:, :skin_n]
@@ -223,16 +235,18 @@ class Audio2Face3D:
         a_up = 1 - 0.5 ** (dt / p.upper_face_smoothing) if p.upper_face_smoothing > 0 else -1
         neutral = self.neutral_skin.reshape(-1)
         skin = np.empty_like(skin_raw)
-        l1 = l2 = u1 = u2 = None
+        state = state or {}
+        l1, l2, u1, u2 = (state.get(k) for k in ("l1", "l2", "u1", "u2"))
+        start = state.get("frame", 0)
         extra = self.eye_close_delta * (-p.eyelid_open_offset + p.blink_offset * p.blink_strength) + \
             self.lip_open_delta * p.lip_open_offset
         for t in range(len(raw)):
             delta = p.skin_strength * skin_raw[t] + extra
-            if t == 0 or a_low <= 0:
+            if l1 is None or a_low <= 0:
                 l1 = delta.copy(); l2 = delta.copy()
             else:
                 l1 += (delta - l1) * a_low; l2 += (l1 - l2) * a_low
-            if t == 0 or a_up <= 0:
+            if u1 is None or a_up <= 0:
                 u1 = delta.copy(); u2 = delta.copy()
             else:
                 u1 += (delta - u1) * a_up; u2 += (u1 - u2) * a_up
@@ -257,11 +271,13 @@ class Audio2Face3D:
         # eyes: SDK ComputeEyesRotation (saccade table assumed authored at 30 fps)
         offsets = np.array([[p.right_eye_rot_x_offset, p.right_eye_rot_y_offset],
                             [p.left_eye_rot_x_offset, p.left_eye_rot_y_offset]], np.float32)
-        live = (p.eye_saccade_seed + np.arange(len(raw)) * dt * 30.0) % len(self.saccade)
+        live = (p.eye_saccade_seed + (start + np.arange(len(raw))) * dt * 30.0) % len(self.saccade)
         sacc = self.saccade[live.astype(int)]  # [T, 2]
         eyes = offsets[None] + eyes_raw.reshape(-1, 2, 2) * p.eyeballs_strength + p.saccade_strength * sacc[:, None, :]
+        timing = dict(timing or {})
+        timing["state"] = {"l1": l1, "l2": l2, "u1": u1, "u2": u2, "frame": start + len(raw)}
         return A2FResult(fps=self.fps, skin=skin.reshape(len(raw), -1, 3), skin_delta_raw=skin_raw, jaw=jaw,
-                         jaw_points=target, eyes=eyes, timing=timing or {})
+                         jaw_points=target, eyes=eyes, timing=timing)
 
     def __call__(self, audio: np.ndarray, emotion=None, seed: int = 0, solve: bool = True) -> A2FResult:
         raw, timing = self.run_network(audio, emotion, seed)

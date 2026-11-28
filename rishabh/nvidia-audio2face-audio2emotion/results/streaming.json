@@ -1,0 +1,15 @@
+{
+  "frames": 705,
+  "streamed_frames": 705,
+  "max_abs_diff_vs_offline": 0.0,
+  "structural_latency_s": {
+    "min": 0.2666666666666666,
+    "mean": 0.5055555555555555,
+    "max": 0.75
+  },
+  "compute_ms_per_window": {
+    "mean": 181.22499850869644,
+    "max": 241.1617919569835
+  },
+  "chunk_ms": 100
+}

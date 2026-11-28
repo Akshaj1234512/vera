@@ -1,0 +1,1365 @@
+{
+  "runs": {
+    "tts_daniel_gb|Claire|amazement|0.5": {
+      "a2f_top_changes": {
+        "browOuterUpLeft": 0.20042848587036133,
+        "browOuterUpRight": 0.19872993230819702,
+        "browInnerUp": 0.07080911844968796,
+        "eyeWideRight": 0.061196889728307724,
+        "eyeWideLeft": 0.06119315326213837
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.08510000258684158,
+        "upper_lip": 0.0568000003695488,
+        "lower_lip": -0.028300000354647636,
+        "mouth_left": 0.06620000302791595,
+        "mouth_right": 0.1306000053882599,
+        "brow_left": 0.2865999937057495,
+        "brow_right": 0.272599995136261,
+        "lid_left": 0.08529999852180481,
+        "lid_right": 0.14229999482631683,
+        "chin": -0.030400000512599945
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.148,
+        "upper_lip": 0.17,
+        "lower_lip": 0.022,
+        "mouth_left": 0.217,
+        "mouth_right": 0.449,
+        "brow_left": 1.301,
+        "brow_right": 1.097,
+        "lid_left": 1.398,
+        "lid_right": 0.712,
+        "chin": -0.057
+      },
+      "rig_change_norm_mm": 2.379144902205785
+    },
+    "tts_daniel_gb|Claire|amazement|1.0": {
+      "a2f_top_changes": {
+        "browOuterUpLeft": 0.48639997839927673,
+        "browOuterUpRight": 0.48349547386169434,
+        "browInnerUp": 0.2754037082195282,
+        "eyeWideRight": 0.2626926004886627,
+        "eyeWideLeft": 0.26263228058815
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.15860000252723694,
+        "upper_lip": 0.08739999681711197,
+        "lower_lip": -0.07119999825954437,
+        "mouth_left": 0.13169999420642853,
+        "mouth_right": 0.21250000596046448,
+        "brow_left": 0.7146999835968018,
+        "brow_right": 0.7037000060081482,
+        "lid_left": 0.16990000009536743,
+        "lid_right": 0.2809999883174896,
+        "chin": -0.11410000175237656
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.269,
+        "upper_lip": 0.256,
+        "lower_lip": -0.013,
+        "mouth_left": 0.421,
+        "mouth_right": 0.683,
+        "brow_left": 3.258,
+        "brow_right": 2.885,
+        "lid_left": 2.249,
+        "lid_right": 1.064,
+        "chin": -0.213
+      },
+      "rig_change_norm_mm": 5.094785223006729
+    },
+    "tts_daniel_gb|Claire|anger|0.5": {
+      "a2f_top_changes": {
+        "browDownLeft": 0.21845293045043945,
+        "browDownRight": 0.21549156308174133,
+        "mouthRollUpper": 0.07938024401664734,
+        "mouthFrownRight": 0.05527106672525406,
+        "mouthFrownLeft": 0.054590579122304916
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.01850000023841858,
+        "upper_lip": 0.005900000222027302,
+        "lower_lip": -0.012600000016391277,
+        "mouth_left": -0.028999999165534973,
+        "mouth_right": -0.06920000165700912,
+        "brow_left": -0.28999999165534973,
+        "brow_right": -0.2402999997138977,
+        "lid_left": -0.04490000009536743,
+        "lid_right": -0.07020000368356705,
+        "chin": -0.010499999858438969
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.02,
+        "upper_lip": 0.012,
+        "lower_lip": -0.008,
+        "mouth_left": -0.141,
+        "mouth_right": -0.319,
+        "brow_left": -0.907,
+        "brow_right": -0.879,
+        "lid_left": -0.803,
+        "lid_right": -1.051,
+        "chin": -0.019
+      },
+      "rig_change_norm_mm": 1.862363989289196
+    },
+    "tts_daniel_gb|Claire|anger|1.0": {
+      "a2f_top_changes": {
+        "browDownLeft": 0.6144900918006897,
+        "browDownRight": 0.6109278798103333,
+        "mouthFrownRight": 0.16966259479522705,
+        "mouthFrownLeft": 0.1686708778142929,
+        "mouthRollUpper": 0.11357618868350983
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.0851999968290329,
+        "upper_lip": 0.06620000302791595,
+        "lower_lip": -0.01899999938905239,
+        "mouth_left": -0.05350000038743019,
+        "mouth_right": -0.12489999830722809,
+        "brow_left": -0.7512999773025513,
+        "brow_right": -0.6657999753952026,
+        "lid_left": -0.09449999779462814,
+        "lid_right": -0.14839999377727509,
+        "chin": -0.03680000081658363
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.145,
+        "upper_lip": 0.182,
+        "lower_lip": 0.037,
+        "mouth_left": -0.245,
+        "mouth_right": -0.6,
+        "brow_left": -2.251,
+        "brow_right": -2.337,
+        "lid_left": -1.687,
+        "lid_right": -2.633,
+        "chin": -0.068
+      },
+      "rig_change_norm_mm": 4.5594164147281235
+    },
+    "tts_daniel_gb|Claire|cheekiness|0.5": {
+      "a2f_top_changes": {
+        "mouthClose": -0.07480019330978394,
+        "mouthShrugUpper": 0.07144956290721893,
+        "browInnerUp": 0.0693603977560997,
+        "mouthFrownLeft": 0.06894659996032715,
+        "mouthFrownRight": 0.06885111331939697
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.06279999762773514,
+        "upper_lip": 0.0430000014603138,
+        "lower_lip": -0.01979999989271164,
+        "mouth_left": -0.0044999998062849045,
+        "mouth_right": -0.03020000085234642,
+        "brow_left": 0.10740000009536743,
+        "brow_right": 0.10189999639987946,
+        "lid_left": -0.022199999541044235,
+        "lid_right": 0.010499999858438969,
+        "chin": -0.025800000876188278
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.126,
+        "upper_lip": 0.128,
+        "lower_lip": 0.002,
+        "mouth_left": 0.003,
+        "mouth_right": -0.094,
+        "brow_left": 0.485,
+        "brow_right": 0.41,
+        "lid_left": -0.396,
+        "lid_right": 0.117,
+        "chin": -0.049
+      },
+      "rig_change_norm_mm": 0.7853302823774938
+    },
+    "tts_daniel_gb|Claire|cheekiness|1.0": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.3478880524635315,
+        "cheekSquintLeft": 0.2450396865606308,
+        "cheekSquintRight": 0.2441520392894745,
+        "noseSneerLeft": 0.14360438287258148,
+        "mouthShrugUpper": 0.1414240449666977
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.1143999993801117,
+        "upper_lip": 0.10939999669790268,
+        "lower_lip": -0.004999999888241291,
+        "mouth_left": 0.03660000115633011,
+        "mouth_right": 0.041200000792741776,
+        "brow_left": 0.2142000049352646,
+        "brow_right": 0.219200000166893,
+        "lid_left": -0.07819999754428864,
+        "lid_right": 0.0038999998942017555,
+        "chin": 0.006899999920278788
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.23,
+        "upper_lip": 0.34,
+        "lower_lip": 0.11,
+        "mouth_left": 0.175,
+        "mouth_right": 0.177,
+        "brow_left": 0.972,
+        "brow_right": 0.882,
+        "lid_left": -1.388,
+        "lid_right": 0.077,
+        "chin": 0.012
+      },
+      "rig_change_norm_mm": 1.9740253374504269
+    },
+    "tts_daniel_gb|Claire|disgust|0.5": {
+      "a2f_top_changes": {
+        "noseSneerLeft": 0.10068698227405548,
+        "noseSneerRight": 0.09593302011489868,
+        "browInnerUp": 0.09438665956258774,
+        "browOuterUpRight": -0.07557324320077896,
+        "browOuterUpLeft": -0.07525596767663956
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.03620000183582306,
+        "upper_lip": 0.1316000074148178,
+        "lower_lip": 0.09539999812841415,
+        "mouth_left": 0.13979999721050262,
+        "mouth_right": 0.07620000094175339,
+        "brow_left": -0.09290000051259995,
+        "brow_right": -0.09480000287294388,
+        "lid_left": -0.07540000230073929,
+        "lid_right": -0.06599999964237213,
+        "chin": 0.09239999949932098
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.085,
+        "upper_lip": 0.436,
+        "lower_lip": 0.352,
+        "mouth_left": 0.536,
+        "mouth_right": 0.276,
+        "brow_left": -0.326,
+        "brow_right": -0.372,
+        "lid_left": -1.345,
+        "lid_right": -0.949,
+        "chin": 0.174
+      },
+      "rig_change_norm_mm": 1.9159083550807396
+    },
+    "tts_daniel_gb|Claire|disgust|1.0": {
+      "a2f_top_changes": {
+        "noseSneerLeft": 0.39333295822143555,
+        "noseSneerRight": 0.38826003670692444,
+        "browInnerUp": 0.35415327548980713,
+        "browDownRight": 0.3515053689479828,
+        "browDownLeft": 0.3498338460922241
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.11089999973773956,
+        "upper_lip": 0.35600000619888306,
+        "lower_lip": 0.2451000064611435,
+        "mouth_left": 0.37459999322891235,
+        "mouth_right": 0.3596000075340271,
+        "brow_left": -0.2768999934196472,
+        "brow_right": -0.24770000576972961,
+        "lid_left": -0.2190999984741211,
+        "lid_right": -0.1492999941110611,
+        "chin": 0.2079000025987625
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.244,
+        "upper_lip": 1.169,
+        "lower_lip": 0.925,
+        "mouth_left": 1.299,
+        "mouth_right": 1.166,
+        "brow_left": -0.91,
+        "brow_right": -0.903,
+        "lid_left": -3.775,
+        "lid_right": -2.65,
+        "chin": 0.392
+      },
+      "rig_change_norm_mm": 5.328796799711118
+    },
+    "tts_daniel_gb|Claire|fear|0.5": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.14229682087898254,
+        "mouthShrugUpper": -0.08829416334629059,
+        "mouthFrownRight": 0.04553423076868057,
+        "mouthClose": -0.04538460820913315,
+        "mouthFrownLeft": 0.04533843323588371
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.0017999999690800905,
+        "upper_lip": 0.020999999716877937,
+        "lower_lip": 0.02280000038444996,
+        "mouth_left": 0.005100000184029341,
+        "mouth_right": -0.015200000256299973,
+        "brow_left": 0.09019999951124191,
+        "brow_right": 0.10339999943971634,
+        "lid_left": 0.061500001698732376,
+        "lid_right": 0.06539999693632126,
+        "chin": 0.06750000268220901
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.001,
+        "upper_lip": 0.079,
+        "lower_lip": 0.08,
+        "mouth_left": 0.034,
+        "mouth_right": -0.05,
+        "brow_left": 0.407,
+        "brow_right": 0.416,
+        "lid_left": 1.038,
+        "lid_right": 0.418,
+        "chin": 0.127
+      },
+      "rig_change_norm_mm": 1.274209773487468
+    },
+    "tts_daniel_gb|Claire|fear|1.0": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.596092939376831,
+        "browDownRight": 0.18807457387447357,
+        "browDownLeft": 0.18591320514678955,
+        "mouthFrownRight": 0.16267728805541992,
+        "mouthFrownLeft": 0.1621198058128357
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.07079999893903732,
+        "upper_lip": 0.07609999924898148,
+        "lower_lip": 0.0052999998442828655,
+        "mouth_left": 0.030700000002980232,
+        "mouth_right": -0.03819999843835831,
+        "brow_left": 0.1923000067472458,
+        "brow_right": 0.24449999630451202,
+        "lid_left": 0.14790000021457672,
+        "lid_right": 0.17020000517368317,
+        "chin": 0.06710000336170197
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.144,
+        "upper_lip": 0.241,
+        "lower_lip": 0.096,
+        "mouth_left": 0.153,
+        "mouth_right": -0.137,
+        "brow_left": 0.878,
+        "brow_right": 0.985,
+        "lid_left": 2.08,
+        "lid_right": 0.817,
+        "chin": 0.125
+      },
+      "rig_change_norm_mm": 2.6230678061765516
+    },
+    "tts_daniel_gb|Claire|grief|0.5": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.18366436660289764,
+        "mouthShrugLower": 0.10245595872402191,
+        "mouthFrownLeft": 0.09294290840625763,
+        "mouthFrownRight": 0.09246247261762619,
+        "browOuterUpLeft": -0.07538769394159317
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.002400000113993883,
+        "upper_lip": 0.021299999207258224,
+        "lower_lip": 0.01889999955892563,
+        "mouth_left": -0.050999999046325684,
+        "mouth_right": -0.05079999938607216,
+        "brow_left": -0.049300000071525574,
+        "brow_right": -0.021400000900030136,
+        "lid_left": -0.0731000006198883,
+        "lid_right": -0.057100001722574234,
+        "chin": 0.07699999958276749
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.01,
+        "upper_lip": 0.077,
+        "lower_lip": 0.067,
+        "mouth_left": -0.166,
+        "mouth_right": -0.184,
+        "brow_left": -0.189,
+        "brow_right": -0.085,
+        "lid_left": -1.304,
+        "lid_right": -0.827,
+        "chin": 0.145
+      },
+      "rig_change_norm_mm": 1.5875236440297655
+    },
+    "tts_daniel_gb|Claire|grief|1.0": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.647666871547699,
+        "browDownRight": 0.28832098841667175,
+        "browDownLeft": 0.285619854927063,
+        "mouthFrownLeft": 0.2402620017528534,
+        "mouthFrownRight": 0.23964831233024597
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.04390000179409981,
+        "upper_lip": 0.041099999099969864,
+        "lower_lip": 0.08500000089406967,
+        "mouth_left": -0.09109999984502792,
+        "mouth_right": -0.09220000356435776,
+        "brow_left": -0.15209999680519104,
+        "brow_right": -0.0786999985575676,
+        "lid_left": -0.12860000133514404,
+        "lid_right": -0.07020000368356705,
+        "chin": 0.1655000001192093
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.072,
+        "upper_lip": 0.167,
+        "lower_lip": 0.239,
+        "mouth_left": -0.305,
+        "mouth_right": -0.351,
+        "brow_left": -0.501,
+        "brow_right": -0.308,
+        "lid_left": -2.291,
+        "lid_right": -1.076,
+        "chin": 0.312
+      },
+      "rig_change_norm_mm": 2.6746101262062667
+    },
+    "tts_daniel_gb|Claire|joy|0.5": {
+      "a2f_top_changes": {
+        "mouthShrugLower": -0.09361906349658966,
+        "mouthSmileRight": 0.08588196337223053,
+        "browOuterUpLeft": 0.08582208305597305,
+        "browOuterUpRight": 0.08459755778312683,
+        "mouthStretchRight": 0.08158689737319946
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.07649999856948853,
+        "upper_lip": 0.09719999879598618,
+        "lower_lip": 0.02070000022649765,
+        "mouth_left": 0.11500000208616257,
+        "mouth_right": 0.1867000013589859,
+        "brow_left": 0.11479999870061874,
+        "brow_right": 0.0934000015258789,
+        "lid_left": 0.006399999838322401,
+        "lid_right": 0.038600001484155655,
+        "chin": -0.017400000244379044
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.147,
+        "upper_lip": 0.314,
+        "lower_lip": 0.167,
+        "mouth_left": 0.399,
+        "mouth_right": 0.625,
+        "brow_left": 0.519,
+        "brow_right": 0.376,
+        "lid_left": 0.114,
+        "lid_right": 0.282,
+        "chin": -0.033
+      },
+      "rig_change_norm_mm": 1.0968787854983288
+    },
+    "tts_daniel_gb|Claire|joy|1.0": {
+      "a2f_top_changes": {
+        "mouthSmileRight": 0.40937697887420654,
+        "mouthSmileLeft": 0.3877677619457245,
+        "noseSneerRight": 0.22318023443222046,
+        "noseSneerLeft": 0.21187911927700043,
+        "browOuterUpRight": 0.19713494181632996
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.11860000342130661,
+        "upper_lip": 0.30070000886917114,
+        "lower_lip": 0.18209999799728394,
+        "mouth_left": 0.4129999876022339,
+        "mouth_right": 0.6074000000953674,
+        "brow_left": 0.22419999539852142,
+        "brow_right": 0.25929999351501465,
+        "lid_left": -0.027000000700354576,
+        "lid_right": 0.053199999034404755,
+        "chin": 0.07590000331401825
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.233,
+        "upper_lip": 1.044,
+        "lower_lip": 0.811,
+        "mouth_left": 1.332,
+        "mouth_right": 1.777,
+        "brow_left": 1.017,
+        "brow_right": 1.043,
+        "lid_left": -0.481,
+        "lid_right": 0.352,
+        "chin": 0.143
+      },
+      "rig_change_norm_mm": 3.038770467860778
+    },
+    "tts_daniel_gb|Claire|outofbreath|0.5": {
+      "a2f_top_changes": {
+        "browOuterUpRight": -0.07531712204217911,
+        "browOuterUpLeft": -0.07484952360391617,
+        "browInnerUp": 0.053091228008270264,
+        "mouthShrugUpper": -0.04919615387916565,
+        "mouthSmileLeft": 0.04270230978727341
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.053199999034404755,
+        "upper_lip": 0.03139999881386757,
+        "lower_lip": -0.021800000220537186,
+        "mouth_left": 0.06509999930858612,
+        "mouth_right": 0.02630000002682209,
+        "brow_left": -0.06539999693632126,
+        "brow_right": -0.05530000105500221,
+        "lid_left": -0.03189999982714653,
+        "lid_right": -0.05959999933838844,
+        "chin": 0.019500000402331352
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.088,
+        "upper_lip": 0.094,
+        "lower_lip": 0.006,
+        "mouth_left": 0.244,
+        "mouth_right": 0.09,
+        "brow_left": -0.243,
+        "brow_right": -0.221,
+        "lid_left": -0.569,
+        "lid_right": -0.834,
+        "chin": 0.038
+      },
+      "rig_change_norm_mm": 1.1011985812717644
+    },
+    "tts_daniel_gb|Claire|outofbreath|1.0": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.25565195083618164,
+        "browDownRight": 0.23413707315921783,
+        "browDownLeft": 0.2292187362909317,
+        "mouthSmileLeft": 0.10930445045232773,
+        "mouthSmileRight": 0.10535171627998352
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.12439999729394913,
+        "upper_lip": 0.08190000057220459,
+        "lower_lip": -0.04259999841451645,
+        "mouth_left": 0.14249999821186066,
+        "mouth_right": 0.10859999805688858,
+        "brow_left": -0.16769999265670776,
+        "brow_right": -0.1632000058889389,
+        "lid_left": -0.08009999990463257,
+        "lid_right": -0.13740000128746033,
+        "chin": 0.03359999880194664
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.208,
+        "upper_lip": 0.249,
+        "lower_lip": 0.041,
+        "mouth_left": 0.515,
+        "mouth_right": 0.37,
+        "brow_left": -0.546,
+        "brow_right": -0.612,
+        "lid_left": -1.425,
+        "lid_right": -2.402,
+        "chin": 0.064
+      },
+      "rig_change_norm_mm": 2.997336795827766
+    },
+    "tts_daniel_gb|Claire|pain|0.5": {
+      "a2f_top_changes": {
+        "browDownLeft": 0.10517445206642151,
+        "browDownRight": 0.10514508932828903,
+        "mouthStretchLeft": 0.07841091603040695,
+        "mouthShrugUpper": -0.07704371958971024,
+        "mouthStretchRight": 0.07334406673908234
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.0017000000225380063,
+        "upper_lip": 0.05609999969601631,
+        "lower_lip": 0.05429999902844429,
+        "mouth_left": 0.030799999833106995,
+        "mouth_right": 0.016100000590085983,
+        "brow_left": -0.11349999904632568,
+        "brow_right": -0.12030000239610672,
+        "lid_left": 0.016300000250339508,
+        "lid_right": 0.010599999688565731,
+        "chin": 0.04830000177025795
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.007,
+        "upper_lip": 0.189,
+        "lower_lip": 0.182,
+        "mouth_left": 0.094,
+        "mouth_right": 0.034,
+        "brow_left": -0.387,
+        "brow_right": -0.463,
+        "lid_left": 0.291,
+        "lid_right": 0.148,
+        "chin": 0.09
+      },
+      "rig_change_norm_mm": 0.7469335979491895
+    },
+    "tts_daniel_gb|Claire|pain|1.0": {
+      "a2f_top_changes": {
+        "browDownRight": 0.4216383397579193,
+        "browDownLeft": 0.4208325147628784,
+        "noseSneerLeft": 0.35149118304252625,
+        "noseSneerRight": 0.34569281339645386,
+        "mouthStretchLeft": 0.20491665601730347
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.027300000190734863,
+        "upper_lip": 0.26570001244544983,
+        "lower_lip": 0.2930000126361847,
+        "mouth_left": 0.24050000309944153,
+        "mouth_right": 0.14429999887943268,
+        "brow_left": -0.461899995803833,
+        "brow_right": -0.46480000019073486,
+        "lid_left": -0.05779999867081642,
+        "lid_right": -0.06629999727010727,
+        "chin": 0.2728999853134155
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.04,
+        "upper_lip": 0.914,
+        "lower_lip": 0.954,
+        "mouth_left": 0.87,
+        "mouth_right": 0.489,
+        "brow_left": -1.413,
+        "brow_right": -1.653,
+        "lid_left": -1.03,
+        "lid_right": -0.949,
+        "chin": 0.505
+      },
+      "rig_change_norm_mm": 3.1118743612511985
+    },
+    "tts_daniel_gb|Claire|sadness|0.5": {
+      "a2f_top_changes": {
+        "browOuterUpLeft": -0.07540341466665268,
+        "browOuterUpRight": -0.07459431141614914,
+        "mouthShrugUpper": -0.06673721969127655,
+        "browInnerUp": 0.05965827405452728,
+        "mouthRollLower": 0.0571131557226181
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.044599998742341995,
+        "upper_lip": -0.03319999948143959,
+        "lower_lip": 0.01140000019222498,
+        "mouth_left": -0.08150000125169754,
+        "mouth_right": -0.08709999918937683,
+        "brow_left": -0.10570000112056732,
+        "brow_right": -0.07810000330209732,
+        "lid_left": -0.04989999905228615,
+        "lid_right": -0.05460000038146973,
+        "chin": 0.027400000020861626
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.081,
+        "upper_lip": -0.105,
+        "lower_lip": -0.023,
+        "mouth_left": -0.3,
+        "mouth_right": -0.342,
+        "brow_left": -0.364,
+        "brow_right": -0.309,
+        "lid_left": -0.89,
+        "lid_right": -0.776,
+        "chin": 0.051
+      },
+      "rig_change_norm_mm": 1.3606158208063055
+    },
+    "tts_daniel_gb|Claire|sadness|1.0": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.40756648778915405,
+        "browDownLeft": 0.21500955522060394,
+        "browDownRight": 0.21430917084217072,
+        "mouthFrownLeft": 0.17845334112644196,
+        "mouthFrownRight": 0.17674362659454346
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.11230000108480453,
+        "upper_lip": -0.06930000334978104,
+        "lower_lip": 0.04309999942779541,
+        "mouth_left": -0.17839999496936798,
+        "mouth_right": -0.1762000024318695,
+        "brow_left": -0.2020999938249588,
+        "brow_right": -0.11240000277757645,
+        "lid_left": -0.08640000224113464,
+        "lid_right": -0.06750000268220901,
+        "chin": 0.0632999986410141
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.21,
+        "upper_lip": -0.224,
+        "lower_lip": -0.015,
+        "mouth_left": -0.74,
+        "mouth_right": -0.833,
+        "brow_left": -0.648,
+        "brow_right": -0.435,
+        "lid_left": -1.542,
+        "lid_right": -0.991,
+        "chin": 0.119
+      },
+      "rig_change_norm_mm": 2.3060914214917068
+    },
+    "Mark_neutral|Mark|amazement|0.5": {
+      "a2f_top_changes": {
+        "eyeWideLeft": 0.37559786438941956,
+        "eyeWideRight": 0.3752698600292206,
+        "browOuterUpLeft": 0.3208380341529846,
+        "browOuterUpRight": 0.32006117701530457,
+        "browInnerUp": 0.11251908540725708
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.13570000231266022,
+        "upper_lip": 0.03849999979138374,
+        "lower_lip": -0.09719999879598618,
+        "mouth_left": -0.02319999970495701,
+        "mouth_right": -0.0034000000450760126,
+        "brow_left": 0.2531999945640564,
+        "brow_right": 0.3634999990463257,
+        "lid_left": 0.12409999966621399,
+        "lid_right": 0.1526000052690506,
+        "chin": -0.11509999632835388
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.278,
+        "upper_lip": 0.065,
+        "lower_lip": -0.213,
+        "mouth_left": -0.192,
+        "mouth_right": -0.101,
+        "brow_left": 1.205,
+        "brow_right": 1.461,
+        "lid_left": 0.972,
+        "lid_right": 0.575,
+        "chin": -0.2
+      },
+      "rig_change_norm_mm": 2.2530860632691416
+    },
+    "Mark_neutral|Mark|amazement|1.0": {
+      "a2f_top_changes": {
+        "browOuterUpLeft": 0.7650648355484009,
+        "browOuterUpRight": 0.7589617371559143,
+        "eyeWideLeft": 0.7027537226676941,
+        "eyeWideRight": 0.7014639377593994,
+        "browInnerUp": 0.2916940450668335
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.32350000739097595,
+        "upper_lip": 0.1128000020980835,
+        "lower_lip": -0.21070000529289246,
+        "mouth_left": -0.039799999445676804,
+        "mouth_right": 0.007499999832361937,
+        "brow_left": 0.6352999806404114,
+        "brow_right": 0.8079000115394592,
+        "lid_left": 0.24490000307559967,
+        "lid_right": 0.2721000015735626,
+        "chin": -0.2973000109195709
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.626,
+        "upper_lip": 0.244,
+        "lower_lip": -0.382,
+        "mouth_left": -0.378,
+        "mouth_right": -0.158,
+        "brow_left": 2.977,
+        "brow_right": 3.327,
+        "lid_left": 1.013,
+        "lid_right": 0.697,
+        "chin": -0.508
+      },
+      "rig_change_norm_mm": 4.740047844079836
+    },
+    "Mark_neutral|Mark|anger|0.5": {
+      "a2f_top_changes": {
+        "browDownRight": 0.27856823801994324,
+        "browDownLeft": 0.27753472328186035,
+        "mouthShrugLower": -0.200158953666687,
+        "noseSneerRight": 0.1528601497411728,
+        "noseSneerLeft": 0.15000058710575104
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.11969999969005585,
+        "upper_lip": 0.1818999946117401,
+        "lower_lip": 0.062199998646974564,
+        "mouth_left": 0.12430000305175781,
+        "mouth_right": 0.0544000007212162,
+        "brow_left": -0.17949999868869781,
+        "brow_right": -0.2533000111579895,
+        "lid_left": -0.07349999994039536,
+        "lid_right": -0.09679999947547913,
+        "chin": 0.01549999974668026
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.25,
+        "upper_lip": 0.582,
+        "lower_lip": 0.332,
+        "mouth_left": 0.454,
+        "mouth_right": 0.229,
+        "brow_left": -0.712,
+        "brow_right": -0.909,
+        "lid_left": -1.269,
+        "lid_right": -0.899,
+        "chin": 0.012
+      },
+      "rig_change_norm_mm": 2.1265538978153664
+    },
+    "Mark_neutral|Mark|anger|1.0": {
+      "a2f_top_changes": {
+        "browDownRight": 0.8508020043373108,
+        "browDownLeft": 0.8490106463432312,
+        "noseSneerRight": 0.48263996839523315,
+        "noseSneerLeft": 0.4723569452762604,
+        "mouthRollLower": 0.3759947121143341
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.25110000371932983,
+        "upper_lip": 0.4487000107765198,
+        "lower_lip": 0.19769999384880066,
+        "mouth_left": 0.3547999858856201,
+        "mouth_right": 0.21330000460147858,
+        "brow_left": -0.45260000228881836,
+        "brow_right": -0.5644000172615051,
+        "lid_left": -0.14800000190734863,
+        "lid_right": -0.1817999929189682,
+        "chin": 0.0632999986410141
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.492,
+        "upper_lip": 1.362,
+        "lower_lip": 0.87,
+        "mouth_left": 1.182,
+        "mouth_right": 0.782,
+        "brow_left": -1.517,
+        "brow_right": -1.979,
+        "lid_left": -2.59,
+        "lid_right": -2.587,
+        "chin": 0.074
+      },
+      "rig_change_norm_mm": 4.948434383920375
+    },
+    "Mark_neutral|Mark|cheekiness|0.5": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.2734970152378082,
+        "mouthShrugLower": -0.11722202599048615,
+        "eyeSquintRight": 0.10005277395248413,
+        "jawOpen": -0.09888386726379395,
+        "mouthSmileLeft": 0.091830775141716
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.04100000113248825,
+        "upper_lip": 0.11110000312328339,
+        "lower_lip": 0.15209999680519104,
+        "mouth_left": 0.15209999680519104,
+        "mouth_right": 0.15080000460147858,
+        "brow_left": -0.03590000048279762,
+        "brow_right": -0.02250000089406967,
+        "lid_left": 0.013799999840557575,
+        "lid_right": -0.014499999582767487,
+        "chin": 0.12630000710487366
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.06,
+        "upper_lip": 0.415,
+        "lower_lip": 0.476,
+        "mouth_left": 0.536,
+        "mouth_right": 0.575,
+        "brow_left": -0.163,
+        "brow_right": -0.089,
+        "lid_left": 0.144,
+        "lid_right": -0.056,
+        "chin": 0.196
+      },
+      "rig_change_norm_mm": 1.0570586905141537
+    },
+    "Mark_neutral|Mark|cheekiness|1.0": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.8153500556945801,
+        "eyeSquintRight": 0.304957777261734,
+        "mouthSmileRight": 0.2948766350746155,
+        "mouthSmileLeft": 0.29360151290893555,
+        "eyeSquintLeft": 0.22302404046058655
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.05860000103712082,
+        "upper_lip": 0.3517000079154968,
+        "lower_lip": 0.41029998660087585,
+        "mouth_left": 0.3970000147819519,
+        "mouth_right": 0.4999000132083893,
+        "brow_left": 0.08479999750852585,
+        "brow_right": 0.1574999988079071,
+        "lid_left": 0.07970000058412552,
+        "lid_right": 0.03620000183582306,
+        "chin": 0.3197999894618988
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.054,
+        "upper_lip": 1.297,
+        "lower_lip": 1.351,
+        "mouth_left": 1.324,
+        "mouth_right": 1.666,
+        "brow_left": 0.402,
+        "brow_right": 0.632,
+        "lid_left": 0.709,
+        "lid_right": 0.139,
+        "chin": 0.481
+      },
+      "rig_change_norm_mm": 3.0580567908796015
+    },
+    "Mark_neutral|Mark|disgust|0.5": {
+      "a2f_top_changes": {
+        "browDownRight": 0.3095586895942688,
+        "browDownLeft": 0.30671021342277527,
+        "noseSneerLeft": 0.23204074800014496,
+        "noseSneerRight": 0.23200689256191254,
+        "eyeSquintRight": 0.15339797735214233
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.0008999999845400453,
+        "upper_lip": 0.1509999930858612,
+        "lower_lip": 0.15189999341964722,
+        "mouth_left": 0.10279999673366547,
+        "mouth_right": 0.08370000123977661,
+        "brow_left": -0.19480000436306,
+        "brow_right": -0.3125999867916107,
+        "lid_left": -0.10639999806880951,
+        "lid_right": -0.15649999678134918,
+        "chin": 0.1412999927997589
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.036,
+        "upper_lip": 0.543,
+        "lower_lip": 0.507,
+        "mouth_left": 0.39,
+        "mouth_right": 0.341,
+        "brow_left": -0.758,
+        "brow_right": -1.113,
+        "lid_left": -1.855,
+        "lid_right": -2.073,
+        "chin": 0.231
+      },
+      "rig_change_norm_mm": 3.2292223577957015
+    },
+    "Mark_neutral|Mark|disgust|1.0": {
+      "a2f_top_changes": {
+        "noseSneerRight": 0.7207289934158325,
+        "noseSneerLeft": 0.7139273881912231,
+        "browDownRight": 0.6598057150840759,
+        "browDownLeft": 0.6593030691146851,
+        "mouthRollLower": 0.45409467816352844
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.03350000083446503,
+        "upper_lip": 0.3652999997138977,
+        "lower_lip": 0.3986999988555908,
+        "mouth_left": 0.3393999934196472,
+        "mouth_right": 0.3028999865055084,
+        "brow_left": -0.4165000021457672,
+        "brow_right": -0.5289999842643738,
+        "lid_left": -0.22290000319480896,
+        "lid_right": -0.2854999899864197,
+        "chin": 0.3634999990463257
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.018,
+        "upper_lip": 1.333,
+        "lower_lip": 1.35,
+        "mouth_left": 1.15,
+        "mouth_right": 1.075,
+        "brow_left": -1.409,
+        "brow_right": -1.857,
+        "lid_left": -3.909,
+        "lid_right": -4.684,
+        "chin": 0.55
+      },
+      "rig_change_norm_mm": 7.00223556252949
+    },
+    "Mark_neutral|Mark|fear|0.5": {
+      "a2f_top_changes": {
+        "browOuterUpRight": 0.23673422634601593,
+        "browOuterUpLeft": 0.22580528259277344,
+        "browInnerUp": 0.19782404601573944,
+        "eyeWideRight": 0.1943052113056183,
+        "eyeWideLeft": 0.19367387890815735
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.1046999990940094,
+        "upper_lip": -0.04809999838471413,
+        "lower_lip": -0.15279999375343323,
+        "mouth_left": -0.13040000200271606,
+        "mouth_right": -0.12129999697208405,
+        "brow_left": 0.027799999341368675,
+        "brow_right": 0.28929999470710754,
+        "lid_left": 0.05429999902844429,
+        "lid_right": 0.12229999899864197,
+        "chin": -0.17239999771118164
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.229,
+        "upper_lip": -0.202,
+        "lower_lip": -0.432,
+        "mouth_left": -0.583,
+        "mouth_right": -0.678,
+        "brow_left": 0.127,
+        "brow_right": 1.163,
+        "lid_left": 0.529,
+        "lid_right": 0.463,
+        "chin": -0.289
+      },
+      "rig_change_norm_mm": 1.739581074202969
+    },
+    "Mark_neutral|Mark|fear|1.0": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.618802011013031,
+        "browOuterUpRight": 0.610808253288269,
+        "browOuterUpLeft": 0.5883966684341431,
+        "mouthFrownLeft": 0.47234228253364563,
+        "mouthFrownRight": 0.468195378780365
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.2508000135421753,
+        "upper_lip": -0.06849999725818634,
+        "lower_lip": -0.31929999589920044,
+        "mouth_left": -0.24449999630451202,
+        "mouth_right": -0.2345999926328659,
+        "brow_left": 0.05220000073313713,
+        "brow_right": 0.6280999779701233,
+        "lid_left": 0.12240000069141388,
+        "lid_right": 0.26510000228881836,
+        "chin": -0.373199999332428
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.507,
+        "upper_lip": -0.332,
+        "lower_lip": -0.839,
+        "mouth_left": -1.214,
+        "mouth_right": -1.392,
+        "brow_left": 0.289,
+        "brow_right": 2.61,
+        "lid_left": 0.953,
+        "lid_right": 0.689,
+        "chin": -0.646
+      },
+      "rig_change_norm_mm": 3.6303240052076498
+    },
+    "Mark_neutral|Mark|grief|0.5": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.25730764865875244,
+        "mouthPucker": -0.09654150903224945,
+        "mouthFrownLeft": 0.09212581813335419,
+        "mouthStretchLeft": 0.08958195894956589,
+        "mouthShrugUpper": -0.08945170789957047
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.010999999940395355,
+        "upper_lip": -0.04450000077486038,
+        "lower_lip": -0.033399999141693115,
+        "mouth_left": -0.03530000150203705,
+        "mouth_right": -0.0560000017285347,
+        "brow_left": -0.08659999817609787,
+        "brow_right": -0.050599999725818634,
+        "lid_left": -0.0617000013589859,
+        "lid_right": -0.06750000268220901,
+        "chin": -0.04479999840259552
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.017,
+        "upper_lip": -0.159,
+        "lower_lip": -0.143,
+        "mouth_left": -0.178,
+        "mouth_right": -0.302,
+        "brow_left": -0.392,
+        "brow_right": -0.197,
+        "lid_left": -1.056,
+        "lid_right": -0.373,
+        "chin": -0.074
+      },
+      "rig_change_norm_mm": 1.2730484039870447
+    },
+    "Mark_neutral|Mark|grief|1.0": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.7033783793449402,
+        "mouthFrownLeft": 0.4799908697605133,
+        "mouthFrownRight": 0.4725630581378937,
+        "browDownLeft": 0.3851547837257385,
+        "browDownRight": 0.38383540511131287
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.024700000882148743,
+        "upper_lip": -0.07729999721050262,
+        "lower_lip": -0.05249999836087227,
+        "mouth_left": -0.09300000220537186,
+        "mouth_right": -0.14489999413490295,
+        "brow_left": -0.22910000383853912,
+        "brow_right": -0.12439999729394913,
+        "lid_left": -0.12479999661445618,
+        "lid_right": -0.10689999908208847,
+        "chin": -0.03280000016093254
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.036,
+        "upper_lip": -0.279,
+        "lower_lip": -0.243,
+        "mouth_left": -0.457,
+        "mouth_right": -0.829,
+        "brow_left": -0.858,
+        "brow_right": -0.462,
+        "lid_left": -2.174,
+        "lid_right": -1.061,
+        "chin": -0.05
+      },
+      "rig_change_norm_mm": 2.799420348106224
+    },
+    "Mark_neutral|Mark|joy|0.5": {
+      "a2f_top_changes": {
+        "eyeSquintRight": 0.2098517119884491,
+        "eyeSquintLeft": 0.18131513893604279,
+        "mouthSmileLeft": 0.16546520590782166,
+        "mouthShrugLower": -0.16114406287670135,
+        "mouthSmileRight": 0.1585402488708496
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.007000000216066837,
+        "upper_lip": 0.06989999860525131,
+        "lower_lip": 0.06289999932050705,
+        "mouth_left": 0.13729999959468842,
+        "mouth_right": 0.1995999962091446,
+        "brow_left": 0.053300000727176666,
+        "brow_right": 0.09179999679327011,
+        "lid_left": -0.023600000888109207,
+        "lid_right": 9.999999747378752e-05,
+        "chin": -0.008299999870359898
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.004,
+        "upper_lip": 0.225,
+        "lower_lip": 0.221,
+        "mouth_left": 0.466,
+        "mouth_right": 0.715,
+        "brow_left": 0.243,
+        "brow_right": 0.369,
+        "lid_left": -0.421,
+        "lid_right": 0.0,
+        "chin": -0.016
+      },
+      "rig_change_norm_mm": 1.0955167157442676
+    },
+    "Mark_neutral|Mark|joy|1.0": {
+      "a2f_top_changes": {
+        "eyeSquintRight": 0.5791984796524048,
+        "mouthSmileLeft": 0.540124237537384,
+        "mouthSmileRight": 0.5344021916389465,
+        "eyeSquintLeft": 0.5311868786811829,
+        "browInnerUp": 0.28635868430137634
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.044199999421834946,
+        "upper_lip": 0.25459998846054077,
+        "lower_lip": 0.2102999985218048,
+        "mouth_left": 0.41830000281333923,
+        "mouth_right": 0.5719000101089478,
+        "brow_left": 0.06390000134706497,
+        "brow_right": 0.18160000443458557,
+        "lid_left": -0.13429999351501465,
+        "lid_right": -0.1005999967455864,
+        "chin": 0.07349999994039536
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.099,
+        "upper_lip": 0.901,
+        "lower_lip": 0.802,
+        "mouth_left": 1.305,
+        "mouth_right": 1.802,
+        "brow_left": 0.291,
+        "brow_right": 0.73,
+        "lid_left": -2.342,
+        "lid_right": -0.962,
+        "chin": 0.124
+      },
+      "rig_change_norm_mm": 3.668702979982357
+    },
+    "Mark_neutral|Mark|outofbreath|0.5": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.257400780916214,
+        "browOuterUpRight": 0.1298069953918457,
+        "browOuterUpLeft": 0.12652263045310974,
+        "mouthRollLower": 0.12175998091697693,
+        "mouthClose": -0.10603799670934677
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.11980000138282776,
+        "upper_lip": 0.01640000008046627,
+        "lower_lip": -0.10339999943971634,
+        "mouth_left": -0.0340999998152256,
+        "mouth_right": -0.029400000348687172,
+        "brow_left": 0.051500000059604645,
+        "brow_right": 0.20440000295639038,
+        "lid_left": -0.012400000356137753,
+        "lid_right": 0.040699999779462814,
+        "chin": -0.10329999774694443
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.273,
+        "upper_lip": 0.039,
+        "lower_lip": -0.233,
+        "mouth_left": -0.145,
+        "mouth_right": -0.149,
+        "brow_left": 0.234,
+        "brow_right": 0.821,
+        "lid_left": -0.199,
+        "lid_right": 0.154,
+        "chin": -0.167
+      },
+      "rig_change_norm_mm": 0.9971897247986201
+    },
+    "Mark_neutral|Mark|outofbreath|1.0": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.6034761071205139,
+        "mouthRollLower": 0.3052302300930023,
+        "browOuterUpRight": 0.3050875961780548,
+        "browOuterUpLeft": 0.2972187101840973,
+        "jawOpen": 0.2434622049331665
+      },
+      "a2f_feature_change_cm": {
+        "aperture": 0.29429998993873596,
+        "upper_lip": 0.0406000018119812,
+        "lower_lip": -0.25360000133514404,
+        "mouth_left": -0.033799998462200165,
+        "mouth_right": -0.04010000079870224,
+        "brow_left": 0.08449999988079071,
+        "brow_right": 0.43619999289512634,
+        "lid_left": -0.03889999911189079,
+        "lid_right": 0.0868000015616417,
+        "chin": -0.25360000133514404
+      },
+      "rig_feature_change_mm": {
+        "aperture": 0.6,
+        "upper_lip": 0.063,
+        "lower_lip": -0.537,
+        "mouth_left": -0.172,
+        "mouth_right": -0.232,
+        "brow_left": 0.384,
+        "brow_right": 1.748,
+        "lid_left": -0.653,
+        "lid_right": 0.328,
+        "chin": -0.434
+      },
+      "rig_change_norm_mm": 2.1590006948216236
+    },
+    "Mark_neutral|Mark|pain|0.5": {
+      "a2f_top_changes": {
+        "browDownRight": 0.2040991485118866,
+        "browDownLeft": 0.2040671408176422,
+        "mouthFrownLeft": 0.18988654017448425,
+        "mouthFrownRight": 0.18973013758659363,
+        "mouthShrugLower": -0.1672060191631317
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.027300000190734863,
+        "upper_lip": 0.006899999920278788,
+        "lower_lip": 0.03420000150799751,
+        "mouth_left": 0.026000000536441803,
+        "mouth_right": -0.01510000042617321,
+        "brow_left": -0.06610000133514404,
+        "brow_right": -0.10360000282526016,
+        "lid_left": -0.06719999760389328,
+        "lid_right": -0.05559999868273735,
+        "chin": -0.005499999970197678
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.08,
+        "upper_lip": -0.005,
+        "lower_lip": 0.075,
+        "mouth_left": 0.093,
+        "mouth_right": -0.099,
+        "brow_left": -0.3,
+        "brow_right": -0.392,
+        "lid_left": -1.156,
+        "lid_right": -0.282,
+        "chin": -0.017
+      },
+      "rig_change_norm_mm": 1.3000610786039237
+    },
+    "Mark_neutral|Mark|pain|1.0": {
+      "a2f_top_changes": {
+        "cheekSquintRight": 0.5920052528381348,
+        "cheekSquintLeft": 0.5894420742988586,
+        "browDownLeft": 0.537630558013916,
+        "browDownRight": 0.5357608199119568,
+        "eyeSquintRight": 0.4591690003871918
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.02160000056028366,
+        "upper_lip": 0.13099999725818634,
+        "lower_lip": 0.1527000069618225,
+        "mouth_left": 0.20229999721050262,
+        "mouth_right": 0.1404999941587448,
+        "brow_left": -0.1898999959230423,
+        "brow_right": -0.21080000698566437,
+        "lid_left": -0.20090000331401825,
+        "lid_right": -0.1657000035047531,
+        "chin": 0.05939999967813492
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.064,
+        "upper_lip": 0.415,
+        "lower_lip": 0.479,
+        "mouth_left": 0.706,
+        "mouth_right": 0.493,
+        "brow_left": -0.74,
+        "brow_right": -0.762,
+        "lid_left": -3.507,
+        "lid_right": -2.252,
+        "chin": 0.085
+      },
+      "rig_change_norm_mm": 4.432816912042991
+    },
+    "Mark_neutral|Mark|sadness|0.5": {
+      "a2f_top_changes": {
+        "mouthShrugLower": 0.09817388653755188,
+        "browInnerUp": 0.0893351137638092,
+        "eyeBlinkRight": 0.08165241777896881,
+        "eyeBlinkLeft": 0.08163711428642273,
+        "mouthClose": -0.08006919920444489
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.08380000293254852,
+        "upper_lip": 0.013899999670684338,
+        "lower_lip": 0.09769999980926514,
+        "mouth_left": 0.03400000184774399,
+        "mouth_right": -0.010700000450015068,
+        "brow_left": -0.09149999916553497,
+        "brow_right": -0.10679999738931656,
+        "lid_left": -0.05260000005364418,
+        "lid_right": -0.0868000015616417,
+        "chin": 0.11699999868869781
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.152,
+        "upper_lip": 0.099,
+        "lower_lip": 0.251,
+        "mouth_left": 0.147,
+        "mouth_right": -0.032,
+        "brow_left": -0.415,
+        "brow_right": -0.404,
+        "lid_left": -0.896,
+        "lid_right": -0.671,
+        "chin": 0.202
+      },
+      "rig_change_norm_mm": 1.322367910676105
+    },
+    "Mark_neutral|Mark|sadness|1.0": {
+      "a2f_top_changes": {
+        "browInnerUp": 0.34963878989219666,
+        "browDownRight": 0.2500413656234741,
+        "browDownLeft": 0.24921882152557373,
+        "mouthRollUpper": 0.1888420283794403,
+        "eyeBlinkLeft": 0.15000523626804352
+      },
+      "a2f_feature_change_cm": {
+        "aperture": -0.14300000667572021,
+        "upper_lip": 0.05090000107884407,
+        "lower_lip": 0.193900004029274,
+        "mouth_left": 0.06700000166893005,
+        "mouth_right": 0.01080000028014183,
+        "brow_left": -0.2069000005722046,
+        "brow_right": -0.1873999983072281,
+        "lid_left": -0.09719999879598618,
+        "lid_right": -0.13109999895095825,
+        "chin": 0.218299999833107
+      },
+      "rig_feature_change_mm": {
+        "aperture": -0.259,
+        "upper_lip": 0.278,
+        "lower_lip": 0.537,
+        "mouth_left": 0.266,
+        "mouth_right": 0.087,
+        "brow_left": -0.793,
+        "brow_right": -0.681,
+        "lid_left": -1.687,
+        "lid_right": -1.545,
+        "chin": 0.367
+      },
+      "rig_change_norm_mm": 2.6409103426588443
+    }
+  },
+  "note": "rig = landmark retarget, measured skin landmarks"
+}

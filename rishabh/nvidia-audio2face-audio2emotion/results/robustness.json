@@ -1,0 +1,121 @@
+{
+  "clean_speech": {
+    "jaw_std_deg": 2.4605183601379395,
+    "jaw_p95_deg": 8.819472312927246,
+    "aperture_std_cm": 0.27587732672691345,
+    "mouth_weight_mean": 0.07871958613395691
+  },
+  "silence": {
+    "jaw_std_deg": 0.006387781817466021,
+    "jaw_p95_deg": 0.29786592721939087,
+    "aperture_std_cm": 0.0011733497958630323,
+    "mouth_weight_mean": 0.0470682717859745
+  },
+  "white_noise": {
+    "jaw_std_deg": 0.47726520895957947,
+    "jaw_p95_deg": 4.834197998046875,
+    "aperture_std_cm": 0.05794272571802139,
+    "mouth_weight_mean": 0.030459562316536903
+  },
+  "pink_noise": {
+    "jaw_std_deg": 0.9037562012672424,
+    "jaw_p95_deg": 3.3538475036621094,
+    "aperture_std_cm": 0.1479703187942505,
+    "mouth_weight_mean": 0.02358396165072918
+  },
+  "speech_snr10": {
+    "jaw_std_deg": 2.1589484214782715,
+    "jaw_p95_deg": 7.790609836578369,
+    "aperture_std_cm": 0.2610110640525818,
+    "mouth_weight_mean": 0.06766878813505173,
+    "jaw_r_vs_clean": 0.8533922157939354,
+    "blendshape_r_vs_clean": 0.8153904905152355
+  },
+  "speech_snr0": {
+    "jaw_std_deg": 1.8132834434509277,
+    "jaw_p95_deg": 6.849055290222168,
+    "aperture_std_cm": 0.20504969358444214,
+    "mouth_weight_mean": 0.049367740750312805,
+    "jaw_r_vs_clean": 0.4911446835123614,
+    "blendshape_r_vs_clean": 0.5739560927851414
+  },
+  "tts_whisper": {
+    "jaw_std_deg": 2.3291726112365723,
+    "jaw_p95_deg": 8.213263511657715,
+    "aperture_std_cm": 0.3134281635284424,
+    "mouth_weight_mean": 0.07551675289869308
+  },
+  "tts_eddy_fast": {
+    "jaw_std_deg": 2.660612106323242,
+    "jaw_p95_deg": 9.350028038024902,
+    "aperture_std_cm": 0.2896724343299866,
+    "mouth_weight_mean": 0.08104635030031204
+  },
+  "tts_eddy_slow": {
+    "jaw_std_deg": 3.697627305984497,
+    "jaw_p95_deg": 12.71450138092041,
+    "aperture_std_cm": 0.4319702088832855,
+    "mouth_weight_mean": 0.08788802474737167
+  },
+  "tts_fred_us": {
+    "jaw_std_deg": 2.26035737991333,
+    "jaw_p95_deg": 8.172615051269531,
+    "aperture_std_cm": 0.29971060156822205,
+    "mouth_weight_mean": 0.07231812924146652
+  },
+  "tts_flo_us": {
+    "jaw_std_deg": 3.0476455688476562,
+    "jaw_p95_deg": 10.687700271606445,
+    "aperture_std_cm": 0.35457831621170044,
+    "mouth_weight_mean": 0.07463444024324417
+  },
+  "speech_pause_speech": {
+    "speech": {
+      "jaw_std_deg": 2.3261165618896484,
+      "jaw_p95_deg": 8.534517288208008,
+      "aperture_std_cm": 0.23315700888633728,
+      "mouth_weight_mean": 0.06921643018722534
+    },
+    "pause_4_6s": {
+      "jaw_std_deg": 1.017708659172058,
+      "jaw_p95_deg": 3.3568642139434814,
+      "aperture_std_cm": 0.11416801810264587,
+      "mouth_weight_mean": 0.040599625557661057
+    },
+    "speech_again": {
+      "jaw_std_deg": 2.460958242416382,
+      "jaw_p95_deg": 9.519803047180176,
+      "aperture_std_cm": 0.2946144938468933,
+      "mouth_weight_mean": 0.08304757624864578
+    }
+  },
+  "turns_with_bleed": {
+    "own_speech": {
+      "jaw_std_deg": 2.4613380432128906,
+      "jaw_p95_deg": 8.824941635131836,
+      "aperture_std_cm": 0.275370717048645,
+      "mouth_weight_mean": 0.07867205888032913
+    },
+    "partner_bleed_minus12dB": {
+      "jaw_std_deg": 2.853456497192383,
+      "jaw_p95_deg": 10.195284843444824,
+      "aperture_std_cm": 0.3381558060646057,
+      "mouth_weight_mean": 0.0723295584321022
+    }
+  },
+  "overlap_two_talkers": {
+    "alone": {
+      "jaw_std_deg": 2.3066372871398926,
+      "jaw_p95_deg": 8.356925010681152,
+      "aperture_std_cm": 0.23746506869792938,
+      "mouth_weight_mean": 0.07808969914913177
+    },
+    "overlapping": {
+      "jaw_std_deg": 2.543632745742798,
+      "jaw_p95_deg": 10.069633483886719,
+      "aperture_std_cm": 0.2885635793209076,
+      "mouth_weight_mean": 0.07909508049488068
+    },
+    "jaw_r_vs_clean_during_overlap": 0.37620860479215196
+  }
+}

@@ -325,5 +325,111 @@ def seamless_au(identity: str = "Claire", max_s: float = 120.0) -> dict:
     return save("seamless_au", {"identity": identity, "max_s": max_s, "summary": summary, "participants": rows})
 
 
+def emotion_sweep() -> dict:
+    """Each A2F emotion at 0.5 / 1.0 on neutral-content speech: what changes in A2F and on the rig."""
+    rig = Rig()
+    out = {}
+    for wav, identity in ((STIM / "tts_daniel_gb.wav", "Claire"), (SAMPLES / "Mark_neutral.wav", "Mark")):
+        base = P.analyze(wav, identity)
+        samples = load_audio(wav)
+        qb = P.targets(base, "landmark", rig)
+        rb = rig.simulate(qb, 60.0)
+        rest = rig.simulate(np.zeros((30, 27)), 60.0)["landmarks"][-1]
+        fb = RT.rig_features(rb["landmarks"], rest, rig.landmark_names).mean(0)
+        for emo in P.EMOTIONS:
+            for level in (0.5, 1.0):
+                r = P.analyze(wav, identity, f"{emo}:{level}")
+                dw = r["blendshapes"].mean(0) - base["blendshapes"].mean(0)
+                top = np.argsort(-np.abs(dw))[:5]
+                q = P.targets(r, "landmark", rig)
+                f = RT.rig_features(rig.simulate(q, 60.0)["landmarks"], rest, rig.landmark_names).mean(0)
+                key = f"{wav.stem}|{identity}|{emo}|{level}"
+                out[key] = {"a2f_top_changes": {ARKIT[i]: float(dw[i]) for i in top},
+                            "a2f_feature_change_cm": dict(zip(RT.FEATURES, (r["features"].mean(0) - base["features"].mean(0)).round(4).tolist())),
+                            "rig_feature_change_mm": dict(zip(RT.FEATURES, ((f - fb) * 1e3).round(3).tolist())),
+                            "rig_change_norm_mm": float(np.linalg.norm(f - fb) * 1e3)}
+                print(key, round(out[key]["rig_change_norm_mm"], 2), list(out[key]["a2f_top_changes"])[:3])
+    # Are emotions distinguishable on the rig? nearest-centroid on mean rig features across the two clips.
+    names = [k for k in out if k.endswith("|1.0")]
+    return save("emotion_sweep", {"runs": out, "note": "rig = landmark retarget, measured skin landmarks"})
+
+
+def robustness() -> dict:
+    """A2F mouth activity on non-speech and degraded speech; does it stay still / track the right talker?"""
+    clean = P.analyze(STIM / "tts_daniel_gb.wav", "Claire")
+    out = {}
+    def act(r, sl=slice(None)):
+        return {"jaw_std_deg": float(np.degrees(r["jaw"][sl].std())), "jaw_p95_deg": float(np.degrees(np.percentile(r["jaw"][sl], 95))),
+                "aperture_std_cm": float(r["features"][sl, 0].std()),
+                "mouth_weight_mean": float(r["blendshapes"][sl][:, [ARKIT.index(n) for n in ARKIT if n.startswith(("mouth", "jaw"))]].mean())}
+    out["clean_speech"] = act(clean)
+    for name in ("silence", "white_noise", "pink_noise", "speech_snr10", "speech_snr0", "tts_whisper", "tts_eddy_fast",
+                 "tts_eddy_slow", "tts_fred_us", "tts_flo_us"):
+        r = P.analyze(STIM / f"{name}.wav", "Claire")
+        out[name] = act(r)
+        if name.startswith("speech_snr"):
+            n = min(len(r["jaw"]), len(clean["jaw"]))
+            out[name]["jaw_r_vs_clean"] = _r(r["jaw"][:n], clean["jaw"][:n])
+            out[name]["blendshape_r_vs_clean"] = _r(r["blendshapes"][:n].ravel(), clean["blendshapes"][:n].ravel())
+    r = P.analyze(STIM / "speech_pause_speech.wav", "Claire")
+    fps = 60
+    out["speech_pause_speech"] = {"speech": act(r, slice(0, 4 * fps)), "pause_4_6s": act(r, slice(int(4.3 * fps), 6 * fps)),
+                                  "speech_again": act(r, slice(6 * fps, None))}
+    r = P.analyze(STIM / "turns_with_bleed.wav", "Claire")
+    own = int(len(load_audio(STIM / "tts_daniel_gb.wav")) / SR * fps)
+    out["turns_with_bleed"] = {"own_speech": act(r, slice(0, own)), "partner_bleed_minus12dB": act(r, slice(own + fps, None))}
+    r = P.analyze(STIM / "overlap_two_talkers.wav", "Claire")
+    half = own // 2
+    n = min(half, len(r["jaw"]) - half)
+    out["overlap_two_talkers"] = {"alone": act(r, slice(0, half)), "overlapping": act(r, slice(half, own)),
+                                  "jaw_r_vs_clean_during_overlap": _r(r["jaw"][half:own], clean["jaw"][half:own])}
+    for k, v in out.items():
+        print(k, json.dumps(v)[:200])
+    return save("robustness", out)
+
+
+def seeds(n: int = 5) -> dict:
+    """Diffusion noise: how much does the same audio vary across seeds?"""
+    runs = [P.analyze(STIM / "tts_daniel_gb.wav", "Claire", seed=s) for s in range(n)]
+    jaw = np.array([r["jaw"] for r in runs]); bs = np.array([r["blendshapes"] for r in runs]); ft = np.array([r["features"] for r in runs])
+    pair = lambda x: float(np.mean([_r(x[i].ravel(), x[j].ravel()) for i in range(n) for j in range(i + 1, n)]))  # noqa: E731
+    out = {"seeds": n, "jaw_pairwise_r": pair(jaw), "blendshape_pairwise_r": pair(bs),
+           "per_feature_pairwise_r": {f: pair(ft[:, :, k]) for k, f in enumerate(RT.FEATURES)},
+           "across_seed_std_over_temporal_std": {f: float(ft[:, :, k].std(0).mean() / max(ft[:, :, k].std(1).mean(), 1e-9))
+                                                 for k, f in enumerate(RT.FEATURES)},
+           "eyes_pairwise_r": pair(np.array([r["eyes"] for r in runs]))}
+    print(json.dumps(out, indent=1))
+    return save("seeds", out)
+
+
+def latency() -> dict:
+    """Compute cost per 0.5 s window (CPU vs CoreML), real-time factor, memory, algorithmic lookahead."""
+    import resource
+
+    from a2f import Audio2Face3D, BlendshapeSolver, _SESSIONS
+
+    samples = load_audio(STIM / "tts_daniel_gb.wav")
+    out = {"window_s": 1.0, "stride_s": 0.5, "frames_per_window": 30, "fps": 60,
+           "lookahead_s": {"min": 0.267, "max": 0.75, "note": "a frame at window-relative 0.25..0.733 s needs the audio up to 1.0 s"}}
+    for provider in ("cpu", "coreml"):
+        try:
+            t0 = time.perf_counter()
+            m = Audio2Face3D("Claire", provider=provider)
+            load = time.perf_counter() - t0
+            m.run_network(samples[:SR])  # warm-up
+            raw, timing = m.run_network(samples)
+            t1 = time.perf_counter(); res = m.postprocess(raw); post = time.perf_counter() - t1
+            t1 = time.perf_counter(); BlendshapeSolver(m.dir, "Claire").solve(res.skin); solve = time.perf_counter() - t1
+            out[provider] = {"load_s": load, **timing, "postprocess_ms_per_frame": 1e3 * post / len(raw),
+                             "solve_ms_per_frame": 1e3 * solve / len(raw),
+                             "end_to_end_rtf": (timing["network_s_total"] + post + solve) / timing["audio_s"]}
+        except Exception as e:  # CoreML may refuse the graph; record it rather than hide it
+            out[provider] = {"error": f"{type(e).__name__}: {e}"[:300]}
+        _SESSIONS.clear()
+    out["max_rss_mb"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6
+    print(json.dumps(out, indent=1))
+    return save("latency", out)
+
+
 if __name__ == "__main__":
     globals()[sys.argv[1]]()

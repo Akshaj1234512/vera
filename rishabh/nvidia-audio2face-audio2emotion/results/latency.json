@@ -1,0 +1,38 @@
+{
+  "window_s": 1.0,
+  "stride_s": 0.5,
+  "frames_per_window": 30,
+  "fps": 60,
+  "lookahead_s": {
+    "min": 0.267,
+    "max": 0.75,
+    "note": "a frame at window-relative 0.25..0.733 s needs the audio up to 1.0 s"
+  },
+  "cpu": {
+    "load_s": 0.4932028339826502,
+    "windows": 25,
+    "network_s_mean": 0.0894709235150367,
+    "network_s_max": 0.09522845799801871,
+    "network_s_total": 2.2367730878759176,
+    "audio_s": 11.741875,
+    "realtime_factor": 0.1904953925906993,
+    "provider": "cpu",
+    "postprocess_ms_per_frame": 0.16708924255089452,
+    "solve_ms_per_frame": 0.11891660706556224,
+    "end_to_end_rtf": 0.20766761797885938
+  },
+  "coreml": {
+    "load_s": 1.82285558298463,
+    "windows": 25,
+    "network_s_mean": 0.1933111733640544,
+    "network_s_max": 0.20312374999048188,
+    "network_s_total": 4.83277933410136,
+    "audio_s": 11.741875,
+    "realtime_factor": 0.41158497549167916,
+    "provider": "coreml",
+    "postprocess_ms_per_frame": 0.16719846381865283,
+    "solve_ms_per_frame": 0.11784491774870466,
+    "end_to_end_rtf": 0.42869941283707647
+  },
+  "max_rss_mb": 5511.675904
+}

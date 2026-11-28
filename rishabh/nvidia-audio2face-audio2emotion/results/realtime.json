@@ -1,0 +1,13 @@
+{
+  "source": "data/stimuli/tts_flo_us.wav",
+  "seconds": 12.0,
+  "frames": 720,
+  "wall_delay_s": {
+    "mean": 0.6796979810993834,
+    "p95": 0.9079105583097166,
+    "max": 0.9318827909883112
+  },
+  "compute_ms_per_window_mean": 161.45635772183346,
+  "kept_up": true,
+  "video": "outputs/realtime/realtime.mp4"
+}
