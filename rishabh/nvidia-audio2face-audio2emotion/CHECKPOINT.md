@@ -16,7 +16,7 @@ home vs /data split) but ssh timed out on 2026-11-27 (likely needs the Berkeley 
   (0.68 s mean / 0.91 s p95 sound-to-face delay on CPU).
 - Behaviors A2F lacks (`behavior.py`): head motion matched to Seamless human statistics, blinks,
   listening nods, own-voice gating. Rules, not learned models.
-- Experiments in `results/`: corpus, retarget_compare, smoothing_sweep, listening_eval, seamless_au, dyaplex_compare (+ dyaplex_clip_activity),
+- Experiments in `results/`: seamless_identities, capabilities, corpus, retarget_compare, smoothing_sweep, listening_eval, seamless_au, dyaplex_compare (+ dyaplex_clip_activity),
   emotion_sweep, robustness, seeds, latency, low_latency_crop, streaming, realtime, head_motion.
 - Demo videos (git-ignored, regenerate with run.py): `outputs/demo/*compare.mp4` (4 methods),
   `outputs/conversation/dyaplex_vs_a2f.mp4` (DyaPlex's e2e conversation, side by side).
@@ -24,7 +24,8 @@ home vs /data split) but ssh timed out on 2026-11-27 (likely needs the Berkeley 
 ## Key findings
 1. Lip sync is real and generalizes: on 8 unseen conversational Seamless speakers A2F jaw vs measured
    jaw-drop r = 0.50 (loudness baseline 0.25); mouth AUs 0.34-0.39; upper-face AUs ~0 (A2F's brows/lids
-   are plausible but not predictive of the person's).
+   are plausible but not predictive of the person's). Claire transfers best (mouth-AU r 0.31 vs Mark
+   0.25, James 0.21; `seamless_identities`), hence the default.
 2. Latency is the main obstacle for full duplex: 0.27-0.75 s lookahead is built into the network
    (cropping later frames destroys quality); compute is not the problem (0.21x real time on CPU).
    For the robot's own TTS it is a playback hold (~0.95 s measured worst case), so it adds directly to
