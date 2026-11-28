@@ -1,0 +1,26 @@
+{
+  "Claire": {
+    "a2f_jaw_vs_human_jaw_drop_r": 0.49650425162091316,
+    "envelope_vs_human_jaw_drop_r": 0.24976517776884438,
+    "envelope_vs_human_lower_lip_r": 0.04382844080531899,
+    "a2f_mouth_std_listening_over_speaking": 0.4116703299750854,
+    "human_jaw_std_listening_over_speaking": 0.6232227422297001,
+    "mouth_au_r_mean": 0.3110021164726482
+  },
+  "James": {
+    "a2f_jaw_vs_human_jaw_drop_r": 0.46017051471847326,
+    "envelope_vs_human_jaw_drop_r": 0.24976517776884438,
+    "envelope_vs_human_lower_lip_r": 0.04382844080531899,
+    "a2f_mouth_std_listening_over_speaking": 0.42834663547493684,
+    "human_jaw_std_listening_over_speaking": 0.6232227422297001,
+    "mouth_au_r_mean": 0.20487430776811133
+  },
+  "Mark": {
+    "a2f_jaw_vs_human_jaw_drop_r": 0.4913047344262852,
+    "envelope_vs_human_jaw_drop_r": 0.24976517776884438,
+    "envelope_vs_human_lower_lip_r": 0.04382844080531899,
+    "a2f_mouth_std_listening_over_speaking": 0.38388702737648106,
+    "human_jaw_std_listening_over_speaking": 0.6232227422297001,
+    "mouth_au_r_mean": 0.2515172170999911
+  }
+}

@@ -75,7 +75,7 @@ Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share m
 |---|---|
 | Speed on M4 CPU | 89 ms per 0.5 s window, 0.21x real time end to end; CoreML 2x slower (graph splits into 133 partitions) |
 | Latency | Lookahead 0.27-0.75 s by design (1 s windows, 0.5 s stride); measured real-time delay 0.68 s mean, 0.91 s p95. Cropping later frames to cut it destroys quality (`low_latency_crop.json`). For the robot's own TTS this becomes a playback hold: delay the speaker by ~0.95 s (measured max frame delay 0.93 s) and face and voice stay in sync, at the cost of that much added response time |
-| Lip sync vs real people | On 8 unseen Seamless speakers' own audio, A2F jaw vs measured jaw-drop r = 0.50 (0.32-0.64); loudness alone 0.25. Mouth AUs 0.34-0.39; brow/lid/cheek AUs ~0 |
+| Lip sync vs real people | On 8 unseen Seamless speakers' own audio, A2F jaw vs measured jaw-drop r = 0.50 (0.32-0.64); loudness alone 0.25. Mouth AUs 0.34-0.39; brow/lid/cheek AUs ~0. By identity (jaw r / mean mouth-AU r): Claire 0.50 / 0.31, Mark 0.49 / 0.25, James 0.46 / 0.21, so Claire is the default |
 | Retargeting (transfer r, A2F feature -> measured rig) | landmark 0.94-0.95 for every feature at the same jerk as the simple maps and zero clipping (after the smoothing sweep); geometry 0.40-0.84; direct 0.61-0.85; au 0.53-0.85 |
 | Listening (the part A2F lacks) | Pause-rule nods vs real Seamless listeners' nods: precision 0.07 / recall 0.07, below random timing (0.20 / 0.14). Head-motion statistics are matched to people, but *when* to nod is not solved by rules |
 | Rig physical limit | Max lip parting ~2.2 mm and mouth-corner travel 1.6 mm on Samhita's skin (jaw moves both lips together); brows 5 mm, lids 5.8 mm |
@@ -83,3 +83,14 @@ Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share m
 | Determinism | Diffusion noise has no practical effect (5 seeds, r > 0.999) |
 | Native capabilities | Speaking face, lip sync, emotion-conditioned expression, eye saccades. No head motion, no blinks, no listening behavior; lip-syncs any audio including partner bleed and noise |
 | vs DyaPlex on its e2e clip | DyaPlex jaw-speech r 0.31 on a clip it was overfit on; A2F zero-shot -0.08..0.14. Not a usable comparison: in that 20 s window the agent is silent 98% of the time (voice activity 2%, partner 88%), so r is dominated by near-silence and swings -0.54..0.39 across identities. The 8-speaker Seamless test above is the reliable comparison |
+
+## Sources, versions, licenses
+
+| Component | Source | Version used | License / access |
+|---|---|---|---|
+| A2F-3D v3.0 network + identity data | huggingface.co/nvidia/Audio2Face-3D-v3.0 | `network_info.json` type diffusion, version 3.2, 3 identities | NVIDIA Open Model License; ungated; commercial use allowed |
+| Audio2Emotion v3.0 | huggingface.co/nvidia/Audio2Emotion-v3.0 | not downloaded | gated (accept on HF); NVIDIA A2E license: only with Audio2Face, not for emotion recognition |
+| A2F-3D SDK (ported, not built) | github.com/NVIDIA/Audio2Face-3D-SDK | 1ca0f02 (2025-07-29) | MIT; needs CUDA 12.8-12.9 + TensorRT, so not runnable on a Mac |
+| Training framework (read only) | github.com/NVIDIA/Audio2Face-3D-training-framework | 112c5eb (2025-09-25) | needs Linux, Docker, CUDA GPU >= 6 GB |
+| Sample audio | github.com/NVIDIA/Audio2Face-3D-Samples `example_audio/` | a2d0150 | used for the corpus only |
+| Paper | arXiv 2508.16401 (Audio2Face-3D) | | |
