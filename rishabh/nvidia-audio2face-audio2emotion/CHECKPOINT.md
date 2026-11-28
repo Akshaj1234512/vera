@@ -39,8 +39,9 @@ home vs /data split) but ssh timed out on 2026-11-27 (likely needs the Berkeley 
    jaw moves both lips together (upper lip carries jaw weight in the skin). Brows/lids are fine.
 5. Emotion conditioning (10 emotions) is strong and survives onto the rig; output is deterministic in
    practice (seeds r > 0.999).
-6. Audio2Emotion: right on 4/7 labeled clips, reads neutral speech as happy, 0.30x real time; its
-   effect on the rig points the right way (cosine 0.88 vs the true label) but is ~1/3 the size.
+6. Audio2Emotion: right on 4/7 labeled clips, 0.30x real time; its effect on the rig points the right
+   way (cosine 0.88 vs the true label) but is ~1/3 the size. On everyday speech it says "sad" for
+   50-55% of inferences (`a2e_bias`), so for VERA, emotion should come from dialogue state, not A2E.
 7. Listening: rule-based backchannel nods do not beat random timing against real listeners
    (`listening_eval`: precision/recall 0.07/0.07 vs 0.20/0.14), matching VERA's earlier cue-rule result.
    This is the strongest argument for a hybrid: A2F for the speaking face, a learned dyadic model
@@ -57,7 +58,7 @@ home vs /data split) but ssh timed out on 2026-11-27 (likely needs the Berkeley 
   unreachable (ssh timeout, likely VPN).
 
 ## Next steps (priority order)
-1. A2E on more labeled speech (only 7 NVIDIA clips so far; it calls neutral speech "happy"): try
+1. A2E on more labeled speech (7 NVIDIA clips so far; "sad" bias on everyday speech): try
    `emotion_contrast` / `max_emotions` / `emotion_strength` settings, and decide whether VERA should
    take emotion from A2E or from its dialogue state (e.g. PersonaPlex text), which A2F accepts directly.
 2. Hybrid for VERA's full duplex: A2F for the robot's own TTS face + a *learned* listener model for
