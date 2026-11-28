@@ -1,0 +1,114 @@
+"""Audio2Emotion v3.0 (NVIDIA, wav2vec2-based classifier) -> A2F-3D's 10-emotion conditioning track.
+
+Network: NVIDIA's ``network.onnx`` from huggingface.co/nvidia/Audio2Emotion-v3.0 (gated; licensed
+only for use with Audio2Face, not as a standalone emotion recognizer). Python port of the SDK path
+(audio2emotion-sdk @1ca0f02):
+
+* windowing  executor_classifier_core.cpp: window = buffer_len samples centered on the target
+             (start = target - buffer_len/2, zero-padded), one inference every
+             (inferences_to_skip + 1) frames at frame_rate. The SDK sample uses buffer_len 60000
+             (3.75 s), 30 fps, skip 30 -> one inference per 31/30 s.
+* post       postprocess.cpp: logits * emotion_contrast -> softmax -> zero unmapped -> keep the
+             max_emotions largest -> scatter into A2F order via emotion_correspondence -> blend with
+             the previous output (live_blend_coef) -> optional preferred emotion -> transition
+             smoothing (fixed_dt / transition_smoothing) -> * emotion_strength.
+* sampling   emotion_accumulator / animated_tensor: linear interpolation between keyframes,
+             clamped at the ends, at each A2F frame time.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+MODEL_DIR = HERE / "models" / "Audio2Emotion-v3.0"
+
+
+def available(model_dir: Path = MODEL_DIR) -> bool:
+    return (Path(model_dir) / "network.onnx").exists() and (Path(model_dir) / "model_config.json").exists()
+
+
+class Audio2Emotion:
+    def __init__(self, model_dir: Path = MODEL_DIR, provider: str = "cpu", buffer_len: int = 60000,
+                 frame_rate: float = 30.0, inferences_to_skip: int = 30, **post_overrides):
+        import onnxruntime as ort
+
+        self.dir = Path(model_dir)
+        self.info = json.loads((self.dir / "network_info.json").read_text())
+        cfg = json.loads((self.dir / "model_config.json").read_text())
+        self.post = dict(cfg["post_processing_config"])
+        self.post.update(post_overrides)
+        self.emotions = tuple(self.info["emotions"])
+        self.rate = int(self.info["audio_params"]["samplerate"])
+        self.buffer_len, self.frame_rate, self.skip = buffer_len, frame_rate, inferences_to_skip
+        providers = ["CPUExecutionProvider"] if provider == "cpu" else ["CoreMLExecutionProvider", "CPUExecutionProvider"]
+        t0 = time.perf_counter()
+        self.session = ort.InferenceSession(str(self.dir / "network.onnx"), providers=providers)
+        self.load_s = time.perf_counter() - t0
+        self.input_name = self.session.get_inputs()[0].name
+
+    def logits(self, audio: np.ndarray) -> tuple[np.ndarray, np.ndarray, dict]:
+        """Raw network outputs at the SDK's inference times. Returns (times_s [K], logits [K, 6], timing)."""
+        audio = np.asarray(audio, np.float32) * float(self.post.get("input_strength", 1.0))
+        stride = self.rate * (self.skip + 1) / self.frame_rate
+        half = self.buffer_len // 2
+        padded = np.concatenate([np.zeros(half, np.float32), audio, np.zeros(self.buffer_len, np.float32)])
+        times, outs, secs = [], [], []
+        k = 0
+        while True:
+            target = int(round(k * stride))
+            if target >= len(audio) and k > 0:
+                break
+            window = padded[target:target + self.buffer_len][None]
+            t0 = time.perf_counter()
+            outs.append(np.asarray(self.session.run(None, {self.input_name: window})[0]).reshape(-1))
+            secs.append(time.perf_counter() - t0)
+            times.append(target / self.rate)
+            k += 1
+        return np.array(times), np.array(outs), {"inferences": k, "network_s_total": float(np.sum(secs)),
+                                                 "network_s_mean": float(np.mean(secs))}
+
+    def postprocess(self, logits: np.ndarray, a2f_emotions: tuple[str, ...]) -> np.ndarray:
+        p = self.post
+        corr = np.array(p["emotion_correspondence"], int) if not isinstance(p["emotion_correspondence"], dict) else \
+            np.array([a2f_emotions.index(p["emotion_correspondence"][e]) if p["emotion_correspondence"].get(e) else -1
+                      for e in self.emotions])
+        n_out = int(p.get("output_emotion_length", len(a2f_emotions)))
+        begin = np.array(p.get("beginning_emotion", np.zeros(n_out)), np.float32)
+        preferred = np.array(p.get("preferred_emotion", np.zeros(n_out)), np.float32)
+        out, prev, prev_blend = [], None, None
+        a2f = begin.copy()  # the SDK's working buffer persists: unmapped A2F emotions keep their last value
+        for z in logits:
+            x = z * p["emotion_contrast"]
+            x = np.exp(x - x.max()); x /= x.sum()
+            x[corr == -1] = 0
+            if p["max_emotions"] < len(x):
+                x[np.argsort(x)[:len(x) - int(p["max_emotions"])]] = 0
+            for i, j in enumerate(corr):
+                if j >= 0:
+                    a2f[j] = x[i]
+            source = begin if prev is None else prev
+            a2f = (1 - p["live_blend_coef"]) * a2f + p["live_blend_coef"] * source
+            prev = a2f.copy()
+            if p.get("enable_preferred_emotion"):
+                a2f = (1 - p["preferred_emotion_strength"]) * a2f + p["preferred_emotion_strength"] * preferred
+            if prev_blend is not None:
+                w = min(p["fixed_dt"] / max(p["transition_smoothing"], 1e-3), 1.0)
+                a2f = w * a2f + (1 - w) * prev_blend
+            prev_blend = a2f.copy()
+            out.append(a2f * p["emotion_strength"])
+        return np.array(out, np.float32)
+
+    def track(self, audio: np.ndarray, a2f_emotions: tuple[str, ...], fps: float, n_frames: int) -> dict:
+        """Per-A2F-frame emotion vectors [n_frames, 10] plus the raw keyframes for inspection."""
+        times, logits, timing = self.logits(audio)
+        keys = self.postprocess(logits, a2f_emotions)
+        t = np.arange(n_frames) / fps
+        per_frame = np.stack([np.interp(t, times, keys[:, j]) for j in range(keys.shape[1])], 1)
+        probs = np.exp(logits - logits.max(1, keepdims=True)); probs /= probs.sum(1, keepdims=True)
+        return {"emotion": per_frame.astype(np.float32), "key_times": times, "key_a2f": keys,
+                "key_probs": probs, "a2e_emotions": self.emotions, "timing": timing}
