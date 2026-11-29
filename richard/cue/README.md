@@ -46,12 +46,42 @@ The best settings on test were audio + motion at 0.683 and audio + motion + pp(4
 ## Takeaways
 
 1. **Acknowledgments are predictable above chance from what's available live.** Audio plus the listener's own motion gives about 0.68 AUROC on unseen people.
-2. **Last-layer PersonaPlex states don't add anything on top.** The first-pass drop was mostly overfitting. With strong regularization it shrinks to about 0.003, but it never turns into a gain, and every added dimension makes it worse. Alone, PersonaPlex is above chance (0.58), so it does carry some cue information, but nothing that audio and motion don't already have.
+2. **PersonaPlex states don't add anything on top, at any layer** (see Middle layers below). The first-pass drop was mostly overfitting. With strong regularization it shrinks to about 0.003, but it never turns into a gain, and every added dimension makes it worse. Alone, PersonaPlex is above chance (0.58), so it does carry some cue information, but nothing that audio and motion don't already have.
 3. **Caveats:**
    - The best C (0.001) sits at the edge of the grid.
    - The probes are linear.
-   - Only the last layer is used. Rishabh's DyaPlex setup uses all 32 layers, and a middle layer may carry more prosody.
    - The labels come from a rule, not from people.
+
+## Middle layers ([`results/layers.json`](results/layers.json))
+
+PersonaPlex was re-run on all 54 streams, capturing the outputs of transformer layers 4, 8, …, 28 (of 32) per frame ([`../personaplex/pp_layers_extract.py`](../personaplex/pp_layers_extract.py)). Two checks passed:
+
+- The re-run's final state matches the original `states.npz` exactly.
+- The CUDA-graph capture matches an eager run on every layer.
+
+The layers were aligned to the same chunks ([`build_layer_chunks.py`](build_layer_chunks.py)), and the final-state column reproduces `pp_mean` exactly. Each layer was then probed like the sweep, with PCA size and C chosen on dev CV ([`probe_layers.py`](probe_layers.py)).
+
+| Layer | PersonaPlex alone: dev CV | alone: test | audio + motion + layer: test | gain over audio + motion (95% CI) |
+| --- | --- | --- | --- | --- |
+| 4 | 0.580 | 0.567 | 0.683 | −0.001 to 0.001 |
+| 8 | 0.579 | 0.572 | 0.683 | −0.001 to 0.002 |
+| 12 | 0.586 | **0.598** | 0.676 | −0.013 to 0.001 |
+| 16 | **0.594** | 0.581 | 0.673 | −0.017 to −0.001 |
+| 20 | 0.586 | 0.559 | 0.673 | −0.016 to −0.002 |
+| 24 | 0.589 | 0.569 | 0.675 | −0.014 to −0.001 |
+| 28 | 0.589 | 0.582 | 0.675 | −0.015 to 0.000 |
+| final | 0.593 | 0.595 | 0.680 | −0.005 to −0.001 |
+
+Audio + motion alone scores 0.696 on dev CV and 0.683 on test. Its best C is 0.001, now inside the grid, so the earlier edge caveat is resolved.
+
+- **The layer choice doesn't change the answer.** Every layer is a little above chance on its own (0.56–0.60), and the middle and late layers are slightly better than the early ones.
+- **Adding any layer to audio + motion leaves dev CV at 0.695–0.696.** On test, nothing is gained: layers 4 and 8 are neutral, and layers 16–28 are slightly worse.
+- **The cue information in PersonaPlex is already covered by the 8 audio features and the listener's own motion,** at least for a linear probe over a 500 ms window.
+- **Untested:**
+  - nonlinear probes
+  - longer context windows
+  - layers 1–3 and 29–31
+  - combining layers
 
 ## Run
 
@@ -62,6 +92,13 @@ python richard/cue/build_chunks.py STREAMS/test/streams.json data/test.npz
 cd richard/cue
 python probe.py ../../data/dev.npz ../../data/test.npz --out results/probe-k64.json
 python sweep.py ../../data/dev.npz ../../data/test.npz --out results/sweep.json
+
+# middle layers (GPU, about 3 min per stream)
+python richard/personaplex/pp_layers_extract.py PERSONAPLEX_STATES pp-layers --gpus 6,7 --layers 4,8,12,16,20,24,28
+python richard/cue/build_layer_chunks.py data/dev.npz STREAMS/dev/streams.json pp-layers/dev data/dev-layers.npz
+python richard/cue/build_layer_chunks.py data/test.npz STREAMS/test/streams.json pp-layers/test data/test-layers.npz
+cd richard/cue && OMP_NUM_THREADS=4 python probe_layers.py ../../data/dev.npz ../../data/dev-layers.npz \
+    ../../data/test.npz ../../data/test-layers.npz --out results/layers.json --workers 9
 ```
 
 Both scripts are CPU only (scikit-learn); the sweep takes about 5 minutes with 16 threads.
