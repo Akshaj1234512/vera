@@ -6,7 +6,7 @@ My work on the VERA speech-model side. Everything lives in this folder; nothing 
 | --- | --- | --- |
 | [`event-g/`](event-g/) | Event-based Model G prototype: a causal Transformer with one capability token per cue head and role/timing outputs. It's a design alternative to `rishabh/`'s trajectory G. | Synthetic data only; passes 5 smoke checks (shape, disabled head never fires, causality, overfits one batch, 3.4M params) |
 | [`personaplex/`](personaplex/) | PersonaPlex 7B speech states for the Seamless streams, and an experiment adding them to Rishabh's G | States captured for all 54 streams (182 min); the G result is inconclusive under synthetic votes. See [`results.md`](personaplex/results.md) |
-| [`cue/`](cue/) | Speech cue predictor: does audio, the listener's own motion, or PersonaPlex predict a real listener's next-500 ms acknowledgment? | Audio + motion reaches 0.68 AUROC on unseen people; PersonaPlex states add nothing on top, at any of layers 4–32. See [`cue/README.md`](cue/README.md) |
+| [`cue/`](cue/) | Speech cue predictor: does audio, the listener's own motion, or PersonaPlex predict a real listener's next-500 ms acknowledgment? | Audio + motion reaches 0.68 AUROC on unseen people; PersonaPlex states add nothing on top, at any of layers 4–32, with linear or neural-network probes. See [`cue/README.md`](cue/README.md) |
 
 ## Data on Lexi (`/data/jiacheng_liang/`)
 
