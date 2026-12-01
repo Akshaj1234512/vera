@@ -1,6 +1,6 @@
 # DyaPlex reproduction (`dyaplex/`)
 
-A reproduction of **DyaPlex: Full-Duplex Speech-Motion Model for Dyadic Interaction** ([arXiv 2606.03874v1](https://arxiv.org/abs/2606.03874)), driving Samhita's expressive face rig (`../samhita_sim`) through the existing `speech_ai` replay path.
+A reproduction of **DyaPlex: Full-Duplex Speech-Motion Model for Dyadic Interaction** ([arXiv 2606.03874v1](https://arxiv.org/abs/2606.03874)), driving Samhita's expressive face rig (`../rig/`) through the existing `speech_ai` replay path.
 NVIDIA has not released DyaPlex code or weights. Everything here is built from the paper plus pinned upstream code.
 
 | Module | Paper | What it is |
