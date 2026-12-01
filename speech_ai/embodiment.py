@@ -1,4 +1,4 @@
-"""The robot G drives: Samhita Konduri's skinned MuJoCo head (``samhita_sim/robotic_head_rig.xml``).
+"""The robot G drives: Samhita Konduri's skinned MuJoCo head (``rig/robotic_head_rig.xml``).
 
 Every position actuator in the rig is one G output channel (27 channels). Units are
 native joint units: radians for the hinge joints (neck, eyes, jaw) and metres for
@@ -25,7 +25,7 @@ import xml.etree.ElementTree as ElementTree
 
 import numpy as np
 
-RIG_PATH = Path(__file__).resolve().parents[2] / "samhita_sim" / "robotic_head_rig.xml"
+RIG_PATH = Path(__file__).resolve().parents[1] / "rig" / "robotic_head_rig.xml"
 
 # Joint names in G's channel order, grouped so the meters and docs read naturally.
 CHANNELS = (

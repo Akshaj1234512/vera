@@ -173,7 +173,7 @@ class MujocoRobot(RobotInterface):
             self.scratch.cleanup()
             self.scratch = None
         self.pipes = {}
-        return {"model": "samhita_sim/robotic_head_rig.xml (+gravcomp on skin bones)",
+        return {"model": "rig/robotic_head_rig.xml (+gravcomp on skin bones)",
                 "duration_s": round(float(self.data.time), 4), "finite_state": self.finite,
                 "self_contact_steps": 0,  # rig geoms have contype=0; contacts cannot occur
                 "peak_command_per_s": dict(zip(CHANNELS, np.round(self.peak_rate, 5).tolist()))}

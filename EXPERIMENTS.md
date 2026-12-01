@@ -1,6 +1,6 @@
 # G/R speech-motion: design, data and evidence
 
-Specification: `Speech.pdf` (Akshaj's notes, 5 pages). Robot: Samhita's rig, `samhita_sim/robotic_head_rig.xml`.
+Specification: `Speech.pdf` (Akshaj's notes, 5 pages). Robot: Samhita's rig, `rig/robotic_head_rig.xml`.
 
 Every result below is labeled with its evidence type:
 - **real motion:** measured human motion.
@@ -193,7 +193,7 @@ Measured 5–95% motion ranges in the demo:
 | brows / eyelids | 6.2 / 11.9 mm | 4.4 / 2.7 mm | 6.2 / 11.8 mm | 4.5 / 2.6 mm |
 | jaw / mouth corners | 13.6° / 8.1 mm | 1.6° / 4.3 mm | 13.6° / 8.1 mm | 2.7° / 4.2 mm |
 
-Reproduce the whole pipeline from `rishabh/`:
+Reproduce the whole pipeline from the repo root:
 
 ```sh
 P=.venv/bin/python
@@ -312,7 +312,7 @@ This needs a CUDA GPU, or a host with well over 16 GB of memory, plus license ac
 
 ## Earlier artifacts
 
-These came from the earlier 8-joint `simulation/head.xml` code. They're kept in git for reference, and the current code doesn't read them:
+These came from the earlier 8-joint head model (`simulation/head.xml`, not in this branch). They're kept in git for reference, and the current code doesn't read them:
 - `runs/gr-v2`, `runs/gr-v3` and `runs/gr-verify` (scripted teacher, synthetic fixtures)
 - `data/gr-v2`, `data/gr-v3`, `data/gr-verify` and `data/gr-synthetic`
 
