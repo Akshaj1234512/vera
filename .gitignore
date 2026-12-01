@@ -1,1 +1,10 @@
+__pycache__/
+.venv/
+# Third-party downloads (re-fetchable, off-scope for the G/R deliverable, ~570 MB)
+data/seamless/
+data/vico/
+data/models/
 .DS_Store
+# Seamless Interaction downloads and trials derived from them (regenerate with gr-seamless / gr-dataset)
+data/seamless-motion/
+data/gr-real/
