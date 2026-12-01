@@ -1,7 +1,7 @@
 # DyaPlex on CUDA: runbook
 
 Every stage below has been run end to end at toy scale on CPU (`bash scripts/dyaplex_smoke_pipeline.sh`).
-None has run on a GPU or at paper scale. Commands run from `rishabh/`; `$D` is the Seamless download, `$P` the prepared-data directory.
+None has run on a GPU or at paper scale. Commands run from the repo root; `$D` is the Seamless download, `$P` the prepared-data directory.
 Paper references are to arXiv 2606.03874v1. Assumptions and stand-ins are in [DEVIATIONS.md](DEVIATIONS.md).
 
 ## 0. Accounts, licenses, hardware
@@ -36,7 +36,7 @@ Face variant only: SPECTRE on every video, sharded over GPUs. Run it inside SPEC
 
 ```sh
 for i in 0 1 2 3 4 5 6 7; do
-  CUDA_VISIBLE_DEVICES=$i python <repo>/rishabh/dyaplex/face_extract.py --videos $D --out $D/../spectre --shard $i/8 &
+  CUDA_VISIBLE_DEVICES=$i python <repo>/dyaplex/face_extract.py --videos $D --out $D/../spectre --shard $i/8 &
 done; wait
 ```
 

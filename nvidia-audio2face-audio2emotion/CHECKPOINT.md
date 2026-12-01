@@ -1,7 +1,7 @@
 # Continuation checkpoint (NVIDIA A2F-3D / A2E on Samhita's rig)
 
 Branch `dyaplex-rishabh-tests`, local commits only (the user said not to push). Work only inside
-`rishabh/nvidia-audio2face-audio2emotion/`; everything else (DyaPlex, speech_ai, samhita_sim) is read-only
+`nvidia-audio2face-audio2emotion/`; everything else (DyaPlex, speech_ai, rig/) is read-only
 and imported, never edited. Laptop only (M4, 16 GB, CPU). Lexi is allowed if reachable (own files only,
 home vs /data split) but ssh timed out on 2026-11-27 (likely needs the Berkeley VPN).
 

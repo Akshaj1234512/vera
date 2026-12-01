@@ -1,6 +1,6 @@
 # NVIDIA Audio2Face-3D v3.0 (+ Audio2Emotion v3.0) on Samhita's robotic head
 
-NVIDIA's released Audio2Face-3D v3.0 network driving `samhita_sim/robotic_head_rig.xml` (all 27 actuators,
+NVIDIA's released Audio2Face-3D v3.0 network driving `rig/robotic_head_rig.xml` (all 27 actuators,
 unmodified rig) in MuJoCo, as an alternative to DyaPlex for VERA. Everything runs on a laptop CPU
 (Apple M4, no CUDA). Results are in `results/`, the continuation notes are in `CHECKPOINT.md`.
 
@@ -11,7 +11,7 @@ Python from NVIDIA/Audio2Face-3D-SDK @1ca0f02 (see the `a2f.py` / `a2e.py` docst
 synthetic model output is used anywhere. Audio2Emotion's Hugging Face repo is gated: accept its license
 once with the account whose token is on the machine.
 
-## Setup (from `rishabh/nvidia-audio2face-audio2emotion/`)
+## Setup (from `nvidia-audio2face-audio2emotion/`)
 
 ```sh
 /opt/homebrew/bin/python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt

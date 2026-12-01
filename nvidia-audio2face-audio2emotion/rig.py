@@ -1,4 +1,4 @@
-"""Samhita's skinned MuJoCo head (samhita_sim/robotic_head_rig.xml) as the target for A2F motion.
+"""Samhita's skinned MuJoCo head (rig/robotic_head_rig.xml) as the target for A2F motion.
 
 Reused read-only from VERA: ``speech_ai.embodiment`` (rig path, 27 channel names, ranges, speed
 limits, gravity-compensated compile). The rig file is loaded unmodified; the only load-time change
@@ -18,7 +18,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # rishabh/ (read-only import of speech_ai)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root (read-only import of speech_ai)
 from speech_ai.embodiment import CHANNELS, GROUPS, RANGES, RIG_PATH, SCALE, SIM_LIMITS, UNITS, compile_rig  # noqa: E402
 
 LOW = SIM_LIMITS[:, 1].astype(np.float64)

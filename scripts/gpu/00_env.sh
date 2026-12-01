@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CUDA host environment for DyaPlex (run from rishabh/). Python 3.10-3.12.
+# CUDA host environment for DyaPlex (run from the repo root). Python 3.10-3.12.
 # PersonaPlex pins torch<2.5 / numpy<2.2, so the training env follows its pins.
 set -euo pipefail
 PYTHON=${PYTHON:-python3.11}

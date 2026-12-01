@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs every DyaPlex training/eval stage end to end at toy scale on CPU, using local Seamless pairs.
-# Proves the plumbing only. Usage (from rishabh/):  bash scripts/dyaplex_smoke_pipeline.sh [workdir]
+# Proves the plumbing only. Usage (from the repo root):  bash scripts/dyaplex_smoke_pipeline.sh [workdir]
 set -euo pipefail
 PY=${PY:-.venv/bin/python}
 W=${1:-/tmp/dyaplex-smoke}

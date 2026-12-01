@@ -1,4 +1,4 @@
-"""python -m dyaplex <command>  (run from rishabh/)"""
+"""python -m dyaplex <command>  (run from the repo root)"""
 
 import argparse
 import json

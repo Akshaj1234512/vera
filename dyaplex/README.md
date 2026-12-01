@@ -32,7 +32,7 @@ Assumptions, stand-ins and paper inconsistencies are listed in [DEVIATIONS.md](D
 **Training on CUDA: follow [GPU_RUNBOOK.md](GPU_RUNBOOK.md).** Baselines: [BASELINES.md](BASELINES.md).
 Toy-scale check of every stage on CPU: `bash scripts/dyaplex_smoke_pipeline.sh`.
 
-## Commands (run from `rishabh/`)
+## Commands (run from the repo root)
 
 ```sh
 .venv/bin/pip install einops tqdm sphn sentencepiece safetensors librosa   # PersonaPlex imports, BeatAlign onsets

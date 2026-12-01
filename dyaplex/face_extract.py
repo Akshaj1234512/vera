@@ -1,6 +1,6 @@
 """SPECTRE face tracks for the face-enabled variant (App. C.2). Runs inside SPECTRE's environment.
 
-    cd third_party/spectre && python <repo>/rishabh/dyaplex/face_extract.py \
+    cd third_party/spectre && python <repo>/dyaplex/face_extract.py \
         --videos <seamless root> --out <face dir> --device cuda [--shard i/n]
 
 Setup (SPECTRE @ 0b339a8, filby89/spectre): follow its README (quick_install.sh: FLAME 2020 model and

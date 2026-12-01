@@ -1,6 +1,6 @@
 """Fast checks of the DyaPlex building blocks (no data, no training).
 
-Run: .venv/bin/python -m unittest tests.test_dyaplex -v   (from rishabh/; needs third_party/)
+Run: .venv/bin/python -m unittest tests.test_dyaplex -v   (from the repo root; needs third_party/)
 """
 
 import unittest

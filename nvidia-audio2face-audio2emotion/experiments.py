@@ -215,7 +215,7 @@ def retarget_compare() -> dict:
 
 
 def speech_envelope(audio: np.ndarray, rate: int, hz: float) -> np.ndarray:
-    """Identical to rishabh/dyaplex/data.py speech_envelope (re-implemented to avoid importing DyaPlex)."""
+    """Identical to dyaplex/data.py speech_envelope (re-implemented to avoid importing DyaPlex)."""
     hop = int(round(rate / hz))
     frames = len(audio) // hop
     return np.sqrt((audio[: frames * hop].reshape(frames, hop) ** 2).mean(1) + 1e-12)
