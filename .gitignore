@@ -1,1 +1,10 @@
 .DS_Store
+documents/
+open-models/
+rishabh/.venv/
+rishabh/open-models
+rishabh/data/personaplex/agent-16k.wav
+rishabh/data/gr-v2/sine/
+rishabh/data/gr-v2/a2f/
+rishabh/runs/gr-v2/sine-demo/
+rishabh/runs/gr-v2/a2f-demo/
