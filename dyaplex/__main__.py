@@ -9,6 +9,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="dyaplex")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("fetch-upstream", help="clone PersonaPlex and GestureLSM at the pinned commits into third_party/")
+    fp = sub.add_parser("fetch-pairs", help="bulk Seamless download (features, audio, transcripts; no video)")
+    fp.add_argument("--out", type=Path, required=True)
+    fp.add_argument("--label", default="naturalistic")
+    fp.add_argument("--split", default="train")
+    fp.add_argument("--pairs", type=int, default=100)
+    fp.add_argument("--seed", type=int, default=0)
+    fp.add_argument("--workers", type=int, default=6)
     e2e = sub.add_parser("e2e", help="smallest end-to-end test (tiny config, real Seamless pairs, Samhita's rig)")
     e2e.add_argument("--out", type=Path, default=Path("runs/dyaplex-e2e"))
     e2e.add_argument("--pairs", type=int, default=10)
@@ -35,7 +42,7 @@ def main() -> None:
     inf.add_argument("--agent", required=True)
     inf.add_argument("--start-s", type=float, default=0.0)
     inf.add_argument("--seconds", type=float, default=20.0)
-    inf.add_argument("--config", choices=("reference", "tiny"), default="reference")
+    inf.add_argument("--config", choices=("reference", "tiny", "laptop"), default="reference")
     inf.add_argument("--top-k", type=int, default=200)
     inf.add_argument("--out", type=Path, required=True)
     inf.add_argument("--no-video", action="store_true")
@@ -50,7 +57,7 @@ def main() -> None:
     ev.add_argument("--predictions", type=Path, help="score a baseline's <pair>__<agent>.npz outputs instead")
     ev.add_argument("--smplx", type=Path, help="SMPLX_NEUTRAL.npz")
     ev.add_argument("--synthetic-skeleton", action="store_true", help="SMOKE TESTS ONLY")
-    ev.add_argument("--config", choices=("reference", "tiny"), default="reference")
+    ev.add_argument("--config", choices=("reference", "tiny", "laptop"), default="reference")
     ev.add_argument("--seconds", type=float, default=20.0)
     ev.add_argument("--top-k", type=int, default=200, help="0 = no truncation (App. D.2)")
     ev.add_argument("--roles", choices=("first", "both"), default="first")
@@ -60,6 +67,7 @@ def main() -> None:
     bs.add_argument("--prepared", type=Path, required=True)
     bs.add_argument("--mode", choices=("real", "tiny"), required=True)
     bs.add_argument("--device", default="cuda")
+    bs.add_argument("--mimi-batch", action="store_true", help="non-streaming Mimi encode per file (laptop; 98.6%% identical codes)")
     bs.add_argument("--shard", default="0/1", help="i/n: every n-th participant from i")
     sub.add_parser("train-tower", help="motion tower training (use torchrun -m dyaplex.train_tower for multi-GPU)",
                    add_help=False)
@@ -109,6 +117,10 @@ def main() -> None:
     if args.command == "fetch-upstream":
         from .vendor import fetch_upstream
         print(json.dumps(fetch_upstream(), indent=2))
+    elif args.command == "fetch-pairs":
+        from .fetch import run
+        print(json.dumps({k: v for k, v in run(args.out, args.label, args.split, args.pairs, args.seed,
+                                                   args.workers).items() if k != "pairs"}, indent=2))
     elif args.command == "config":
         from . import config as C
         print(json.dumps({"reference": C.describe(C.REFERENCE), "tiny": C.describe(C.TINY)}, indent=2))
@@ -133,7 +145,7 @@ def main() -> None:
         print(json.dumps(tokenize(args.prepared, args.codecs, args.out, args.device, args.shard), indent=2))
     elif args.command == "build-streams":
         from .streams import build
-        print(json.dumps(build(args.prepared, args.mode, args.device, args.shard), indent=2))
+        print(json.dumps(build(args.prepared, args.mode, args.device, args.shard, mimi_batch=args.mimi_batch), indent=2))
     elif args.command == "evaluate":
         from .evaluate import run as evaluate
         result = evaluate(args.prepared, args.tokens, args.out, args.split, args.codecs, args.tower, args.smplx,

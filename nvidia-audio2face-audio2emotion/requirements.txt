@@ -7,3 +7,4 @@ pillow==13.0.0
 scipy==1.18.1
 sounddevice==0.5.6
 soundfile==0.14.0
+torch>=2.4                 # optional: listener.py (learned listener nods)

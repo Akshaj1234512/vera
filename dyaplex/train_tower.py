@@ -37,7 +37,7 @@ def parse(argv=None):
     p.add_argument("--prepared", type=Path, required=True)
     p.add_argument("--tokens", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--config", choices=("reference", "tiny"), default="reference")
+    p.add_argument("--config", choices=("reference", "tiny", "laptop"), default="reference")
     p.add_argument("--variant", choices=("body", "face"), default="body")
     p.add_argument("--ablation", choices=("none", "no_self_attn", "no_partner", "no_cross_attn", "no_cross_rope"),
                    default="none")
@@ -51,14 +51,20 @@ def parse(argv=None):
     p.add_argument("--grad-checkpoint", action="store_true", help="activation checkpointing per block (memory)")
     p.add_argument("--limit-pairs", type=int, help="smoke tests")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--device", default="auto", help="auto (cuda > mps > cpu) | cuda | mps | cpu; mps is single-process only")
     return p.parse_args(argv)
 
 
-def setup():
+def setup(device: str = "auto"):
     world = int(os.environ.get("WORLD_SIZE", "1"))
     rank = int(os.environ.get("RANK", "0"))
     local = int(os.environ.get("LOCAL_RANK", "0"))
-    if torch.cuda.is_available():
+    if device == "mps" or (device == "auto" and not torch.cuda.is_available() and torch.backends.mps.is_available()
+                           and world == 1):
+        return rank, world, torch.device("mps")
+    if device == "cpu":
+        dev = torch.device("cpu")
+    elif torch.cuda.is_available():
         torch.cuda.set_device(local)
         dev = torch.device("cuda", local)
         torch.backends.cuda.matmul.allow_tf32 = True
@@ -71,7 +77,7 @@ def setup():
 
 
 def configs(args):
-    base = C.REFERENCE if args.config == "reference" else C.TINY
+    base = C.CONFIGS[args.config]
     tower = replace(base["tower"], supervise="body" if args.variant == "body" else "all",
                     supervise_speakers="B" if args.ablation == "no_partner" else base["tower"].supervise_speakers)
     train = base["tower_train"]
@@ -90,7 +96,7 @@ def speech_lm(config: str, dev):
         repo, revision = PERSONAPLEX_CHECKPOINT
         lm = loaders.get_moshi_lm(hf_hub_download(repo, loaders.MOSHI_NAME, revision=revision), device=dev)
     else:
-        lm = S.build_lm(C.TINY["speech"], seed=0).to(dev)
+        lm = S.build_lm(C.CONFIGS[config]["speech"], seed=0).to(dev)
     for p in lm.parameters():
         p.requires_grad_(False)
     return lm.eval()
@@ -98,7 +104,7 @@ def speech_lm(config: str, dev):
 
 def main(argv=None):
     args = parse(argv)
-    rank, world, dev = setup()
+    rank, world, dev = setup(args.device)
     scfg, tcfg, train_cfg = configs(args)
     micro = args.micro_batch
     if train_cfg.batch_size % (world * micro):
@@ -108,7 +114,7 @@ def main(argv=None):
     if rank == 0:
         out.mkdir(parents=True, exist_ok=True)
     prompt = ST.prompt(args.prepared)
-    if (args.config == "reference") != (prompt["mode"] == "real"):
+    if {"reference": "real", "laptop": "real", "tiny": "tiny"}[args.config] != prompt["mode"]:
         raise SystemExit(f"streams were built in mode {prompt['mode']!r}; use matching --config")
     lm = speech_lm(args.config, dev)
     speech = SpeechTower(lm, scfg, prompt["text_prompt"])

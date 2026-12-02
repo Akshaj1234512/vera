@@ -1,9 +1,33 @@
 # Continuation checkpoint (NVIDIA A2F-3D / A2E on Samhita's rig)
 
-Branch `dyaplex-rishabh-tests`, local commits only (the user said not to push). Work only inside
-`nvidia-audio2face-audio2emotion/`; everything else (DyaPlex, speech_ai, rig/) is read-only
-and imported, never edited. Laptop only (M4, 16 GB, CPU). Lexi is allowed if reachable (own files only,
-home vs /data split) but ssh timed out on 2026-11-27 (likely needs the Berkeley VPN).
+Branch `rishabh-dyaplex`. Laptop only (M4, 16 GB, CPU): as of 2026-11-30 the user said not to use the
+Lexi server. NVIDIA work lives in `nvidia-audio2face-audio2emotion/`; speech_ai and rig/ are imported, not edited.
+
+## 2026-11-30: the two NVIDIA models combined for VERA (`vera.py`, `emotion.py`, `listener.py`)
+- **A2E calibration** (`results/a2e_calibration.json`): RAVDESS speech (1440 acted clips, 24 actors) cached
+  with NVIDIA's raw logits; bias + temperature fit on actors 1-12, scored on actors 13-24, plus a 0.5
+  confidence gate. Raw A2E is 80% accurate on acted emotion but reads calm speech as sad 61% of the time;
+  calibrated: neutral recall 0.53 -> 0.86, calm->sad 61% -> 21%. What reaches A2F on held-out actors:
+  spurious emotion on neutral speech 0.34 -> 0.07, correct-emotion weight 0.34 -> 0.39 (signal/spurious 1.0 -> 5.8).
+  On real conversation (Seamless test speakers) "sad" as top class 33% -> 12%. Cost: sadness rarely passes
+  from voice (RAVDESS sad recall 0.93 -> 0.48; NVIDIA's sad clips -> no emotion), so sadness must come from
+  the dialogue state. Raw A2E "sad" correlates with the speaker's *closed jaw* (r -0.34): it tracks quiet,
+  low-effort speech, not sad faces. The gate (0.5) was read off the curve; the train-actor sweep has no sharp
+  knee, so the gated test numbers may be slightly optimistic.
+- **Listening face from the partner's voice: not supported by data** (`results/listening_face.json`, 40
+  held-out listeners, 675 windows): partner A2E -> listener's measured smile r 0.05-0.10 (95% CI includes 0),
+  no better than partner loudness (0.08); the partner's *measured face* -> listener smile r 0.23 [0.11, 0.34].
+  Mimicry follows what the listener sees, so a listening expression needs a camera. Mirroring is off by default.
+- **Learned listener** (`listener.py`, `results/listener_eval.json`): GRU on causal partner-audio features,
+  287 train / 88 val / 42 test listeners (Seamless naturalistic; 16.6 h). Test F1 0.10-0.12 (3 seeds) vs random
+  at the same per-listener counts 0.09-0.10 and the pause rule 0.075 (below random 0.083); at stricter
+  thresholds 1.3-2.5x random. A 2-layer/64 GRU did not help (val F1 0.123 vs 0.125). Real but modest.
+- **Engine** (`vera.py`): TTS HOLD 0.95 s; A2E (calibrated, gated) on the talking channel only; emotion policy
+  (dialogue state 50/50 with own-voice A2E; idle neutral); learned or rule listener; neck/blinks composed at
+  display time. Demos: `demos/vera_vs_sdk_default.mp4` (raw A2E paints everyday talk sad/fearful, VERA stays
+  neutral), `demos/vera_turns.mp4` (joy/anger clips pass, "sympathetic" dialogue label while listening).
+  `--realtime`: wall-clock pacing, A2E in a worker thread (3 ONNX threads), display-deadline check.
+  REAL-TIME RESULT PENDING an idle machine (first try was with DyaPlex jobs on all cores: fell behind).
 
 ## Done and verified
 - Audio2Emotion v3.0 runs for real (license accepted 2026-11-27 on RishbobT): ONNX inference + SDK
@@ -58,13 +82,14 @@ home vs /data split) but ssh timed out on 2026-11-27 (likely needs the Berkeley 
   unreachable (ssh timeout, likely VPN).
 
 ## Next steps (priority order)
-1. A2E on more labeled speech (7 NVIDIA clips so far; "sad" bias on everyday speech): try
-   `emotion_contrast` / `max_emotions` / `emotion_strength` settings, and decide whether VERA should
-   take emotion from A2E or from its dialogue state (e.g. PersonaPlex text), which A2F accepts directly.
-2. Hybrid for VERA's full duplex: A2F for the robot's own TTS face + a *learned* listener model for
-   when to nod/look (DyaPlex trained at scale, or G with PersonaPlex features). Rules failed
-   (`listening_eval`); re-use that script as the benchmark (precision/recall vs real listener nods).
-3. If latency must drop: fine-tune with NVIDIA's Audio2Face-3D-training-framework on shorter right
-   context. It needs Linux + Docker + a CUDA GPU with >= 6 GB (not this laptop; Lexi if reachable).
-   The same framework could train on robot-specific targets (Samhita actuator trajectories).
-4. Rig: lip-parting capability is ~2 mm; propose skin-weight / mouth-slit changes to Samhita (her files).
+1. Real-time check of `vera.py --realtime` on an idle machine; if frames miss their deadline, raise
+   `--a2e-every` or drop A2E threads (emotion is slow; A2F frames are not).
+2. Dialogue-state emotion: hook the dialogue manager / PersonaPlex text to `--dialogue` labels (sadness and
+   sympathy must come from here; calibrated voice A2E almost never passes sadness).
+3. Listening face: needs the partner's face (camera), not voice (`listening_face.json`). A partner-face ->
+   listener-AU model can be trained on Seamless (both people's AUs are measured) and plugged into the policy.
+4. Listener timing is only modestly above random; more data (all ~4000 h of Seamless) or richer features
+   (Mimi codes, prosody slopes) and DyaPlex's dyadic model are the routes. Keep `listener.py train` as the benchmark.
+5. Latency: A2F lookahead (0.95 s hold) still adds to VERA's response time; fine-tuning on shorter right
+   context needs a CUDA GPU (not this laptop).
+6. Rig: lip-parting capability is ~2 mm; propose skin-weight / mouth-slit changes to Samhita (her files).

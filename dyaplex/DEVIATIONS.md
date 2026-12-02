@@ -55,13 +55,20 @@ Tags: **[A]** assumption where the paper is silent, **[S]** stand-in used only b
 ## Training pipeline choices (GPU runbook)
 
 - **Splits**: train = official train, val = official dev (codec checkpoint selection, tower validation), test = official test pairs passing the audio check. `test330` = the first 330 test pairs by sha1(pair key). The paper's 330 ids are unpublished, so Table 2 numbers are not directly comparable **[A]**.
-- **Voice-clip filter**: a pair is dropped if either participant's best 10 s window is less than 50% their own speech by VAD. The paper drops ~1.4% for "no voice clip" but gives no rule **[A]**.
-- **Audio check (test only)**: both WAVs readable, RMS above −50 dBFS, at least 5% VAD speech, and length within 2 s of the motion **[A]**.
+- **Voice-clip filter**: a pair is dropped if either participant's best 10 s window is less than 20% their own speech by VAD. The paper drops ~1.4% for "no voice clip" but gives no rule **[A]**. On 192 real naturalistic pairs (laptop run, 2026-11-30) a 50% threshold dropped 17% of pairs; 20% drops 7%, mostly participants whose VAD file is missing or empty.
+- **Audio check (test only)**: both WAVs readable, whole-file RMS above −65 dBFS, at least 5% VAD speech, and length within 2 s of the motion **[A]**. The first value, −50 dBFS, rejected half of the real test channels (Seamless median whole-file RMS is −49.5 dBFS, silences included).
+- **Transcripts**: words whose `start` is null (present in some Seamless transcripts) are skipped; they used to crash `prepare` for 79 of 192 pairs **[A]**.
 - **Normalization**: per-part mean/std over valid train frames (the face part uses face-filtered pairs only) **[A]**.
 - **Speech states during training**: computed online per micro-batch over [prompt + chunk up to the last window]. A clip is split into chunks of (3000 − prompt) frames, each with a fresh prompt. Windows are 89 frames inside one chunk, so the window's speech history goes back to the chunk start, not just the window **[A]**.
 - **Label masking**: codes are not supervised where the owning speaker's body frame (body codes) or face frame (face codes) is invalid **[A]**. The paper only says invalid frames are excluded from training input.
 - **Precision / parallelism**: bf16 autocast, TF32, DDP; each rank holds a frozen bf16 PersonaPlex; optional activation checkpointing **[A]**.
 - **Codec held-out set**: the val split. The face codec is held out on all val participants' face-valid windows, since the 20% rule restricts training only **[A]**.
+
+## Laptop-scale run (`config.LAPTOP`, 2026-11-30)
+
+- **Speech tower**: random-weight `LMModel` with PersonaPlex's wiring at d=64 (32 layers, 17 streams, delays, context 3000, real vocabulary sizes). The 7B weights need > 16 GB of memory **[S]**. Inputs are real: Mimi codes from the pinned PersonaPlex checkpoint and the SentencePiece inner monologue from Seamless transcripts.
+- **Mimi encoding**: `build-streams --mimi-batch` encodes each file with one non-streaming `mimi.encode` call instead of frame-by-frame streaming. On a 30 s and a 100 s clip, 98.6% of codes are identical to the streaming path (99.0–99.7% for the first codebook), and it is 13–20x faster on CPU **[A]**.
+- **Scale**: 137 train / 23 val / 18 test naturalistic pairs (7.9 h of train motion) instead of 57,947 pairs / 3,435 h; codecs 6k–12k iterations at batch 128 instead of 300k at 256; tower d_m=256, h=8, h_c=4, d_c=32, window 2048 tokens (44 frames, 3.5 s) **[S]**.
 
 ## Open questions (resolve on the real run or by asking the authors)
 

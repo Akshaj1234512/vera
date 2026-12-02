@@ -1,0 +1,1152 @@
+{
+  "data": {
+    "clips": 1440,
+    "scored_clips": 1248,
+    "train_actors": "1-12",
+    "test_actors": "13-24",
+    "classes": {
+      "angry": 192,
+      "disgust": 192,
+      "fear": 192,
+      "happy": 192,
+      "neutral": 288,
+      "sad": 192
+    }
+  },
+  "gate_sweep_train_actors": [
+    {
+      "gate": 0.0,
+      "spurious_on_neutral_total": 0.23754055798053741,
+      "spurious_on_neutral_max": 0.2015102654695511,
+      "signal_correct_emotion": 0.44180551171302795,
+      "wrong_emotions": 0.1109873428940773,
+      "signal_to_spurious": 1.859916090965271,
+      "sad_weight_on_neutral": 0.18267464637756348,
+      "dev_conversation_total_emotion": 0.35896527767181396
+    },
+    {
+      "gate": 0.3,
+      "spurious_on_neutral_total": 0.1816178411245346,
+      "spurious_on_neutral_max": 0.17754271626472473,
+      "signal_correct_emotion": 0.4310649037361145,
+      "wrong_emotions": 0.052628979086875916,
+      "signal_to_spurious": 2.373472213745117,
+      "sad_weight_on_neutral": 0.15991635620594025,
+      "dev_conversation_total_emotion": 0.23653271794319153
+    },
+    {
+      "gate": 0.4,
+      "spurious_on_neutral_total": 0.16775687038898468,
+      "spurious_on_neutral_max": 0.16775687038898468,
+      "signal_correct_emotion": 0.4236040711402893,
+      "wrong_emotions": 0.04096883535385132,
+      "signal_to_spurious": 2.5251071453094482,
+      "sad_weight_on_neutral": 0.1488768458366394,
+      "dev_conversation_total_emotion": 0.20491907000541687
+    },
+    {
+      "gate": 0.5,
+      "spurious_on_neutral_total": 0.16192187368869781,
+      "spurious_on_neutral_max": 0.16192187368869781,
+      "signal_correct_emotion": 0.4128827154636383,
+      "wrong_emotions": 0.030159350484609604,
+      "signal_to_spurious": 2.5498883724212646,
+      "sad_weight_on_neutral": 0.14480431377887726,
+      "dev_conversation_total_emotion": 0.17119887471199036
+    },
+    {
+      "gate": 0.6,
+      "spurious_on_neutral_total": 0.13924473524093628,
+      "spurious_on_neutral_max": 0.13924473524093628,
+      "signal_correct_emotion": 0.39440056681632996,
+      "wrong_emotions": 0.023356465622782707,
+      "signal_to_spurious": 2.8324270248413086,
+      "sad_weight_on_neutral": 0.12672574818134308,
+      "dev_conversation_total_emotion": 0.1402643620967865
+    },
+    {
+      "gate": 0.7,
+      "spurious_on_neutral_total": 0.1094188392162323,
+      "spurious_on_neutral_max": 0.1094188392162323,
+      "signal_correct_emotion": 0.3719249665737152,
+      "wrong_emotions": 0.014400485903024673,
+      "signal_to_spurious": 3.399094343185425,
+      "sad_weight_on_neutral": 0.09947378933429718,
+      "dev_conversation_total_emotion": 0.11211509257555008
+    },
+    {
+      "gate": 0.8,
+      "spurious_on_neutral_total": 0.08145585656166077,
+      "spurious_on_neutral_max": 0.08145585656166077,
+      "signal_correct_emotion": 0.3228486478328705,
+      "wrong_emotions": 0.0077649750746786594,
+      "signal_to_spurious": 3.96347975730896,
+      "sad_weight_on_neutral": 0.07789615541696548,
+      "dev_conversation_total_emotion": 0.08475213497877121
+    }
+  ],
+  "calibration": {
+    "emotions": [
+      "angry",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "bias": [
+      0.5806313753128052,
+      0.14502786099910736,
+      -0.29022979736328125,
+      0.09362909197807312,
+      0.3999101221561432,
+      -0.9289686679840088
+    ],
+    "temperature": 1.9255109841038043,
+    "gate": 0.5
+  },
+  "calibration_bias_only": {
+    "emotions": [
+      "angry",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "bias": [
+      0.40463027358055115,
+      0.17304936051368713,
+      -0.2080177217721939,
+      0.04124845191836357,
+      0.4237767457962036,
+      -0.8346871137619019
+    ],
+    "temperature": 1.0,
+    "gate": 0.0
+  },
+  "ravdess_test_raw": {
+    "accuracy": 0.7996794871794872,
+    "balanced_accuracy": 0.8217592592592592,
+    "recall": {
+      "angry": 0.8854166666666666,
+      "disgust": 0.9270833333333334,
+      "fear": 0.7708333333333334,
+      "happy": 0.8854166666666666,
+      "neutral": 0.5347222222222222,
+      "sad": 0.9270833333333334
+    },
+    "nll": 0.7324506044387817,
+    "predicted_share": {
+      "angry": 0.14102564102564102,
+      "disgust": 0.14423076923076922,
+      "fear": 0.1330128205128205,
+      "happy": 0.14903846153846154,
+      "neutral": 0.14262820512820512,
+      "sad": 0.2900641025641026
+    },
+    "confusion_rows_true_cols_pred": [
+      [
+        85,
+        1,
+        0,
+        6,
+        3,
+        1
+      ],
+      [
+        1,
+        89,
+        1,
+        1,
+        1,
+        3
+      ],
+      [
+        2,
+        0,
+        74,
+        1,
+        0,
+        19
+      ],
+      [
+        0,
+        0,
+        4,
+        85,
+        5,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        77,
+        67
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        3,
+        89
+      ]
+    ],
+    "sad_share_by_true_emotion": {
+      "neutral": 0.16666666666666666,
+      "calm": 0.6145833333333334,
+      "happy": 0.020833333333333332,
+      "sad": 0.9270833333333334,
+      "angry": 0.010416666666666666,
+      "fearful": 0.19791666666666666,
+      "disgust": 0.03125,
+      "surprised": 0.07291666666666667
+    },
+    "face_effect": {
+      "spurious_on_neutral_total": 0.3440532684326172,
+      "spurious_on_neutral_max": 0.2502480149269104,
+      "signal_correct_emotion": 0.3434710204601288,
+      "wrong_emotions": 0.22077633440494537,
+      "signal_to_spurious": 0.9983077049255371,
+      "sad_weight_on_neutral": 0.24924728274345398
+    }
+  },
+  "ravdess_test_calibrated": {
+    "accuracy": 0.8189102564102564,
+    "balanced_accuracy": 0.8153935185185186,
+    "recall": {
+      "angry": 0.9375,
+      "disgust": 0.9479166666666666,
+      "fear": 0.8020833333333334,
+      "happy": 0.8645833333333334,
+      "neutral": 0.8611111111111112,
+      "sad": 0.4791666666666667
+    },
+    "nll": 0.49440041184425354,
+    "predicted_share": {
+      "angry": 0.16185897435897437,
+      "disgust": 0.16826923076923078,
+      "fear": 0.14423076923076922,
+      "happy": 0.14743589743589744,
+      "neutral": 0.2644230769230769,
+      "sad": 0.11378205128205128
+    },
+    "confusion_rows_true_cols_pred": [
+      [
+        90,
+        1,
+        0,
+        2,
+        3,
+        0
+      ],
+      [
+        3,
+        91,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        6,
+        0,
+        77,
+        4,
+        4,
+        5
+      ],
+      [
+        2,
+        0,
+        3,
+        83,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        124,
+        20
+      ],
+      [
+        0,
+        13,
+        10,
+        2,
+        25,
+        46
+      ]
+    ],
+    "sad_share_by_true_emotion": {
+      "neutral": 0.0,
+      "calm": 0.20833333333333334,
+      "happy": 0.0,
+      "sad": 0.4791666666666667,
+      "angry": 0.0,
+      "fearful": 0.052083333333333336,
+      "disgust": 0.0,
+      "surprised": 0.0
+    },
+    "face_effect": {
+      "spurious_on_neutral_total": 0.06661507487297058,
+      "spurious_on_neutral_max": 0.06661507487297058,
+      "signal_correct_emotion": 0.38760262727737427,
+      "wrong_emotions": 0.021693114191293716,
+      "signal_to_spurious": 5.81854248046875,
+      "sad_weight_on_neutral": 0.06661507487297058
+    }
+  },
+  "ravdess_test_calibrated_no_gate": {
+    "accuracy": 0.8189102564102564,
+    "balanced_accuracy": 0.8153935185185186,
+    "recall": {
+      "angry": 0.9375,
+      "disgust": 0.9479166666666666,
+      "fear": 0.8020833333333334,
+      "happy": 0.8645833333333334,
+      "neutral": 0.8611111111111112,
+      "sad": 0.4791666666666667
+    },
+    "nll": 0.49440041184425354,
+    "predicted_share": {
+      "angry": 0.16185897435897437,
+      "disgust": 0.16826923076923078,
+      "fear": 0.14423076923076922,
+      "happy": 0.14743589743589744,
+      "neutral": 0.2644230769230769,
+      "sad": 0.11378205128205128
+    },
+    "confusion_rows_true_cols_pred": [
+      [
+        90,
+        1,
+        0,
+        2,
+        3,
+        0
+      ],
+      [
+        3,
+        91,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        6,
+        0,
+        77,
+        4,
+        4,
+        5
+      ],
+      [
+        2,
+        0,
+        3,
+        83,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        124,
+        20
+      ],
+      [
+        0,
+        13,
+        10,
+        2,
+        25,
+        46
+      ]
+    ],
+    "sad_share_by_true_emotion": {
+      "neutral": 0.0,
+      "calm": 0.20833333333333334,
+      "happy": 0.0,
+      "sad": 0.4791666666666667,
+      "angry": 0.0,
+      "fearful": 0.052083333333333336,
+      "disgust": 0.0,
+      "surprised": 0.0
+    },
+    "face_effect": {
+      "spurious_on_neutral_total": 0.13223348557949066,
+      "spurious_on_neutral_max": 0.11374076455831528,
+      "signal_correct_emotion": 0.4272637665271759,
+      "wrong_emotions": 0.12134870886802673,
+      "signal_to_spurious": 3.2311313152313232,
+      "sad_weight_on_neutral": 0.1102014034986496
+    }
+  },
+  "ravdess_test_bias_only": {
+    "accuracy": 0.8349358974358975,
+    "balanced_accuracy": 0.8327546296296298,
+    "recall": {
+      "angry": 0.9270833333333334,
+      "disgust": 0.9583333333333334,
+      "fear": 0.84375,
+      "happy": 0.875,
+      "neutral": 0.8611111111111112,
+      "sad": 0.53125
+    },
+    "nll": 0.6734426617622375,
+    "predicted_share": {
+      "angry": 0.15384615384615385,
+      "disgust": 0.16826923076923078,
+      "fear": 0.15064102564102563,
+      "happy": 0.14583333333333334,
+      "neutral": 0.25801282051282054,
+      "sad": 0.1233974358974359
+    },
+    "confusion_rows_true_cols_pred": [
+      [
+        89,
+        2,
+        0,
+        2,
+        3,
+        0
+      ],
+      [
+        2,
+        92,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        81,
+        2,
+        3,
+        6
+      ],
+      [
+        1,
+        0,
+        3,
+        84,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        124,
+        20
+      ],
+      [
+        0,
+        11,
+        10,
+        2,
+        22,
+        51
+      ]
+    ],
+    "sad_share_by_true_emotion": {
+      "neutral": 0.0,
+      "calm": 0.20833333333333334,
+      "happy": 0.0,
+      "sad": 0.53125,
+      "angry": 0.0,
+      "fearful": 0.0625,
+      "disgust": 0.0,
+      "surprised": 0.0
+    },
+    "face_effect": {
+      "spurious_on_neutral_total": 0.23608210682868958,
+      "spurious_on_neutral_max": 0.13673251867294312,
+      "signal_correct_emotion": 0.3306465148925781,
+      "wrong_emotions": 0.2106175422668457,
+      "signal_to_spurious": 1.400557279586792,
+      "sad_weight_on_neutral": 0.1317315548658371
+    }
+  },
+  "sdk_settings_sweep_test_actors": [
+    {
+      "contrast": 0.5,
+      "max_emotions": 1,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.18936651945114136,
+      "spurious_on_neutral_max": 0.18936651945114136,
+      "signal_correct_emotion": 0.20807607471942902,
+      "wrong_emotions": 0.019310100004076958,
+      "signal_to_spurious": 1.098800778388977,
+      "sad_weight_on_neutral": 0.18502075970172882
+    },
+    {
+      "contrast": 0.5,
+      "max_emotions": 1,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.034777987748384476,
+      "spurious_on_neutral_max": 0.034777987748384476,
+      "signal_correct_emotion": 0.2383713722229004,
+      "wrong_emotions": 0.004587751813232899,
+      "signal_to_spurious": 6.8540873527526855,
+      "sad_weight_on_neutral": 0.034777987748384476
+    },
+    {
+      "contrast": 0.5,
+      "max_emotions": 2,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.26560723781585693,
+      "spurious_on_neutral_max": 0.18936651945114136,
+      "signal_correct_emotion": 0.22018803656101227,
+      "wrong_emotions": 0.12081024050712585,
+      "signal_to_spurious": 0.8289986252784729,
+      "sad_weight_on_neutral": 0.18819104135036469
+    },
+    {
+      "contrast": 0.5,
+      "max_emotions": 2,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.034777987748384476,
+      "spurious_on_neutral_max": 0.034777987748384476,
+      "signal_correct_emotion": 0.2383713722229004,
+      "wrong_emotions": 0.004587751813232899,
+      "signal_to_spurious": 6.8540873527526855,
+      "sad_weight_on_neutral": 0.034777987748384476
+    },
+    {
+      "contrast": 0.5,
+      "max_emotions": 3,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.32795608043670654,
+      "spurious_on_neutral_max": 0.18936651945114136,
+      "signal_correct_emotion": 0.22139571607112885,
+      "wrong_emotions": 0.20557305216789246,
+      "signal_to_spurious": 0.6750773191452026,
+      "sad_weight_on_neutral": 0.18886452913284302
+    },
+    {
+      "contrast": 0.5,
+      "max_emotions": 3,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.034777987748384476,
+      "spurious_on_neutral_max": 0.034777987748384476,
+      "signal_correct_emotion": 0.2383713722229004,
+      "wrong_emotions": 0.004587751813232899,
+      "signal_to_spurious": 6.8540873527526855,
+      "sad_weight_on_neutral": 0.034777987748384476
+    },
+    {
+      "contrast": 0.5,
+      "max_emotions": 6,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.41174614429473877,
+      "spurious_on_neutral_max": 0.18936651945114136,
+      "signal_correct_emotion": 0.2221394181251526,
+      "wrong_emotions": 0.3190760314464569,
+      "signal_to_spurious": 0.5395057797431946,
+      "sad_weight_on_neutral": 0.18886452913284302
+    },
+    {
+      "contrast": 0.5,
+      "max_emotions": 6,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.034777987748384476,
+      "spurious_on_neutral_max": 0.034777987748384476,
+      "signal_correct_emotion": 0.2383713722229004,
+      "wrong_emotions": 0.004587751813232899,
+      "signal_to_spurious": 6.8540873527526855,
+      "sad_weight_on_neutral": 0.034777987748384476
+    },
+    {
+      "contrast": 1.0,
+      "max_emotions": 1,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.2502480149269104,
+      "spurious_on_neutral_max": 0.2502480149269104,
+      "signal_correct_emotion": 0.3283229172229767,
+      "wrong_emotions": 0.027647053822875023,
+      "signal_to_spurious": 1.3119901418685913,
+      "sad_weight_on_neutral": 0.24592725932598114
+    },
+    {
+      "contrast": 1.0,
+      "max_emotions": 1,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.06661507487297058,
+      "spurious_on_neutral_max": 0.06661507487297058,
+      "signal_correct_emotion": 0.38760262727737427,
+      "wrong_emotions": 0.021693114191293716,
+      "signal_to_spurious": 5.81854248046875,
+      "sad_weight_on_neutral": 0.06661507487297058
+    },
+    {
+      "contrast": 1.0,
+      "max_emotions": 2,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.291414737701416,
+      "spurious_on_neutral_max": 0.2502480149269104,
+      "signal_correct_emotion": 0.34167397022247314,
+      "wrong_emotions": 0.11298035085201263,
+      "signal_to_spurious": 1.1724662780761719,
+      "sad_weight_on_neutral": 0.24867646396160126
+    },
+    {
+      "contrast": 1.0,
+      "max_emotions": 2,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.06661507487297058,
+      "spurious_on_neutral_max": 0.06661507487297058,
+      "signal_correct_emotion": 0.38760262727737427,
+      "wrong_emotions": 0.021693114191293716,
+      "signal_to_spurious": 5.81854248046875,
+      "sad_weight_on_neutral": 0.06661507487297058
+    },
+    {
+      "contrast": 1.0,
+      "max_emotions": 3,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.3183964490890503,
+      "spurious_on_neutral_max": 0.2502480149269104,
+      "signal_correct_emotion": 0.3429259657859802,
+      "wrong_emotions": 0.16864265501499176,
+      "signal_to_spurious": 1.0770407915115356,
+      "sad_weight_on_neutral": 0.24924728274345398
+    },
+    {
+      "contrast": 1.0,
+      "max_emotions": 3,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.06661507487297058,
+      "spurious_on_neutral_max": 0.06661507487297058,
+      "signal_correct_emotion": 0.38760262727737427,
+      "wrong_emotions": 0.021693114191293716,
+      "signal_to_spurious": 5.81854248046875,
+      "sad_weight_on_neutral": 0.06661507487297058
+    },
+    {
+      "contrast": 1.0,
+      "max_emotions": 6,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.3440532684326172,
+      "spurious_on_neutral_max": 0.2502480149269104,
+      "signal_correct_emotion": 0.3434710204601288,
+      "wrong_emotions": 0.22077633440494537,
+      "signal_to_spurious": 0.9983077049255371,
+      "sad_weight_on_neutral": 0.24924728274345398
+    },
+    {
+      "contrast": 1.0,
+      "max_emotions": 6,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.06661507487297058,
+      "spurious_on_neutral_max": 0.06661507487297058,
+      "signal_correct_emotion": 0.38760262727737427,
+      "wrong_emotions": 0.021693114191293716,
+      "signal_to_spurious": 5.81854248046875,
+      "sad_weight_on_neutral": 0.06661507487297058
+    },
+    {
+      "contrast": 2.0,
+      "max_emotions": 1,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.278399258852005,
+      "spurious_on_neutral_max": 0.278399258852005,
+      "signal_correct_emotion": 0.4461325407028198,
+      "wrong_emotions": 0.03866157680749893,
+      "signal_to_spurious": 1.602491855621338,
+      "sad_weight_on_neutral": 0.2752092182636261
+    },
+    {
+      "contrast": 2.0,
+      "max_emotions": 1,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.07744154334068298,
+      "spurious_on_neutral_max": 0.07744154334068298,
+      "signal_correct_emotion": 0.4506126940250397,
+      "wrong_emotions": 0.043381158262491226,
+      "signal_to_spurious": 5.818746089935303,
+      "sad_weight_on_neutral": 0.07744154334068298
+    },
+    {
+      "contrast": 2.0,
+      "max_emotions": 2,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.28809329867362976,
+      "spurious_on_neutral_max": 0.278399258852005,
+      "signal_correct_emotion": 0.45803818106651306,
+      "wrong_emotions": 0.08847729116678238,
+      "signal_to_spurious": 1.589895248413086,
+      "sad_weight_on_neutral": 0.2765648066997528
+    },
+    {
+      "contrast": 2.0,
+      "max_emotions": 2,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.07744154334068298,
+      "spurious_on_neutral_max": 0.07744154334068298,
+      "signal_correct_emotion": 0.4506126940250397,
+      "wrong_emotions": 0.043381158262491226,
+      "signal_to_spurious": 5.818746089935303,
+      "sad_weight_on_neutral": 0.07744154334068298
+    },
+    {
+      "contrast": 2.0,
+      "max_emotions": 3,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.2920626103878021,
+      "spurious_on_neutral_max": 0.278399258852005,
+      "signal_correct_emotion": 0.4591454565525055,
+      "wrong_emotions": 0.10909030586481094,
+      "signal_to_spurious": 1.572078824043274,
+      "sad_weight_on_neutral": 0.27689021825790405
+    },
+    {
+      "contrast": 2.0,
+      "max_emotions": 3,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.07744154334068298,
+      "spurious_on_neutral_max": 0.07744154334068298,
+      "signal_correct_emotion": 0.4506126940250397,
+      "wrong_emotions": 0.043381158262491226,
+      "signal_to_spurious": 5.818746089935303,
+      "sad_weight_on_neutral": 0.07744154334068298
+    },
+    {
+      "contrast": 2.0,
+      "max_emotions": 6,
+      "calibration": "raw",
+      "spurious_on_neutral_total": 0.294053316116333,
+      "spurious_on_neutral_max": 0.278399258852005,
+      "signal_correct_emotion": 0.459491103887558,
+      "wrong_emotions": 0.11965593695640564,
+      "signal_to_spurious": 1.5626115798950195,
+      "sad_weight_on_neutral": 0.27689021825790405
+    },
+    {
+      "contrast": 2.0,
+      "max_emotions": 6,
+      "calibration": "calibrated",
+      "spurious_on_neutral_total": 0.07744154334068298,
+      "spurious_on_neutral_max": 0.07744154334068298,
+      "signal_correct_emotion": 0.4506126940250397,
+      "wrong_emotions": 0.043381158262491226,
+      "signal_to_spurious": 5.818746089935303,
+      "sad_weight_on_neutral": 0.07744154334068298
+    }
+  ],
+  "conversation": {
+    "seamless_test": {
+      "inferences": 658,
+      "speech_inferences": 370,
+      "raw": {
+        "top_share": {
+          "angry": 0.01891891891891892,
+          "disgust": 0.05675675675675676,
+          "fear": 0.07837837837837838,
+          "happy": 0.27297297297297296,
+          "neutral": 0.24324324324324326,
+          "sad": 0.32972972972972975
+        },
+        "mean_a2f_weight": {
+          "angry": 0.03177034854888916,
+          "disgust": 0.06623844802379608,
+          "fear": 0.06930506229400635,
+          "happy": 0.12236288189888,
+          "sad": 0.17431405186653137
+        },
+        "mean_total_a2f_emotion": 0.4639907777309418,
+        "corr_with_own_measured_aus": {
+          "happy": {
+            "inner_brow_raiser": 0.19680786038192774,
+            "outer_brow_raiser": 0.18686937860613317,
+            "brow_lowerer": 0.09339968263769867,
+            "upper_lid_raiser": -0.026775107176200096,
+            "cheek_raiser": 0.1624736716443437,
+            "lid_tightener": 0.06914098679021792,
+            "nose_wrinkler": 0.2098182071599674,
+            "upper_lip_raiser": 0.04343896347574037,
+            "lip_corner_puller": 0.1327540430725806,
+            "lip_corner_depressor": 0.0036331157872824134,
+            "lower_lip_depressor": 0.1443867014641259,
+            "chin_raiser": 0.23756253150880133,
+            "lip_puckerer": 0.007572113747719799,
+            "lip_stretcher": -0.11875388586596536,
+            "jaw_drop": 0.1363728446658459,
+            "eyes_closed": 0.29949352918751515
+          },
+          "sad": {
+            "inner_brow_raiser": -0.16146426265017197,
+            "outer_brow_raiser": -0.15541377142724896,
+            "brow_lowerer": 0.013644324966118223,
+            "upper_lid_raiser": -0.09721877907071733,
+            "cheek_raiser": -0.09526290202550663,
+            "lid_tightener": 0.06837632767600144,
+            "nose_wrinkler": -0.1358668379049718,
+            "upper_lip_raiser": -0.05102137328473515,
+            "lip_corner_puller": -0.13541230002241705,
+            "lip_corner_depressor": -0.05162677935016891,
+            "lower_lip_depressor": -0.17767012113336733,
+            "chin_raiser": -0.06950504930817895,
+            "lip_puckerer": -0.05223475134839529,
+            "lip_stretcher": 0.06293092192879042,
+            "jaw_drop": -0.33520899563243556,
+            "eyes_closed": -0.1761657634066408
+          },
+          "angry": {
+            "inner_brow_raiser": 0.11545875567921111,
+            "outer_brow_raiser": 0.10557687429072908,
+            "brow_lowerer": -0.026309418253215484,
+            "upper_lid_raiser": 0.13208587203325242,
+            "cheek_raiser": 0.06662520386107583,
+            "lid_tightener": -0.12854532117552972,
+            "nose_wrinkler": 0.060409749224830306,
+            "upper_lip_raiser": -0.013986177348987926,
+            "lip_corner_puller": 0.05918842701316317,
+            "lip_corner_depressor": 0.05006495598500811,
+            "lower_lip_depressor": 0.07772396710976379,
+            "chin_raiser": 0.09566377961930175,
+            "lip_puckerer": 0.020519877923693215,
+            "lip_stretcher": 0.059205886965282846,
+            "jaw_drop": 0.29423346167605086,
+            "eyes_closed": 0.008991000914763838
+          }
+        },
+        "happy_vs_smile_r": 0.16071585067051034
+      },
+      "calibrated": {
+        "top_share": {
+          "angry": 0.032432432432432434,
+          "disgust": 0.06756756756756757,
+          "fear": 0.10540540540540541,
+          "happy": 0.26216216216216215,
+          "neutral": 0.4135135135135135,
+          "sad": 0.11891891891891893
+        },
+        "mean_a2f_weight": {
+          "angry": 0.009458114393055439,
+          "disgust": 0.01546153798699379,
+          "fear": 0.023408696055412292,
+          "happy": 0.10505206882953644,
+          "sad": 0.03132042661309242
+        },
+        "mean_total_a2f_emotion": 0.1847008764743805,
+        "corr_with_own_measured_aus": {
+          "happy": {
+            "inner_brow_raiser": 0.19780837863128986,
+            "outer_brow_raiser": 0.17810826954457948,
+            "brow_lowerer": 0.10736854636361226,
+            "upper_lid_raiser": -0.06178912287637869,
+            "cheek_raiser": 0.16702563265814974,
+            "lid_tightener": 0.10241028299577222,
+            "nose_wrinkler": 0.20681050979656143,
+            "upper_lip_raiser": 0.04577742413637376,
+            "lip_corner_puller": 0.12705392404469226,
+            "lip_corner_depressor": -0.012569226704378022,
+            "lower_lip_depressor": 0.12750003009174166,
+            "chin_raiser": 0.23505795004909721,
+            "lip_puckerer": 0.02158900034873831,
+            "lip_stretcher": -0.13973033235822635,
+            "jaw_drop": 0.08247026840540778,
+            "eyes_closed": 0.31134792599032474
+          },
+          "sad": {
+            "inner_brow_raiser": -0.1054580683324662,
+            "outer_brow_raiser": -0.10186190687926214,
+            "brow_lowerer": 0.04836097830368323,
+            "upper_lid_raiser": -0.1371806092514732,
+            "cheek_raiser": -0.017075030060382163,
+            "lid_tightener": 0.10015162884150274,
+            "nose_wrinkler": -0.08899601655210625,
+            "upper_lip_raiser": -0.019759957770757453,
+            "lip_corner_puller": -0.0865321250568838,
+            "lip_corner_depressor": -0.054166129943967176,
+            "lower_lip_depressor": -0.1328501663749339,
+            "chin_raiser": 0.015707948689916353,
+            "lip_puckerer": -0.09807138565108237,
+            "lip_stretcher": 0.07630635619422428,
+            "jaw_drop": -0.28909164407902654,
+            "eyes_closed": -0.09553244990604137
+          },
+          "angry": {
+            "inner_brow_raiser": 0.06345888386970355,
+            "outer_brow_raiser": 0.061997691299526446,
+            "brow_lowerer": -0.02364637605728455,
+            "upper_lid_raiser": 0.10729356586618716,
+            "cheek_raiser": 0.07209817878705901,
+            "lid_tightener": -0.10360382272177872,
+            "nose_wrinkler": 0.01115322319318691,
+            "upper_lip_raiser": -0.021728374761446866,
+            "lip_corner_puller": 0.04556404899558836,
+            "lip_corner_depressor": 0.045975884307013874,
+            "lower_lip_depressor": 0.04674524332859638,
+            "chin_raiser": 0.06298113346179506,
+            "lip_puckerer": 0.017583950524999184,
+            "lip_stretcher": 0.05322160662786492,
+            "jaw_drop": 0.22353738352189442,
+            "eyes_closed": -0.029430586723421037
+          }
+        },
+        "happy_vs_smile_r": 0.1601589481181233
+      }
+    },
+    "seamless_dev": {
+      "inferences": 3743,
+      "speech_inferences": 1936,
+      "raw": {
+        "top_share": {
+          "angry": 0.022727272727272728,
+          "disgust": 0.12448347107438017,
+          "fear": 0.057334710743801656,
+          "happy": 0.17045454545454544,
+          "neutral": 0.2277892561983471,
+          "sad": 0.3972107438016529
+        },
+        "mean_a2f_weight": {
+          "angry": 0.031670816242694855,
+          "disgust": 0.08945264667272568,
+          "fear": 0.06537768244743347,
+          "happy": 0.09805971384048462,
+          "sad": 0.1803572177886963
+        },
+        "mean_total_a2f_emotion": 0.4649180769920349,
+        "corr_with_own_measured_aus": {
+          "happy": {
+            "inner_brow_raiser": 0.02167299169547869,
+            "outer_brow_raiser": 0.02361956003587704,
+            "brow_lowerer": -0.02368854052453383,
+            "upper_lid_raiser": 0.031163809742638975,
+            "cheek_raiser": 0.035296989351646206,
+            "lid_tightener": 0.06252129002441388,
+            "nose_wrinkler": -0.03498998063548866,
+            "upper_lip_raiser": -0.05674173733055674,
+            "lip_corner_puller": 0.07463480429828545,
+            "lip_corner_depressor": -0.08401009742759512,
+            "lower_lip_depressor": 0.08221165097114959,
+            "chin_raiser": 0.007853524751960486,
+            "lip_puckerer": -0.08558290935134265,
+            "lip_stretcher": 0.04303416376174465,
+            "jaw_drop": 0.11712076574638794,
+            "eyes_closed": -0.0700569267186465
+          },
+          "sad": {
+            "inner_brow_raiser": -0.12477549142855372,
+            "outer_brow_raiser": -0.14918257620568406,
+            "brow_lowerer": 0.0126161796989986,
+            "upper_lid_raiser": -0.1212610968147827,
+            "cheek_raiser": 0.05259030652249079,
+            "lid_tightener": -0.011041800003740308,
+            "nose_wrinkler": 0.062392824887236575,
+            "upper_lip_raiser": 0.0745392901626067,
+            "lip_corner_puller": 0.03237703768361629,
+            "lip_corner_depressor": 0.03279990220769859,
+            "lower_lip_depressor": 0.0035066149426631597,
+            "chin_raiser": -0.03192898957835559,
+            "lip_puckerer": 0.05071806535862698,
+            "lip_stretcher": -0.1623968866418202,
+            "jaw_drop": -0.2051756858353162,
+            "eyes_closed": 0.01552292684633254
+          },
+          "angry": {
+            "inner_brow_raiser": 0.07202878036763133,
+            "outer_brow_raiser": 0.06943168998106054,
+            "brow_lowerer": -0.09492202040004825,
+            "upper_lid_raiser": 0.012928056662114558,
+            "cheek_raiser": -0.1501886075853219,
+            "lid_tightener": -0.09152737215195127,
+            "nose_wrinkler": -0.06200153446208043,
+            "upper_lip_raiser": -0.0906803757235571,
+            "lip_corner_puller": -0.14666532865004253,
+            "lip_corner_depressor": 0.013431038294548793,
+            "lower_lip_depressor": -0.030601175190355673,
+            "chin_raiser": -0.015366996660915146,
+            "lip_puckerer": 0.013632456715958172,
+            "lip_stretcher": 0.09275908658709009,
+            "jaw_drop": 0.11297721875099796,
+            "eyes_closed": -0.04258885565512795
+          }
+        },
+        "happy_vs_smile_r": 0.06465014487081266
+      },
+      "calibrated": {
+        "top_share": {
+          "angry": 0.04132231404958678,
+          "disgust": 0.16477272727272727,
+          "fear": 0.07128099173553719,
+          "happy": 0.17458677685950413,
+          "neutral": 0.44989669421487605,
+          "sad": 0.0981404958677686
+        },
+        "mean_a2f_weight": {
+          "angry": 0.014980055391788483,
+          "disgust": 0.053787875920534134,
+          "fear": 0.013327226042747498,
+          "happy": 0.06489292532205582,
+          "sad": 0.024210788309574127
+        },
+        "mean_total_a2f_emotion": 0.17119887471199036,
+        "corr_with_own_measured_aus": {
+          "happy": {
+            "inner_brow_raiser": -0.014191920626482933,
+            "outer_brow_raiser": -0.009196494303543992,
+            "brow_lowerer": 0.0002174663048423064,
+            "upper_lid_raiser": 0.021320840329640958,
+            "cheek_raiser": 0.07530190919427468,
+            "lid_tightener": 0.0866027501528986,
+            "nose_wrinkler": -0.010210975197327644,
+            "upper_lip_raiser": -0.026607262788946196,
+            "lip_corner_puller": 0.10834020843006816,
+            "lip_corner_depressor": -0.09125023634348597,
+            "lower_lip_depressor": 0.09761625144221553,
+            "chin_raiser": 0.020094505704352367,
+            "lip_puckerer": -0.07896125284007735,
+            "lip_stretcher": 0.028212275449663093,
+            "jaw_drop": 0.09863554562193093,
+            "eyes_closed": -0.0699869537942278
+          },
+          "sad": {
+            "inner_brow_raiser": -0.10769934089523842,
+            "outer_brow_raiser": -0.14353273054458485,
+            "brow_lowerer": 0.013653843461965421,
+            "upper_lid_raiser": -0.08243830073923554,
+            "cheek_raiser": 0.05402211432235829,
+            "lid_tightener": 0.0015221333209077198,
+            "nose_wrinkler": 0.05603763629715977,
+            "upper_lip_raiser": 0.051851752604277566,
+            "lip_corner_puller": 0.00837677608530144,
+            "lip_corner_depressor": 0.031542558964977534,
+            "lower_lip_depressor": -0.0018460883797276962,
+            "chin_raiser": -0.05818191373942165,
+            "lip_puckerer": 0.07566123533071258,
+            "lip_stretcher": -0.19047205632313252,
+            "jaw_drop": -0.14574402584274068,
+            "eyes_closed": 0.016796480441165707
+          },
+          "angry": {
+            "inner_brow_raiser": 0.04976423282413605,
+            "outer_brow_raiser": 0.04262870801927172,
+            "brow_lowerer": -0.1072973736304938,
+            "upper_lid_raiser": -0.015066153554702382,
+            "cheek_raiser": -0.1430311866904411,
+            "lid_tightener": -0.08732264206286686,
+            "nose_wrinkler": -0.05857797194606571,
+            "upper_lip_raiser": -0.06272110481788645,
+            "lip_corner_puller": -0.12476164400731066,
+            "lip_corner_depressor": 0.008642749186830842,
+            "lower_lip_depressor": -0.005086329694873526,
+            "chin_raiser": -0.024269379741810915,
+            "lip_puckerer": 0.0033329504001654224,
+            "lip_stretcher": 0.07692611857907286,
+            "jaw_drop": 0.09301401240791703,
+            "eyes_closed": -0.042674816384413436
+          }
+        },
+        "happy_vs_smile_r": 0.10563772259591947
+      }
+    },
+    "tts": {
+      "inferences": 36,
+      "speech_inferences": 36,
+      "raw": {
+        "top_share": {
+          "angry": 0.1388888888888889,
+          "disgust": 0.05555555555555555,
+          "fear": 0.027777777777777776,
+          "happy": 0.0,
+          "neutral": 0.2777777777777778,
+          "sad": 0.5
+        },
+        "mean_a2f_weight": {
+          "angry": 0.07483429461717606,
+          "disgust": 0.05583333969116211,
+          "fear": 0.04565013200044632,
+          "happy": 0.01878383755683899,
+          "sad": 0.23363733291625977
+        },
+        "mean_total_a2f_emotion": 0.42873895168304443
+      },
+      "calibrated": {
+        "top_share": {
+          "angry": 0.16666666666666666,
+          "disgust": 0.05555555555555555,
+          "fear": 0.05555555555555555,
+          "happy": 0.0,
+          "neutral": 0.4722222222222222,
+          "sad": 0.25
+        },
+        "mean_a2f_weight": {
+          "angry": 0.07624635100364685,
+          "disgust": 0.011405960656702518,
+          "fear": 0.018403194844722748,
+          "happy": 0.0,
+          "sad": 0.10593436658382416
+        },
+        "mean_total_a2f_emotion": 0.2119898647069931
+      }
+    }
+  },
+  "summary": {
+    "raw": {
+      "accuracy": 0.7996794871794872,
+      "balanced_accuracy": 0.8217592592592592,
+      "nll": 0.7324506044387817
+    },
+    "calibrated": {
+      "accuracy": 0.8189102564102564,
+      "balanced_accuracy": 0.8153935185185186,
+      "nll": 0.49440041184425354
+    },
+    "calibrated_no_gate": {
+      "accuracy": 0.8189102564102564,
+      "balanced_accuracy": 0.8153935185185186,
+      "nll": 0.49440041184425354
+    },
+    "bias_only": {
+      "accuracy": 0.8349358974358975,
+      "balanced_accuracy": 0.8327546296296298,
+      "nll": 0.6734426617622375
+    },
+    "face_effect_test_actors": {
+      "raw": {
+        "spurious_on_neutral_total": 0.3440532684326172,
+        "spurious_on_neutral_max": 0.2502480149269104,
+        "signal_correct_emotion": 0.3434710204601288,
+        "wrong_emotions": 0.22077633440494537,
+        "signal_to_spurious": 0.9983077049255371,
+        "sad_weight_on_neutral": 0.24924728274345398
+      },
+      "calibrated_no_gate": {
+        "spurious_on_neutral_total": 0.13223348557949066,
+        "spurious_on_neutral_max": 0.11374076455831528,
+        "signal_correct_emotion": 0.4272637665271759,
+        "wrong_emotions": 0.12134870886802673,
+        "signal_to_spurious": 3.2311313152313232,
+        "sad_weight_on_neutral": 0.1102014034986496
+      },
+      "calibrated": {
+        "spurious_on_neutral_total": 0.06661507487297058,
+        "spurious_on_neutral_max": 0.06661507487297058,
+        "signal_correct_emotion": 0.38760262727737427,
+        "wrong_emotions": 0.021693114191293716,
+        "signal_to_spurious": 5.81854248046875,
+        "sad_weight_on_neutral": 0.06661507487297058
+      }
+    },
+    "sad_share_seamless": {
+      "raw": 0.32972972972972975,
+      "calibrated": 0.11891891891891893
+    }
+  }
+}

@@ -37,8 +37,10 @@ from . import data as D
 from .sources import open_layout, pairs
 
 VOICE_CLIP_S = 10.0
-VOICE_MIN_OWN_SPEECH = 0.5        # [A] best 10 s window must be >= 50% the participant's own speech
-AUDIO_MIN_RMS_DBFS = -50.0        # [A] test audio check
+VOICE_MIN_OWN_SPEECH = 0.2        # [A] best 10 s window must be >= 20% own speech (0.5 dropped 17% of pairs
+                                  #     on real data vs the paper's 1.4%; 0.2 drops 7%, mostly missing VAD)
+AUDIO_MIN_RMS_DBFS = -65.0        # [A] test audio check: dead/near-silent channels only (Seamless median
+                                  #     whole-file RMS is -49.5 dBFS, so -50 rejected half the good channels)
 AUDIO_MIN_SPEECH = 0.05           # [A] at least 5% VAD speech
 TEST_SUBSET = 330
 

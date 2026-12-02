@@ -1,0 +1,315 @@
+{
+  "windows": {
+    "dev": 848,
+    "test": 675,
+    "dev_listeners": 44,
+    "test_listeners": 40
+  },
+  "partner_a2e_raw": {
+    "per_au_r": {
+      "inner_brow_raiser": -0.008188413402442037,
+      "outer_brow_raiser": -0.03805778674373347,
+      "brow_lowerer": -0.0005798155457458278,
+      "upper_lid_raiser": -0.09980129084246193,
+      "cheek_raiser": 0.06322190125954748,
+      "lid_tightener": 0.07923853643974872,
+      "nose_wrinkler": 0.03055800516136706,
+      "upper_lip_raiser": 0.1418069362743444,
+      "lip_corner_puller": 0.12629388103171366,
+      "lip_corner_depressor": 0.10070131542778588,
+      "lower_lip_depressor": 0.13932915390001704,
+      "chin_raiser": 0.022490456789225333,
+      "lip_puckerer": -0.0839069005745474,
+      "lip_stretcher": -0.05258752804860973,
+      "jaw_drop": -0.04705959564436871,
+      "eyes_closed": -0.05799403783768807
+    },
+    "smile_r": 0.10103435774601686,
+    "smile_r_95ci_by_listener": [
+      -0.007790514203311059,
+      0.19523871908358859
+    ],
+    "mean_r": 0.019716551102759525
+  },
+  "partner_a2e_calibrated": {
+    "per_au_r": {
+      "inner_brow_raiser": -0.030456369607765214,
+      "outer_brow_raiser": -0.0015846852248711028,
+      "brow_lowerer": 0.040144556945717336,
+      "upper_lid_raiser": -0.045958718676010285,
+      "cheek_raiser": 0.012609345277574967,
+      "lid_tightener": 0.09060146106328053,
+      "nose_wrinkler": 0.035622781467151726,
+      "upper_lip_raiser": 0.10700462586313104,
+      "lip_corner_puller": 0.08999499470820935,
+      "lip_corner_depressor": 0.08129561605646361,
+      "lower_lip_depressor": 0.09897844295352141,
+      "chin_raiser": 0.020862910598004714,
+      "lip_puckerer": -0.07175193332829087,
+      "lip_stretcher": -0.07142028649090165,
+      "jaw_drop": -0.06520939355980637,
+      "eyes_closed": -0.04954167719562189
+    },
+    "smile_r": 0.05154143134546339,
+    "smile_r_95ci_by_listener": [
+      -0.06237936124799172,
+      0.1697267853006582
+    ],
+    "mean_r": 0.015074479428111706
+  },
+  "partner_measured_face": {
+    "per_au_r": {
+      "inner_brow_raiser": -0.051949236529216306,
+      "outer_brow_raiser": -0.14116425731075588,
+      "brow_lowerer": -0.11629225957226176,
+      "upper_lid_raiser": 0.06053152993744542,
+      "cheek_raiser": 0.18010938418258862,
+      "lid_tightener": 0.15108621780047615,
+      "nose_wrinkler": 0.04407027979507914,
+      "upper_lip_raiser": 0.033710156894226635,
+      "lip_corner_puller": 0.21708271605320695,
+      "lip_corner_depressor": 0.09559000185274234,
+      "lower_lip_depressor": 0.06590873380545306,
+      "chin_raiser": 0.03891732024209223,
+      "lip_puckerer": -0.040969437122743174,
+      "lip_stretcher": 0.08024545801641547,
+      "jaw_drop": -0.016489959732707254,
+      "eyes_closed": 0.11367758727352756
+    },
+    "smile_r": 0.2250463885421353,
+    "smile_r_95ci_by_listener": [
+      0.10821703538764607,
+      0.3363143026381715
+    ],
+    "mean_r": 0.04462901472409808
+  },
+  "partner_loudness_only": {
+    "per_au_r": {
+      "inner_brow_raiser": -0.01967440675475284,
+      "outer_brow_raiser": -0.037997802717975454,
+      "brow_lowerer": 0.0010258686997572707,
+      "upper_lid_raiser": 0.05565710882966041,
+      "cheek_raiser": 0.07480085518381839,
+      "lid_tightener": 0.032946759888274196,
+      "nose_wrinkler": 0.041911626078990113,
+      "upper_lip_raiser": 0.07212174971853381,
+      "lip_corner_puller": 0.06939724032497334,
+      "lip_corner_depressor": 0.07628095880313168,
+      "lower_lip_depressor": 0.12018676825838927,
+      "chin_raiser": 0.010718883562417583,
+      "lip_puckerer": -0.08409955093941943,
+      "lip_stretcher": -0.11134879303439388,
+      "jaw_drop": 0.02393628936383001,
+      "eyes_closed": 0.12972410954685415
+    },
+    "smile_r": 0.08084448326581066,
+    "smile_r_95ci_by_listener": [
+      -0.020302708546579715,
+      0.17993127924901062
+    ],
+    "mean_r": 0.02847422905075554
+  },
+  "partner_a2e_calibrated_plus_loudness": {
+    "per_au_r": {
+      "inner_brow_raiser": -0.044725841743632894,
+      "outer_brow_raiser": -0.014627954748824164,
+      "brow_lowerer": 0.0084182665857606,
+      "upper_lid_raiser": -0.00035695903419989233,
+      "cheek_raiser": 0.07296114878022465,
+      "lid_tightener": 0.07519303217232896,
+      "nose_wrinkler": 0.03975382907542605,
+      "upper_lip_raiser": 0.10865429073373882,
+      "lip_corner_puller": 0.09794060815100603,
+      "lip_corner_depressor": 0.09883526998603549,
+      "lower_lip_depressor": 0.12498801700313629,
+      "chin_raiser": 0.01964530225728178,
+      "lip_puckerer": -0.10125453456890118,
+      "lip_stretcher": -0.13137785042375572,
+      "jaw_drop": -0.05200140654516051,
+      "eyes_closed": 0.0806599058481849
+    },
+    "smile_r": 0.09358425809420581,
+    "smile_r_95ci_by_listener": [
+      -0.011991301802908402,
+      0.1867876321415642
+    ],
+    "mean_r": 0.023919070220540576
+  },
+  "dev_happy_to_listener_smile": {
+    "r": 0.0330346367061708,
+    "slope_au_per_prob": 0.03972850808645872,
+    "partner_smile_to_listener_smile_r": 0.25945768433094246,
+    "partner_happy_to_partner_smile_r": 0.14123161404546458
+  },
+  "test_happy_to_listener_smile": {
+    "r": 0.09676574982170633,
+    "slope_au_per_prob": 0.10763397041314146,
+    "partner_smile_to_listener_smile_r": 0.25679141373501474,
+    "partner_happy_to_partner_smile_r": 0.11244541582641553
+  },
+  "summary_smile_r_test": {
+    "partner_a2e_raw": [
+      0.101,
+      -0.008,
+      0.195
+    ],
+    "partner_a2e_calibrated": [
+      0.052,
+      -0.062,
+      0.17
+    ],
+    "partner_loudness_only": [
+      0.081,
+      -0.02,
+      0.18
+    ],
+    "partner_a2e_calibrated_plus_loudness": [
+      0.094,
+      -0.012,
+      0.187
+    ],
+    "partner_measured_face": [
+      0.225,
+      0.108,
+      0.336
+    ]
+  },
+  "ridge_weights_calibrated": {
+    "rows_a2e": [
+      "angry",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "cols_au": [
+      "inner_brow_raiser",
+      "outer_brow_raiser",
+      "brow_lowerer",
+      "upper_lid_raiser",
+      "cheek_raiser",
+      "lid_tightener",
+      "nose_wrinkler",
+      "upper_lip_raiser",
+      "lip_corner_puller",
+      "lip_corner_depressor",
+      "lower_lip_depressor",
+      "chin_raiser",
+      "lip_puckerer",
+      "lip_stretcher",
+      "jaw_drop",
+      "eyes_closed"
+    ],
+    "W": [
+      [
+        -0.044,
+        -0.0364,
+        -0.0248,
+        0.0125,
+        -0.0737,
+        -0.0077,
+        -0.072,
+        0.0015,
+        -0.0724,
+        0.0464,
+        0.0074,
+        0.0083,
+        0.0566,
+        0.0818,
+        0.0397,
+        -0.0528
+      ],
+      [
+        -0.0123,
+        0.0037,
+        0.0081,
+        0.0285,
+        -0.0431,
+        -0.0273,
+        0.0233,
+        -0.0581,
+        -0.0593,
+        0.0282,
+        -0.0455,
+        -0.0072,
+        -0.0246,
+        -0.0239,
+        -0.0076,
+        -0.0092
+      ],
+      [
+        0.0904,
+        0.1156,
+        0.0363,
+        -0.0281,
+        0.1613,
+        0.0588,
+        0.0423,
+        0.065,
+        0.163,
+        0.0033,
+        0.0434,
+        0.0302,
+        0.0026,
+        -0.0123,
+        -0.0676,
+        0.0351
+      ],
+      [
+        -0.0113,
+        -0.068,
+        -0.0343,
+        0.003,
+        -0.0219,
+        0.0408,
+        -0.0258,
+        0.0758,
+        0.0176,
+        -0.0486,
+        0.0422,
+        -0.0674,
+        -0.0062,
+        0.0249,
+        0.012,
+        0.0042
+      ],
+      [
+        0.0291,
+        0.0195,
+        -0.0084,
+        -0.0095,
+        -0.0503,
+        -0.035,
+        0.0182,
+        -0.0719,
+        -0.0711,
+        0.0152,
+        -0.0521,
+        -0.0038,
+        -0.0166,
+        -0.0208,
+        0.0052,
+        0.0187
+      ],
+      [
+        -0.0519,
+        -0.0345,
+        0.0231,
+        -0.0063,
+        0.0278,
+        -0.0295,
+        0.014,
+        -0.0122,
+        0.0222,
+        -0.0444,
+        0.0046,
+        0.0399,
+        -0.0118,
+        -0.0497,
+        0.0182,
+        0.0041
+      ]
+    ]
+  }
+}

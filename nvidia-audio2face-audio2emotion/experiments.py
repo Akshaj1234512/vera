@@ -769,5 +769,237 @@ def a2e_bias(max_s: float = 120.0) -> dict:
     return save("a2e_bias", out)
 
 
+def a2e_logits() -> dict:
+    """Cache raw A2E logits: RAVDESS (labeled, one centered window per clip), Seamless dev + test
+    conversation (every 2 s, with the speaker's measured AUs), neutral-text TTS."""
+    import a2e as A2E
+    import emotion as EM
+
+    model = A2E.Audio2Emotion()
+    out = {"ravdess": str(EM.extract_ravdess(model))}
+    dev = RISHABH / "data" / "seamless-motion" / "naturalistic-dev"
+    for name, root in (("seamless_test", SEAMLESS_TEST), ("seamless_dev", dev)):
+        folders = sorted(d for d in root.iterdir() if (d / "audio-16k.wav").exists() and (d / "teacher.npz").exists())
+        out[name] = str(EM.extract_conversation(model, folders, name))
+    from a2f import load_audio
+    tts = sorted(STIM.glob("tts_*.wav"))
+    z = []
+    for f in tts:
+        audio = load_audio(f)
+        for s in range(0, max(1, len(audio) - model.buffer_len // 2), 2 * SR):
+            w = audio[s:s + model.buffer_len]
+            z.append(np.asarray(model.session.run(None, {model.input_name: EM.centered_window(w, model.buffer_len)[None]})[0]).reshape(-1))
+    np.savez(EM.CACHE / "tts.npz", logits=np.array(z, np.float32))
+    out["tts"] = str(EM.CACHE / "tts.npz")
+    return out
+
+
+def a2e_calibration() -> dict:
+    """A2E on labeled acted speech (RAVDESS) and real conversation: raw behaviour, SDK settings, and a
+    bias + temperature calibration fit on actors 1-12, tested on actors 13-24 and on conversation."""
+    import emotion as EM
+
+    d = np.load(EM.CACHE / "ravdess.npz")
+    names = np.array([EM.RAVDESS_CODES[int(e)] for e in d["emotion"]])
+    mask, labels = EM.ravdess_labels(d)
+    z, actor = d["logits"], d["actor"]
+    train, test = mask & (actor <= 12), mask & (actor > 12)
+    out = {"data": {"clips": int(len(z)), "scored_clips": int(mask.sum()), "train_actors": "1-12", "test_actors": "13-24",
+                    "classes": {e: int((labels[mask] == i).sum()) for i, e in enumerate(EM.A2E_EMOTIONS)}}}
+    raw = EM.Calibration.identity()
+    cal = EM.fit_calibration(z[train], labels[train])
+    gate_sweep = []
+    conv_z = [np.load(EM.CACHE / f"{n}.npz") for n in ("seamless_dev",) if (EM.CACHE / f"{n}.npz").exists()]
+    conv_z = np.concatenate([c["logits"][c["voice"] > 0.3] for c in conv_z]) if conv_z else None
+    for g in (0.0, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8):   # chosen on train actors + dev conversation, not test
+        c = EM.Calibration(cal.bias, cal.temperature, g)
+        row = {"gate": g, **EM.face_effect(z[train], labels[train], names[train], calibration=c)}
+        if conv_z is not None:
+            row["dev_conversation_total_emotion"] = float(EM.a2f_weights(conv_z, calibration=c).sum(1).mean())
+        gate_sweep.append(row)
+    out["gate_sweep_train_actors"] = gate_sweep
+    cal.gate = 0.5   # knee: spurious emotion on neutral speech halves, correct-emotion signal drops ~10%
+    cal_t = EM.fit_calibration(z[train], labels[train], fit_temperature=False)
+    out["calibration"] = cal.to_json()
+    out["calibration_bias_only"] = cal_t.to_json()
+    nogate = EM.Calibration(cal.bias, cal.temperature, 0.0)
+    for name, c in (("raw", raw), ("calibrated", cal), ("calibrated_no_gate", nogate), ("bias_only", cal_t)):
+        out[f"ravdess_test_{name}"] = EM.scores(EM.softmax(c.apply(z[test])), labels[test])
+        allsplit = test | (~mask & (actor > 12))
+        p = EM.softmax(c.apply(z[allsplit])).argmax(1)
+        out[f"ravdess_test_{name}"]["sad_share_by_true_emotion"] = {
+            n: float((p[names[allsplit] == n] == EM.A2E_EMOTIONS.index("sad")).mean()) for n in EM.RAVDESS_CODES.values()}
+        out[f"ravdess_test_{name}"]["face_effect"] = EM.face_effect(z[test], labels[test], names[test], calibration=c)
+    sweep = []
+    for contrast in (0.5, 1.0, 2.0):
+        for max_e in (1, 2, 3, 6):
+            for cname, c in (("raw", raw), ("calibrated", cal)):
+                sweep.append({"contrast": contrast, "max_emotions": max_e, "calibration": cname,
+                              **EM.face_effect(z[test], labels[test], names[test], contrast=contrast, max_emotions=max_e,
+                                               calibration=c)})
+    out["sdk_settings_sweep_test_actors"] = sweep
+    conv = {}
+    for name in ("seamless_test", "seamless_dev", "tts"):
+        f = EM.CACHE / f"{name}.npz"
+        if not f.exists():
+            continue
+        c_d = np.load(f)
+        zz = c_d["logits"]
+        speech = c_d["voice"] > 0.3 if "voice" in c_d.files else np.ones(len(zz), bool)
+        row = {"inferences": int(len(zz)), "speech_inferences": int(speech.sum())}
+        for cname, c in (("raw", raw), ("calibrated", cal)):
+            p = EM.softmax(c.apply(zz[speech]))
+            top = p.argmax(1)
+            w = EM.a2f_weights(zz[speech], calibration=c)
+            row[cname] = {"top_share": {e: float((top == i).mean()) for i, e in enumerate(EM.A2E_EMOTIONS)},
+                          "mean_a2f_weight": {e: float(w[:, i].mean()) for i, e in enumerate(EM.A2E_EMOTIONS) if e != "neutral"},
+                          "mean_total_a2f_emotion": float(w.sum(1).mean())}
+            if "au" in c_d.files:
+                au = c_d["au"][speech]
+                names_au = [str(a) for a in c_d["au_names"]]
+                ok = ~np.isnan(au).any(1)
+                smile = au[ok][:, [names_au.index(n) for n in names_au if n in ("lip_corner_puller", "cheek_raiser")]].mean(1)
+                corr = {}
+                for e in ("happy", "sad", "angry"):
+                    pe = p[ok, EM.A2E_EMOTIONS.index(e)]
+                    corr[e] = {a: float(np.corrcoef(pe, au[ok][:, k])[0, 1]) for k, a in enumerate(names_au)}
+                row[cname]["corr_with_own_measured_aus"] = corr
+                row[cname]["happy_vs_smile_r"] = float(np.corrcoef(p[ok, EM.A2E_EMOTIONS.index("happy")], smile)[0, 1])
+        conv[name] = row
+    out["conversation"] = conv
+    summary = {k: {m: out[f"ravdess_test_{k}"][m] for m in ("accuracy", "balanced_accuracy", "nll")}
+               for k in ("raw", "calibrated", "calibrated_no_gate", "bias_only")}
+    summary["face_effect_test_actors"] = {k: out[f"ravdess_test_{k}"]["face_effect"] for k in ("raw", "calibrated_no_gate", "calibrated")}
+    summary["sad_share_seamless"] = {k: conv.get("seamless_test", {}).get(k, {}).get("top_share", {}).get("sad")
+                                     for k in ("raw", "calibrated")}
+    out["summary"] = summary
+    print(json.dumps(summary, indent=1))
+    return save("a2e_calibration", out)
+
+
+def _listener_rows(name: str, cal) -> dict:
+    """Paired 3.75 s windows where one participant speaks (voice > 0.3) and the other is silent (< 0.1):
+    partner's A2E probabilities (raw and calibrated), partner's and listener's measured AUs."""
+    import emotion as EM
+
+    d = np.load(EM.CACHE / f"{name}.npz")
+    speakers = [str(s) for s in d["speakers"]]
+    au_names = [str(a) for a in d["au_names"]]
+    by = {}
+    for i, s in enumerate(speakers):
+        m = d["speaker"] == i
+        by[s] = {"t": np.round(d["time"][m], 3), "z": d["logits"][m], "au": d["au"][m], "voice": d["voice"][m]}
+    rows = {k: [] for k in ("p_raw", "p_cal", "partner_au", "listener_au", "listener", "partner_voice", "partner_db")}
+    for s in speakers:
+        key = s.rsplit("_", 1)[0]
+        others = [o for o in speakers if o != s and o.rsplit("_", 1)[0] == key]
+        if len(others) != 1:
+            continue
+        L, S = by[s], by[others[0]]
+        common, li, si = np.intersect1d(L["t"], S["t"], return_indices=True)
+        ok = (S["voice"][si] > 0.3) & (L["voice"][li] < 0.1) & ~np.isnan(L["au"][li]).any(1) & ~np.isnan(S["au"][si]).any(1)
+        li, si = li[ok], si[ok]
+        rows["p_raw"].append(EM.softmax(S["z"][si]))
+        rows["p_cal"].append(EM.softmax(cal.apply(S["z"][si])))
+        rows["partner_au"].append(S["au"][si])
+        rows["listener_au"].append(L["au"][li])
+        rows["listener"] += [s] * len(li)
+        rows["partner_voice"].append(S["voice"][si])
+        rows["partner_db"].append(_window_db(others[0], S["t"][si]))
+    out = {k: (np.concatenate(v) if k != "listener" else np.array(v)) for k, v in rows.items()}
+    out["au_names"] = au_names
+    return out
+
+
+def _window_db(participant: str, times: np.ndarray, half_s: float = 1.875) -> np.ndarray:
+    """Mean and 90th-percentile 50 ms frame level (dBFS) of a participant's audio in each A2E window."""
+    folder = next((RISHABH / "data" / "seamless-motion").glob(f"*/{participant}"))
+    audio = load_audio(folder / "audio-16k.wav")
+    hop = int(0.05 * SR)
+    n = len(audio) // hop
+    db = 10 * np.log10(np.mean(audio[: n * hop].reshape(n, hop).astype(np.float64) ** 2, 1) + 1e-10)
+    out = []
+    for t in times:
+        seg = db[max(0, int((t - half_s) / 0.05)):int((t + half_s) / 0.05)]
+        out.append([seg.mean(), np.percentile(seg, 90)] if len(seg) else [np.nan, np.nan])
+    return np.array(out, np.float32)
+
+
+def _cluster_bootstrap_r(a: np.ndarray, b: np.ndarray, groups: np.ndarray, n: int = 2000, seed: int = 0) -> list:
+    """95% interval of corr(a, b) resampling whole listeners."""
+    rng = np.random.default_rng(seed)
+    ids = np.unique(groups)
+    idx = {g: np.nonzero(groups == g)[0] for g in ids}
+    rs = []
+    for _ in range(n):
+        take = np.concatenate([idx[g] for g in rng.choice(ids, len(ids))])
+        if np.std(a[take]) > 0 and np.std(b[take]) > 0:
+            rs.append(np.corrcoef(a[take], b[take])[0, 1])
+    return [float(np.percentile(rs, 2.5)), float(np.percentile(rs, 97.5))]
+
+
+def _center(x: np.ndarray, groups: np.ndarray) -> np.ndarray:
+    x = x.astype(np.float64).copy()
+    for g in np.unique(groups):
+        x[groups == g] -= x[groups == g].mean(0)
+    return x
+
+
+def listening_face() -> dict:
+    """Does the partner's speech emotion (A2E) predict the silent listener's facial expression?
+
+    Real ground truth: Seamless listeners' measured AUs while the partner talks. Within-listener
+    centered (each person's own baseline removed), fit on dev listeners, scored on held-out test
+    listeners. Reference: the partner's own measured face (facial mimicry), loudness-free.
+    """
+    import emotion as EM
+
+    res = json.loads((RESULTS / "a2e_calibration.json").read_text())
+    cal = EM.Calibration(np.array(res["calibration"]["bias"], np.float32), res["calibration"]["temperature"])
+    dev = _listener_rows("seamless_dev", cal)
+    parts = [_listener_rows(n, cal) for n in ("seamless_test", "seamless_test2") if (EM.CACHE / f"{n}.npz").exists()]
+    test = {k: (np.concatenate([p[k] for p in parts]) if k != "au_names" else parts[0][k]) for k in parts[0]}
+    for d in (dev, test):
+        d["loudness"] = np.column_stack([d["partner_db"], d["partner_voice"]])
+        d["p_cal_loud"] = np.column_stack([d["p_cal"], d["loudness"]])
+    names = dev["au_names"]
+    smile_idx = [names.index("lip_corner_puller"), names.index("cheek_raiser")]
+    out = {"windows": {"dev": int(len(dev["listener"])), "test": int(len(test["listener"])),
+                       "dev_listeners": int(len(set(dev["listener"]))), "test_listeners": int(len(set(test["listener"])))}}
+
+    def fit_eval(xkey, lam=1.0):
+        Xd, Yd = _center(dev[xkey], dev["listener"]), _center(dev["listener_au"], dev["listener"])
+        Xt, Yt = _center(test[xkey], test["listener"]), _center(test["listener_au"], test["listener"])
+        W = np.linalg.solve(Xd.T @ Xd + lam * np.eye(Xd.shape[1]), Xd.T @ Yd)
+        pred = Xt @ W
+        r = {a: float(np.corrcoef(pred[:, k], Yt[:, k])[0, 1]) for k, a in enumerate(names)}
+        ps, ys = pred[:, smile_idx].mean(1), Yt[:, smile_idx].mean(1)
+        smile_r = float(np.corrcoef(ps, ys)[0, 1])
+        return {"per_au_r": r, "smile_r": smile_r, "smile_r_95ci_by_listener": _cluster_bootstrap_r(ps, ys, test["listener"]),
+                "mean_r": float(np.nanmean(list(r.values())))}, W
+
+    out["partner_a2e_raw"], _ = fit_eval("p_raw")
+    out["partner_a2e_calibrated"], W = fit_eval("p_cal")
+    out["partner_measured_face"], _ = fit_eval("partner_au")
+    out["partner_loudness_only"], _ = fit_eval("loudness")
+    out["partner_a2e_calibrated_plus_loudness"], _ = fit_eval("p_cal_loud")
+    # single interpretable link: partner P(happy) -> listener smile, within listener, test split
+    for split, d in (("dev", dev), ("test", test)):
+        ph = _center(d["p_cal"][:, [EM.A2E_EMOTIONS.index("happy")]], d["listener"])[:, 0]
+        sm = _center(d["listener_au"][:, smile_idx].mean(1, keepdims=True), d["listener"])[:, 0]
+        psm = _center(d["partner_au"][:, smile_idx].mean(1, keepdims=True), d["listener"])[:, 0]
+        out[f"{split}_happy_to_listener_smile"] = {
+            "r": float(np.corrcoef(ph, sm)[0, 1]), "slope_au_per_prob": float(np.polyfit(ph, sm, 1)[0]),
+            "partner_smile_to_listener_smile_r": float(np.corrcoef(psm, sm)[0, 1]),
+            "partner_happy_to_partner_smile_r": float(np.corrcoef(ph, psm)[0, 1])}
+    out["summary_smile_r_test"] = {k: [round(out[k]["smile_r"], 3)] + [round(x, 3) for x in out[k]["smile_r_95ci_by_listener"]]
+                                   for k in ("partner_a2e_raw", "partner_a2e_calibrated", "partner_loudness_only",
+                                             "partner_a2e_calibrated_plus_loudness", "partner_measured_face")}
+    out["ridge_weights_calibrated"] = {"rows_a2e": list(EM.A2E_EMOTIONS), "cols_au": names, "W": W.round(4).tolist()}
+    print(json.dumps({k: v for k, v in out.items() if k != "ridge_weights_calibrated" and "per_au" not in str(v)[:20]},
+                     indent=1, default=str)[:3000])
+    return save("listening_face", out)
+
+
 if __name__ == "__main__":
     globals()[sys.argv[1]]()

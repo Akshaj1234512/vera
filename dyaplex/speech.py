@@ -231,6 +231,8 @@ def inner_monologue(words: list[tuple[float, str]], tokenize, frames: int) -> np
     cursor = 0
     for onset, word in sorted(words):
         start = max(int(round(onset * C.TOKEN_HZ)), cursor)
+        if start >= frames:                 # transcript runs past the audio (seen on real Seamless files)
+            break
         ids = tokenize(" " + word)
         if start > 0 and text[start - 1] == TEXT_PAD:
             text[start - 1] = TEXT_EPAD

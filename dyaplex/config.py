@@ -164,3 +164,20 @@ TINY = {
 
 def describe(config: dict) -> dict:
     return {name: asdict(value) for name, value in config.items()}
+
+
+# Laptop-scale run (16 GB Apple M4, no CUDA): real Mimi codes + real inner monologue as inputs, but the
+# 7B speech tower is replaced by a random-weight LMModel with PersonaPlex's wiring at d=64 (the real one
+# needs > 16 GB) [S]. Real tokenizer vocabulary (text_card 32000). Motion tower between TINY and REFERENCE;
+# 32 blocks so cross-attention still pairs one-to-one with the 32 speech layers. Face variant.
+LAPTOP = {
+    "codec": replace(CodecConfig(), total_iter=20_000, milestones=(15_000,), batch_size=128),
+    "speech": replace(SpeechConfig(), dim=64, num_heads=4, depformer_dim=32, depformer_num_heads=2,
+                      depformer_num_layers=2),
+    "tower": replace(TowerConfig(), d_model=256, heads=8, cross_heads=4, cross_head_dim=32, speech_dim=64,
+                     window_tokens=2048, supervise="all"),
+    "tower_train": replace(TowerTrainConfig(), batch_size=16, iterations=6000),
+    "sample": SampleConfig(),
+}
+CONFIGS = {"reference": REFERENCE, "tiny": TINY, "laptop": LAPTOP}
+

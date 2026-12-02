@@ -36,7 +36,10 @@ def available(model_dir: Path = MODEL_DIR) -> bool:
 
 class Audio2Emotion:
     def __init__(self, model_dir: Path = MODEL_DIR, provider: str = "cpu", buffer_len: int = 60000,
-                 frame_rate: float = 30.0, inferences_to_skip: int = 30, **post_overrides):
+                 frame_rate: float = 30.0, inferences_to_skip: int = 30, calibration=None, threads: int = 0,
+                 **post_overrides):
+        """calibration: emotion.Calibration (or a path to its JSON) applied to the logits before the SDK
+        post-processing; None keeps NVIDIA's raw outputs (the SDK behaviour)."""
         import onnxruntime as ort
 
         self.dir = Path(model_dir)
@@ -49,9 +52,16 @@ class Audio2Emotion:
         self.buffer_len, self.frame_rate, self.skip = buffer_len, frame_rate, inferences_to_skip
         providers = ["CPUExecutionProvider"] if provider == "cpu" else ["CoreMLExecutionProvider", "CPUExecutionProvider"]
         t0 = time.perf_counter()
-        self.session = ort.InferenceSession(str(self.dir / "network.onnx"), providers=providers)
+        options = ort.SessionOptions()
+        if threads:                     # VERA runs A2E beside A2F: cap its cores so they do not fight
+            options.intra_op_num_threads = threads
+        self.session = ort.InferenceSession(str(self.dir / "network.onnx"), options, providers=providers)
         self.load_s = time.perf_counter() - t0
         self.input_name = self.session.get_inputs()[0].name
+        if calibration is not None and not hasattr(calibration, "apply"):
+            from emotion import Calibration
+            calibration = Calibration.load(calibration)
+        self.calibration = calibration
 
     def logits(self, audio: np.ndarray) -> tuple[np.ndarray, np.ndarray, dict]:
         """Raw network outputs at the SDK's inference times. Returns (times_s [K], logits [K, 6], timing)."""
@@ -86,9 +96,13 @@ class Audio2Emotion:
         state = state or {}
         out, prev, prev_blend = [], state.get("prev"), state.get("prev_blend")
         a2f = state.get("a2f", begin).copy()  # the SDK's working buffer persists across frames
+        if self.calibration is not None:
+            logits = self.calibration.apply(logits)
         for z in logits:
             x = z * p["emotion_contrast"]
             x = np.exp(x - x.max()); x /= x.sum()
+            if self.calibration is not None and getattr(self.calibration, "gate", 0) > 0:
+                x = np.where(x >= self.calibration.gate, x, 0)   # VERA: neutral unless A2E is confident
             x[corr == -1] = 0
             if p["max_emotions"] < len(x):
                 x[np.argsort(x)[:len(x) - int(p["max_emotions"])]] = 0
@@ -123,6 +137,7 @@ class Audio2Emotion:
         times = times[keep]
         t = np.arange(n_frames) / fps
         per_frame = np.stack([np.interp(t, times, keys[:, j]) for j in range(keys.shape[1])], 1)
-        probs = np.exp(logits - logits.max(1, keepdims=True)); probs /= probs.sum(1, keepdims=True)
+        cal = self.calibration.apply(logits) if self.calibration is not None else logits
+        probs = np.exp(cal - cal.max(1, keepdims=True)); probs /= probs.sum(1, keepdims=True)
         return {"emotion": per_frame.astype(np.float32), "key_times": times, "key_a2f": keys,
                 "key_probs": probs, "a2e_emotions": self.emotions, "timing": timing}

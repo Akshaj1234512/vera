@@ -45,7 +45,7 @@ def run(prepared: Path, tokens: Path, codecs_dir: Path, tower_ckpt: Path, pair: 
     model = MotionTower(tcfg)
     model.load_state_dict(ck["model"])
     model.to(dev).eval()
-    scfg = (C.REFERENCE if config == "reference" else C.TINY)["speech"]
+    scfg = C.CONFIGS[config]["speech"]
     speech = SpeechTower(speech_lm(config, dev), scfg, ST.prompt(prepared)["text_prompt"])
     data = PairData.__new__(PairData)                       # use the cached loaders without building items
     data.prepared, data.tokens_dir, data.speech, data.window = prepared, tokens, speech, 1

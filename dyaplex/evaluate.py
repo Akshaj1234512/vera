@@ -112,7 +112,7 @@ def run(prepared: Path, tokens: Path, out: Path, split: str = "test330", codecs_
         model.to(dev).eval()
         codecs = load_codecs(codecs_dir, "cpu")
         norm = load_norm(prepared)
-        scfg = (C.REFERENCE if config == "reference" else C.TINY)["speech"]
+        scfg = C.CONFIGS[config]["speech"]
         speech = SpeechTower(speech_lm(config, dev), scfg, ST.prompt(prepared)["text_prompt"])
         data = PairData(prepared, split, tokens, speech, 1, limit)
         sample = C.SampleConfig(temperature=1.0, top_k=top_k)

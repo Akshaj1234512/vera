@@ -7,6 +7,7 @@ einops==0.7
 sentencepiece==0.2
 sphn>=0.1.4,<0.2
 tqdm
+pyloudnorm                  # PersonaPlex voice-prompt loudness normalization (build-streams)
 librosa>=0.10               # BeatAlign onsets
 matplotlib>=3.8
 pillow>=10

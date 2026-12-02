@@ -59,7 +59,7 @@ def eye_rest(identity: str) -> np.ndarray:
 
 def analyze(audio: str | Path | np.ndarray, identity: str = "Claire", emotion=None, seed: int = 0,
             use_a2e: bool = False, provider: str = "cpu", tag: str | None = None, refresh: bool = False,
-            **params) -> dict:
+            a2e_calibration: str | None = None, **params) -> dict:
     """Run A2F-3D (and A2E if requested and available) and return the cached compact result."""
     global _LANDMARK_SETS
     if isinstance(audio, (str, Path)):
@@ -67,7 +67,8 @@ def analyze(audio: str | Path | np.ndarray, identity: str = "Claire", emotion=No
     else:
         samples, name = np.asarray(audio, np.float32), tag or "array"
     emo = emotion_vector(emotion) if not isinstance(emotion, np.ndarray) else emotion
-    digest = hashlib.sha1(samples.tobytes() + json.dumps([identity, emo.tolist(), seed, use_a2e, sorted(params.items())])
+    digest = hashlib.sha1(samples.tobytes() + json.dumps([identity, emo.tolist(), seed, use_a2e, sorted(params.items())]
+                                                    + ([Path(a2e_calibration).read_text()] if use_a2e and a2e_calibration else []))
                           .encode()).hexdigest()[:16]
     path = CACHE / f"{identity}-{digest}.npz"
     if path.exists() and not refresh:
@@ -78,11 +79,15 @@ def analyze(audio: str | Path | np.ndarray, identity: str = "Claire", emotion=No
     m = model(identity, provider, **params)
     n_frames = int(np.floor((len(samples) - 1) * m.fps / m.rate)) + 1
     meta = {"audio": name, "identity": identity, "seed": seed, "params": params, "emotion_input": emo.tolist(),
-            "a2e": None, "audio_s": len(samples) / m.rate}
+            "a2e": None, "audio_s": len(samples) / m.rate,
+            "a2e_calibration": str(a2e_calibration) if use_a2e and a2e_calibration else None}
     if use_a2e:
         if not A2E.available():
             raise RuntimeError("Audio2Emotion v3.0 weights are not downloaded (gated repo; accept its license first)")
-        emo_model = _MODELS.setdefault(("a2e", provider), A2E.Audio2Emotion(provider=provider))
+        key = ("a2e", provider, str(a2e_calibration))
+        if key not in _MODELS:
+            _MODELS[key] = A2E.Audio2Emotion(provider=provider, calibration=a2e_calibration)
+        emo_model = _MODELS[key]
         track = emo_model.track(samples, m.emotions, m.fps, n_frames)
         emotion_track = track["emotion"] + emo[None]  # manual vector acts as an additive bias
         meta["a2e"] = {"timing": track["timing"], "key_times": track["key_times"].tolist(),

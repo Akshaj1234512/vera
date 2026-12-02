@@ -40,7 +40,8 @@ def _words(lines) -> list[tuple[float, str]]:
     out = []
     for line in lines:
         for w in (line.get("words", []) if isinstance(line, dict) else []):
-            if "start" in w and str(w.get("word", "")).strip():
+            # some Seamless transcripts carry words with "start": null (untimed); they cannot be placed
+            if w.get("start") is not None and str(w.get("word", "")).strip():
                 out.append((float(w["start"]), str(w["word"]).strip()))
     return out
 
@@ -86,6 +87,11 @@ class FeatureLayout:
         return sorted(p.name for p in self.root.iterdir() if (p / "smplh_body_pose.npy").is_file())
 
     def meta(self, file_id: str) -> tuple[str, str]:
+        """Per-folder source.json (written by `fetch-pairs`) overrides the root's label/split."""
+        src = self.root / file_id / "source.json"
+        if src.is_file():
+            info = json.loads(src.read_text())
+            return info.get("label", self.label), info.get("split", self.split)
         return self.label, self.split
 
     def load(self, file_id: str) -> Record:
@@ -98,7 +104,8 @@ class FeatureLayout:
         wav = next((folder / n for n in ("audio-48k.wav", "audio-16k.wav") if (folder / n).is_file()), None)
         mp4 = next(iter(folder.glob("*.mp4")), None)
         face = (self.face_dir / f"{file_id}.npz") if self.face_dir else folder / "face_spectre.npz"
-        return Record(file_id, self.label, self.split, arrays, _vad(_jsonl(folder / "vad.jsonl")),
+        label, split = self.meta(file_id)
+        return Record(file_id, label, split, arrays, _vad(_jsonl(folder / "vad.jsonl")),
                       _words(_jsonl(folder / "transcript.jsonl")), wav, mp4, face if face.is_file() else None)
 
 

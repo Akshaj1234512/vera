@@ -45,10 +45,52 @@ joint meters, waveform cursor), an `.npz` with targets and A2F outputs, and a `.
 Emotions: amazement, anger, cheekiness, disgust, fear, grief, joy, outofbreath, pain, sadness.
 Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share mesh topology).
 
+## VERA: both NVIDIA models together (`vera.py`)
+
+VERA has to talk *and* listen. `vera.py` is one causal engine that combines Audio2Face-3D and
+Audio2Emotion for a full-duplex conversation (robot TTS channel + partner microphone channel):
+
+```
+robot TTS ──► A2F-3D (streaming lip sync) ─────────────────────────────┐
+     └────► A2E (calibrated + gated) while the robot speaks ──┐        │
+partner mic ─► A2E (calibrated + gated) while the partner speaks ─► EmotionPolicy ─► A2F emotion input
+     └────► learned listener (GRU) ─► nod timing                       │
+dialogue state (optional label from the dialogue manager) ──┘          ▼
+                               neck motion + blinks ──► 27 rig targets at 60 fps
+```
+
+* **Timing contract.** TTS is generated ahead and played `HOLD` = 0.95 s late (A2F needs up to 0.93 s of
+  lookahead), so the face is ready when its sound plays. Anything driven by the partner (nods, listening
+  expression) uses partner audio only up to the moment it is shown. Neck and lids are composed at display time.
+* **Emotion policy.** Speaking: dialogue-state emotion (if the dialogue manager gives one) blended 50/50 with
+  calibrated A2E on the robot's own voice. Listening: a response to the partner's confident emotion
+  (happy is mirrored as joy, negative emotions get mild concern, anger is never copied). Idle: neutral.
+  One A2E network call per stride, on whichever channel is talking, never both (CPU budget).
+* **Why A2E on the robot's own voice at all.** With a speech-to-speech model such as PersonaPlex (VERA's
+  full-duplex speech model) there is no text or emotion label for what the robot says; calibrated A2E on the
+  generated audio is then the only automatic emotion source. With a labeled TTS, pass the label as `--dialogue`.
+* **A2E calibration** (`emotion.py`, `results/a2e_calibration.json`): softmax(T·(z + b)) with 6 biases and a
+  temperature fit on RAVDESS actors 1-12, plus a confidence gate of 0.5 (emotions below it are dropped, so
+  the face stays neutral unless A2E is confident). It loads into `a2e.Audio2Emotion(calibration=...)`, so
+  `run.py --a2e`, streaming and `vera.py` all use the same calibrated path; raw NVIDIA output is the default
+  everywhere else.
+
+```sh
+.venv/bin/python vera.py conversation robot.wav partner.wav --listener cache/listener/model.pt --out outputs/vera
+.venv/bin/python vera.py conversation robot.wav partner.wav --dialogue 0:happy,12.5:sympathetic
+.venv/bin/python vera.py conversation robot.wav partner.wav --raw-a2e      # NVIDIA's uncalibrated A2E
+.venv/bin/python experiments.py a2e_logits && .venv/bin/python experiments.py a2e_calibration
+.venv/bin/python listener.py build && .venv/bin/python listener.py train
+.venv/bin/python experiments.py listening_face
+.venv/bin/python -m unittest test_vera -v
+```
+
 ## Demos (`demos/`, committed so they can be watched without running anything)
 
 | Video | Shows | Regenerate |
 |---|---|---|
+| `vera_vs_sdk_default.mp4` | VERA engine on a held-out Seamless conversation (S0557, 25-55 s): top = NVIDIA's raw A2E + pause rule, bottom = calibrated/gated A2E + learned listener. Raw A2E paints everyday talk with sadness/fear/anger; VERA's face stays neutral and nods at learned times | `vera.py conversation ... --raw-a2e` / `--listener cache/listener/model.pt` |
+| `vera_turns.mp4` | Scripted turns: partner speech (Seamless) alternating with NVIDIA's labeled Mark clips (neutral / joy / anger); dialogue label "sympathetic" while listening to the third turn | `vera.py conversation data/vera_demo_robot.wav data/vera_demo_partner.wav --no-gate --dialogue 22.5:sympathetic,28.5:neutral` |
 | `retarget_methods.mp4` | the four retargets on one clip (Mark, joy) with NVIDIA weights and measured joints | `run.py <clip> --compare --blink` |
 | `emotions.mp4` | one sentence, six A2F emotion inputs | `experiments.py demos` |
 | `a2e_anger.mp4` | Audio2Emotion v3.0 choosing the emotion (anger) that drives A2F on an angry clip | `run.py Claire_anger.wav --a2e --blink` |
@@ -70,6 +112,10 @@ Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share m
 | `pipeline.py` | Cached analysis, calibration corpus, method dispatch |
 | `stream.py` | Incremental engine (bit-identical to offline), real-time and live modes |
 | `run.py` / `experiments.py` | CLI / experiments writing `results/*.json` |
+| `vera.py` | VERA engine: A2F + calibrated A2E + emotion policy + listener + neck/blinks, offline or `--realtime` |
+| `emotion.py` | A2E logit caches, calibration (bias, temperature, gate), dialogue-state emotions, analysis helpers |
+| `listener.py` | Learned listener-nod timing (GRU) trained and scored on real Seamless listeners |
+| `test_vera.py` | Fast checks of the above (`.venv/bin/python -m unittest test_vera`) |
 
 ## Results (all measured in this folder; details in `results/*.json` and `CHECKPOINT.md`)
 
@@ -82,6 +128,9 @@ Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share m
 | Listening (the part A2F lacks) | Pause-rule nods vs real Seamless listeners' nods: precision 0.07 / recall 0.07, below random timing (0.20 / 0.14). Head-motion statistics are matched to people, but *when* to nod is not solved by rules |
 | Rig physical limit | Max lip parting ~2.2 mm and mouth-corner travel 1.6 mm on Samhita's skin (jaw moves both lips together); brows 5 mm, lids 5.8 mm |
 | Audio2Emotion v3.0 | Top-1 correct on 4/7 of NVIDIA's labeled clips (anger x2, joy, sadness right; both "neutral" clips read as happy, one sadness as neutral). On everyday speech it reports "sad" as the top emotion for 50% (neutral-text TTS) and 55% (Seamless conversation) of inferences (`a2e_bias.json`), so in conversation it would make the face mildly sad most of the time; 0.30x real time on CPU; A2E-driven rig motion points the same way as the true label (cosine 0.88) at about a third of its size (A2E output is capped at 0.6). Live causal variant (`stream.py realtime --a2e`) keeps real time: 0.67 s mean / 0.93 s max delay with both models |
+| A2E calibration for VERA (`a2e_calibration.json`) | RAVDESS held-out actors 13-24: raw 6-class accuracy 0.80 but calm speech read as sad 61%; calibrated (bias + temperature fit on actors 1-12) + 0.5 confidence gate: neutral recall 0.53 -> 0.86, calm->sad 21%, spurious emotion into A2F on neutral speech 0.34 -> 0.07, correct-emotion weight 0.34 -> 0.39. Seamless conversation: "sad" top class 33% -> 12%. Cost: sadness rarely passes from voice (sad recall 0.48), so it must come from the dialogue state. Raw "sad" tracks a closed jaw (r -0.34), i.e. quiet speech |
+| Listening face from partner voice (`listening_face.json`) | Not supported: on 40 held-out Seamless listeners, partner A2E -> listener's measured smile r 0.05-0.10 (CI includes 0), no better than partner loudness 0.08; the partner's measured face gives r 0.23 [0.11, 0.34]. Listening expression needs vision, so VERA's voice mirroring is off by default |
+| Learned listener nods (`listener_eval.json`) | GRU on causal partner-audio features, 287 train / 42 test listeners: F1 0.10-0.12 vs random at the same counts 0.09-0.10 and the pause rule 0.075 (below random); 1.3-2.5x random at stricter thresholds. Better than rules, still far from human timing |
 | Emotion conditioning | Distinct and survives onto the rig (amazement brows +3 mm, anger/disgust lids -2 to -4 mm, joy corners at the rig's limit) |
 | Determinism | Diffusion noise has no practical effect (5 seeds, r > 0.999) |
 | Native capabilities | Speaking face, lip sync, emotion-conditioned expression, eye saccades. No head motion, no blinks, no listening behavior; lip-syncs any audio including partner bleed and noise |
@@ -97,3 +146,5 @@ Identities: Claire, James, Mark (v3.0 is one multi-identity network; all share m
 | Training framework (read only) | github.com/NVIDIA/Audio2Face-3D-training-framework | 112c5eb (2025-09-25) | needs Linux, Docker, CUDA GPU >= 6 GB |
 | Sample audio | github.com/NVIDIA/Audio2Face-3D-Samples `example_audio/` | a2d0150 | used for the corpus only |
 | Paper | arXiv 2508.16401 (Audio2Face-3D) | | |
+| RAVDESS speech (A2E calibration) | zenodo.org/records/1188976 `Audio_Speech_Actors_01-24.zip` | 1440 clips, 24 actors | CC BY-NC-SA 4.0; `data/ravdess/` (git-ignored) |
+| Seamless Interaction (listener, listening face) | dl.fbaipublicfiles.com/seamless_interaction (via `dyaplex fetch-pairs`) | naturalistic train/dev/test | CC-BY-NC 4.0 |

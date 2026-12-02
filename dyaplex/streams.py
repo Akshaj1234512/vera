@@ -28,7 +28,7 @@ from .vendor import PERSONAPLEX_CHECKPOINT, PINS
 class RealFrontend:
     """Mimi + tokenizer from the pinned PersonaPlex checkpoint (no 7B LM needed here)."""
 
-    def __init__(self, device: str = "cuda"):
+    def __init__(self, device: str = "cuda", batch: bool = False):
         import sentencepiece
         from huggingface_hub import hf_hub_download
         from moshi.models import loaders
@@ -43,6 +43,8 @@ class RealFrontend:
         self.sr = int(self.mimi.sample_rate)
         self.frame = int(self.mimi.sample_rate / self.mimi.frame_rate)
         self.mode = "real"
+        self.batch = batch      # one non-streaming mimi.encode per file: 98.6% identical codes, ~15x faster on CPU
+        self.device = device
 
     @torch.no_grad()
     def codes(self, wav: str, start_s: float = 0.0, seconds: float | None = None, normalize: bool = False) -> np.ndarray:
@@ -51,8 +53,12 @@ class RealFrontend:
         audio = audio[:, lo: None if seconds is None else lo + int(seconds * self.sr)]
         if normalize:
             audio = self._normalize(audio[0], self.sr, -24.0)[None]
-        self.mimi.reset_streaming()
-        with self.mimi.streaming(1):
+        if self.batch:
+            n = -(-audio.shape[1] // self.frame) * self.frame          # pad to whole frames, as pad=True does
+            x = np.zeros((1, 1, n), np.float32)
+            x[0, 0, :audio.shape[1]] = np.asarray(audio[0], np.float32)
+            return self.mimi.encode(torch.from_numpy(x).to(self.device))[0, :8].cpu().numpy().astype(np.int16)
+        with self.mimi.streaming(1):      # fresh streaming state per file (reset_streaming outside it raises)
             frames = [c[0, :8].cpu().numpy() for c in self._encode(self.mimi, self._iterate(audio, self.frame, pad=True))]
         return np.concatenate(frames, axis=1).astype(np.int16)
 
@@ -79,9 +85,10 @@ class TinyFrontend:
         return [4 + (sum(map(ord, text)) * 31 + i) % (self.cfg.text_card - 4) for i in range(max(1, len(text) // 4))]
 
 
-def build(prepared: Path, mode: str = "real", device: str = "cuda", shard: str = "0/1", log=print) -> dict:
+def build(prepared: Path, mode: str = "real", device: str = "cuda", shard: str = "0/1", log=print,
+          mimi_batch: bool = False) -> dict:
     """shard 'i/n': this process handles every n-th participant starting at i (run n in parallel)."""
-    front = RealFrontend(device) if mode == "real" else TinyFrontend()
+    front = RealFrontend(device, mimi_batch) if mode == "real" else TinyFrontend()
     out = prepared / "streams"
     out.mkdir(exist_ok=True)
     ids = sorted({pid for split in ("train", "val", "test") for _, a, b in split_pairs(prepared, split) for pid in (a, b)})
@@ -100,7 +107,7 @@ def build(prepared: Path, mode: str = "real", device: str = "cuda", shard: str =
         done += 1
         if (k + 1) % 500 == 0:
             log(f"  streams {k + 1}/{len(ids)}")
-    info = {"mode": front.mode, "text_prompt": front.text_prompt, "participants": len(ids), "built": done,
+    info = {"mode": front.mode, "mimi_batch": mimi_batch, "text_prompt": front.text_prompt, "participants": len(ids), "built": done,
             "pins": {k: v[1] for k, v in PINS.items()}, "checkpoint": PERSONAPLEX_CHECKPOINT}
     (out / "prompt.json").write_text(json.dumps(info, indent=2) + "\n")
     return {k: v for k, v in info.items() if k != "text_prompt"}
