@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 
 if not os.environ.get("RISHABH_CODE"):
-    sys.exit("Set RISHABH_CODE to the rishabh/ folder of a vera-gr-model checkout.")
+    sys.exit("Set RISHABH_CODE to the root of a rishabh-gr-model checkout (the folder that contains speech_ai/).")
 sys.path.insert(0, os.environ["RISHABH_CODE"])
 from speech_ai.gr_data import STATES_MAX_AGE_S, align, timed_source  # noqa: E402
 

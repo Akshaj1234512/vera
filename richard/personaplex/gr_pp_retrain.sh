@@ -2,7 +2,7 @@
 # Both PersonaPlex runs in results.md, on Lexi:
 #   run A: raw 4096-dim states added to x_t for G and R (Rishabh's gr-train, unchanged)
 #   run B: gr_pp.py, PCA-64 states for G only, R audio-only; both Gs scored under the same R
-# Same settings as rishabh/README.md (meaning-weight 3, refine-epochs 20, dataset seeds 3/4).
+# Same settings as Rishabh's G/R README (meaning-weight 3, refine-epochs 20, dataset seeds 3/4).
 # Reads Rishabh's data read-only; writes only under $W.
 # Run on Lexi:  CUDA_VISIBLE_DEVICES=<free gpu> bash gr_pp_retrain.sh
 set -euo pipefail
@@ -10,14 +10,16 @@ HERE=$(cd "$(dirname "$0")" && pwd)  # before any cd
 W=/data/jiacheng_liang/vera-team/gr-personaplex
 SRC=/data/rthakur/vera/data/seamless-motion          # Rishabh's Seamless streams (read-only)
 PP=/data/jiacheng_liang/vera-team/personaplex-states  # states.npz per agent
-CODE=$W/code/rishabh                                  # vera-gr-model branch checkout
+CODE=$W/code/rishabh                                  # Rishabh's G/R at the commit these runs used
 PY=/data/jiacheng_liang/envs/gpu/bin/python
 export TMPDIR=/data/jiacheng_liang/tmp OMP_NUM_THREADS=8
 mkdir -p "$W"
 
-# 0. Code: Rishabh's vera-gr-model branch, unmodified.
+# 0. Code: Rishabh's G/R, unmodified, pinned to commit 56c98a1 (the old vera-gr-model branch, since
+#    renamed rishabh-gr-model and moved to the repo root; its G/R files are identical).
 if [ ! -d "$W/code" ]; then
-  git clone -q --branch vera-gr-model --single-branch https://github.com/Akshaj1234512/vera.git "$W/code"
+  git clone -q https://github.com/Akshaj1234512/vera.git "$W/code"
+  git -C "$W/code" checkout -q 56c98a18280867787118ba9ad18323352c8530f9
 fi
 $PY -c "import mujoco, matplotlib" 2>/dev/null || $PY -m pip install -q "mujoco>=3.1" matplotlib pillow
 cd "$CODE"

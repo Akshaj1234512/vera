@@ -4,7 +4,7 @@ At a 500 ms boundary in a real conversation, can we predict whether the listener
 
 ## Data
 
-Seamless Interaction streams from `gr-prepare --embeddings`, on the same 500 ms grid and validity checks as `rishabh/speech_ai/gr_dataset.py`, keeping every chunk:
+Seamless Interaction streams from `gr-prepare --embeddings`, on the same 500 ms grid and validity checks as Rishabh's `speech_ai/gr_dataset.py` (branch `rishabh-gr-model`), keeping every chunk:
 
 | Split | Chunks | Use |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ Is the linear probe just too simple to use PersonaPlex? [`mlp_probe.py`](mlp_pro
 ## Run
 
 ```sh
-export RISHABH_CODE=/path/to/vera-gr-model/rishabh
+export RISHABH_CODE=/path/to/rishabh-gr-model   # checkout root; contains speech_ai/
 python richard/cue/build_chunks.py STREAMS/dev/streams.json data/dev.npz
 python richard/cue/build_chunks.py STREAMS/test/streams.json data/test.npz
 cd richard/cue

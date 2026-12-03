@@ -1,6 +1,6 @@
 """Run NVIDIA's PersonaPlex offline entry point and capture several transformer layers per frame.
 
-Same capture rule as rishabh/speech_ai/personaplex_offline.py (only frames of the input WAV, after
+Same capture rule as Rishabh's speech_ai/personaplex_offline.py (only frames of the input WAV, after
 the warmup and prompt prefill; the final speech state is LMGen's transformer output), plus the
 residual-stream output of chosen layers of the 32-layer temporal transformer at the newest position.
 

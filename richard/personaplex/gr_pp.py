@@ -7,9 +7,10 @@ gr_train.train unchanged; only the model constructors are swapped.
 
 Streams must come from `gr-prepare --embeddings` (context = 8 audio + 4096 states + 1 available).
 
-Needs Rishabh's G/R code from the `vera-gr-model` branch (its `rishabh/` folder); point RISHABH_CODE at it:
+Needs Rishabh's G/R code from the `rishabh-gr-model` branch; point RISHABH_CODE at the checkout root
+(the folder that contains speech_ai/):
 
-  export RISHABH_CODE=/path/to/vera-gr-model-checkout/rishabh
+  export RISHABH_CODE=/path/to/rishabh-gr-model-checkout
   python richard/personaplex/gr_pp.py train data/dev/manifest.json --components 64 --out runs/pp-g
   python richard/personaplex/gr_pp.py score data/test/manifest.json --judge r.pt \
       --audio-g g.pt --pp-g runs/pp-g/g.pt --out score.json
@@ -25,7 +26,7 @@ import torch
 from torch import nn
 
 if not os.environ.get("RISHABH_CODE"):
-    sys.exit("Set RISHABH_CODE to the rishabh/ folder of a vera-gr-model checkout (see the docstring).")
+    sys.exit("Set RISHABH_CODE to the root of a rishabh-gr-model checkout (see the docstring).")
 sys.path.insert(0, os.environ["RISHABH_CODE"])
 from speech_ai import gr_train  # noqa: E402
 from speech_ai.gr_data import load_manifest, split_groups  # noqa: E402
