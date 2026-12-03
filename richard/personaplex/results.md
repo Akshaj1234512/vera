@@ -1,6 +1,6 @@
 # PersonaPlex states as speech input to G
 
-Experiment on top of `vera-gr-model` (Rishabh's G/R on Seamless). All code is in this folder and uses Rishabh's code unchanged:
+Experiment on top of Rishabh's G/R on Seamless (now the `rishabh-gr-model` branch; the runs used commit `56c98a1`, whose G/R files are identical to that branch). All code is in this folder and uses Rishabh's code unchanged:
 
 - `pp_extract.py`: PersonaPlex state capture.
 - `gr_pp_retrain.sh`: runs A and B end to end.
@@ -43,7 +43,7 @@ Neck locked, enthusiastic acknowledgment, P(intent):
 # 1. PersonaPlex states for every stream (about an hour on 4 GPUs)
 python richard/personaplex/pp_extract.py /data/rthakur/vera/data/seamless-motion/naturalistic-dev/streams.json \
   /data/jiacheng_liang/vera-team/personaplex-states --gpus 3,4,5,6     # and the same for naturalistic-test
-# 2. Rebuild the streams, then run A and run B (clones vera-gr-model; trains on CPU)
+# 2. Rebuild the streams, then run A and run B (clones Rishabh's G/R at commit 56c98a1; trains on CPU)
 CUDA_VISIBLE_DEVICES=7 bash richard/personaplex/gr_pp_retrain.sh
 ```
 
