@@ -1,0 +1,76 @@
+<title>Kian Substitution Policy v1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column. Video first, then what was learned, then what to look for in each segment. */
+:root {
+  --bg: #eef1f2; --panel: #ffffff; --ink: #172026; --muted: #5d6b73; --line: #d3dade;
+  --accent: #2a6f73; --good: #2f7d4f; --bad: #a4472a;
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1518; --panel: #172126; --ink: #e5ecef; --muted: #98a8b0; --line: #2b3a41;
+  --accent: #5fb0b4; --good: #6cc48f; --bad: #e3966a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1518; --panel: #172126; --ink: #e5ecef; --muted: #98a8b0; --line: #2b3a41;
+  --accent: #5fb0b4; --good: #6cc48f; --bad: #e3966a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 56px; }
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 20px; }
+h1 { font-size: 1.5rem; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+video { width: 100%; max-width: 100%; display: block; background: #000; border-radius: 10px; }
+section { display: grid; gap: 10px; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 500; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+td.num { font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: .85rem; white-space: nowrap; }
+.pill { display: inline-block; font-size: .75rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.on { color: var(--good); } .off { color: var(--bad); }
+ol { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; max-width: 75ch; }
+.note { border-left: 3px solid var(--bad); padding: 4px 0 4px 12px; max-width: 75ch; }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:8px">
+    <span class="eyebrow">Kian head · substitution study · round 1</span>
+    <h1>Learned substitution policy v1</h1>
+    <p class="muted">Each segment shows one moment from a real conversation that was not in the rating set. Left: the full head, which has every joint (reference for what the person did). Middle: a robot missing joints, driven by G alone. Right: the same robot with G plus the substitutes learned from human ratings. Sound on.</p>
+  </header>
+
+  <video src="compare.mp4" controls playsinline preload="metadata"></video>
+
+  <section>
+    <h2>What the ratings taught the policy</h2>
+    <p class="muted">40 pairwise choices (substitute vs plain G), one rater so far. Gains are capped at the strongest level people rated (2×).</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Substitute</th><th>Replaces</th><th>Substitute preferred</th><th>Policy v1</th></tr></thead>
+      <tbody>
+        <tr><td>Brows move</td><td>a nod (no neck)</td><td class="num">0.80 at 2×</td><td><span class="pill on">On · 2×</span></td></tr>
+        <tr><td>Eyelids open wider</td><td>a brow raise (no brows)</td><td class="num">0.75</td><td><span class="pill on">On · 2×</span></td></tr>
+        <tr><td>Eyes lift</td><td>a brow raise (no brows)</td><td class="num">2 of 2 at 2×</td><td><span class="pill on">On · 2×</span></td></tr>
+        <tr><td>Eyelids close briefly</td><td>a nod</td><td class="num">0.00–0.25</td><td><span class="pill off">Off</span></td></tr>
+        <tr><td>Eyes dip down</td><td>a nod</td><td class="num">0.08–0.33</td><td><span class="pill off">Off</span></td></tr>
+        <tr><td>Reversed controls</td><td>(opposite direction)</td><td class="num">0.20</td><td class="muted">Lost, as expected</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>The four segments</h2>
+    <ol>
+      <li><b>No neck, the person nods.</b> The learned brow movement appears where the nod would be. Subtle: Kian's brows have a small range.</li>
+      <li><b>No brows and no neck, the person nods.</b> No nod substitute was accepted for this robot (both eye-based options lost), so only the brow-raise substitutes move.</li>
+      <li><b>No brows, the person raises their brows.</b> The eyes widen and lift, which reads as surprise or interest.</li>
+      <li><b>No brows and no neck, the person raises their brows.</b> Same substitutes as segment 3.</li>
+    </ol>
+    <p class="note"><b>Fixed: eye roll.</b> The first version pushed the eyes to Kian's upper joint limit (−0.45 rad) for about 0.6–0.7 s in segments 3 and 4, so only the whites showed. Rendering the eyes across their range showed that most of the iris stays visible up to about −0.30 rad, so upward gaze is now capped there. Thinking-style up-glances still work; the roll doesn't.</p>
+  </section>
+</div>

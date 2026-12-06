@@ -1,0 +1,10 @@
+Kian-only suite (fixed rest face). Held-out Kian layouts: full, no-neck, no-brows, no-brows-no-neck.
+B0 = DyaPlex-lite -> Kian's 11 actuators (no G); B1 = B0 + smoothing; G = the variant. Higher = closer to intended meaning.
+variant    | stand-in judge (held-out)                    | R3 human-perception judge (held-out)        
+K-base     | B0 0.340  B1 0.245  G 0.368                  | B0 0.809  B1 0.807  G 0.807                 
+K-nolook   | B0 0.340  B1 0.245  G 0.362                  | B0 0.809  B1 0.807  G 0.806                 
+K-abs      | B0 0.340  B1 0.245  G 0.370                  | B0 0.809  B1 0.807  G 0.807                 
+K-imit     | B0 0.340  B1 0.245  G 0.227                  | B0 0.809  B1 0.807  G 0.806                 
+K-free     | B0 0.340  B1 0.245  G 0.374                  | B0 0.809  B1 0.807  G 0.807                 
+K-R3       | B0 0.340  B1 0.245  G 0.226                  | B0 0.809  B1 0.807  G 0.819                 
+K-R3free   | B0 0.340  B1 0.245  G 0.189                  | B0 0.809  B1 0.807  G 0.849                 

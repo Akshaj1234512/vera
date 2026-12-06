@@ -1,0 +1,36 @@
+=== observer sensitivity (lower = notices the missing region more)
+critic   no-brows 0.905  no-lids 0.866  no-head 0.983  no-gaze 0.965  no-mouth 0.289  different-moment 0.036
+judge    no-brows 0.900  no-lids 0.873  no-head 0.983  no-gaze 0.962  no-mouth 0.288  different-moment 0.051
+critic2  no-brows 0.901  no-lids 0.855  no-head 0.983  no-gaze 0.965  no-mouth 0.306  different-moment 0.070
+judge2   no-brows 0.907  no-lids 0.866  no-head 0.983  no-gaze 0.964  no-mouth 0.302  different-moment 0.063
+
+=== cue detectors
+step 3000 loss 0.279 dev balanced acc {'speaking': np.float64(0.98), 'listening': np.float64(0.891), 'turn-start': np.float64(0.536)}
+
+[v1] FAILED
+v1.log:step 2000 loss 0.5693 meaning 0.4996 (direct mapping 0.5382) dist-from-direct 0.1509 accel 0.000790
+v1.log:step 2250 loss 0.5533 meaning 0.4806 (direct mapping 0.5210) dist-from-direct 0.1666 accel 0.000788
+v1.log:step 2500 loss 0.5360 meaning 0.4664 (direct mapping 0.5021) dist-from-direct 0.1739 accel 0.000697
+v1.log:step 2750 loss 0.5365 meaning 0.4575 (direct mapping 0.5087) dist-from-direct 0.1932 accel 0.000808
+v1.log:step 3000 loss 0.5740 meaning 0.5041 (direct mapping 0.5494) dist-from-direct 0.1646 accel 0.000738
+
+[v2] FAILED
+v2.log:step 2000 loss 0.5781 meaning 0.5086 (direct mapping 0.5452) dist-from-direct 0.1610 accel 0.000745
+v2.log:step 2250 loss 0.5664 meaning 0.4956 (direct mapping 0.5284) dist-from-direct 0.1663 accel 0.000751
+v2.log:step 2500 loss 0.5493 meaning 0.4809 (direct mapping 0.5127) dist-from-direct 0.1619 accel 0.000720
+v2.log:step 2750 loss 0.5456 meaning 0.4672 (direct mapping 0.5236) dist-from-direct 0.1931 accel 0.000797
+v2.log:step 3000 loss 0.5904 meaning 0.5217 (direct mapping 0.5611) dist-from-direct 0.1632 accel 0.000721
+
+[v3] FAILED
+v3.log:step 2000 loss 0.6294 meaning 0.5601 (direct mapping 0.6015) dist-from-direct 0.1668 accel 0.000719
+v3.log:step 2250 loss 0.6151 meaning 0.5584 (direct mapping 0.5926) dist-from-direct 0.1534 accel 0.000521
+v3.log:step 2500 loss 0.6032 meaning 0.5375 (direct mapping 0.5904) dist-from-direct 0.1733 accel 0.000620
+v3.log:step 2750 loss 0.5790 meaning 0.5060 (direct mapping 0.5544) dist-from-direct 0.1866 accel 0.000714
+v3.log:step 3000 loss 0.6278 meaning 0.5616 (direct mapping 0.6178) dist-from-direct 0.1832 accel 0.000592
+
+[v4] FAILED
+v4.log:step 2000 loss 0.5942 meaning 0.5478 (direct mapping 0.6015) dist-from-direct 0.2913 accel 0.000636
+v4.log:step 2250 loss 0.5799 meaning 0.5438 (direct mapping 0.5926) dist-from-direct 0.2597 accel 0.000464
+v4.log:step 2500 loss 0.5631 meaning 0.5208 (direct mapping 0.5904) dist-from-direct 0.3081 accel 0.000537
+v4.log:step 2750 loss 0.5403 meaning 0.4923 (direct mapping 0.5544) dist-from-direct 0.3324 accel 0.000627
+v4.log:step 3000 loss 0.5848 meaning 0.5420 (direct mapping 0.6178) dist-from-direct 0.3380 accel 0.000518
