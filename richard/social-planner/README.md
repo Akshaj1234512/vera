@@ -82,6 +82,25 @@ The fair comparison is **control vs G-slow + split**. Both use the same trainer,
   - With the default split, eyelids are still flatter than a human's (6.5 vs 11.4 mm); `--fast-lids` closes that gap. The planned channels are a little less smooth than the control's (0.094 vs 0.086).
   - R is trained on synthetic rule-based votes, so "meaning" means meaning under that rule, not under human observers.
 
+### How much the face moves: G exaggerates for R
+
+The range columns above mostly reflect the pose each chunk starts in: "hold last frame", which never moves, still scores like the human. `evaluate.py` therefore also reports `movement_full`, the mean |pose − starting pose| over each 500 ms chunk, where holding still scores 0. `eval-imitation-seed*.json` scores the same runs' imitation-only checkpoints (before the R-refinement stage). Averages over seeds 17–19, full profile:
+
+| Policy | R: P(meaning) | Neck (°) | Eyes (°) | Brows (mm) | Lids (mm) | Error vs human, planned channels |
+| --- | --- | --- | --- | --- | --- | --- |
+| Human retarget | 0.451 | 1.73 | 3.88 | 1.02 | 2.32 | 0 |
+| Hold last frame | 0.320 | 0 | 0 | 0 | 0 | — |
+| G-slow + split, imitation only | 0.327 | 1.58 | 2.20 | 0.52 | 1.63 | 1.66 |
+| G-slow + split, after R refinement | 0.439 | 4.45 | 5.80 | 2.24 | 2.67 | 3.25 |
+| Control (no split), imitation only | 0.322 | 1.87 | 2.32 | 0.57 | 1.53 | 1.71 |
+| Control (no split), after R refinement | 0.434 | 5.16 | 5.80 | 2.06 | 2.75 | 3.28 |
+| Rishabh's selected G | 0.461 | 5.83 | 4.89 | 1.99 | 2.69 | — |
+
+- **Imitation alone is flat and carries almost no meaning.** It moves as much as the human or less (brows half, gaze about 60 %), and R scores it like holding still (0.327 vs 0.320). This is the flatness Rishabh reported.
+- **All the meaning gain from R refinement comes with exaggeration.** After refinement the neck moves 2.6–3× as much as a human's within a chunk, brows and gaze about 2×. Error against the human doubles (1.7 → 3.3). G is learning louder-than-human cues that R reads easily, which is also how Rishabh's G scores above the human retarget itself (0.461 vs 0.451).
+- **The split doesn't cause or fix this:** both the split and the control show it. It comes from optimising against R, which was trained on synthetic rule-based votes.
+- **Implication:** "meaning under R" and "human-likeness" pull against each other. A next experiment is to trace that trade-off, for example by sweeping `--demo-weight` up and `--meaning-weight` down, or by capping movement at the human's level, and checking whether any setting keeps most of the meaning at human-like motion. Real human ratings would show whether people read the exaggerated motion as natural.
+
 ## Status
 
 - **Code:** done, and the smoke test passes. It checks four things:
@@ -92,7 +111,7 @@ The fair comparison is **control vs G-slow + split**. Both use the same trainer,
 - **Real-data comparison:** done (above).
 - **Natural next steps:**
   - Decide whether lids belong in the default fast set: streaming them matches human range at equal meaning.
-  - Try a variance-preserving loss for the channels G still plans (brows, neck).
+  - Trace the meaning vs human-likeness trade-off (see "G exaggerates for R" above).
   - Put the 3 policies side by side in his rig video tool.
 
 ## Run
