@@ -74,7 +74,7 @@ The fair comparison is **control vs G-slow + split**. Both use the same trainer,
   - Gaze: 19.0° vs 17.4°.
 
   Jaw and mouth now match the human retarget.
-- **Rishabh's selected G (0.461) is a single run, and it sits at the top of the control's seed range** (0.415–0.449). His run also trained its own R jointly with G. So its edge over G-slow is within seed noise, not an effect of the split.
+- **Rishabh's selected G (0.461) is a single run, and it scores above all three control seeds** (0.415–0.449). It was trained by his own recipe, which fits R and G together in one run, so it isn't a like-for-like comparison. The seed-matched control shows the split itself costs no meaning; whether his recipe is genuinely better than this trainer, or that run was lucky, would need several seeds of his exact recipe.
 - **Without retraining,** the split costs meaning (0.418), mostly in enthusiastic acknowledgments. G had learned to use jaw and lip motion to signal enthusiasm to R, so it needs retraining for the split.
 - **Still open:**
   - Eyelids are still flatter than a human's (6.5 vs 11.4 mm), and the planned channels are a little less smooth (0.094 vs 0.086).
