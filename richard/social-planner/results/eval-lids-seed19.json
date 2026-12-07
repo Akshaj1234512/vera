@@ -1,0 +1,249 @@
+{
+  "manifest": "/media/Data/vera/rthakur/data/gr-real/test/manifest.json",
+  "groups": [
+    "people-P0108",
+    "people-P0470",
+    "people-P1009",
+    "people-P1247"
+  ],
+  "chunks": 4908,
+  "fast_channels": [
+    "left_eyelid_close",
+    "right_eyelid_close",
+    "jaw_open",
+    "upper_lip_raise",
+    "upper_lip_left",
+    "upper_lip_right",
+    "lower_lip_drop",
+    "lower_lip_left",
+    "lower_lip_right",
+    "chin_protrude"
+  ],
+  "delay_frames": 1,
+  "policies": {
+    "retarget_upper_bound": {
+      "macro_p_intent": 0.4509786056975524,
+      "top1": 0.6444580554962158,
+      "range_5_95_full": {
+        "neck": 17.463394165039062,
+        "eyes": 21.576814651489258,
+        "brows": 10.461379051208496,
+        "lids": 11.414815902709961,
+        "jaw": 11.629971504211426,
+        "mouth": 6.572865962982178,
+        "cheeks/nose": 4.048798084259033
+      },
+      "demo_mae_full": {
+        "slow": 0.0,
+        "fast": 0.0
+      },
+      "smoothness": 0.013838195241987705,
+      "cells": {
+        "fixed-eyes / no_signal": 0.5945813059806824,
+        "fixed-eyes / neutral_ack": 0.5502110123634338,
+        "fixed-eyes / enthusiastic_ack": 0.5207921862602234,
+        "fixed-neck / no_signal": 0.6661068797111511,
+        "fixed-neck / neutral_ack": 0.23645468056201935,
+        "fixed-neck / enthusiastic_ack": 0.16494235396385193,
+        "fixed-neck-pitch / no_signal": 0.6646392941474915,
+        "fixed-neck-pitch / neutral_ack": 0.23829177021980286,
+        "fixed-neck-pitch / enthusiastic_ack": 0.16293087601661682,
+        "full / no_signal": 0.5320081114768982,
+        "full / neutral_ack": 0.5728363990783691,
+        "full / enthusiastic_ack": 0.5079483985900879
+      }
+    },
+    "streaming_retarget": {
+      "macro_p_intent": 0.4445836693048477,
+      "top1": 0.6393643021583557,
+      "range_5_95_full": {
+        "neck": 17.390403747558594,
+        "eyes": 21.45559310913086,
+        "brows": 10.513407707214355,
+        "lids": 11.484086036682129,
+        "jaw": 11.655786514282227,
+        "mouth": 6.581029891967773,
+        "cheeks/nose": 4.0635294914245605
+      },
+      "demo_mae_full": {
+        "slow": 0.678479015827179,
+        "fast": 0.4315689206123352
+      },
+      "smoothness": 0.01273959968239069,
+      "cells": {
+        "fixed-eyes / no_signal": 0.5969064831733704,
+        "fixed-eyes / neutral_ack": 0.5241982936859131,
+        "fixed-eyes / enthusiastic_ack": 0.5028031468391418,
+        "fixed-neck / no_signal": 0.6672400236129761,
+        "fixed-neck / neutral_ack": 0.2401542365550995,
+        "fixed-neck / enthusiastic_ack": 0.16629880666732788,
+        "fixed-neck-pitch / no_signal": 0.6659078598022461,
+        "fixed-neck-pitch / neutral_ack": 0.2400982528924942,
+        "fixed-neck-pitch / enthusiastic_ack": 0.1640956848859787,
+        "full / no_signal": 0.5356603860855103,
+        "full / neutral_ack": 0.54412442445755,
+        "full / enthusiastic_ack": 0.4875164330005646
+      }
+    },
+    "hold": {
+      "macro_p_intent": 0.32046057827149826,
+      "top1": 0.6167481541633606,
+      "range_5_95_full": {
+        "neck": 16.83194351196289,
+        "eyes": 20.984569549560547,
+        "brows": 10.799796104431152,
+        "lids": 11.801573753356934,
+        "jaw": 12.45589542388916,
+        "mouth": 6.606701850891113,
+        "cheeks/nose": 4.111937046051025
+      },
+      "demo_mae_full": {
+        "slow": 1.6149019002914429,
+        "fast": 1.2009406089782715
+      },
+      "smoothness": 0.0006022158195264637,
+      "cells": {
+        "fixed-eyes / no_signal": 0.7791085243225098,
+        "fixed-eyes / neutral_ack": 0.1252811849117279,
+        "fixed-eyes / enthusiastic_ack": 0.07672552764415741,
+        "fixed-neck / no_signal": 0.8785296082496643,
+        "fixed-neck / neutral_ack": 0.053512781858444214,
+        "fixed-neck / enthusiastic_ack": 0.0186659786850214,
+        "fixed-neck-pitch / no_signal": 0.8718591332435608,
+        "fixed-neck-pitch / neutral_ack": 0.05652150511741638,
+        "fixed-neck-pitch / enthusiastic_ack": 0.019089873880147934,
+        "full / no_signal": 0.7653444409370422,
+        "full / neutral_ack": 0.12958304584026337,
+        "full / enthusiastic_ack": 0.07130533456802368
+      }
+    },
+    "g": {
+      "macro_p_intent": 0.46099573373794556,
+      "top1": 0.634881854057312,
+      "range_5_95_full": {
+        "neck": 16.957942962646484,
+        "eyes": 16.524700164794922,
+        "brows": 8.955891609191895,
+        "lids": 6.7749786376953125,
+        "jaw": 8.594367027282715,
+        "mouth": 5.575037002563477,
+        "cheeks/nose": 2.7083561420440674
+      },
+      "demo_mae_full": {
+        "slow": 3.239250659942627,
+        "fast": 1.7378371953964233
+      },
+      "smoothness": 0.08428129553794861,
+      "cells": {
+        "fixed-eyes / no_signal": 0.6701761484146118,
+        "fixed-eyes / neutral_ack": 0.25362780690193176,
+        "fixed-eyes / enthusiastic_ack": 0.43856772780418396,
+        "fixed-neck / no_signal": 0.591016948223114,
+        "fixed-neck / neutral_ack": 0.26379650831222534,
+        "fixed-neck / enthusiastic_ack": 0.5523159503936768,
+        "fixed-neck-pitch / no_signal": 0.6309629082679749,
+        "fixed-neck-pitch / neutral_ack": 0.25185877084732056,
+        "fixed-neck-pitch / enthusiastic_ack": 0.5142087340354919,
+        "full / no_signal": 0.6534854173660278,
+        "full / neutral_ack": 0.24428409337997437,
+        "full / enthusiastic_ack": 0.4676477909088135
+      }
+    },
+    "g_split": {
+      "macro_p_intent": 0.4218906859556834,
+      "top1": 0.6377342939376831,
+      "range_5_95_full": {
+        "neck": 16.957942962646484,
+        "eyes": 16.524700164794922,
+        "brows": 8.955891609191895,
+        "lids": 11.484086036682129,
+        "jaw": 11.655786514282227,
+        "mouth": 6.337604522705078,
+        "cheeks/nose": 2.7083561420440674
+      },
+      "demo_mae_full": {
+        "slow": 3.239250659942627,
+        "fast": 0.4315689206123352
+      },
+      "smoothness": 0.05576882138848305,
+      "cells": {
+        "fixed-eyes / no_signal": 0.6155584454536438,
+        "fixed-eyes / neutral_ack": 0.26641201972961426,
+        "fixed-eyes / enthusiastic_ack": 0.3425668179988861,
+        "fixed-neck / no_signal": 0.6571676731109619,
+        "fixed-neck / neutral_ack": 0.27892717719078064,
+        "fixed-neck / enthusiastic_ack": 0.3465394079685211,
+        "fixed-neck-pitch / no_signal": 0.6683029532432556,
+        "fixed-neck-pitch / neutral_ack": 0.26400384306907654,
+        "fixed-neck-pitch / enthusiastic_ack": 0.330581396818161,
+        "full / no_signal": 0.5493879914283752,
+        "full / neutral_ack": 0.31263211369514465,
+        "full / enthusiastic_ack": 0.4306083917617798
+      }
+    },
+    "slow_g_split": {
+      "macro_p_intent": 0.43709557379285496,
+      "top1": 0.6371230483055115,
+      "range_5_95_full": {
+        "neck": 18.33594512939453,
+        "eyes": 19.93085479736328,
+        "brows": 10.567042350769043,
+        "lids": 11.484086036682129,
+        "jaw": 11.655786514282227,
+        "mouth": 6.217209815979004,
+        "cheeks/nose": 3.329817533493042
+      },
+      "demo_mae_full": {
+        "slow": 3.387909412384033,
+        "fast": 0.4315689206123352
+      },
+      "smoothness": 0.09622089564800262,
+      "cells": {
+        "fixed-eyes / no_signal": 0.6222871541976929,
+        "fixed-eyes / neutral_ack": 0.2052396833896637,
+        "fixed-eyes / enthusiastic_ack": 0.5081779956817627,
+        "fixed-neck / no_signal": 0.6787399053573608,
+        "fixed-neck / neutral_ack": 0.21074926853179932,
+        "fixed-neck / enthusiastic_ack": 0.40147021412849426,
+        "fixed-neck-pitch / no_signal": 0.6826080083847046,
+        "fixed-neck-pitch / neutral_ack": 0.22125159204006195,
+        "fixed-neck-pitch / enthusiastic_ack": 0.38987842202186584,
+        "full / no_signal": 0.6872196793556213,
+        "full / neutral_ack": 0.22403094172477722,
+        "full / enthusiastic_ack": 0.4134940207004547
+      }
+    },
+    "full_g_retrained": {
+      "macro_p_intent": 0.4485245756804943,
+      "top1": 0.6267318725585938,
+      "range_5_95_full": {
+        "neck": 18.407590866088867,
+        "eyes": 17.61240005493164,
+        "brows": 9.035850524902344,
+        "lids": 5.776318550109863,
+        "jaw": 4.138082981109619,
+        "mouth": 5.20646333694458,
+        "cheeks/nose": 3.1451492309570312
+      },
+      "demo_mae_full": {
+        "slow": 3.3514673709869385,
+        "fast": 1.7662975788116455
+      },
+      "smoothness": 0.0804915502667427,
+      "cells": {
+        "fixed-eyes / no_signal": 0.6921913623809814,
+        "fixed-eyes / neutral_ack": 0.2015010267496109,
+        "fixed-eyes / enthusiastic_ack": 0.43313130736351013,
+        "fixed-neck / no_signal": 0.5464332699775696,
+        "fixed-neck / neutral_ack": 0.21908701956272125,
+        "fixed-neck / enthusiastic_ack": 0.5860655903816223,
+        "fixed-neck-pitch / no_signal": 0.5537117719650269,
+        "fixed-neck-pitch / neutral_ack": 0.2361529916524887,
+        "fixed-neck-pitch / enthusiastic_ack": 0.5626785159111023,
+        "full / no_signal": 0.6838322877883911,
+        "full / neutral_ack": 0.2069031298160553,
+        "full / enthusiastic_ack": 0.4606066346168518
+      }
+    }
+  }
+}

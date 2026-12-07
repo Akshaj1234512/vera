@@ -61,6 +61,7 @@ Per-seed files are in [`results/`](results/).
 | G + split, no retraining | 0.418 | 11.7 | 6.34 | 9.0 | 6.8 | 16.5 | 0.060 |
 | **Control:** same trainer, no split (3 seeds) | 0.434 ± 0.014 | 2.8 | 5.10 | 9.1 | 4.1 | 17.4 | 0.086 |
 | **G-slow + split** (3 seeds) | **0.439 ± 0.019** | **11.7** | **6.44** | **10.3** | **6.5** | **19.0** | 0.094 |
+| G-slow + split, lids streamed too (`--fast-lids`, 3 seeds) | 0.436 ± 0.012 | 11.7 | 6.44 | 10.4 | 11.5 | 21.2 | 0.094 |
 
 Ranges are the 5–95 % spread of each channel group under the full profile; closer to the human retarget means more expressive. Smoothness is gr-train's penalty, where lower is smoother.
 
@@ -75,9 +76,10 @@ The fair comparison is **control vs G-slow + split**. Both use the same trainer,
 
   Jaw and mouth now match the human retarget.
 - **Rishabh's selected G (0.461) is a single run, and it scores above all three control seeds** (0.415–0.449). It was trained by his own recipe, which fits R and G together in one run, so it isn't a like-for-like comparison. The seed-matched control shows the split itself costs no meaning; whether his recipe is genuinely better than this trainer, or that run was lucky, would need several seeds of his exact recipe.
+- **Streaming the eyelids too (`--fast-lids`) fixes the flat lids at no cost in meaning.** With blinks and squints passed through, lids reach 11.5 mm, matching the human retarget's 11.4. Against the control seed for seed it scores +0.012, +0.005 and −0.012 (mean +0.002). Against the mouth-only split it is +0.008, +0.006 and −0.023, which is within seed noise. Neutral acknowledgments land between the two (0.25, vs 0.27 for the mouth-only split and 0.22 for the control). Gaze range also grows (21.2°, vs 21.6° for the human retarget). Per-seed files: `results/eval-lids-seed*.json`.
 - **Without retraining,** the split costs meaning (0.418), mostly in enthusiastic acknowledgments. G had learned to use jaw and lip motion to signal enthusiasm to R, so it needs retraining for the split.
 - **Still open:**
-  - Eyelids are still flatter than a human's (6.5 vs 11.4 mm), and the planned channels are a little less smooth (0.094 vs 0.086).
+  - With the default split, eyelids are still flatter than a human's (6.5 vs 11.4 mm); `--fast-lids` closes that gap. The planned channels are a little less smooth than the control's (0.094 vs 0.086).
   - R is trained on synthetic rule-based votes, so "meaning" means meaning under that rule, not under human observers.
 
 ## Status
@@ -89,7 +91,8 @@ The fair comparison is **control vs G-slow + split**. Both use the same trainer,
   - Zero-latency streaming reproduces the upper bound.
 - **Real-data comparison:** done (above).
 - **Natural next steps:**
-  - Try a variance-preserving loss for the slow channels, to fix the flat lids.
+  - Decide whether lids belong in the default fast set: streaming them matches human range at equal meaning.
+  - Try a variance-preserving loss for the channels G still plans (brows, neck).
   - Put the 3 policies side by side in his rig video tool.
 
 ## Run
