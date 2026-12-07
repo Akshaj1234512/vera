@@ -39,15 +39,47 @@ This folder implements and evaluates that split.
 | `evaluate.py` | Scores retarget upper bound, streaming retarget, hold, G, G split and G-slow split under one frozen R on held-out people. Metrics: R's P(intended meaning), expressiveness (5–95 % range per channel group), error vs the retarget and smoothness |
 | `smoke_test.py` | End-to-end plumbing check on a fake manifest; no real data needed |
 
+## Results on real data (held-out people)
+
+The run used the 244 server, on CPU.
+
+**Setup:**
+- **Data:** Rishabh's Seamless trial files, `data/gr-real/{dev,test}`. The test split is 4 held-out people groups and 4,908 scored chunks.
+- **Baseline:** his selected `g.pt`.
+- **Judge:** his `r.pt`, used for every policy.
+- **Check:** `evaluate.py` reproduces his own `gr-score` exactly: retarget 0.451, hold 0.320, G 0.461.
+- **G-slow:** trained with his recipe and seed 17, plus seeds 18 and 19 to show the spread.
+
+Per-seed files are in [`results/`](results/).
+
+| Policy | R: P(intended meaning) | Jaw (°) | Mouth (mm) | Brows (mm) | Lids (mm) | Eyes (°) | Smoothness |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Human retarget (upper bound) | 0.451 | 11.6 | 6.57 | 10.5 | 11.4 | 21.6 | 0.014 |
+| Hold last frame | 0.320 | 12.5 | 6.61 | 10.8 | 11.8 | 21.0 | 0.001 |
+| Rishabh's G | **0.461** | 8.6 | 5.58 | 9.0 | 6.8 | 16.5 | 0.084 |
+| G + split (no retraining) | 0.418 | **11.7** | 6.34 | 9.0 | 6.8 | 16.5 | **0.060** |
+| G-slow + split (3 seeds) | 0.439 ± 0.019 | **11.7** | 6.44 | **10.3** | 6.5 | **19.0** | 0.094 |
+
+Ranges are the 5–95 % spread of each channel group under the full profile; closer to the human retarget means more expressive. Smoothness is gr-train's penalty, where lower is smoother.
+
+- **The split fixes the flat mouth.** Jaw range goes from 8.6° to 11.7°, matching the human's 11.6°. Retraining G for the split also brings brows, eyes and cheeks closer to human range.
+- **Meaning, as read by R, is about the same or slightly lower.** G-slow scores 0.414–0.460 across seeds, against 0.461 for Rishabh's G (a single seed, so its own seed spread is unknown).
+- **The loss is concentrated in enthusiastic acknowledgments under restricted profiles.** Swapping in the streamed jaw without retraining drops those cells from about 0.47–0.55 to 0.32, so Rishabh's G was using jaw and lip motion to signal enthusiasm to R. Retraining for the split recovers part of it (0.37–0.53).
+- **Eyelids stay flat** (6.5 mm vs 11.4 mm for the human). Lids are still planned by G, so the split doesn't help them.
+- **Caveat:** R is trained on synthetic rule-based votes, so "meaning" here means meaning under that rule, not under human observers.
+
 ## Status
 
-- **Code:** done, and the smoke test passes on fake data. It checks four things:
+- **Code:** done, and the smoke test passes. It checks four things:
   - Fast channels equal the streaming follower.
   - Slow channels equal G.
   - All policies stay within joint limits.
-  - Zero-latency streaming reproduces the retarget upper bound.
-- **Not run on real data yet.** That needs Rishabh's Seamless trial manifests and his selected `g.pt`/`r.pt`, which were on Lexi. Lexi is no longer used for VERA work, so they need to be shared or rebuilt on a new server.
-- **Caveat:** R is trained on synthetic rule-based votes. P(intended meaning) here measures whether the split keeps the meaning under that rule, not under human observers.
+  - Zero-latency streaming reproduces the upper bound.
+- **Real-data comparison:** done (above).
+- **Natural next steps:**
+  - Retrain Rishabh's full G over the same 3 seeds, to know its own spread.
+  - Try a variance-preserving loss for the slow channels, to fix the flat lids.
+  - Put the 3 policies side by side in his rig video tool.
 
 ## Run
 
