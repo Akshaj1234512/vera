@@ -58,6 +58,16 @@ def ranges(motion: torch.Tensor) -> dict:
     return {group: float(np.mean([spread[CHANNELS.index(c)] for c in names])) for group, names in GROUPS.items()}
 
 
+def movement(motion: torch.Tensor, state: torch.Tensor) -> dict:
+    """Mean |pose - starting pose| over the chunk, per group: how much the face actually moves.
+
+    Unlike range_5_95 (which mostly reflects the pose each chunk starts in, so "hold" scores
+    like the human), holding still scores 0 here.
+    """
+    moved = np.abs(physical(motion) - physical(state[:, :1].expand_as(motion))).mean(axis=(0, 1))
+    return {group: float(np.mean([moved[CHANNELS.index(c)] for c in names])) for group, names in GROUPS.items()}
+
+
 def demo_mae(motion: torch.Tensor, data: dict) -> dict:
     error = np.abs(physical(motion) - physical(data["robot"]))
     fast = planner.FAST_MASK.numpy().astype(bool)
@@ -112,12 +122,19 @@ def main():
                 "macro_p_intent": float(np.mean(list(cells.values()))),
                 "top1": float((probs.argmax(1) == intent).float().mean()),
                 "range_5_95_full": ranges(motion[full]),
+                "movement_full": movement(motion[full], data["state"][full]),
                 "demo_mae_full": demo_mae(motion[full], {"robot": data["robot"][full]}),
                 "smoothness": float(smoothness(motion, data)),
                 "cells": cells,
             }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2) + "\n")
+    print(f"\nmovement (mean |pose - start| over the chunk, full profile)")
+    groups = list(GROUPS)
+    print(f"{'policy':22} " + " ".join(f"{g[:6]:>6}" for g in groups))
+    for name, r in report["policies"].items():
+        print(f"{name:22} " + " ".join(f"{r['movement_full'][g]:6.2f}" for g in groups))
+    print()
     print(f"{'policy':22} {'P(intent)':>9} {'top1':>6} {'jaw':>6} {'mouth':>6} {'neck':>6} {'lids':>6} {'brows':>6} {'smooth':>8}")
     for name, r in report["policies"].items():
         rg = r["range_5_95_full"]
