@@ -11,7 +11,8 @@ Chunk selection follows gr_dataset.build (same validity checks, same 500 ms grid
 chunk instead of subsampling no-signal ones.
 
 Input streams must come from `gr-prepare --embeddings` (context = 8 audio + 4096 PersonaPlex + 1).
-Rishabh's code is imported unchanged from $RISHABH_CODE (rishabh/ of a vera-gr-model checkout).
+Rishabh's code is imported unchanged from $RISHABH_CODE: the root of a checkout of the
+`rishabh-gr-model` branch (the folder that contains speech_ai/).
 
   RISHABH_CODE=... python richard/cue/build_chunks.py STREAMS_JSON OUT.npz
 """
@@ -24,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 if not os.environ.get("RISHABH_CODE"):
-    sys.exit("Set RISHABH_CODE to the rishabh/ folder of a vera-gr-model checkout.")
+    sys.exit("Set RISHABH_CODE to the root of a rishabh-gr-model checkout (the folder that contains speech_ai/).")
 sys.path.insert(0, os.environ["RISHABH_CODE"])
 from speech_ai.gr_data import load_stream  # noqa: E402
 from speech_ai.gr_dataset import participant_groups  # noqa: E402

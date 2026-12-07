@@ -46,9 +46,9 @@ python scripts/smoke_test.py
 The checks run on CPU in under a minute. To use a GPU on this shared machine, pick one
 free card first (`nvidia-smi`), e.g. `CUDA_VISIBLE_DEVICES=3`.
 
-## Relation to `rishabh/`
+## Relation to Rishabh's G
 
-`rishabh/speech_ai/gr_model.py` is the main G (joint trajectories, per Speech.pdf). This is a separate
+`speech_ai/gr_model.py` on the `rishabh-gr-model` branch is the main G (joint trajectories, per Speech.pdf). This is a separate
 prototype exploring two ideas: one capability token per cue head that frames attend to, and an event
 head that predicts role and timing per cue. Real PersonaPlex states are 4096-dim at 12.5 Hz, so
 `d_speech` would need to be 4096 (or projected) to use them.
