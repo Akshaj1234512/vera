@@ -22,7 +22,7 @@ import torch
 
 from . import config as C
 from .codec import PartCodec, load_codec, save_state
-from .prepare import load_meta, load_norm, load_parts, load_valid, split_pairs
+from .prepare import has_part, load_meta, load_norm, load_part, load_parts, load_valid, split_pairs
 
 
 class WindowSampler:
@@ -32,8 +32,11 @@ class WindowSampler:
         self.part, self.window, self.norm = part, window, norm
         self.items = []
         for fid in file_ids:
-            x = load_parts(prepared, fid)[part]
-            ok = load_valid(prepared, fid)["face" if part == "face" else "body"]
+            if not has_part(prepared, part, fid):
+                continue                                    # head: participants without gaze
+            x = load_part(prepared, part, fid)
+            v = load_valid(prepared, fid)
+            ok = v["face"] if part == "face" else v["body"] & v["face"] if part == "head" else v["body"]
             n = min(len(x), len(ok))
             if n >= window:
                 self.items.append((fid, x, np.concatenate([[0], np.cumsum(~ok[:n])])))

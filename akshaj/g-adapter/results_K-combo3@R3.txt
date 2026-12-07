@@ -1,0 +1,16 @@
+[K-combo3@R3] held-out people. judge = cos(R_judge(robot face), R_judge(intended face)); R_judge never used in training.
+cue retention = how much of each conversational cue a detector trained on real faces still finds on the robot
+  (0 = no better than a blank face, 1 = as detectable as on the full human face); cues: speaking, listening, turn-start
+robot              joints | judge direct judge adapter |      cues direct      cues adapter | change smooth x
+HELDOUT kian-full         11 | B0 0.810  B1 0.808  G 0.858 | cues(speak/listen) B0 0.83/0.87  G 0.92/0.87 | change 0.019 smoother x6.9
+HELDOUT kian-no-neck       9 | B0 0.807  B1 0.806  G 0.825 | cues(speak/listen) B0 0.82/0.82  G 0.93/0.92 | change 0.014 smoother x7.5
+HELDOUT kian-no-brows      9 | B0 0.809  B1 0.807  G 0.852 | cues(speak/listen) B0 0.84/0.88  G 0.91/0.88 | change 0.015 smoother x6.7
+HELDOUT kian-no-brows-no-neck   7 | B0 0.807  B1 0.806  G 0.818 | cues(speak/listen) B0 0.82/0.80  G 0.92/0.88 | change 0.011 smoother x7.4
+kian variant               7 | B0 0.808  B1 0.807  G 0.831 | cues(speak/listen) B0 0.83/0.81  G 0.91/0.84 | change 0.010 smoother x7.1
+kian variant               8 | B0 0.807  B1 0.807  G 0.831 | cues(speak/listen) B0 0.84/0.86  G 0.89/0.91 | change 0.011 smoother x5.8
+kian variant               8 | B0 0.809  B1 0.808  G 0.850 | cues(speak/listen) B0 0.85/0.86  G 0.93/0.82 | change 0.013 smoother x7.0
+kian variant               5 | B0 0.809  B1 0.809  G 0.830 | cues(speak/listen) B0 0.86/0.86  G 0.90/0.81 | change 0.008 smoother x7.0
+kian variant              10 | B0 0.810  B1 0.808  G 0.858 | cues(speak/listen) B0 0.86/0.88  G 0.93/0.85 | change 0.017 smoother x6.7
+kian variant               8 | B0 0.806  B1 0.806  G 0.831 | cues(speak/listen) B0 0.86/0.88  G 0.93/0.93 | change 0.011 smoother x5.2
+G beats B0 on 10/10 robots; mean judge B0 0.808  B1 0.807  G 0.838
+held-out Kian layouts only: B0 0.809  B1 0.807  G 0.838

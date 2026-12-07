@@ -222,11 +222,31 @@ def _reason_counts(manifest: list[dict]) -> dict:
 
 def load_norm(prepared: Path) -> dict:
     with np.load(prepared / "norm.npz") as z:
-        return {p: {"mean": z[f"{p}_mean"], "std": z[f"{p}_std"]} for p in C.PARTS if f"{p}_mean" in z.files}
+        norm = {p: {"mean": z[f"{p}_mean"], "std": z[f"{p}_std"]} for p in C.PARTS if f"{p}_mean" in z.files}
+    if "upper" in norm:
+        norm["head"] = {"mean": np.r_[norm["upper"]["mean"][list(C.HEAD_COLS)], np.zeros(C.GAZE_DIM)],
+                        "std": np.r_[norm["upper"]["std"][list(C.HEAD_COLS)], np.full(C.GAZE_DIM, C.GAZE_STD)]}
+    return norm
 
 
 def load_meta(prepared: Path, file_id: str) -> dict:
     return json.loads((prepared / "meta" / f"{file_id}.json").read_text())
+
+
+def load_part(prepared: Path, part: str, file_id: str, mmap: bool = True) -> np.ndarray:
+    """One part's features; ``head`` is the neck and head columns of the upper part plus eye gaze."""
+    if part != "head":
+        return np.load(prepared / "parts" / part / f"{file_id}.npy", mmap_mode="r" if mmap else None)
+    upper = np.load(prepared / "parts" / "upper" / f"{file_id}.npy", mmap_mode="r")
+    gaze = np.load(prepared / "parts" / "gaze" / f"{file_id}.npy")
+    if len(gaze) != len(upper):
+        raise ValueError(f"{file_id}: gaze and body frames differ")
+    return np.concatenate((np.asarray(upper[:, list(C.HEAD_COLS)]), gaze), axis=1)
+
+
+def has_part(prepared: Path, part: str, file_id: str) -> bool:
+    name = "gaze" if part == "head" else part
+    return (prepared / "parts" / name / f"{file_id}.npy").exists()
 
 
 def load_parts(prepared: Path, file_id: str, mmap: bool = True) -> dict[str, np.ndarray]:

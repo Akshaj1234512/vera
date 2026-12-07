@@ -1,0 +1,125 @@
+{
+  "start_s": 10.5,
+  "seconds": 8.0,
+  "audio": "data/jlian2-traces/heldout-observed-full/V00_S0589_I00000309_P0743/playback.wav",
+  "kian_lip_mm_per_rad": 80.0,
+  "kian_face": "full",
+  "sources": {
+    "Person (observed)": {
+      "path": "data/jlian2-traces/heldout-observed-full/V00_S0589_I00000309_P0743",
+      "fps": 60.00000000000021,
+      "frames": 480,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 14.611898149117923,
+        "jaw_deg_p5_p95": 10.470478081448775,
+        "neck_yaw_deg_p5_p95": 5.317766416205866,
+        "neck_pitch_deg_p5_p95": 10.589922523231698,
+        "neck_roll_deg_p5_p95": 3.935665489065353,
+        "face_mm_p5_p95": {
+          "upper_lip_raise": 5.026,
+          "upper_lip_left": 4.789,
+          "upper_lip_right": 4.787,
+          "mouth_left_corner": 9.427,
+          "mouth_right_corner": 9.401,
+          "left_cheek_raise": 8.032,
+          "right_cheek_raise": 8.039,
+          "left_nostril_flare": 3.806,
+          "right_nostril_flare": 3.795,
+          "left_nose_wrinkle": 6.3,
+          "right_nose_wrinkle": 6.301,
+          "lower_lip_drop": 5.457,
+          "lower_lip_left": 4.548,
+          "lower_lip_right": 4.548,
+          "chin_protrude": 7.763
+        }
+      }
+    },
+    "A2F": {
+      "path": "data/jlian2-traces/heldout-cpu-paced/V00_S0589_I00000309_P0743",
+      "fps": 60.00000000000021,
+      "frames": 480,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 11.543036321210444,
+        "jaw_deg_p5_p95": 8.267090799644683,
+        "neck_yaw_deg_p5_p95": 4.957372083931893,
+        "neck_pitch_deg_p5_p95": 13.05388878998632,
+        "neck_roll_deg_p5_p95": 5.006348268933208,
+        "face_mm_p5_p95": {
+          "upper_lip_raise": 3.216,
+          "upper_lip_left": 1.83,
+          "upper_lip_right": 1.284,
+          "mouth_left_corner": 5.557,
+          "mouth_right_corner": 4.703,
+          "left_cheek_raise": 1.001,
+          "right_cheek_raise": 0.728,
+          "left_nostril_flare": 0.025,
+          "right_nostril_flare": 0.027,
+          "left_nose_wrinkle": 0.047,
+          "right_nose_wrinkle": 0.047,
+          "lower_lip_drop": 5.007,
+          "lower_lip_left": 0.899,
+          "lower_lip_right": 0.493,
+          "chin_protrude": 0.032
+        }
+      }
+    },
+    "DyaPlex head-face": {
+      "path": "data/jlian2-traces/heldout-pilot-head-face/V00_S0589_I00000309_P0743",
+      "fps": 60.00000000000021,
+      "frames": 480,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 6.219301768006358,
+        "jaw_deg_p5_p95": 4.454246785312692,
+        "neck_yaw_deg_p5_p95": 13.15698171373289,
+        "neck_pitch_deg_p5_p95": 24.74024509747141,
+        "neck_roll_deg_p5_p95": 6.363413728246413,
+        "face_mm_p5_p95": {
+          "upper_lip_raise": 4.064,
+          "upper_lip_left": 3.906,
+          "upper_lip_right": 3.911,
+          "mouth_left_corner": 6.101,
+          "mouth_right_corner": 6.123,
+          "left_cheek_raise": 6.257,
+          "right_cheek_raise": 6.258,
+          "left_nostril_flare": 2.845,
+          "right_nostril_flare": 2.851,
+          "left_nose_wrinkle": 4.204,
+          "right_nose_wrinkle": 4.207,
+          "lower_lip_drop": 5.762,
+          "lower_lip_left": 4.735,
+          "lower_lip_right": 4.731,
+          "chin_protrude": 5.18
+        }
+      }
+    },
+    "A2F + DyaPlex head": {
+      "path": "data/jlian2-traces/heldout-a2f+dyaplex-head/V00_S0589_I00000309_P0743",
+      "fps": 60.00000000000021,
+      "frames": 480,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 11.584527781508722,
+        "jaw_deg_p5_p95": 8.296806869156256,
+        "neck_yaw_deg_p5_p95": 13.15657323376569,
+        "neck_pitch_deg_p5_p95": 24.736361407157997,
+        "neck_roll_deg_p5_p95": 6.36338283853324,
+        "face_mm_p5_p95": {
+          "upper_lip_raise": 3.22,
+          "upper_lip_left": 1.883,
+          "upper_lip_right": 1.299,
+          "mouth_left_corner": 5.554,
+          "mouth_right_corner": 4.733,
+          "left_cheek_raise": 0.985,
+          "right_cheek_raise": 0.729,
+          "left_nostril_flare": 2.845,
+          "right_nostril_flare": 2.851,
+          "left_nose_wrinkle": 4.203,
+          "right_nose_wrinkle": 4.207,
+          "lower_lip_drop": 5.0,
+          "lower_lip_left": 0.874,
+          "lower_lip_right": 0.498,
+          "chin_protrude": 5.174
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,253 @@
+<title>Kian Conversation Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one centred task column. Video on top, questions below; a slim progress bar shows where the rater is. */
+:root {
+  --bg: #eef1f2; --panel: #ffffff; --ink: #172026; --muted: #5d6b73; --line: #d3dade;
+  --accent: #2a6f73; --accent-ink: #ffffff; --soft: #d9ecec; --warn: #9a4a1f;
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1518; --panel: #172126; --ink: #e5ecef; --muted: #98a8b0; --line: #2b3a41;
+  --accent: #5fb0b4; --accent-ink: #0f1518; --soft: #1c3436; --warn: #e3966a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1518; --panel: #172126; --ink: #e5ecef; --muted: #98a8b0; --line: #2b3a41;
+  --accent: #5fb0b4; --accent-ink: #0f1518; --soft: #1c3436; --warn: #e3966a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; }
+h1 { font-size: 1.35rem; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 14px; }
+.bar { display: flex; align-items: center; gap: 12px; }
+.track { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.fill { height: 100%; background: var(--accent); width: 0; }
+.count { font-family: var(--mono); font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.phase { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+video { width: 100%; max-width: 100%; background: #000; border-radius: 8px; display: block; }
+#single-video { max-width: 340px; margin: 0 auto; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; min-width: 0; }
+legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.opt { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: start; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.opt input { accent-color: var(--accent); margin: 3px 0 0; grid-row: span 2; }
+.opt b { font-weight: 500; }
+.opt small { color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--soft); }
+.scale { display: flex; gap: 6px; flex-wrap: wrap; }
+.scale label { flex: 1; min-width: 38px; text-align: center; padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.scale input { position: absolute; opacity: 0; pointer-events: none; }
+.scale label:has(input:checked) { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.ends { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+.choice { display: flex; gap: 8px; flex-wrap: wrap; }
+.choice label { flex: 1; min-width: 90px; text-align: center; padding: 9px 0; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-weight: 500; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice label:has(input:checked) { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+textarea { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); resize: vertical; }
+button { font: inherit; border-radius: 8px; padding: 9px 16px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.actions { display: flex; gap: 10px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+.status { font-size: .85rem; color: var(--muted); margin-right: auto; }
+.status.warn { color: var(--warn); }
+.guide { display: grid; gap: 6px; }
+.guide div { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.guide div:last-child { border-bottom: 0; }
+ol, ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 600px) { .opts { grid-template-columns: 1fr; } .guide div { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+
+<div class="wrap">
+  <header class="wrap" style="gap:6px">
+    <h1>How does the robot react in conversation?</h1>
+    <p class="muted">You'll hear short moments from real conversations and see how a robot head reacts. Tell us what you think it is doing. There are no right answers; go with your impression.</p>
+  </header>
+
+  <div class="bar" id="progress" hidden>
+    <span class="phase" id="phase"></span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <!-- intro and label guide -->
+  <section class="card" id="intro">
+    <h2>Before you start</h2>
+    <ol>
+      <li>Use headphones or speakers: each clip has sound.</li>
+      <li>Each clip is about 8 seconds. The first 5 seconds show what was just said (captions at the bottom). The last 3 seconds are framed and marked <b>RATE THIS PART</b>: rate the robot's reaction in that part.</li>
+      <li>First 3 practice clips (not saved), then about 50 clips, then 15 side-by-side comparisons. About 20–25 minutes. You can stop anytime and come back.</li>
+    </ol>
+    <h2>What the options mean</h2>
+    <div class="guide" id="guide"></div>
+    <div class="actions"><span class="status" id="intro-status">Loading…</span><button class="primary" id="start" type="button" disabled>Start</button></div>
+  </section>
+
+  <!-- single clip: labels -->
+  <section class="card" id="single" hidden>
+    <video id="single-video" controls playsinline preload="auto"></video>
+    <div class="actions" style="justify-content:center"><button id="replay1" type="button">Replay</button></div>
+    <fieldset>
+      <legend>In the marked part, what is the robot doing in the conversation? <span class="muted" style="font-weight:400">Tick everything that fits.</span></legend>
+      <div class="opts" id="functions"></div>
+    </fieldset>
+    <fieldset><legend>How positive or negative does the robot seem?</legend><div class="scale" id="valence"></div><div class="ends"><span>very negative</span><span>neutral</span><span>very positive</span></div></fieldset>
+    <fieldset><legend>How calm or excited does it seem?</legend><div class="scale" id="arousal"></div><div class="ends"><span>very calm</span><span>very excited</span></div></fieldset>
+    <fieldset><legend>How well does its reaction fit this moment of the conversation?</legend><div class="scale" id="fit"></div><div class="ends"><span>not at all</span><span>perfectly</span></div></fieldset>
+    <fieldset><legend>How natural does the movement look?</legend><div class="scale" id="natural"></div><div class="ends"><span>very robotic</span><span>very natural</span></div></fieldset>
+    <fieldset><legend><label for="words">Describe what the head is doing and why <span class="muted" style="font-weight:400">(optional)</span></label></legend>
+      <textarea id="words" maxlength="300" rows="2" placeholder="e.g. glances up briefly, like it's thinking about how to answer"></textarea></fieldset>
+    <div class="actions"><span class="status" id="status1"></span><button class="primary" id="next1" type="button" disabled>Save and next</button></div>
+  </section>
+
+  <!-- pair: comparison -->
+  <section class="card" id="pair" hidden>
+    <p class="muted">Same moment, two versions of the robot (A and B). Watch both reactions in the marked part.</p>
+    <video id="pair-video" controls playsinline preload="auto"></video>
+    <div class="actions" style="justify-content:center"><button id="replay2" type="button">Replay</button></div>
+    <fieldset><legend>Which reaction fits this moment of the conversation better?</legend><div class="choice" id="better"></div></fieldset>
+    <fieldset><legend>Which looks more natural?</legend><div class="choice" id="morenatural"></div></fieldset>
+    <fieldset><legend><label for="why">Why? <span class="muted" style="font-weight:400">(optional)</span></label></legend>
+      <textarea id="why" maxlength="300" rows="2" placeholder="e.g. B nods while the other person is talking; A just stares"></textarea></fieldset>
+    <div class="actions"><span class="status" id="status2"></span><button class="primary" id="next2" type="button" disabled>Save and next</button></div>
+  </section>
+
+  <section class="card" id="done" hidden>
+    <h2>Thank you, you've finished.</h2>
+    <p class="muted">Your answers are saved. You can close this page.</p>
+  </section>
+</div>
+
+<script>
+const FUNCTIONS = [
+  ["acknowledging", "Acknowledging", "\"I'm following you\" (like \"mm-hm\" or a small nod)"],
+  ["agreeing", "Agreeing", "\"Yes, I agree\""],
+  ["disagreeing", "Disagreeing or doubting", "\"I'm not sure about that\" or \"no\""],
+  ["interested", "Interested, engaged", "paying close attention, wants to hear more"],
+  ["confused", "Confused", "\"What do you mean?\""],
+  ["thinking", "Thinking, searching for words", "working out what to say (e.g. a brief look up or away)"],
+  ["wants_turn", "Wanting to speak", "about to take a turn talking"],
+  ["holding_turn", "Holding the turn", "\"I'm not done yet\""],
+  ["giving_turn", "Giving the turn", "\"Your turn\" (often looks back at the other person)"],
+  ["emphasizing", "Emphasizing", "stressing a word or a point"],
+  ["avoiding", "Avoiding eye contact", "looking away to soften or ease the moment"],
+  ["distracted", "Distracted, disengaged", "attention is somewhere else"],
+  ["no_signal", "No clear signal", "nothing in particular"],
+  ["other", "Something else", "describe it in the text box below"]];
+const $ = (id) => document.getElementById(id);
+const N_LABEL = 45, N_REPEAT = 5, N_PAIR = 15, N_PRACTICE = 3;
+let study = null, db = null, myRef = null, canSave = true, doc = { labels: {}, pairs: {} }, plan = [], pos = 0;
+
+// build controls
+$("guide").innerHTML = "";
+FUNCTIONS.forEach(([v, name, def]) => {
+  const g = document.createElement("div"); g.innerHTML = "<b></b><span class='muted'></span>";
+  g.querySelector("b").textContent = name; g.querySelector("span").textContent = def; $("guide").appendChild(g);
+  const l = document.createElement("label"); l.className = "opt";
+  l.innerHTML = `<input type="checkbox" name="fn" value="${v}" id="fn-${v}"><b></b><small></small>`;
+  l.querySelector("b").textContent = name; l.querySelector("small").textContent = def; $("functions").appendChild(l);
+});
+function scale(id, n) { for (let s = 1; s <= n; s++) { const l = document.createElement("label"); l.innerHTML = `<input type="radio" name="${id}" value="${s}" id="${id}-${s}">${s}`; $(id).appendChild(l); } }
+scale("valence", 7); scale("arousal", 7); scale("fit", 5); scale("natural", 5);
+for (const id of ["better", "morenatural"]) for (const [v, t] of [["A", "A"], ["B", "B"], ["same", "No difference"]]) {
+  const l = document.createElement("label"); l.innerHTML = `<input type="radio" name="${id}" value="${v}" id="${id}-${v}">${t}`; $(id).appendChild(l);
+}
+const one = (n) => { const e = document.querySelector(`input[name="${n}"]:checked`); return e ? e.value : null; };
+const all = (n) => Array.from(document.querySelectorAll(`input[name="${n}"]:checked`)).map((e) => e.value);
+function refresh() {
+  $("next1").disabled = !(all("fn").length && one("valence") && one("arousal") && one("fit") && one("natural"));
+  $("next2").disabled = !(one("better") && one("morenatural"));
+}
+document.addEventListener("change", refresh);
+
+// per-rater plan: same order every visit (seeded by the rater's id)
+function shuffled(arr, seedStr) {
+  let h = 2166136261; for (const ch of seedStr) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+  const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function makePlan(uid) {
+  const s = shuffled(study.singles, uid + "s"), p = shuffled(study.pairs, uid + "p");
+  const practice = s.slice(0, N_PRACTICE).map((id) => ({ kind: "single", id, key: null }));
+  const labels = s.slice(N_PRACTICE, N_PRACTICE + N_LABEL).map((id) => ({ kind: "single", id, key: id }));
+  const repeats = labels.slice(0, N_REPEAT).map((x) => ({ kind: "single", id: x.id, key: x.id + "_repeat" }));
+  const seq = labels.slice();
+  repeats.forEach((r, i) => seq.splice(25 + i * 4, 0, r));             // repeats appear well after the originals
+  const pairs = p.slice(0, N_PAIR).map((id) => ({ kind: "pair", id, key: id }));
+  return practice.concat(seq, pairs);
+}
+function saved(item) { return item.key && (item.kind === "single" ? doc.labels[item.key] : doc.pairs[item.key]); }
+
+function show() {
+  while (pos < plan.length && (saved(plan[pos]) || (plan[pos].key === null && Object.keys(doc.labels).length + Object.keys(doc.pairs).length > 0))) pos++;
+  const total = plan.filter((x) => x.key).length, done = Object.keys(doc.labels).length + Object.keys(doc.pairs).length;
+  $("progress").hidden = false; $("fill").style.width = (100 * done / total) + "%"; $("count").textContent = `${done} / ${total}`;
+  $("single").hidden = $("pair").hidden = true;
+  if (pos >= plan.length) { $("done").hidden = false; $("progress").hidden = true; return; }
+  const it = plan[pos];
+  $("phase").textContent = it.key === null ? "Practice" : it.kind === "pair" ? "Compare" : "Rate";
+  document.querySelectorAll("input").forEach((e) => { e.checked = false; });
+  $("words").value = ""; $("why").value = ""; refresh();
+  const v = it.kind === "pair" ? $("pair-video") : $("single-video");
+  (it.kind === "pair" ? $("pair") : $("single")).hidden = false;
+  $(it.kind === "pair" ? "status2" : "status1").textContent = it.key === null ? "Practice clip: this answer isn't saved." : "";
+  v.src = "clips/" + it.id + ".mp4"; v.play().catch(() => {});
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+$("replay1").addEventListener("click", () => { const v = $("single-video"); v.currentTime = 0; v.play().catch(() => {}); });
+$("replay2").addEventListener("click", () => { const v = $("pair-video"); v.currentTime = 0; v.play().catch(() => {}); });
+
+async function save(kind) {
+  const it = plan[pos], statusEl = $(kind === "single" ? "status1" : "status2");
+  if (it.key === null) { pos++; show(); return; }                      // practice: not saved
+  const entry = kind === "single"
+    ? { fn: all("fn"), valence: +one("valence"), arousal: +one("arousal"), fit: +one("fit"), natural: +one("natural"), t: Date.now() }
+    : { better: one("better"), natural: one("morenatural"), t: Date.now() };
+  const text = (kind === "single" ? $("words") : $("why")).value.trim().slice(0, 300);
+  if (text) entry.text = text;
+  const next = { labels: Object.assign({}, doc.labels), pairs: Object.assign({}, doc.pairs), updated: Date.now() };
+  (kind === "single" ? next.labels : next.pairs)[it.key] = entry;
+  $(kind === "single" ? "next1" : "next2").disabled = true; statusEl.className = "status"; statusEl.textContent = "Saving…";
+  if (myRef && canSave) {
+    try { await myRef.set(next); }
+    catch (e) {
+      if (e && e.code === "invalid_argument") canSave = false;
+      else { statusEl.className = "status warn"; statusEl.textContent = "Couldn't save. Check your connection and press Save again."; refresh(); return; }
+    }
+  }
+  doc = next; pos++; show();
+  if (!(myRef && canSave)) { const s = $(plan[pos] && plan[pos].kind === "pair" ? "status2" : "status1"); s.className = "status warn"; s.textContent = "Answers aren't being saved: ask the study owner for Contributor access."; }
+}
+$("next1").addEventListener("click", () => save("single"));
+$("next2").addEventListener("click", () => save("pair"));
+$("start").addEventListener("click", () => { $("intro").hidden = true; show(); });
+
+(async () => {
+  let uid = null;
+  try { study = await (await fetch("clips/study.json")).json(); }
+  catch (e) { $("intro-status").className = "status warn"; $("intro-status").textContent = "The clips couldn't load. Reload the page."; return; }
+  try {
+    const user = window.claude ? await window.claude.use("user") : null;
+    db = window.claude ? await window.claude.use("db") : null;
+    uid = user ? await user.id() : null;
+    if (user && (await user.can("data.write")) === false) canSave = false;
+  } catch (e) { db = null; }
+  plan = makePlan(uid || "guest");
+  if (db && uid) {
+    myRef = db.doc("ratings2/" + uid);
+    try { const s = await myRef.get(); if (s.exists) { const d = s.data(); doc = { labels: Object.assign({}, d.labels || {}), pairs: Object.assign({}, d.pairs || {}) }; } } catch (e) { /* fresh start */ }
+  }
+  const started = Object.keys(doc.labels).length + Object.keys(doc.pairs).length;
+  $("intro-status").className = (myRef && canSave) ? "status" : "status warn";
+  $("intro-status").textContent = !(myRef && canSave) ? "Answers won't be saved: sign in and ask the study owner for Contributor access."
+    : started ? `Welcome back: ${started} answers saved. Start picks up where you left off.` : "Your answers save automatically.";
+  $("start").disabled = false;
+  if (started) $("start").textContent = "Continue";
+})();
+</script>

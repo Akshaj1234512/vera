@@ -41,6 +41,24 @@ EXPRESSION_DIM = 50
 SMPLX_JOINTS = 55
 
 
+# VERA head part: where the head and eyes point. The neck (12) and head (15) rotations, the only body joints the
+# robots have (taken from the upper part's columns; no arms or torso), plus eye gaze yaw/pitch (parts/gaze, written by
+# scripts/vera_add_gaze_part.py). It reuses the upper code band: compact VERA layouts never carry upper-body codes,
+# and the 4096-code vocabulary and reference layout stay unchanged.
+HEAD_JOINTS = (12, 15)
+HEAD_COLS = tuple(6 * UPPER_JOINTS.index(j) + k for j in HEAD_JOINTS for k in range(6))
+GAZE_DIM = 2
+GAZE_STD = 0.5          # gaze is already per-person normalized to [-1, 1]; fixed scale for the codec input
+PART_DIM["head"] = 6 * len(HEAD_JOINTS) + GAZE_DIM
+PART_QUANTIZERS["head"] = 2
+PART_BAND["head"] = PART_BAND["upper"]
+
+
+def band_index(part: str) -> int:
+    """Index into PARTS of the code band a part's codes live in."""
+    return PARTS.index("upper" if part == "head" else part)
+
+
 def code_slots() -> list[tuple[str, int]]:
     """(part, quantizer index) for each of the K code slots of one speaker, in order."""
     return [(part, q) for part in PARTS for q in range(PART_QUANTIZERS[part])]

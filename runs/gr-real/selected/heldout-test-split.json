@@ -1,0 +1,96 @@
+{
+  "manifest": "/Users/risha/Github/vera/data/gr-real/test/manifest.json",
+  "sha256": "58503ff121f80ccf97c901dc6fccea2d67e02229fd3763246b0c9cc685a51725",
+  "g": "runs/gr-real/selected/g.pt",
+  "r": "runs/gr-real/selected/r.pt",
+  "groups": [
+    "people-P0108",
+    "people-P0470",
+    "people-P1009",
+    "people-P1247"
+  ],
+  "observer": {
+    "soft_cross_entropy": 0.9244759678840637,
+    "majority_vote_accuracy": 0.7724123597145081,
+    "trials": 9816
+  },
+  "by_profile_and_intent": {
+    "fixed-eyes / no_signal": {
+      "chunks": 759,
+      "projected_streaming_upper_bound": 0.5945813655853271,
+      "projected_chunk_hold": 0.7791085243225098,
+      "g_refined": 0.6701761484146118
+    },
+    "fixed-eyes / neutral_ack": {
+      "chunks": 272,
+      "projected_streaming_upper_bound": 0.5502110719680786,
+      "projected_chunk_hold": 0.1252811700105667,
+      "g_refined": 0.25362783670425415
+    },
+    "fixed-eyes / enthusiastic_ack": {
+      "chunks": 196,
+      "projected_streaming_upper_bound": 0.5207921862602234,
+      "projected_chunk_hold": 0.07672551274299622,
+      "g_refined": 0.43856772780418396
+    },
+    "fixed-neck / no_signal": {
+      "chunks": 759,
+      "projected_streaming_upper_bound": 0.6661069393157959,
+      "projected_chunk_hold": 0.8785294890403748,
+      "g_refined": 0.591016948223114
+    },
+    "fixed-neck / neutral_ack": {
+      "chunks": 272,
+      "projected_streaming_upper_bound": 0.23645468056201935,
+      "projected_chunk_hold": 0.05351277440786362,
+      "g_refined": 0.26379650831222534
+    },
+    "fixed-neck / enthusiastic_ack": {
+      "chunks": 196,
+      "projected_streaming_upper_bound": 0.16494235396385193,
+      "projected_chunk_hold": 0.018665971234440804,
+      "g_refined": 0.5523160099983215
+    },
+    "fixed-neck-pitch / no_signal": {
+      "chunks": 759,
+      "projected_streaming_upper_bound": 0.6646392941474915,
+      "projected_chunk_hold": 0.8718591332435608,
+      "g_refined": 0.6309629678726196
+    },
+    "fixed-neck-pitch / neutral_ack": {
+      "chunks": 272,
+      "projected_streaming_upper_bound": 0.23829177021980286,
+      "projected_chunk_hold": 0.05652150139212608,
+      "g_refined": 0.25185874104499817
+    },
+    "fixed-neck-pitch / enthusiastic_ack": {
+      "chunks": 196,
+      "projected_streaming_upper_bound": 0.16293087601661682,
+      "projected_chunk_hold": 0.019089872017502785,
+      "g_refined": 0.5142087936401367
+    },
+    "full / no_signal": {
+      "chunks": 759,
+      "projected_streaming_upper_bound": 0.532008171081543,
+      "projected_chunk_hold": 0.765344500541687,
+      "g_refined": 0.6534852981567383
+    },
+    "full / neutral_ack": {
+      "chunks": 272,
+      "projected_streaming_upper_bound": 0.5728363990783691,
+      "projected_chunk_hold": 0.12958303093910217,
+      "g_refined": 0.24428415298461914
+    },
+    "full / enthusiastic_ack": {
+      "chunks": 196,
+      "projected_streaming_upper_bound": 0.5079485177993774,
+      "projected_chunk_hold": 0.07130534946918488,
+      "g_refined": 0.46764785051345825
+    }
+  },
+  "macro_p_intent": {
+    "projected_streaming_upper_bound": 0.45097863549987477,
+    "projected_chunk_hold": 0.32046056911349297,
+    "g_refined": 0.46099574863910675
+  }
+}

@@ -229,8 +229,8 @@ class Session:
         The frame's last sampled code is held and fed together with the next frame's [A] tag.
         """
         if partner_missing:
-            if self.layout != layout.FACE or partner_codes is not None:
-                raise ValueError("Missing partner cue is supported for face-v1 only")
+            if self.layout == layout.REFERENCE or partner_codes is not None:
+                raise ValueError("Missing partner cue is supported for compact layouts only")
             partner_codes = np.full(self.layout.codes, C.TAG_A, dtype=int)
         if partner_codes is not None:
             if partner_codes.shape != (self.layout.codes,) or (

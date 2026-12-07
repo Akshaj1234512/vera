@@ -11,8 +11,8 @@ import numpy as np
 
 from speech_ai.artifacts import file_digest
 from . import config as C
-from .layout import FACE, in_band
-from .prepare import load_meta, load_norm, load_valid, split_pairs
+from .layout import FACE, LAYOUTS, in_band
+from .prepare import load_meta, load_norm, load_part, load_valid, split_pairs
 
 FAU = 'standin_seamless_fau_not_spectre_flame'
 
@@ -96,28 +96,44 @@ def cohort(prepared, suite, audio_root, out):
     return manifest
 
 
-def tokenize(prepared, codec_dir, out, device):
+def tokenize(prepared, codec_dir, out, device, layout='face-v1'):
+    """Encode every participant with the causal codecs of a compact layout: face-v1 (4 FAU/jaw codes) or
+    head-face-v1 (2 neck/head codes, which become robot neck posture, then the 4 face codes)."""
     import torch
     from .codec_train import load_codecs
 
-    model = load_codecs(codec_dir, device, ('face',))['face']
-    if (model.cfg.causal, model.cfg.down_t, model.cfg.stride_t, model.cfg.nb_code) != (True, 1, 2, C.CODEBOOK_SIZE):
-        raise ValueError('face-v1 requires a four-stage causal stride-2 RVQ with 1024 codes per stage')
+    spec = LAYOUTS[layout]
+    if spec.parts not in (('face',), ('head', 'face')):
+        raise ValueError(f'{layout}: not a compact face layout')
+    models = load_codecs(codec_dir, device, spec.parts)
+    for part, model in models.items():
+        if (model.cfg.causal, model.cfg.down_t, model.cfg.stride_t, model.cfg.nb_code) != (True, 1, 2, C.CODEBOOK_SIZE):
+            raise ValueError(f'{layout} requires causal stride-2 RVQ codecs with 1024 codes per stage ({part})')
     out.mkdir(parents=True, exist_ok=True)
-    norm = load_norm(prepared)['face']
-    info = {'layout': 'face-v1', 'source': FAU, 'codec_sha256': file_digest(codec_dir / 'face.pt'),
+    norms = load_norm(prepared)
+    info = {'layout': layout, 'source': FAU, 'codec_sha256': file_digest(codec_dir / 'face.pt'),
             'norm_sha256': file_digest(prepared / 'norm.npz'), 'participants': {}}
+    if 'head' in spec.parts:
+        info['head_codec_sha256'] = file_digest(codec_dir / 'head.pt')
     for split in ('train', 'val', 'test'):
         for _, a, b in split_pairs(prepared, split):
             for fid in (a, b):
                 if load_meta(prepared, fid)['stats']['face_source'] != FAU:
                     raise ValueError(f'{fid}: expected the FAU/jaw proxy')
-                raw = np.load(prepared / 'parts' / 'face' / f'{fid}.npy')
-                raw = raw[:2 * (len(raw) // 2)]
-                valid = load_valid(prepared, fid)['face'][:len(raw)]
-                x = normalize_face_frames(raw, valid, norm)
-                codes = model.encode(torch.as_tensor(x[None], device=device))[0].cpu().numpy() + C.PART_BAND['face']
-                if len(codes) * 2 != len(x) or not in_band(codes, FACE):
+                valid_all = load_valid(prepared, fid)
+                blocks = []
+                for part in spec.parts:
+                    raw = load_part(prepared, part, fid, mmap=False)
+                    raw = raw[:2 * (len(raw) // 2)]
+                    valid = (valid_all['face'] if part == 'face' else valid_all['body'] & valid_all['face'])[:len(raw)]
+                    x = normalize_face_frames(raw, valid, norms[part])
+                    enc = models[part].encode(torch.as_tensor(x[None], device=device))[0].cpu().numpy()
+                    if len(enc) * 2 != len(x):
+                        raise ValueError(f'{fid}: {part} codec output length differs from its input')
+                    blocks.append(enc + C.PART_BAND[part])
+                frames = min(len(b) for b in blocks)
+                codes = np.concatenate([b[:frames] for b in blocks], axis=1)
+                if not in_band(codes, spec):
                     raise ValueError(f'{fid}: invalid codec output shape or band')
                 target = out / f'{fid}.npy'
                 atomic_write(target, lambda f: np.save(f, codes.astype(np.uint16)))

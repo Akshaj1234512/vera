@@ -25,3 +25,11 @@ runs/dyaplex-extract-tiny/*.npy
 /.venv-a2f-cuda/
 /.cache/vera/
 /runs/vera-face-*/
+
+# Kian full-face model: derived from simulation/head.xml + scan skins by simulation/tools/add_face_bones.py
+simulation/head_full.xml
+simulation/assets/scan_face_full.skn
+simulation/assets/scan_mouth_full.skn
+
+# Copies of jlian2 suite traces (control.npz, playback.wav) used for Kian renders; regenerate on jlian2
+/data/jlian2-traces/

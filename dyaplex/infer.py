@@ -62,7 +62,7 @@ class RecordedRollout:
         ck = torch.load(tower_ckpt, map_location="cpu", weights_only=False)
         self.cfg = tcfg = C.TowerConfig(**{k: tuple(v) if isinstance(v, list) else v for k, v in ck["tower"].items()})
         self.spec = layout.LAYOUTS[tcfg.motion_layout]
-        self.compact = self.spec == layout.FACE
+        self.compact = self.spec != layout.REFERENCE
         if self.compact and self.device.type == "cuda" and torch.cuda.device_count() != 1:
             raise ValueError("Compact CUDA replay requires one visible GPU")
         self.step, self.ablation = ck.get("step"), ck.get("ablation", "none")
@@ -77,6 +77,11 @@ class RecordedRollout:
                 raise ValueError("Face token, codec or normalizer provenance mismatch")
             if signature["artifacts"]["norm"] != meta["norm_sha256"] or signature["artifacts"]["codec"] != meta["codec_sha256"]:
                 raise ValueError("Face checkpoint uses a different codec or normalization")
+            if meta["layout"] != tcfg.motion_layout:
+                raise ValueError("Motion tokens and checkpoint use different layouts")
+            if "head" in self.spec.parts and (meta.get("head_codec_sha256") != file_digest(codecs_dir / "head.pt")
+                                              or signature["artifacts"].get("head_codec") != meta["head_codec_sha256"]):
+                raise ValueError("Head codec provenance mismatch")
         self.model = MotionTower(tcfg)
         if self.ablation != "none":
             self.model.ablate(self.ablation)
@@ -97,7 +102,7 @@ class RecordedRollout:
             self.speech_source = "online_teacher_forced" if lm is not None else "disabled_by_ablation"
         else:
             if not self.compact:
-                raise ValueError("The speech-state cache supports face-v1 only")
+                raise ValueError("The speech-state cache supports compact face layouts only")
             from .speech_cache import CachedSpeechTower
 
             self.speech = CachedSpeechTower(speech_cache, prepared, config, scfg, self.context)
@@ -106,7 +111,7 @@ class RecordedRollout:
         self.data = PairData.__new__(PairData)
         self.data.prepared, self.data.tokens_dir, self.data.spec = prepared, tokens, self.spec
         self.norm = load_norm(prepared)
-        self.codecs = load_codecs(codecs_dir, "cpu", ("face",) if self.compact else C.PARTS)
+        self.codecs = load_codecs(codecs_dir, "cpu", self.spec.parts if self.compact else C.PARTS)
         self.pairs = {key: (a, b) for split in ("train", "val", "test") for key, a, b in split_pairs(prepared, split)}
 
     def _states(self, agent, user, start, end, role):
@@ -150,7 +155,9 @@ class RecordedRollout:
         start = max(0, first - self.cfg.window_tokens // self.spec.step) if self.compact else 0
         indices = np.arange(start, end)
         if self.compact:
-            track_valid = load_valid(self.prepared, user)["face"][:2 * end].reshape(-1, 2).all(1)
+            v = load_valid(self.prepared, user)
+            track_valid = layout.frame_valid(self.spec, v["body"][:2 * end].reshape(-1, 2).all(1),
+                                             v["face"][:2 * end].reshape(-1, 2).all(1))
             indices = face_partner_indices(track_valid, start, end, partner_mode, partner_delay_ticks)
         valid = indices >= 0
         partner = partner[np.maximum(indices, 0)]
@@ -168,8 +175,16 @@ class RecordedRollout:
         tower_s = time.perf_counter() - t0
         offset = first - start
         if self.compact:
-            decoded = self.codecs["face"].decode(torch.tensor(sampled[None] - C.PART_BAND["face"]))[0].numpy()
-            human, fields = rig.face_human_channels(decoded[2 * offset:], self.norm["face"], FAU)
+            cols = np.cumsum([0] + [C.PART_QUANTIZERS[p] for p in self.spec.parts])
+            decoded = {p: self.codecs[p].decode(torch.tensor(sampled[None, :, cols[i]:cols[i + 1]] - C.PART_BAND[p]))[0]
+                       .numpy()[2 * offset:] for i, p in enumerate(self.spec.parts)}
+            human, fields = rig.face_human_channels(decoded["face"], self.norm["face"], FAU)
+            if "head" in decoded:
+                head, head_fields = rig.head_channels(decoded["head"], self.norm["head"])
+                n = min(len(head), len(human))
+                human, head = human[:n], head[:n]
+                human[:, :5] = rig.smooth_head(head)     # head yaw/pitch/roll + gaze yaw/pitch, causal low-pass
+                fields.update(head_fields)
             fields["partner_source_token_index"] = indices[offset:]
         else:
             parts = decode_all(self.codecs, sampled)
@@ -185,6 +200,8 @@ class RecordedRollout:
                   "speech_context_frames": self.context, "tower_ms_per_frame": 1000 * tower_s / len(partner)}
         if self.model.requires_speech:
             report["voice_prompt"] = self.voice_prompt
+        if self.compact and "head" in self.spec.parts:
+            report["head_smoothing_s"] = {"head": rig.HEAD_SMOOTH_S, "gaze": rig.GAZE_SMOOTH_S}
         return human, sampled[offset:], valid[offset:], fields, report
 
 

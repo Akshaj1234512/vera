@@ -81,8 +81,8 @@ class PairData:
                     raise ValueError("speech context after prefix cannot fit one motion window")
                 chunks = [(c0, min(frames, c0 + chunk)) for c0 in range(0, frames, chunk)]
                 chunks = [c for c in chunks if c[1] - c[0] >= window_frames]
-                if spec == layout.FACE:
-                    ok = self._frame_info(agent)["face"][:frames]
+                if spec != layout.REFERENCE:
+                    ok = self._frame_info(agent)["ok"][:frames]
                     starts = [np.flatnonzero(np.convolve(ok[c0:c1], np.ones(window_frames, int), "valid") > 0) + c0
                               for c0, c1 in chunks]
                     self.valid_starts[(user, agent)] = {c[0]: ii for c, ii in zip(chunks, starts) if ii.size}
@@ -100,7 +100,7 @@ class PairData:
 
     @lru_cache(maxsize=4096)
     def _streams(self, fid: str) -> dict:
-        return ST.validated_load(self.prepared, fid) if self.spec == layout.FACE else ST.load(self.prepared, fid)
+        return ST.validated_load(self.prepared, fid) if self.spec != layout.REFERENCE else ST.load(self.prepared, fid)
 
     @lru_cache(maxsize=4096)
     def _frame_info(self, fid: str) -> dict:
@@ -109,13 +109,14 @@ class PairData:
         t = len(self._tokens(fid))
         body = valid["body"][: 2 * t].reshape(t, 2).all(1)          # token frame valid iff both 25 fps frames are
         face = valid["face"][: 2 * t].reshape(t, 2).all(1)
-        return {"vad": D.vad_labels([tuple(v) for v in meta["vad"]], t), "body": body, "face": face}
+        return {"vad": D.vad_labels([tuple(v) for v in meta["vad"]], t), "body": body, "face": face,
+                "ok": layout.frame_valid(self.spec, body, face)}
 
     def sample(self, rng, count: int) -> dict:
         it = self.items[rng.choice(len(self.items), p=self.weights)]
         lengths = np.array([c1 - c0 - self.window + 1 for c0, c1 in it.chunks], float)
         c0, c1 = it.chunks[rng.choice(len(it.chunks), p=lengths / lengths.sum())]
-        starts = (rng.choice(self.valid_starts[(it.user, it.agent)][c0], size=count) if self.spec == layout.FACE
+        starts = (rng.choice(self.valid_starts[(it.user, it.agent)][c0], size=count) if self.spec != layout.REFERENCE
                   else rng.integers(c0, c1 - self.window + 1, size=count))
         starts.sort()
         return self.windows(it, c0, [int(s) for s in starts])
@@ -138,7 +139,7 @@ class PairData:
         for _ in range(count):
             it = self.items[rng.choice(len(self.items), p=self.weights)]
             c0, c1 = it.chunks[rng.integers(len(it.chunks))]
-            start = (rng.choice(self.valid_starts[(it.user, it.agent)][c0]) if self.spec == layout.FACE
+            start = (rng.choice(self.valid_starts[(it.user, it.agent)][c0]) if self.spec != layout.REFERENCE
                      else rng.integers(c0, c1 - self.window + 1))
             out.append((it, c0, [int(start)]))
         return out
@@ -165,11 +166,11 @@ def make_batch(sample: dict, cfg: C.TowerConfig, dev) -> tuple:
         lab, band = layout.targets(seq, cfg.supervise, cfg.supervise_speakers, spec)
         valid_labels = mask_invalid(lab, ia, ib, spec)
         va = layout.va_labels(len(seq) - 1, ia["vad"], ib["vad"], spec=spec)
-        if spec == layout.FACE:
-            va = np.where(layout.interleave(ia["face"][:, None].repeat(spec.codes, 1),
-                                          ib["face"][:, None].repeat(spec.codes, 1), spec)[:-1], va, -1)
-            seq = layout.interleave(np.where(ia["face"][:, None], a, C.TAG_A),
-                                    np.where(ib["face"][:, None], b, C.TAG_B), spec)
+        if spec != layout.REFERENCE:
+            va = np.where(layout.interleave(ia["ok"][:, None].repeat(spec.codes, 1),
+                                          ib["ok"][:, None].repeat(spec.codes, 1), spec)[:-1], va, -1)
+            seq = layout.interleave(np.where(ia["ok"][:, None], a, C.TAG_A),
+                                    np.where(ib["ok"][:, None], b, C.TAG_B), spec)
         tokens.append(seq[:-1])
         labels.append(valid_labels)
         bands.append(band)

@@ -32,12 +32,20 @@ class TokenLayout:
 
     @property
     def bands(self):
-        return np.repeat([C.PARTS.index(p) for p in self.parts], [C.PART_QUANTIZERS[p] for p in self.parts])
+        return np.repeat([C.band_index(p) for p in self.parts], [C.PART_QUANTIZERS[p] for p in self.parts])
 
 
 REFERENCE = TokenLayout(C.PARTS)
 FACE = TokenLayout(("face",))
-LAYOUTS = {"reference": REFERENCE, "face-v1": FACE}
+# Head posture + face: neck and head joints only (2 codes, no arms or torso) and the FAU/jaw codec (4 codes) per
+# speaker. Same 12.5 Hz frames as face-v1, so speech caches are shared.
+HEAD_FACE = TokenLayout(("head", "face"))
+LAYOUTS = {"reference": REFERENCE, "face-v1": FACE, "head-face-v1": HEAD_FACE}
+
+
+def frame_valid(spec, valid_body, valid_face):
+    """Compact layouts train on frames where every coded part was observed."""
+    return valid_face & valid_body if "head" in spec.parts else valid_face
 
 
 def interleave(a_codes: np.ndarray, b_codes: np.ndarray, spec=REFERENCE) -> np.ndarray:

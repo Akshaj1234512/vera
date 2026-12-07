@@ -28,6 +28,15 @@ NVIDIA has not released DyaPlex code or weights. Everything here is built from t
 | `baselines.py` | E.2–E.3 | DualTalk / A2P data export (see BASELINES.md) |
 | `bench.py` | §5 runtime | Reference-size motion tower latency at 4096 / 1024 motion tokens with an 89-frame speech window |
 
+**VERA neck-and-up layouts (compact, face rig only).** `face-v1` = the face codec (jaw 6D + 24 Seamless FAUs).
+`head-face-v1` = a derived `head` part first, then the face codes (6 codes per 25 fps frame). The `head` part is the
+neck (joint 12) and head (joint 15) 6D rotations, taken from the `upper` features (columns 18:24 and 36:42), plus
+eye gaze yaw/pitch (`parts/gaze/<id>.npy`, written by `scripts/vera_add_gaze_part.py` from the G/R teacher). It has
+no arm, hand, torso or leg joints. It is a 2-stage RVQ that reuses the upper code band, so the vocabulary and the
+reference layout are unchanged. Train with `train-codec --part head`, tokenize with
+`tokenize --face-only --layout head-face-v1`, and train with `train-tower --motion-layout head-face-v1`.
+`infer` decodes the neck to head yaw/pitch/roll and the gaze to the eyes (`rig.head_channels`).
+
 Assumptions, stand-ins and paper inconsistencies are listed in [DEVIATIONS.md](DEVIATIONS.md).
 **Training on CUDA: follow [GPU_RUNBOOK.md](GPU_RUNBOOK.md).** Baselines: [BASELINES.md](BASELINES.md).
 Toy-scale check of every stage on CPU: `bash scripts/dyaplex_smoke_pipeline.sh`.

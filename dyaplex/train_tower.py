@@ -42,6 +42,8 @@ def parse(argv=None):
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--config", choices=C.CONFIGS, default="reference")
     p.add_argument("--variant", choices=("body", "face"))
+    p.add_argument("--motion-layout", choices=LAYOUTS, help="override the config's motion layout; compact layouts keep "
+                   "the config's motion window in frames (head-face-v1 adds neck posture to face-v1)")
     p.add_argument("--ablation", choices=ABLATION_MODES, default="none")
     p.add_argument("--iterations", type=int)
     p.add_argument("--batch-size", type=int, help="effective batch (reference 512)")
@@ -86,11 +88,17 @@ def setup(device: str = "auto"):
 
 def configs(args):
     base = C.CONFIGS[args.config]
-    compact = base["tower"].motion_layout == "face-v1"
+    tower = base["tower"]
+    if args.motion_layout and args.motion_layout != tower.motion_layout:
+        old, new = LAYOUTS[tower.motion_layout], LAYOUTS[args.motion_layout]
+        if old == LAYOUTS["reference"] or new == LAYOUTS["reference"]:
+            raise ValueError("--motion-layout switches between compact layouts only")
+        tower = replace(tower, motion_layout=args.motion_layout, window_tokens=tower.window_tokens // old.step * new.step)
+    compact = tower.motion_layout != "reference"
     args.variant = args.variant or ("face" if compact else "body")
     if compact and args.variant != "face":
-        raise ValueError("The face-v1 layout requires --variant face")
-    tower = replace(base["tower"], supervise="body" if args.variant == "body" else "all",
+        raise ValueError("Compact face layouts require --variant face")
+    tower = replace(tower, supervise="body" if args.variant == "body" else "all",
                     supervise_speakers="B" if "no_partner" in ABLATION_MODES[args.ablation]
                     else base["tower"].supervise_speakers)
     train = base["tower_train"]
@@ -114,7 +122,7 @@ def main(argv=None):
     ablation = ABLATION_MODES[args.ablation]
     rank, world, dev = setup(args.device)
     scfg, tcfg, train_cfg = configs(args)
-    compact = tcfg.motion_layout == "face-v1"
+    compact = tcfg.motion_layout != "reference"
     if compact and (world != 1 or dev.type == "cuda" and torch.cuda.device_count() != 1):
         raise ValueError("The face pilot expects one rank and one visible GPU")
     micro = args.micro_batch or (1 if compact else 8)
@@ -144,13 +152,14 @@ def main(argv=None):
                 raise ValueError(f"{fid}: motion token cache changed")
         artifacts = {"tokens": file_digest(args.tokens / "tokens.json"), "prompt": file_digest(args.prepared / "streams/prompt.json"),
                      "manifest": file_digest(args.prepared / "manifest.csv"), "norm": token_meta["norm_sha256"],
-                     "codec": token_meta["codec_sha256"]}
+                     "codec": token_meta["codec_sha256"], **({"head_codec": token_meta["head_codec_sha256"]}
+                                                              if "head_codec_sha256" in token_meta else {})}
     spec = LAYOUTS[tcfg.motion_layout]
     window = tcfg.window_tokens // spec.step
     speech_context = args.speech_context_frames or (64 if compact else None)
     if args.speech_cache is not None:
         if not compact:
-            raise ValueError("The speech-state cache supports face-v1 only")
+            raise ValueError("The speech-state cache supports compact face layouts only")
         from .speech_cache import CachedSpeechTower
 
         speech = CachedSpeechTower(args.speech_cache, args.prepared, args.config, scfg, speech_context)

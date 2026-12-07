@@ -4,7 +4,10 @@ import argparse
 import json
 from pathlib import Path
 
-from .embodiment import PROFILES
+from .embodiment import GROUPS, PROFILES
+
+# --direct presets: channels that bypass G and follow the live teacher (lip-sync style).
+DIRECT = {"none": (), "jaw": GROUPS["jaw"], "mouth": GROUPS["jaw"] + GROUPS["mouth"]}
 
 PROFILE_CHOICES = tuple(PROFILES)
 
@@ -176,10 +179,17 @@ def add_commands(commands: argparse._SubParsersAction) -> None:
     def replay(args):
         from .gr_runtime import replay as run
         report = run(args.stream, args.g, args.r, args.profile, args.out, args.calibration, args.policy,
-                     args.video, args.audio, args.title, args.robot, args.session, args.group, args.robot_address)
+                     args.video, args.audio, args.title, args.robot, args.session, args.group, args.robot_address,
+                     replan=round(args.replan_ms / 50), direct=DIRECT[args.direct], ensemble=args.ensemble)
         print(f"{args.out} | {report['policy']} / {report['profile']} | {json.dumps(report['metrics'])}")
 
     p = command("gr-replay", "drive a robot adapter from a prepared stream (simulator check)", replay)
+    p.add_argument("--replan-ms", type=int, default=500, choices=range(50, 501, 50), metavar="50..500",
+                   help="how often G re-plans from measured state (default 500 = one call per chunk)")
+    p.add_argument("--ensemble", type=float, default=None, metavar="DECAY",
+                   help="temporal ensembling of overlapping plans; weight exp(-DECAY * age in frames)")
+    p.add_argument("--direct", choices=sorted(DIRECT), default="none",
+                   help="channels that bypass G and follow the live teacher every 50 ms")
     p.add_argument("stream", type=Path)
     models(p)
     p.add_argument("--audio", type=Path, help="audio to mux into --video")

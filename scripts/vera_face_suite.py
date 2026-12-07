@@ -53,6 +53,12 @@ def phase_metrics(out, prepared, own, agent, user, start):
         amp = np.sqrt(np.mean(own[:len(own) // HOP * HOP].reshape(-1, HOP) ** 2, axis=1))
         env = amp[np.clip(np.floor(t * 20 + 1e-6).astype(int), 0, len(amp) - 1)]
         jaw = CHANNELS.index('jaw_open')
+        neck = [CHANNELS.index(c) for c in ('neck_yaw', 'neck_pitch')]
+        from dyaplex.rig import observed_head_deg
+        head_deg, head_ok = observed_head_deg(prepared, agent)
+        hix = np.minimum(sampled, len(head_deg) - 1)
+        human_neck = np.radians(head_deg[hix][:, :2])                 # same 1:1 degree mapping as retarget()
+        head_ok = head_ok[hix] & (t >= -1e-8)
         summary = {}
         for label, mask in [('speaking', own_on & ~partner_on), ('listening', partner_on & ~own_on),
                             ('overlap', own_on & partner_on), ('silence', ~own_on & ~partner_on)]:
@@ -67,7 +73,18 @@ def phase_metrics(out, prepared, own, agent, user, start):
                               'realized_jaw_vs_fau_jaw_drop_r': correlation(actual[ok, jaw], jaw_au[ok]),
                               'loudness_vs_fau_jaw_drop_r': correlation(env[ok], jaw_au[ok]),
                               'realized_jaw_vs_audio_envelope_r': correlation(actual[ok, jaw], env[ok]),
-                              'admitted_own_voice_fraction': float(np.mean(control['own_active'][ok]))}
+                              'admitted_own_voice_fraction': float(np.mean(control['own_active'][ok])),
+                              'realized_neck_yaw_deg_p5_p95': float(np.degrees(np.ptp(np.percentile(actual[ok, neck[0]], [5, 95])))),
+                              'realized_neck_pitch_deg_p5_p95': float(np.degrees(np.ptp(np.percentile(actual[ok, neck[1]], [5, 95])))),
+                              'realized_neck_speed_deg_s': float(np.degrees(np.mean(np.linalg.norm(
+                                  np.diff(actual[:, neck], axis=0), axis=1)[ok[1:]]) * FPS)) if ok[1:].any() else None}
+            hk = mask & head_ok
+            if hk.sum() > 10:
+                summary[label].update({
+                    'human_neck_yaw_deg_p5_p95': float(np.degrees(np.ptp(np.percentile(human_neck[hk, 0], [5, 95])))),
+                    'human_neck_pitch_deg_p5_p95': float(np.degrees(np.ptp(np.percentile(human_neck[hk, 1], [5, 95])))),
+                    'neck_yaw_vs_human_r': correlation(actual[hk, neck[0]], human_neck[hk, 0]),
+                    'neck_pitch_vs_human_r': correlation(actual[hk, neck[1]], human_neck[hk, 1])})
             if label in ('speaking', 'overlap'):
                 scores = []
                 for lag in range(-12,13):
@@ -210,6 +227,16 @@ def projected_case(args, model, pair, agent, start, seconds, own, partner, out):
         valid = load_valid(args.prepared, agent)['face'][lo:hi]
         ready_s = (indices + 1) / C.MOTION_FPS - start
         evidence = {'input_mode': 'observed_own_fau_proxy', 'reference_motion_as_input': True}
+        if args.path == 'observed-head-face':
+            from dyaplex.rig import observed_gaze, observed_head_deg
+            from speech_ai.human import HEAD_SCALE_DEG
+            deg, body_ok = observed_head_deg(args.prepared, agent)
+            gaze, _ = observed_gaze(args.prepared, agent)
+            human[:, :3] = np.clip(deg[lo:hi] / HEAD_SCALE_DEG, -1, 1)
+            human[:, 3:5] = gaze[lo:hi]
+            valid = valid & body_ok[lo:hi]
+            evidence['input_mode'] = 'observed_own_fau_proxy_smplh_head_and_gaze'
+
     if len(human) != len(indices) or len(valid) != len(indices):
         raise ValueError('Held-out input is shorter than its frozen window')
     report = replay_face_track(out, own, partner, retarget(human), indices / C.MOTION_FPS - start, ready_s,
@@ -239,7 +266,8 @@ def main():
     p.add_argument('--experimental-right-pad-ms', type=int, choices=EXPERIMENTAL_RIGHT_PAD_MS, default=0,
                    help='Zero unavailable A2F right context while retaining the standard center crop')
     baselines = ('neutral', 'loudness', 'loudness-lips')
-    p.add_argument('--path', choices=('a2f', 'dyaplex', 'observed-face', *baselines), default='a2f')
+    p.add_argument('--path', choices=('a2f', 'dyaplex', 'observed-face', 'observed-head-face', *baselines),
+                   default='a2f', help='observed-head-face adds the participant\'s recorded head posture and gaze to the FAU proxy')
     p.add_argument('--lip-calibration', type=Path, help='Frozen opening profile for the loudness-lips baseline')
     p.add_argument('--tower', type=Path)
     p.add_argument('--tokens', type=Path)

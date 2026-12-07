@@ -1,0 +1,96 @@
+{
+  "start_s": 62.0,
+  "seconds": 8.0,
+  "audio": "/private/tmp/claude-501/s/905122999405/scratchpad/s0557-mix.wav",
+  "kian_lip_mm_per_rad": 80.0,
+  "kian_face": "full",
+  "sources": {
+    "Real human": {
+      "path": "runs/gr-replay-kian/projected-human/realized-motion.npz",
+      "fps": 20.000000000001137,
+      "frames": 160,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 6.0486915331705635,
+        "jaw_deg_p5_p95": 4.333384515267494,
+        "neck_yaw_deg_p5_p95": 11.736926679847171,
+        "neck_pitch_deg_p5_p95": 6.00812315283298,
+        "neck_roll_deg_p5_p95": 4.401988430097151,
+        "face_mm_p5_p95": {
+          "upper_lip_raise": 8.365,
+          "upper_lip_left": 7.589,
+          "upper_lip_right": 7.588,
+          "mouth_left_corner": 9.93,
+          "mouth_right_corner": 9.935,
+          "left_cheek_raise": 8.444,
+          "right_cheek_raise": 8.444,
+          "left_nostril_flare": 0.859,
+          "right_nostril_flare": 0.867,
+          "left_nose_wrinkle": 1.636,
+          "right_nose_wrinkle": 1.636,
+          "lower_lip_drop": 4.992,
+          "lower_lip_left": 4.161,
+          "lower_lip_right": 4.161,
+          "chin_protrude": 6.169
+        }
+      }
+    },
+    "G 500 ms": {
+      "path": "runs/gr-replay-kian/g-500ms/realized-motion.npz",
+      "fps": 20.000000000001137,
+      "frames": 160,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 1.7702019867325665,
+        "jaw_deg_p5_p95": 1.6189686428664787,
+        "neck_yaw_deg_p5_p95": 19.957907295978682,
+        "neck_pitch_deg_p5_p95": 10.873695952779423,
+        "neck_roll_deg_p5_p95": 11.820763146317757,
+        "face_mm_p5_p95": {
+          "upper_lip_raise": 3.728,
+          "upper_lip_left": 3.415,
+          "upper_lip_right": 4.049,
+          "mouth_left_corner": 3.687,
+          "mouth_right_corner": 3.56,
+          "left_cheek_raise": 3.654,
+          "right_cheek_raise": 4.115,
+          "left_nostril_flare": 0.443,
+          "right_nostril_flare": 0.485,
+          "left_nose_wrinkle": 3.831,
+          "right_nose_wrinkle": 2.519,
+          "lower_lip_drop": 3.85,
+          "lower_lip_left": 3.643,
+          "lower_lip_right": 3.308,
+          "chin_protrude": 7.722
+        }
+      }
+    },
+    "G fast-replan": {
+      "path": "runs/gr-replay-kian/g-fast-replan-nodirect/realized-motion.npz",
+      "fps": 20.000000000001137,
+      "frames": 160,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 1.5870029509777925,
+        "jaw_deg_p5_p95": 1.1366071395729325,
+        "neck_yaw_deg_p5_p95": 1.9710039187930382,
+        "neck_pitch_deg_p5_p95": 3.222940989379459,
+        "neck_roll_deg_p5_p95": 6.838400717959154,
+        "face_mm_p5_p95": {
+          "upper_lip_raise": 4.976,
+          "upper_lip_left": 4.432,
+          "upper_lip_right": 4.445,
+          "mouth_left_corner": 2.244,
+          "mouth_right_corner": 2.259,
+          "left_cheek_raise": 1.229,
+          "right_cheek_raise": 1.263,
+          "left_nostril_flare": 0.013,
+          "right_nostril_flare": 0.011,
+          "left_nose_wrinkle": 0.737,
+          "right_nose_wrinkle": 0.655,
+          "lower_lip_drop": 2.437,
+          "lower_lip_left": 2.571,
+          "lower_lip_right": 2.189,
+          "chin_protrude": 1.687
+        }
+      }
+    }
+  }
+}

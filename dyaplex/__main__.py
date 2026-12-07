@@ -80,7 +80,8 @@ def main() -> None:
     sub.add_parser("cache-speech", help="capture bounded role-prefix states for a face pilot", add_help=False)
     tc = sub.add_parser("train-codec", help="train one part RVQ-VAE (GestureLSM recipe, one GPU)")
     tc.add_argument("--prepared", type=Path, required=True)
-    tc.add_argument("--part", choices=("upper", "hands", "lower_trans", "face"), required=True)
+    tc.add_argument("--part", choices=("upper", "hands", "lower_trans", "face", "head"), required=True,
+                    help="head = neck and head joints only (VERA head-face-v1)")
     tc.add_argument("--out", type=Path, required=True)
     tc.add_argument("--iters", type=int, help="override total iterations (reference 300000)")
     tc.add_argument("--batch", type=int, help="override batch size (reference 256)")
@@ -92,6 +93,8 @@ def main() -> None:
     tk.add_argument("--out", type=Path, required=True)
     tk.add_argument("--device", default="auto")
     tk.add_argument("--face-only", action="store_true", help="four FAU/jaw codes per participant, no body codecs")
+    tk.add_argument("--layout", choices=("face-v1", "head-face-v1"), default="face-v1",
+                    help="with --face-only: head-face-v1 adds two head-part codes (neck + head rotation, eye gaze) per frame")
     tk.add_argument("--shard", default="0/1", help="i/n: every n-th participant from i")
     pr = sub.add_parser("prepare", help="Seamless download -> filtered, normalized DyaPlex features + splits")
     pr.add_argument("--root", type=Path, required=True, help="official download root or per-participant folders")
@@ -156,7 +159,7 @@ def main() -> None:
             from .face_data import tokenize
             if args.shard != "0/1" or args.device not in ("cpu", "cuda", "cuda:0"):
                 parser.error("--face-only uses one process and requires an explicit --device cpu or cuda")
-            report = tokenize(args.prepared, args.codecs, args.out, args.device)
+            report = tokenize(args.prepared, args.codecs, args.out, args.device, args.layout)
         else:
             from .codec_train import tokenize
             report = tokenize(args.prepared, args.codecs, args.out, args.device, args.shard)

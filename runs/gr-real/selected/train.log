@@ -1,0 +1,4 @@
+runs/gr-real/selected/evaluation.json
+NOTE: no human observer votes in this manifest; R and G results are not human evidence.
+R held-out cross-entropy 0.934 | majority agreement 75.8% | seamless_human_motion
+nice -n 10 .venv/bin/python -m speech_ai gr-train  --meaning-weight 3  20    47.30s user 5.49s system 99% cpu 52.873 total

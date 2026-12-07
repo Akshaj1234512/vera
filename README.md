@@ -20,6 +20,11 @@ There are three tracks of work:
 Nothing has run on physical hardware yet. All motion is simulated, and no human ratings have been
 collected.
 
+**Latest (Dec 6):** every useful change from the other branches was brought into this branch, and the tests were
+re-run with everything from the neck up (neck, eyes, brows, lids, jaw, lips, mouth corners, cheeks, nose, chin) on
+Kian's scanned head, which now has all 27 channels. Summary: [December 6: everything from the neck up](#december-6-everything-from-the-neck-up).
+Every step, command and number: [`MISSION_LOG.md`](MISSION_LOG.md).
+
 ---
 
 ## Status at a glance
@@ -27,14 +32,92 @@ collected.
 | Track | What works now | Main evidence | Blocked on |
 | --- | --- | --- | --- |
 | G/R | Trained on real Seamless Interaction motion and audio (46 people, 155 min). With the neck locked it recovers acknowledgments through eyes, lids and brows. Live loop, network robot bridge and rater-study tooling are built | [`EXPERIMENTS.md`](EXPERIMENTS.md) | Human observer ratings (votes are currently synthetic), PersonaPlex-7B states, a physical robot |
-| DyaPlex | Full paper pipeline at toy scale (26/26 e2e checks pass). A laptop-scale run on 137 real pairs. A face-only adaptation (`face-v1`) with frozen FAU codec, real Mimi/text inputs, a speech cache, a native streaming face decoder and PortAudio I/O. A trained **speech-blind** control was evaluated on held-out conversations | [`dyaplex/`](dyaplex/README.md), [`runs/dyaplex-e2e/REPORT.md`](runs/dyaplex-e2e/REPORT.md), [`VERA_FACE_HANDOFF.md`](VERA_FACE_HANDOFF.md) | **PersonaPlex-7B weights (HTTP 401, gated)**. Without them there is no speech-conditioned model yet. SPECTRE/FLAME assets. Paper-scale GPU training |
+| DyaPlex | Full paper pipeline at toy scale (26/26 e2e checks pass). A laptop-scale run on 137 real pairs. A face-only adaptation (`face-v1`) with frozen FAU codec, real Mimi/text inputs, a speech cache, a native streaming face decoder and PortAudio I/O. A trained **speech-blind** control was evaluated on held-out conversations. **Dec 6:** PersonaPlex-7B is on jlian2 and verified; a `head-face-v1` layout adds the neck, head and eye gaze; speech-conditioned pilots trained on cached real speech states | [`dyaplex/`](dyaplex/README.md), [`runs/dyaplex-e2e/REPORT.md`](runs/dyaplex-e2e/REPORT.md), [`VERA_FACE_HANDOFF.md`](VERA_FACE_HANDOFF.md), [`MISSION_LOG.md`](MISSION_LOG.md) | More training conversations (8 overfit; a 137-conversation run is in progress). SPECTRE/FLAME assets. Paper-scale GPU training |
 | Audio2Face (+A2E) | Released A2F v3.0 on CPU and CUDA, bit-identical streaming, a full-duplex controller with barge-in, echo handling, gaze cues and authored affect. Paced and virtual-audio-device runs miss **0 speaking frames** on the frozen held-out suite | [`nvidia-audio2face-audio2emotion/`](nvidia-audio2face-audio2emotion/README.md), [`VERA_FACE_HANDOFF.md`](VERA_FACE_HANDOFF.md) | A2E v3.0 weights on the server (HTTP 401; it ran on the laptop earlier). Physical mic/speaker and rig validation |
+
+---
+
+## December 6: everything from the neck up
+
+**Why.** In the earlier videos the neck and lips barely moved. There were two causes:
+- **Lips:** Samhita's skin limits the lip opening to about 2 mm. A 20° jaw changes the gap by 0.3 mm.
+- **Neck:** no model drove the neck from the conversation. A2F's neck is a random drift, and DyaPlex
+  `face-v1` holds it still.
+
+**What was done.** Full details are in [`MISSION_LOG.md`](MISSION_LOG.md).
+1. **Imports from other branches.** These came in by copying paths, not by merging, and no other
+   branch was touched:
+   - Kian's scanned VERA head (`simulation/`)
+   - Richard's social planner (`richard/`)
+   - Akshaj's robot-face-learning work (`akshaj/`)
+   - the demo site (`demo-site/`)
+   - G/R fast re-planning (`gr-replay --replan-ms/--ensemble`)
+2. **Kian full-face head.** `simulation/tools/add_face_bones.py` turns Kian's `head.xml` into
+   `head_full.xml`, which has all 27 Samhita channels.
+   - It adds 15 skin bones for the lips, mouth corners, cheeks, nose and chin, plus a neck-roll joint.
+     Names, signs and ranges match Samhita's channels, so Samhita commands drive them 1:1.
+   - The same A2F commands open Kian's lips about 11.5 mm and Samhita's 1.3 mm.
+   - [`scripts/render_kian.py`](scripts/render_kian.py) renders any run on Kian, with audio. The
+     mapping is in [`speech_ai/kian.py`](speech_ai/kian.py).
+3. **PersonaPlex-7B on jlian2.** It was downloaded with the pinned hash. Real teacher-forced vs
+   incremental states differ by relative L2 0.0123 (limit 0.03), and the speech states are cached.
+4. **DyaPlex `head` part.** It holds neck and head rotation plus eye gaze. There are no arms, hands,
+   torso or legs.
+   - The `head-face-v1` layout trains it together with the face codes.
+   - A causal 150 ms neck filter (50 ms on the eyes) brings the neck speed from 33 to 15°/s. The
+     person's is 13°/s.
+5. **Evaluation tools.**
+   - [`scripts/vera_face_audit.py`](scripts/vera_face_audit.py) reports every channel group: how much
+     of its range it uses, its correlation with the observed person, neck speed, and how closely the
+     jaw follows the robot's own voice.
+   - [`scripts/vera_compose_arm.py`](scripts/vera_compose_arm.py) builds a composed arm from two
+     recorded runs.
+6. **G/R.**
+   - The retrain reproduces the published held-out numbers.
+   - G works as a retarget layer: its input is the last 500 ms of human motion.
+   - Re-planning every 50 ms lets G follow the person's lips (r 0.83), brows (0.77) and chin (0.88), at
+     about half the amplitude. Its jaw stays nearly flat.
+
+**Final neck-and-up test.** These are the six held-out roles of the frozen suite, speaking phase, averaged
+per conversation. Each cell gives the percentage of the joint range used and the correlation `r` with
+the observed person. The person's own row shows their percentages. Full tables (speaking, listening, all)
+are in [`runs/neck-up-final/`](runs/neck-up-final/).
+
+| arm | neck | eyes | brows | lids | jaw | lips | corners | cheeks | nose | chin | neck °/s | jaw vs own voice |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| observed person (reference) | 18 | 28 | 41 | 75 | 52 | 55 | 51 | 47 | 31 | 43 | 12.6 | 0.27 |
+| A2F (released, CPU, paced) | 21, 0.03 | 8, 0.02 | 5, −0.04 | 26, 0.20 | 48, 0.49 | 42, 0.24 | 45, 0.28 | 31, 0.03 | 1 | 0 | 17.6 | 0.46 |
+| DyaPlex face-v1 pilot | 0 | 0 | 30, −0.06 | 73, 0.23 | 51, 0.03 | 47, 0.07 | 53, 0.27 | 41, 0.27 | 26 | 27 | 0 | 0.05 |
+| DyaPlex head-face pilot | 20, 0.00 | 21, −0.01 | 30, 0.16 | 67, 0.06 | 41, 0.11 | 43, 0.04 | 45, 0.13 | 43, 0.13 | 20 | 24 | 14.8 | 0.15 |
+| **A2F + DyaPlex head** (composed) | 20, 0.00 | 21, −0.01 | 30, 0.16 | 67, 0.06 | 48, 0.49 | 42, 0.24 | 45, 0.28 | 31, 0.03 | 20 | 24 | 14.8 | 0.46 |
+
+How to read the table:
+- **Composed arm.** Only the composed arm moves every group by about a person's amount and also keeps a
+  mouth locked to speech. It takes the jaw, lips, corners and cheeks from A2F and the rest from DyaPlex.
+  The split was fixed before scoring, because A2F moves the other groups ≤ 5%. It is an offline
+  composition of two recordings, not yet one runtime.
+- **DyaPlex pilots.** They were trained on 8 conversations and move like a person, but not in step with
+  this person (r ≤ 0.16). The speech-blind and no-partner controls score about the same, and the
+  speech-blind one has the lower validation loss. A run on all 137 training conversations (19 h,
+  test people excluded) is the next result. See
+  [`scripts/gpu/expand_head_face_cohort.sh`](scripts/gpu/expand_head_face_cohort.sh).
+- **Reference noise.** The person's head comes from body tracking and has glitches in 3 of 6 roles. That
+  adds noise to the neck reference.
 
 ---
 
 ## Result videos
 
-All videos show Samhita's rig in MuJoCo, with audio. Click a link to open it on GitHub.
+The Kian videos show Kian's scanned head with all 27 channels (`simulation/head_full.xml`). The others show
+Samhita's rig. All are MuJoCo with audio. Click a link to open it on GitHub.
+
+**Everything from the neck up, on Kian (Dec 6)**
+
+| Video | What it shows |
+| --- | --- |
+| [`final_neck_up_on_kian.mp4`](demos/kian/final_neck_up_on_kian.mp4) | A held-out role, 8 s, 92% speaking. Left to right: the person (their own tracked face, head and gaze), released A2F, the DyaPlex head-face pilot, and A2F + DyaPlex head |
+| [`a2f_samhita_vs_kian.mp4`](demos/kian/a2f_samhita_vs_kian.mp4) | The same A2F commands on Samhita (lips open 1.3 mm) and on Kian (about 11.5 mm) |
+| [`gr_on_kian_full_face.mp4`](demos/kian/gr_on_kian_full_face.mp4) | G/R on a held-out stream: the person, G with 500 ms plans, and G re-planning every 50 ms |
 
 **DyaPlex reproduction**
 
@@ -75,12 +158,15 @@ in git.
 | [`speech_ai/`](speech_ai/README.md) | G/R model: data (`gr_data`, `gr_dataset`, `seamless`, `human`), model (`gr_model`), training (`gr_train`), evaluation (`gr_eval`), live runtime (`gr_runtime`, `gr_link`), rig embodiment (`embodiment`), PersonaPlex capture (`personaplex*`). New in the latest work: `face_clock.py` (shared face/command clock), `gaze.py` (directional gaze/neck cue controller), `model_assets.py` (pinned-release hash verification) |
 | [`dyaplex/`](dyaplex/README.md) | DyaPlex reproduction: data prep, causal part codecs, PersonaPlex speech tower hooks, motion tower, streaming sampler, evaluation, baselines. Face-only VERA adaptation: `face_data.py`, `speech_cache.py`, `live_face.py`, `device_face.py`, `partner_face.py`, `pcm_speech.py`, `pcm_resample.py`, `voice_prompt.py`, `verify_face_speech.py` |
 | [`nvidia-audio2face-audio2emotion/`](nvidia-audio2face-audio2emotion/README.md) | A2F-3D v3.0 and A2E v3.0 ported to Python/ONNX Runtime. Retargeting, behaviors, streaming, the `vera.py` engine, and the newer two-channel controller `duplex.py` / `device_duplex.py` (PortAudio), `echo.py`, `ort_session.py` |
+| [`simulation/`](simulation/) | Kian's scanned VERA head (`head.xml`, from the `simulation` branch) and `tools/add_face_bones.py`, which builds the full-face `head_full.xml` (generated, git-ignored) |
+| [`richard/`](richard/), [`akshaj/`](akshaj/), [`demo-site/`](demo-site/) | Imported from the `richard/*` and `akshaj/robot-face-learning` branches and the demo-site branch: social planner, Kian g-adapter and substitution study, DyaPlex-lite/full scripts, demo site |
 | [`rig/`](rig/) | Samhita's head (`robotic_head_rig.xml`, `human_head_skin.skn`). Not edited. Fixes such as gravity compensation are applied at load time |
-| [`scripts/`](scripts/) | GPU setup (`gpu/`), DyaPlex smoke pipeline, and the `vera_*` evaluation harness: frozen face suite, lip-event scoring, blind review packets, echo/gaze/affect audits, PortAudio virtual-device runs, PersonaPlex device bridge, rig dynamics, asset acquisition |
+| [`scripts/`](scripts/) | GPU setup (`gpu/`), DyaPlex smoke pipeline, and the `vera_*` evaluation harness: frozen face suite, lip-event scoring, blind review packets, echo/gaze/affect audits, PortAudio virtual-device runs, PersonaPlex device bridge, rig dynamics, asset acquisition. Dec 6: `render_kian.py`, `vera_face_audit.py`, `vera_neck_audit.py`, `vera_compose_arm.py`, `vera_add_gaze_part.py`, and the jlian2 jobs `gpu/train_head_face_pilots.sh`, `gpu/run_head_face_suite.sh`, `gpu/expand_head_face_cohort.sh`, `gpu/run_large_suite.sh` |
 | [`tests/`](tests/) | Repo tests (G/R, DyaPlex, face-v1, face clock, model assets, lip events, blind review). The NVIDIA folder has its own `test_vera.py` / `test_duplex.py` |
 | [`examples/`](examples/) | Example calibration, intents, manifests, rating sheets, and the frozen held-out face suite `vera-face-suite-jlian2.json` |
 | `runs/`, `data/` | Saved models, demo videos and the data they came from. Large and dataset-derived outputs are git-ignored, including `runs/dyaplex-laptop/`, `data/dyaplex-laptop/`, `runs/vera-face-*/`, `data/seamless-motion/` and `third_party/` |
 | [`EXPERIMENTS.md`](EXPERIMENTS.md) | Full G/R design, data, results and caveats |
+| [`MISSION_LOG.md`](MISSION_LOG.md) | The Dec 6 branch-import and neck-and-up mission: every request, import, command, result and correction, in order |
 | [`VERA_FACE_HANDOFF.md`](VERA_FACE_HANDOFF.md) | Server (`jlian2`, RTX 3090 Ti) handoff for Dec 2–7 2026: every A2F / DyaPlex face experiment, with exact reproduction commands |
 | `Speech.pdf` | The original spec (Akshaj's notes) |
 
@@ -150,9 +236,20 @@ or a custom calibration JSON.
 recording, blinded rating packets and vote merging (`gr-rating-packet` → `gr-votes` → `gr-evaluate`),
 and evidence tiers that are never pooled.
 
+**Dec 6 follow-ups.**
+- **Retrain:** retraining on the laptop reproduced the held-out numbers above exactly. The checkpoints
+  are in [`runs/gr-real/selected/`](runs/gr-real/selected/).
+- **Social planner:** Richard's slow-channel planner was run on real data for the first time. The fast
+  lips stream, while G plans the social channels. P(intent) is 0.433 against G's 0.461, and the jaw
+  range returns to the human level (11.7 against G's 8.6). See `runs/social-planner/`.
+- **Fast re-planning:** `gr-replay --replan-ms 50 --ensemble 0.3` makes G re-plan every 50 ms. Neck
+  jitter falls from 19.5 to 4.1°/s.
+  - On a held-out stream, G then follows the person's lips (r 0.83), brows (0.77) and chin (0.88), at
+    about half the amplitude. Its jaw stays nearly flat (7% of range vs 32%).
+  - `--direct mouth` copies the mouth from the input stream, so it is not a G result.
+
 Full detail, the PDF→implementation map and reproduction commands are in [`EXPERIMENTS.md`](EXPERIMENTS.md).
-The current model and demo (`runs/gr-real/`) are reproduced by the commands there and are not in this
-checkout. The committed older demos are [`runs/gr-v2/demo-g-full/replay.mp4`](runs/gr-v2/demo-g-full/replay.mp4)
+The demo video (`runs/gr-real/demo/`) is reproduced by the commands there and is not in this checkout. The committed older demos are [`runs/gr-v2/demo-g-full/replay.mp4`](runs/gr-v2/demo-g-full/replay.mp4)
 and [`demo-g-fixed`](runs/gr-v2/demo-g-fixed/replay.mp4). They come from the earlier 8-joint head and a
 scripted teacher.
 
@@ -227,9 +324,17 @@ could be trained without the gated LM.
   worsened scores. The model is sensitive to partner timing, but the evidence is weak (3
   conversations, 1 seed).
 
-**The main result is still missing.** The speech-conditioned pilot needs the PersonaPlex-7B LM, which
-returned HTTP 401 at every check. The run commands are ready in the handoff under "Shortest next run
-after access is restored".
+**Speech-conditioned pilots (Dec 6).** PersonaPlex-7B is now on jlian2 and passes the parity check
+(relative L2 0.0123). Its states for the 28 cohort recordings are cached (1,242 chunks).
+- **Layout:** the `head-face-v1` layout adds a `head` part: neck and head rotation plus eye gaze, 2
+  codes per frame before the 4 face codes. There is no body below the neck.
+- **Training:** four towers were trained for 4,000 steps each: head-face, face-v1, head-face
+  speech-blind, and head-face no-partner.
+- **Results:** they overfit the 8 training conversations. Validation CE was best at 6.61 (head-face)
+  against 6.93 uniform. On held-out conversations, the head-face pilot moves every neck-and-up group by
+  about a person's amount but is not in step with the person. See
+  [December 6](#december-6-everything-from-the-neck-up) and [`MISSION_LOG.md`](MISSION_LOG.md).
+- **Next run:** all 137 training conversations (19 h). The test sessions and people are excluded.
 
 ---
 
@@ -333,7 +438,9 @@ Physical joint timing needs encoders on hardware.
 
 | Gap | Blocked on | Next step |
 | --- | --- | --- |
-| Speech-conditioned DyaPlex face pilot | PersonaPlex-7B LM (gated, HTTP 401 on the server) | Stage the pinned LM (`scripts/acquire_vera_face.py personaplex --lm-only`), then run `verify_face_speech` → `cache-speech` → `train-tower --config face-pilot`. Compare against the existing speech-blind and partner-masked controls on the frozen suite |
+| DyaPlex that uses speech | More conversations. The 8-conversation pilots overfit and match their speech-blind control | `scripts/gpu/expand_head_face_cohort.sh` (137 train / 23 val conversations), then `scripts/gpu/run_large_suite.sh`. Beyond that: the full Seamless set and paper-scale GPUs |
+| One runtime for the composed face | A2F mouth + DyaPlex neck/eyes/upper face are composed offline from two recordings | Feed DyaPlex's head channels into the A2F duplex controller (its gaze/neck cue input) so both run live |
+| Cleaner head reference | The observed head (SMPL-H tracking) has glitches in 3 of 6 held-out roles | Reject frames with implausible head speed before scoring |
 | A2E in the duplex controller | A2E v3.0 graph (gated, HTTP 401 on the server) | Run `--affect-mode off/raw/calibrated` on the frozen suite and recheck the RAVDESS calibration against the pinned graph |
 | Human judgments | Recruited raters | Send the A2F blind packet (`scripts/vera_blind_review.py`) and the G/R rating packets |
 | G/R with human votes | Rater pools (≥5 per clip, separate train/eval) | `gr-rating-packet` → `gr-votes` → `gr-train` / `gr-evaluate` |
@@ -350,7 +457,9 @@ Earlier priorities from the laptop phase still apply:
 
 ## Where results live
 
-- **Committed:** G/R runs and demos under `runs/gr-*`, the DyaPlex e2e report and video under
+- **Committed:** the Dec 6 Kian videos (`demos/kian/`), the final neck-and-up audit (`runs/neck-up-final/`), the
+  G/R neck-and-up audit and replays (`runs/gr-replay-kian/`), the social-planner results (`runs/social-planner/`),
+  G/R runs and demos under `runs/gr-*`, the DyaPlex e2e report and video under
   `runs/dyaplex-e2e/`, the A2F laptop results in `nvidia-audio2face-audio2emotion/results/*.json` and
   its demos.
 - **Not committed (git-ignored):**
@@ -359,6 +468,8 @@ Earlier priorities from the laptop phase still apply:
     `VERA_FACE_HANDOFF.md` names each file.
   - **Laptop DyaPlex:** prepared data and codecs are in `data/dyaplex-laptop/` and
     `runs/dyaplex-laptop/`.
+  - **Copies of jlian2 suite traces** used for Kian renders: `data/jlian2-traces/`.
+  - **Kian full-face model:** `simulation/head_full.xml` and its skins, rebuilt on first use by `speech_ai.kian`.
   - **Downloads:** Seamless downloads and model weights.
 
 ## History of this branch
@@ -371,9 +482,11 @@ Earlier priorities from the laptop phase still apply:
 | Nov 27–30 | A2F-3D v3.0 + A2E v3.0 on the rig: streaming, behaviors, listener, A2E calibration, `vera.py` engine, demos |
 | Nov 30 | Repo reorganized: code moved to the repo root, rig files under `rig/` |
 | Dec 2–7 | Server work on `jlian2`: frozen held-out face suite, CUDA A2F, full-duplex controller and PortAudio devices, baselines, lip-event scoring, face-only DyaPlex adaptation and speech-blind controls (see the handoff) |
+| Dec 6 | Branch imports (Kian head, social planner, robot-face-learning, demo site, G/R fast re-planning), G/R retrain, Kian full-face head, PersonaPlex-7B on jlian2, DyaPlex head part and speech-conditioned pilots, neck-and-up audit of every arm (see `MISSION_LOG.md`) |
 
 ## Documentation index
 
+- [`MISSION_LOG.md`](MISSION_LOG.md): the Dec 6 mission, step by step
 - [`EXPERIMENTS.md`](EXPERIMENTS.md): G/R design, data, results, live loop, observer study
 - [`speech_ai/README.md`](speech_ai/README.md): G/R command reference
 - [`dyaplex/README.md`](dyaplex/README.md), [`DEVIATIONS.md`](dyaplex/DEVIATIONS.md), [`GPU_RUNBOOK.md`](dyaplex/GPU_RUNBOOK.md), [`BASELINES.md`](dyaplex/BASELINES.md)

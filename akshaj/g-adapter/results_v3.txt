@@ -1,0 +1,32 @@
+[v3] held-out people. judge = cos(R_judge(robot face), R_judge(intended face)); R_judge never used in training.
+cue retention = how much of each conversational cue a detector trained on real faces still finds on the robot
+  (0 = no better than a blank face, 1 = as detectable as on the full human face); cues: speaking, listening, turn-start
+robot              joints | judge direct judge adapter |      cues direct      cues adapter | change smooth x
+full                   27 |        0.756         0.769 |   0.98/0.98/0.00    1.00/0.93/2.00 |  0.025     3.94
+kian                   11 |        0.339         0.365 |   0.83/0.90/0.00    0.95/0.98/0.00 |  0.010     4.36
+no-brows               25 |        0.740         0.751 |   0.99/0.96/0.00    1.00/0.94/1.00 |  0.023     3.83
+no-neck                24 |        0.734         0.746 |   0.98/0.94/0.00    1.00/0.94/1.00 |  0.023     3.98
+no-eyes                23 |        0.722         0.739 |   0.97/0.90/0.00    0.99/0.97/0.00 |  0.020     3.20
+no-mouth               17 |        0.219         0.228 |   0.00/0.26/0.00    0.00/0.29/0.00 |  0.016     5.26
+kian-locked             7 |        0.298         0.317 |   0.82/0.85/0.00    0.95/0.93/0.00 |  0.007     4.28
+random                 16 |        0.361         0.409 |   0.11/0.01/0.00    0.26/0.09/0.00 |  0.015     3.29
+random                 23 |        0.681         0.694 |   0.98/0.91/1.00    0.99/0.91/2.00 |  0.021     3.85
+random                  6 |        0.132         0.129 |   0.00/0.26/0.00    0.00/0.24/0.00 |  0.006     6.02
+random                  4 |        0.247         0.245 |   0.78/0.63/0.00    0.85/0.67/0.00 |  0.003     1.60
+synthetic               7 |        0.143         0.145 |   0.00/0.00/0.00    0.00/0.00/0.00 |  0.006     4.27
+synthetic               8 |        0.289         0.320 |   0.74/0.52/0.00    0.93/0.88/0.00 |  0.007     3.03
+synthetic              18 |        0.655         0.668 |   0.98/0.94/0.00    0.97/0.90/0.00 |  0.017     2.91
+synthetic              27 |        0.507         0.635 |   0.66/0.72/0.00    0.91/0.94/1.00 |  0.027     2.88
+HELDOUT brow+lid       27 |        0.626         0.688 |   0.91/0.78/0.00    0.98/0.89/1.00 |  0.026     3.98
+HELDOUT brow+lid       17 |        0.553         0.630 |   0.97/0.87/0.00    0.98/0.93/0.00 |  0.017     3.70
+HELDOUT brow+lid       34 |        0.599         0.673 |   0.95/0.84/0.00    0.96/0.86/0.00 |  0.033     3.53
+HELDOUT brow+lid       18 |        0.279         0.293 |   0.00/0.12/0.00    0.00/0.13/0.00 |  0.015     4.10
+realistic              14 |        0.363         0.392 |   0.81/0.87/0.00    0.96/1.02/0.00 |  0.012     4.15
+realistic              12 |        0.411         0.407 |   0.95/0.70/0.00    0.99/0.61/2.00 |  0.010     3.74
+realistic              18 |        0.459         0.516 |   0.83/0.60/0.00    0.98/0.87/0.00 |  0.018     4.21
+realistic              21 |        0.695         0.721 |   0.99/1.01/0.00    0.99/0.94/2.00 |  0.019     3.46
+HELDOUT real brow+lid     22 |        0.699         0.727 |   0.97/0.90/0.00    1.00/0.94/1.00 |  0.022     3.90
+HELDOUT real brow+lid     12 |        0.348         0.377 |   0.85/0.90/0.00    0.94/0.96/0.00 |  0.012     4.16
+HELDOUT real brow+lid     22 |        0.667         0.709 |   0.99/0.90/0.00    0.98/0.91/1.91 |  0.022     3.78
+HELDOUT real brow+lid     18 |        0.460         0.474 |   0.95/0.96/0.00    0.98/0.90/0.00 |  0.018     4.17
+adapter beats direct on the judge for 24/27 robots; mean judge direct 0.481 -> adapter 0.510

@@ -1,0 +1,38 @@
+{
+ "train": {
+  "groups": [
+   "people-P0217",
+   "people-P0351",
+   "people-P0485",
+   "people-P0660",
+   "people-P0665",
+   "people-P0780",
+   "people-P1067"
+  ],
+  "trials": 34000
+ },
+ "validation": {
+  "groups": [
+   "people-P0672",
+   "people-P1041",
+   "people-P1113"
+  ],
+  "trials": 6792
+ },
+ "test": {
+  "groups": [
+   "people-P0663",
+   "people-P0696",
+   "people-P1076"
+  ],
+  "trials": 11096
+ }
+}
+nice -n 10 .venv/bin/python richard/social-planner/train.py  --observer  --ou  42.38s user 4.81s system 99% cpu 47.288 total
+policy                 P(intent)   top1    jaw  mouth   neck   lids  brows   smooth
+retarget_upper_bound       0.451  0.644   11.6   6.57   17.5  11.41  10.46  0.01384
+streaming_retarget         0.445  0.639   11.7   6.58   17.4  11.48  10.51  0.01274
+hold                       0.320  0.617   12.5   6.61   16.8  11.80  10.80  0.00060
+g                          0.461  0.635    8.6   5.58   17.0   6.77   8.96  0.08428
+g_split                    0.418  0.646   11.7   6.34   17.0   6.77   8.96  0.05976
+slow_g_split               0.433  0.647   11.7   6.17   17.5   6.07  10.28  0.07242

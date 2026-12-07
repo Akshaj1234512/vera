@@ -234,8 +234,22 @@ class ProjectedPolicy:
 # The chunk loop
 # --------------------------------------------------------------------------- #
 class Session:
-    def __init__(self, policy, inputs, frames: int, limits: np.ndarray, observer=None, labels=None):
+    def __init__(self, policy, inputs, frames: int, limits: np.ndarray, observer=None, labels=None,
+                 replan: int = STEPS, direct: tuple[str, ...] = (), ensemble: float | None = None):
         self.policy, self.inputs, self.frames, self.limits = policy, inputs, frames, limits
+        # ensemble: temporal ensembling of overlapping plans (ACT-style). Each frame's command is the
+        # weighted mean of every recent plan's prediction for that frame, weight exp(-ensemble * age),
+        # age = frames since that plan was made. None = execute only the newest plan.
+        self.ensemble = ensemble
+        self.plans: list[tuple[int, np.ndarray]] = []
+        if not 1 <= replan <= STEPS:
+            raise ValueError(f"replan must be 1..{STEPS} frames")
+        # replan: frames between G calls (10 = Rishabh's 500 ms chunks; 1 = every 50 ms,
+        # executing only the first step of each plan). direct: channels that bypass G and
+        # follow the streaming retarget of the newest teacher frame every 50 ms.
+        self.replan = replan
+        self.direct = np.array([CHANNELS.index(c) for c in direct], dtype=int)
+        self.direct_policy = ProjectedPolicy() if len(self.direct) else None
         self.limit_tensor = torch.from_numpy(normalized_limits(limits)[None])
         self.observer, self.labels = observer, labels
         self.measured = np.zeros((frames, len(CHANNELS)), dtype=np.float32)
@@ -311,11 +325,13 @@ def run_session(session: Session, robot: RobotInterface, feed: FileFeed | None =
             if feed is not None:
                 feed.deliver(boundary)
             streaming = getattr(session.policy, "streaming", False)
-            if index % STEPS == 0:
+            if index % session.replan == 0:
                 session.score(index)
                 anchor = index
                 target = session.plan(index, robot.state())
                 session.chunks[-1]["boundary_late_ms"] = round(late, 3)
+                if session.ensemble is not None:
+                    session.plans = [(s, p) for s, p in session.plans if index < s + len(p)] + [(index, target)]
             if streaming and index % STEPS:
                 # Per-frame baseline: newest teacher frame, from the measured position.
                 history, _ = session.inputs.window(index)
@@ -324,8 +340,19 @@ def run_session(session: Session, robot: RobotInterface, feed: FileFeed | None =
                 session.reference[index] = position
             else:
                 command = target[index - anchor]
+                if session.ensemble is not None and session.chunks[-1]["fallback"] != "cold_start":
+                    live_plans = [(index - s, p[index - s]) for s, p in session.plans if s <= index < s + len(p)]
+                    w = np.array([np.exp(-session.ensemble * age) for age, _ in live_plans])
+                    command = (w[:, None] * np.stack([c for _, c in live_plans])).sum(0) / w.sum()
                 session.reference[index] = (np.asarray(session.chunks[-1]["initial_state_q"])[0]
                                             if index == anchor else session.commanded[index - 1])
+                if session.direct_policy is not None:
+                    history, _ = session.inputs.window(index)
+                    position = robot.state()[0]
+                    live = session.direct_policy.frame(history, session.limit_tensor, position)
+                    command = command.copy()
+                    command[session.direct] = live[session.direct]
+                    session.reference[index, session.direct] = position[session.direct]
             session.commanded[index] = command
             robot.command(command)
             robot.advance(FRAME_S)
@@ -414,7 +441,8 @@ def make_policy(generator: Path | None, observer: Path | None, policy: str):
 def replay(stream: Path, generator: Path | None, observer: Path | None, profile: str, output: Path,
            calibration: Path | None = None, policy: str = "g", video: Path | None = None,
            audio: Path | None = None, title: str | None = None, robot: str = "mujoco",
-           session_id: str | None = None, group: str | None = None, robot_address: str | None = None) -> dict:
+           session_id: str | None = None, group: str | None = None, robot_address: str | None = None,
+           replan: int = STEPS, direct: tuple[str, ...] = (), ensemble: float | None = None) -> dict:
     """Drive a robot adapter from a prepared stream.
 
     With MuJoCo or the kinematic adapter this is an offline integration check. With
@@ -427,7 +455,8 @@ def replay(stream: Path, generator: Path | None, observer: Path | None, profile:
     inputs = StreamInputs(stream)
     if context_dim is not None and inputs.context.shape[1] != context_dim:
         raise ValueError(f"Stream context width {inputs.context.shape[1]} differs from training ({context_dim})")
-    session = Session(chosen, inputs, len(inputs.time_s), limits, judge, labels)
+    session = Session(chosen, inputs, len(inputs.time_s), limits, judge, labels, replan=replan, direct=direct,
+                      ensemble=ensemble)
     with np.load(stream, allow_pickle=False) as data:
         source = str(data["teacher_source"]) if "teacher_source" in data else "unrecorded"
     rating_video = output / "rating-source.mp4" if video else None
@@ -435,7 +464,8 @@ def replay(stream: Path, generator: Path | None, observer: Path | None, profile:
             "teacher_source": source, "rating_video": str(rating_video) if rating_video else None,
             "context_id": stream.stem, "profile": profile if calibration is None else "custom",
             "policy": chosen.name, "g_sha256": chosen.digest, "stream": str(stream), "robot": robot,
-            "synthetic_or_replay": True, "video": str(video) if video else None}
+            "synthetic_or_replay": True, "video": str(video) if video else None,
+            "replan_ms": round(replan * FRAME_S * 1000), "direct_channels": list(direct), "ensemble_decay": ensemble}
     embodiment = run_robot(session, robot, limits, output, video, audio, title or f"{chosen.name} / {profile}",
                            rating_video=rating_video, robot_address=robot_address)
     if embodiment == "physical":

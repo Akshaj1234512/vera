@@ -1,0 +1,974 @@
+{
+  "data": {
+    "manifest": "/Users/risha/Github/vera/data/gr-real/dev/manifest.json",
+    "sha256": "f8f4da7989501c990aabfe2e58e31d423cd3b9ca39b797054840853177c00889",
+    "synthetic": true,
+    "vote_evidence_trials": {
+      "synthetic_votes": 51888
+    },
+    "human_observer_evidence": false,
+    "labels": [
+      "no_signal",
+      "neutral_ack",
+      "enthusiastic_ack",
+      "unclear"
+    ],
+    "trials": 51888
+  },
+  "origins": [
+    "seamless_human_motion"
+  ],
+  "seed": 17,
+  "epochs": 36,
+  "generator_mode": "direct",
+  "loss_weights": {
+    "demo": 1.0,
+    "meaning": 3.0,
+    "temporal": 0.15
+  },
+  "calibration": {
+    "fixed-eyes": {
+      "neck_yaw": [
+        1.0,
+        -0.8999999761581421,
+        0.8999999761581421,
+        2.0
+      ],
+      "neck_pitch": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        2.0
+      ],
+      "neck_roll": [
+        1.0,
+        -0.3499999940395355,
+        0.3499999940395355,
+        2.0
+      ],
+      "left_eye_yaw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_eye_yaw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_eye_pitch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_eye_pitch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_brow_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.009999999776482582,
+        0.07999999821186066
+      ],
+      "right_brow_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.009999999776482582,
+        0.07999999821186066
+      ],
+      "left_eyelid_close": [
+        1.0,
+        -0.012000000104308128,
+        0.0010000000474974513,
+        0.07999999821186066
+      ],
+      "right_eyelid_close": [
+        1.0,
+        -0.012000000104308128,
+        0.0010000000474974513,
+        0.07999999821186066
+      ],
+      "jaw_open": [
+        1.0,
+        0.0,
+        0.41999998688697815,
+        3.0
+      ],
+      "mouth_left_corner": [
+        1.0,
+        -0.006000000052154064,
+        0.007000000216066837,
+        0.07999999821186066
+      ],
+      "mouth_right_corner": [
+        1.0,
+        -0.006000000052154064,
+        0.007000000216066837,
+        0.07999999821186066
+      ],
+      "upper_lip_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "upper_lip_left": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "upper_lip_right": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "lower_lip_drop": [
+        1.0,
+        -0.006000000052154064,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "lower_lip_left": [
+        1.0,
+        -0.004999999888241291,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "lower_lip_right": [
+        1.0,
+        -0.004999999888241291,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "left_cheek_raise": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ],
+      "right_cheek_raise": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ],
+      "left_nostril_flare": [
+        1.0,
+        0.0,
+        0.006000000052154064,
+        0.07999999821186066
+      ],
+      "right_nostril_flare": [
+        1.0,
+        0.0,
+        0.006000000052154064,
+        0.07999999821186066
+      ],
+      "left_nose_wrinkle": [
+        1.0,
+        -0.003000000026077032,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "right_nose_wrinkle": [
+        1.0,
+        -0.003000000026077032,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "chin_protrude": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ]
+    },
+    "fixed-neck": {
+      "neck_yaw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "neck_pitch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "neck_roll": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_eye_yaw": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "right_eye_yaw": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "left_eye_pitch": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "right_eye_pitch": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "left_brow_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.009999999776482582,
+        0.07999999821186066
+      ],
+      "right_brow_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.009999999776482582,
+        0.07999999821186066
+      ],
+      "left_eyelid_close": [
+        1.0,
+        -0.012000000104308128,
+        0.0010000000474974513,
+        0.07999999821186066
+      ],
+      "right_eyelid_close": [
+        1.0,
+        -0.012000000104308128,
+        0.0010000000474974513,
+        0.07999999821186066
+      ],
+      "jaw_open": [
+        1.0,
+        0.0,
+        0.41999998688697815,
+        3.0
+      ],
+      "mouth_left_corner": [
+        1.0,
+        -0.006000000052154064,
+        0.007000000216066837,
+        0.07999999821186066
+      ],
+      "mouth_right_corner": [
+        1.0,
+        -0.006000000052154064,
+        0.007000000216066837,
+        0.07999999821186066
+      ],
+      "upper_lip_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "upper_lip_left": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "upper_lip_right": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "lower_lip_drop": [
+        1.0,
+        -0.006000000052154064,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "lower_lip_left": [
+        1.0,
+        -0.004999999888241291,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "lower_lip_right": [
+        1.0,
+        -0.004999999888241291,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "left_cheek_raise": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ],
+      "right_cheek_raise": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ],
+      "left_nostril_flare": [
+        1.0,
+        0.0,
+        0.006000000052154064,
+        0.07999999821186066
+      ],
+      "right_nostril_flare": [
+        1.0,
+        0.0,
+        0.006000000052154064,
+        0.07999999821186066
+      ],
+      "left_nose_wrinkle": [
+        1.0,
+        -0.003000000026077032,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "right_nose_wrinkle": [
+        1.0,
+        -0.003000000026077032,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "chin_protrude": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ]
+    },
+    "fixed-neck-pitch": {
+      "neck_yaw": [
+        1.0,
+        -0.8999999761581421,
+        0.8999999761581421,
+        2.0
+      ],
+      "neck_pitch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "neck_roll": [
+        1.0,
+        -0.3499999940395355,
+        0.3499999940395355,
+        2.0
+      ],
+      "left_eye_yaw": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "right_eye_yaw": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "left_eye_pitch": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "right_eye_pitch": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "left_brow_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.009999999776482582,
+        0.07999999821186066
+      ],
+      "right_brow_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.009999999776482582,
+        0.07999999821186066
+      ],
+      "left_eyelid_close": [
+        1.0,
+        -0.012000000104308128,
+        0.0010000000474974513,
+        0.07999999821186066
+      ],
+      "right_eyelid_close": [
+        1.0,
+        -0.012000000104308128,
+        0.0010000000474974513,
+        0.07999999821186066
+      ],
+      "jaw_open": [
+        1.0,
+        0.0,
+        0.41999998688697815,
+        3.0
+      ],
+      "mouth_left_corner": [
+        1.0,
+        -0.006000000052154064,
+        0.007000000216066837,
+        0.07999999821186066
+      ],
+      "mouth_right_corner": [
+        1.0,
+        -0.006000000052154064,
+        0.007000000216066837,
+        0.07999999821186066
+      ],
+      "upper_lip_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "upper_lip_left": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "upper_lip_right": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "lower_lip_drop": [
+        1.0,
+        -0.006000000052154064,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "lower_lip_left": [
+        1.0,
+        -0.004999999888241291,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "lower_lip_right": [
+        1.0,
+        -0.004999999888241291,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "left_cheek_raise": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ],
+      "right_cheek_raise": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ],
+      "left_nostril_flare": [
+        1.0,
+        0.0,
+        0.006000000052154064,
+        0.07999999821186066
+      ],
+      "right_nostril_flare": [
+        1.0,
+        0.0,
+        0.006000000052154064,
+        0.07999999821186066
+      ],
+      "left_nose_wrinkle": [
+        1.0,
+        -0.003000000026077032,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "right_nose_wrinkle": [
+        1.0,
+        -0.003000000026077032,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "chin_protrude": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ]
+    },
+    "full": {
+      "neck_yaw": [
+        1.0,
+        -0.8999999761581421,
+        0.8999999761581421,
+        2.0
+      ],
+      "neck_pitch": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        2.0
+      ],
+      "neck_roll": [
+        1.0,
+        -0.3499999940395355,
+        0.3499999940395355,
+        2.0
+      ],
+      "left_eye_yaw": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "right_eye_yaw": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "left_eye_pitch": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "right_eye_pitch": [
+        1.0,
+        -0.44999998807907104,
+        0.44999998807907104,
+        6.0
+      ],
+      "left_brow_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.009999999776482582,
+        0.07999999821186066
+      ],
+      "right_brow_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.009999999776482582,
+        0.07999999821186066
+      ],
+      "left_eyelid_close": [
+        1.0,
+        -0.012000000104308128,
+        0.0010000000474974513,
+        0.07999999821186066
+      ],
+      "right_eyelid_close": [
+        1.0,
+        -0.012000000104308128,
+        0.0010000000474974513,
+        0.07999999821186066
+      ],
+      "jaw_open": [
+        1.0,
+        0.0,
+        0.41999998688697815,
+        3.0
+      ],
+      "mouth_left_corner": [
+        1.0,
+        -0.006000000052154064,
+        0.007000000216066837,
+        0.07999999821186066
+      ],
+      "mouth_right_corner": [
+        1.0,
+        -0.006000000052154064,
+        0.007000000216066837,
+        0.07999999821186066
+      ],
+      "upper_lip_raise": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "upper_lip_left": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "upper_lip_right": [
+        1.0,
+        -0.004000000189989805,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "lower_lip_drop": [
+        1.0,
+        -0.006000000052154064,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "lower_lip_left": [
+        1.0,
+        -0.004999999888241291,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "lower_lip_right": [
+        1.0,
+        -0.004999999888241291,
+        0.004000000189989805,
+        0.07999999821186066
+      ],
+      "left_cheek_raise": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ],
+      "right_cheek_raise": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ],
+      "left_nostril_flare": [
+        1.0,
+        0.0,
+        0.006000000052154064,
+        0.07999999821186066
+      ],
+      "right_nostril_flare": [
+        1.0,
+        0.0,
+        0.006000000052154064,
+        0.07999999821186066
+      ],
+      "left_nose_wrinkle": [
+        1.0,
+        -0.003000000026077032,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "right_nose_wrinkle": [
+        1.0,
+        -0.003000000026077032,
+        0.004999999888241291,
+        0.07999999821186066
+      ],
+      "chin_protrude": [
+        1.0,
+        -0.0020000000949949026,
+        0.00800000037997961,
+        0.07999999821186066
+      ]
+    }
+  },
+  "custom_calibrations": [],
+  "splits": {
+    "train": {
+      "groups": [
+        "people-P0217",
+        "people-P0351",
+        "people-P0485",
+        "people-P0660",
+        "people-P0665",
+        "people-P0780",
+        "people-P1067"
+      ],
+      "trials": 34000,
+      "rated_trials": 34000,
+      "observer_votes": 237704
+    },
+    "validation": {
+      "groups": [
+        "people-P0672",
+        "people-P1041",
+        "people-P1113"
+      ],
+      "trials": 6792,
+      "rated_trials": 6792,
+      "observer_votes": 47499
+    },
+    "test": {
+      "groups": [
+        "people-P0663",
+        "people-P0696",
+        "people-P1076"
+      ],
+      "trials": 11096,
+      "rated_trials": 11096,
+      "observer_votes": 77795
+    }
+  },
+  "refine_epochs": 20,
+  "meaning_weight": 3.0,
+  "smooth_weight": 0.15,
+  "observer_test": {
+    "soft_cross_entropy": 0.934474527835846,
+    "majority_vote_accuracy": 0.7582913041114807,
+    "trials": 11096
+  },
+  "trajectory_test": {
+    "projected_dyaplex": {
+      "demonstration_mae": 0.014929565601050854,
+      "observer_mean_intended_probability": 0.49831491708755493,
+      "observer_intended_top1": 0.5699350833892822,
+      "smoothness": 0.000558525905944407,
+      "trials": 11096
+    },
+    "g_refined": {
+      "demonstration_mae": 0.029152650386095047,
+      "observer_mean_intended_probability": 0.5045590400695801,
+      "observer_intended_top1": 0.5967916250228882,
+      "smoothness": 0.08580341190099716,
+      "trials": 11096
+    },
+    "g_imitation": {
+      "demonstration_mae": 0.014945249073207378,
+      "observer_mean_intended_probability": 0.4336741864681244,
+      "observer_intended_top1": 0.5122566819190979,
+      "smoothness": 0.0051326388493180275,
+      "trials": 11096
+    }
+  },
+  "trajectory_test_by_profile": {
+    "fixed-eyes": {
+      "projected_dyaplex": {
+        "demonstration_mae": null,
+        "observer_mean_intended_probability": 0.48192769289016724,
+        "observer_intended_top1": 0.5645277500152588,
+        "smoothness": 0.0003731955075636506,
+        "trials": 2774
+      },
+      "g_refined": {
+        "demonstration_mae": null,
+        "observer_mean_intended_probability": 0.5166517496109009,
+        "observer_intended_top1": 0.6135544180870056,
+        "smoothness": 0.08199872076511383,
+        "trials": 2774
+      }
+    },
+    "fixed-neck": {
+      "projected_dyaplex": {
+        "demonstration_mae": null,
+        "observer_mean_intended_probability": 0.5206129550933838,
+        "observer_intended_top1": 0.5803893208503723,
+        "smoothness": 0.000618810998275876,
+        "trials": 2774
+      },
+      "g_refined": {
+        "demonstration_mae": null,
+        "observer_mean_intended_probability": 0.4904525578022003,
+        "observer_intended_top1": 0.5854361653327942,
+        "smoothness": 0.1013062447309494,
+        "trials": 2774
+      }
+    },
+    "fixed-neck-pitch": {
+      "projected_dyaplex": {
+        "demonstration_mae": null,
+        "observer_mean_intended_probability": 0.516130268573761,
+        "observer_intended_top1": 0.5746214985847473,
+        "smoothness": 0.0006202501826919615,
+        "trials": 2774
+      },
+      "g_refined": {
+        "demonstration_mae": null,
+        "observer_mean_intended_probability": 0.5025357604026794,
+        "observer_intended_top1": 0.5926460027694702,
+        "smoothness": 0.09224172681570053,
+        "trials": 2774
+      }
+    },
+    "full": {
+      "projected_dyaplex": {
+        "demonstration_mae": 0.014929567463696003,
+        "observer_mean_intended_probability": 0.47458869218826294,
+        "observer_intended_top1": 0.56020188331604,
+        "smoothness": 0.0006218469934538007,
+        "trials": 2774
+      },
+      "g_refined": {
+        "demonstration_mae": 0.029152648523449898,
+        "observer_mean_intended_probability": 0.5085961222648621,
+        "observer_intended_top1": 0.5955299139022827,
+        "smoothness": 0.06766698509454727,
+        "trials": 2774
+      }
+    }
+  },
+  "trajectory_test_by_profile_and_intent": {
+    "fixed-eyes / no_signal": {
+      "chunks": 815,
+      "projected_streaming_upper_bound": 0.5925240516662598,
+      "projected_chunk_hold": 0.7505505681037903,
+      "g_refined": 0.6508103609085083
+    },
+    "fixed-eyes / neutral_ack": {
+      "chunks": 314,
+      "projected_streaming_upper_bound": 0.5133219361305237,
+      "projected_chunk_hold": 0.11827751994132996,
+      "g_refined": 0.2708073854446411
+    },
+    "fixed-eyes / enthusiastic_ack": {
+      "chunks": 258,
+      "projected_streaming_upper_bound": 0.458114892244339,
+      "projected_chunk_hold": 0.07595273852348328,
+      "g_refined": 0.3920615613460541
+    },
+    "fixed-neck / no_signal": {
+      "chunks": 815,
+      "projected_streaming_upper_bound": 0.7008441686630249,
+      "projected_chunk_hold": 0.8580544590950012,
+      "g_refined": 0.5645224452018738
+    },
+    "fixed-neck / neutral_ack": {
+      "chunks": 314,
+      "projected_streaming_upper_bound": 0.16185744106769562,
+      "projected_chunk_hold": 0.055369481444358826,
+      "g_refined": 0.28077471256256104
+    },
+    "fixed-neck / enthusiastic_ack": {
+      "chunks": 258,
+      "projected_streaming_upper_bound": 0.10885784029960632,
+      "projected_chunk_hold": 0.020890848711133003,
+      "g_refined": 0.5116615891456604
+    },
+    "fixed-neck-pitch / no_signal": {
+      "chunks": 815,
+      "projected_streaming_upper_bound": 0.695340633392334,
+      "projected_chunk_hold": 0.8493737578392029,
+      "g_refined": 0.6010189056396484
+    },
+    "fixed-neck-pitch / neutral_ack": {
+      "chunks": 314,
+      "projected_streaming_upper_bound": 0.1623733937740326,
+      "projected_chunk_hold": 0.05745745077729225,
+      "g_refined": 0.268291175365448
+    },
+    "fixed-neck-pitch / enthusiastic_ack": {
+      "chunks": 258,
+      "projected_streaming_upper_bound": 0.10747606307268143,
+      "projected_chunk_hold": 0.02167230285704136,
+      "g_refined": 0.47652384638786316
+    },
+    "full / no_signal": {
+      "chunks": 815,
+      "projected_streaming_upper_bound": 0.5382804274559021,
+      "projected_chunk_hold": 0.737108051776886,
+      "g_refined": 0.6300972700119019
+    },
+    "full / neutral_ack": {
+      "chunks": 314,
+      "projected_streaming_upper_bound": 0.5251688957214355,
+      "projected_chunk_hold": 0.12571758031845093,
+      "g_refined": 0.2556701600551605
+    },
+    "full / enthusiastic_ack": {
+      "chunks": 258,
+      "projected_streaming_upper_bound": 0.44931715726852417,
+      "projected_chunk_hold": 0.06990737468004227,
+      "g_refined": 0.43260928988456726
+    }
+  },
+  "trajectory_validation_by_profile_and_intent": {
+    "fixed-eyes / no_signal": {
+      "chunks": 511,
+      "projected_streaming_upper_bound": 0.6588427424430847,
+      "projected_chunk_hold": 0.7959604859352112,
+      "g_refined": 0.6642696261405945
+    },
+    "fixed-eyes / neutral_ack": {
+      "chunks": 176,
+      "projected_streaming_upper_bound": 0.544582188129425,
+      "projected_chunk_hold": 0.1060733050107956,
+      "g_refined": 0.2444649636745453
+    },
+    "fixed-eyes / enthusiastic_ack": {
+      "chunks": 162,
+      "projected_streaming_upper_bound": 0.5111379623413086,
+      "projected_chunk_hold": 0.06275557726621628,
+      "g_refined": 0.3535330593585968
+    },
+    "fixed-neck / no_signal": {
+      "chunks": 511,
+      "projected_streaming_upper_bound": 0.7860003709793091,
+      "projected_chunk_hold": 0.8922562003135681,
+      "g_refined": 0.5867643356323242
+    },
+    "fixed-neck / neutral_ack": {
+      "chunks": 176,
+      "projected_streaming_upper_bound": 0.17175783216953278,
+      "projected_chunk_hold": 0.047621965408325195,
+      "g_refined": 0.24057769775390625
+    },
+    "fixed-neck / enthusiastic_ack": {
+      "chunks": 162,
+      "projected_streaming_upper_bound": 0.12249437719583511,
+      "projected_chunk_hold": 0.01721015013754368,
+      "g_refined": 0.4719376862049103
+    },
+    "fixed-neck-pitch / no_signal": {
+      "chunks": 511,
+      "projected_streaming_upper_bound": 0.7814630270004272,
+      "projected_chunk_hold": 0.8853532671928406,
+      "g_refined": 0.6279726624488831
+    },
+    "fixed-neck-pitch / neutral_ack": {
+      "chunks": 176,
+      "projected_streaming_upper_bound": 0.17497073113918304,
+      "projected_chunk_hold": 0.052212540060281754,
+      "g_refined": 0.23091444373130798
+    },
+    "fixed-neck-pitch / enthusiastic_ack": {
+      "chunks": 162,
+      "projected_streaming_upper_bound": 0.11805491149425507,
+      "projected_chunk_hold": 0.017476027831435204,
+      "g_refined": 0.43550410866737366
+    },
+    "full / no_signal": {
+      "chunks": 511,
+      "projected_streaming_upper_bound": 0.6182948350906372,
+      "projected_chunk_hold": 0.7869480848312378,
+      "g_refined": 0.6616788506507874
+    },
+    "full / neutral_ack": {
+      "chunks": 176,
+      "projected_streaming_upper_bound": 0.5529422163963318,
+      "projected_chunk_hold": 0.11333727836608887,
+      "g_refined": 0.2297397255897522
+    },
+    "full / enthusiastic_ack": {
+      "chunks": 162,
+      "projected_streaming_upper_bound": 0.4956910014152527,
+      "projected_chunk_hold": 0.058289915323257446,
+      "g_refined": 0.3937920331954956
+    }
+  },
+  "validation_macro_p_intent": {
+    "projected_streaming_upper_bound": 0.46135268298288185,
+    "projected_chunk_hold": 0.3196245664730668,
+    "g_refined": 0.42842909942070645
+  }
+}

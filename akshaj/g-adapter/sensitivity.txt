@@ -1,0 +1,4 @@
+critic   no-brows 0.905  no-lids 0.866  no-head 0.983  no-gaze 0.965  no-mouth 0.289  different-moment 0.036
+judge    no-brows 0.900  no-lids 0.873  no-head 0.983  no-gaze 0.962  no-mouth 0.288  different-moment 0.051
+critic2  no-brows 0.901  no-lids 0.855  no-head 0.983  no-gaze 0.965  no-mouth 0.306  different-moment 0.070
+judge2   no-brows 0.907  no-lids 0.866  no-head 0.983  no-gaze 0.964  no-mouth 0.302  different-moment 0.063

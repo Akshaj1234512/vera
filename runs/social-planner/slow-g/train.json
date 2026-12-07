@@ -1,0 +1,46 @@
+{
+  "manifest": "/Users/risha/Github/vera/data/gr-real/dev/manifest.json",
+  "observer": "runs/gr-real/selected/r.pt",
+  "args": {
+    "manifest": "data/gr-real/dev/manifest.json",
+    "out": "runs/social-planner/slow-g",
+    "observer": "runs/gr-real/selected/r.pt",
+    "seed": "17",
+    "epochs": "36",
+    "refine_epochs": "20",
+    "demo_weight": "1.0",
+    "meaning_weight": "3.0",
+    "smooth_weight": "0.15",
+    "delay_frames": "1"
+  },
+  "splits": {
+    "train": {
+      "groups": [
+        "people-P0217",
+        "people-P0351",
+        "people-P0485",
+        "people-P0660",
+        "people-P0665",
+        "people-P0780",
+        "people-P1067"
+      ],
+      "trials": 34000
+    },
+    "validation": {
+      "groups": [
+        "people-P0672",
+        "people-P1041",
+        "people-P1113"
+      ],
+      "trials": 6792
+    },
+    "test": {
+      "groups": [
+        "people-P0663",
+        "people-P0696",
+        "people-P1076"
+      ],
+      "trials": 11096
+    }
+  }
+}
