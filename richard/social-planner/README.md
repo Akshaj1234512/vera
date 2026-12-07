@@ -101,6 +101,25 @@ The range columns above mostly reflect the pose each chunk starts in: "hold last
 - **The split doesn't cause or fix this:** both the split and the control show it. It comes from optimising against R, which was trained on synthetic rule-based votes.
 - **Implication:** "meaning under R" and "human-likeness" pull against each other. A next experiment is to trace that trade-off, for example by sweeping `--demo-weight` up and `--meaning-weight` down, or by capping movement at the human's level, and checking whether any setting keeps most of the meaning at human-like motion. Real human ratings would show whether people read the exaggerated motion as natural.
 
+### Trade-off sweep: how hard to push toward R
+
+`train.py --meaning-weight` (default 3, with demonstration weight 1), split policy, seeds 17–19 each, scored the same way. Per-seed files are in [`results/sweep/`](results/sweep/).
+
+| Meaning weight | R: P(meaning) | Neck (°) | Brows (mm) | Eyes (°) | Lids (mm) | Error vs human |
+| --- | --- | --- | --- | --- | --- | --- |
+| Human retarget | 0.451 | 1.73 | 1.02 | 3.88 | 2.32 | 0 |
+| 0 (imitation only) | 0.327 | 1.58 | 0.52 | 2.20 | 1.63 | 1.66 |
+| 0.1 | 0.417 ± 0.015 | 2.54 | 0.76 | 2.77 | 1.66 | 1.91 |
+| 0.3 | 0.424 ± 0.010 | 3.25 | 1.09 | 3.28 | 1.83 | 2.18 |
+| 1 | 0.424 ± 0.022 | 4.25 | 1.70 | 4.35 | 2.28 | 2.70 |
+| 3 (default) | 0.439 ± 0.019 | 4.45 | 2.24 | 5.80 | 2.67 | 3.24 |
+| 10 | 0.436 ± 0.011 | 5.14 | 2.87 | 8.47 | 2.99 | 4.15 |
+
+- **Most of the meaning comes cheaply.** A weight of 0.1 already recovers about 80 % of the gain over imitation (0.417 vs 0.439), with error vs the human only 1.91 (default 3.24).
+- **At 0.3 the motion is close to human-sized:** brows 1.09 vs 1.02 mm, gaze 3.3° vs 3.9°. The neck still moves about 1.9× as much.
+- **Above 0.3, meaning plateaus (0.42–0.44, within seed noise) while exaggeration keeps growing:** at weight 10 gaze moves 2.2× the human's. Extra pressure from R buys motion, not meaning.
+- **Takeaway for any learned-reward method, RL included:** keep the policy anchored to human motion (a strong imitation or KL term), and check the movement metric alongside the reward score.
+
 ## Status
 
 - **Code:** done, and the smoke test passes. It checks four things:
@@ -111,7 +130,7 @@ The range columns above mostly reflect the pose each chunk starts in: "hold last
 - **Real-data comparison:** done (above).
 - **Natural next steps:**
   - Decide whether lids belong in the default fast set: streaming them matches human range at equal meaning.
-  - Trace the meaning vs human-likeness trade-off (see "G exaggerates for R" above).
+  - If G/R is kept, use a meaning weight around 0.3 rather than 3 (see the sweep above).
   - Put the 3 policies side by side in his rig video tool.
 
 ## Run
