@@ -75,12 +75,15 @@ def main():
         run = [sys.executable]
         subprocess.run(run + [str(HERE / "train.py"), str(dev), "--out", str(tmp / "slow"), "--observer",
                               str(tmp / "gr/r.pt"), "--epochs", "2", "--refine-epochs", "2"], check=True)
+        subprocess.run(run + [str(HERE / "train.py"), str(dev), "--out", str(tmp / "full"), "--observer",
+                              str(tmp / "gr/r.pt"), "--epochs", "2", "--refine-epochs", "2", "--policy", "full"],
+                       check=True)
         subprocess.run(run + [str(HERE / "evaluate.py"), str(test), "--observer", str(tmp / "gr/r.pt"), "--g",
                               str(tmp / "gr/g.pt"), "--slow-g", str(tmp / "slow/g-slow.pt"),
-                              "--out", str(tmp / "eval.json")], check=True)
+                              "--full-g", str(tmp / "full/g-full.pt"), "--out", str(tmp / "eval.json")], check=True)
         report = json.loads((tmp / "eval.json").read_text())
         assert set(report["policies"]) == {"retarget_upper_bound", "streaming_retarget", "hold", "g",
-                                           "g_split", "slow_g_split"}
+                                           "g_split", "slow_g_split", "full_g_retrained"}
 
         _, rows = trial_io.load(test)
         data = trial_io.with_retarget(trial_io.evaluation_rows(rows))

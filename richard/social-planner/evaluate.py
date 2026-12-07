@@ -7,6 +7,8 @@ Policies, all on gr-score's rows (intent-labeled retarget candidates of a held-o
   g                      Rishabh's G
   g_split                Rishabh's G for the slow channels, streaming retarget for the fast ones
   slow_g_split           G-slow (train.py) for the slow channels, streaming retarget for the fast ones
+  full_g_retrained       control: train.py --policy full, i.e. the same trainer and frozen R as G-slow but
+                         G plans all 27 channels; differs from slow_g_split only in the split
 
 Metrics:
   macro_p_intent   R's mean P(intended meaning), averaged over profile x intent cells (as gr-score)
@@ -34,10 +36,10 @@ from speech_ai.gr_model import Generator
 from speech_ai.gr_train import load_models, projected, smoothness
 
 
-def load_slow(path: Path) -> Generator:
+def load_slow(path: Path, policy: str = "split") -> Generator:
     data = torch.load(path, map_location="cpu", weights_only=True)
-    if data.get("policy") != "split" or tuple(data["fast_channels"]) != planner.FAST:
-        raise ValueError(f"{path}: not a split-policy G for these fast channels")
+    if data.get("policy") != policy or (policy == "split" and tuple(data["fast_channels"]) != planner.FAST):
+        raise ValueError(f"{path}: not a {policy}-policy G from train.py")
     model = Generator(data["context_dim"])
     model.load_state_dict(data["weights"])
     return model.eval()
@@ -68,6 +70,7 @@ def main():
     ap.add_argument("--observer", type=Path, required=True)
     ap.add_argument("--g", type=Path, required=True, help="Rishabh's G checkpoint (trained with the same R)")
     ap.add_argument("--slow-g", type=Path, help="G-slow checkpoint from train.py")
+    ap.add_argument("--full-g", type=Path, help="control: train.py --policy full checkpoint (same trainer, no split)")
     ap.add_argument("--delay-frames", type=int, default=1)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
@@ -86,6 +89,9 @@ def main():
         }
         if args.slow_g:
             policies["slow_g_split"] = planner.split_policy(load_slow(args.slow_g), data, args.delay_frames)
+        if args.full_g:
+            control = load_slow(args.full_g, "full")
+            policies["full_g_retrained"] = control(data["human"], data["context"], data["limits"], data["state"])
 
         intent = data["intent"]
         profiles = np.array([t.profile for t in rows])

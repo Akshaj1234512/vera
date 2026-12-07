@@ -9,6 +9,7 @@ R is either Rishabh's frozen checkpoint (--observer, recommended, so G and G-slo
 same R) or trained here with his recipe.
 
   RISHABH_CODE=... python train.py DEV_MANIFEST --out runs/slow-g [--observer r.pt]
+  RISHABH_CODE=... python train.py DEV_MANIFEST --out runs/full-g --observer r.pt --policy full   # control
 """
 
 import argparse
@@ -26,9 +27,9 @@ from speech_ai.gr_train import CHECKPOINT_VERSION, fit, observer_loss, observer_
 from speech_ai.embodiment import CHANNELS
 
 
-def slow_imitation(motion, data):
-    """gr_train.imitation_error restricted to enabled slow channels of demonstration rows."""
-    slow = (1 - planner.FAST_MASK)[None, None, :]
+def slow_imitation(motion, data, channels=None):
+    """gr_train.imitation_error restricted to enabled ``channels`` (default: slow) of demonstration rows."""
+    slow = (1 - planner.FAST_MASK if channels is None else channels)[None, None, :]
     mask = data["limits"][:, None, :, 0] * data["demonstration"][:, None, None] * slow
     return ((motion - data["robot"]).square() * mask).sum() / (mask.sum() * motion.shape[1]).clamp_min(1)
 
@@ -61,6 +62,8 @@ def main():
     ap.add_argument("--meaning-weight", type=float, default=3.0)
     ap.add_argument("--smooth-weight", type=float, default=0.15)
     ap.add_argument("--delay-frames", type=int, default=1, help="streaming latency of the fast channels (50 ms each)")
+    ap.add_argument("--policy", choices=("split", "full"), default="split",
+                    help="full = control run: same trainer and frozen R, but G plans all 27 channels (no split)")
     args = ap.parse_args()
     torch.set_num_threads(1)
     torch.manual_seed(args.seed)
@@ -68,7 +71,12 @@ def main():
     labels, splits = trial_io.load(args.manifest, args.seed)
     context_dim = len(splits["train"][0].context)
 
+    full = args.policy == "full"
+    imitated = torch.ones(len(CHANNELS)) if full else None
+
     def motion_of(model, data):
+        if full:
+            return model(data["human"], data["context"], data["limits"], data["state"])
         return planner.split_policy(model, data, args.delay_frames)
 
     if args.observer:
@@ -81,14 +89,14 @@ def main():
 
     def imitation_loss(model, data):
         motion = motion_of(model, data)
-        return slow_imitation(motion, data) + args.smooth_weight * smoothness(motion, data)
+        return slow_imitation(motion, data, imitated) + args.smooth_weight * smoothness(motion, data)
 
     def refinement_loss(model, data):
         motion = motion_of(model, data)
         named = data["intent"] >= 0
         logits = observer(motion, data["context"], data["limits"])
         meaning = F.cross_entropy(logits, data["intent"], ignore_index=-1, reduction="sum") / named.sum().clamp_min(1)
-        return (args.demo_weight * slow_imitation(motion, data) + args.smooth_weight * smoothness(motion, data)
+        return (args.demo_weight * slow_imitation(motion, data, imitated) + args.smooth_weight * smoothness(motion, data)
                 + args.meaning_weight * meaning)
 
     generator = Generator(context_dim)
@@ -100,12 +108,13 @@ def main():
     generator.eval()
 
     meta = {"version": CHECKPOINT_VERSION, "channels": list(CHANNELS), "context_dim": context_dim,
-            "labels": labels, "residual": False, "policy": "split",
+            "labels": labels, "residual": False, "policy": args.policy,
             "fast_channels": list(planner.FAST), "delay_frames": args.delay_frames}
     args.out.mkdir(parents=True, exist_ok=True)
-    torch.save({**meta, "model": "g-slow", "weights": generator.state_dict()}, args.out / "g-slow.pt")
-    torch.save({**meta, "model": "g-slow-imitation", "weights": imitation.state_dict()},
-               args.out / "g-slow-imitation.pt")
+    name = "g-full" if full else "g-slow"
+    torch.save({**meta, "model": name, "weights": generator.state_dict()}, args.out / f"{name}.pt")
+    torch.save({**meta, "model": f"{name}-imitation", "weights": imitation.state_dict()},
+               args.out / f"{name}-imitation.pt")
     report = {"manifest": str(args.manifest.resolve()), "observer": str(args.observer) if args.observer else "trained here",
               "args": {k: str(v) for k, v in vars(args).items()},
               "splits": {k: {"groups": sorted({t.group for t in v}), "trials": len(v)} for k, v in splits.items()}}
