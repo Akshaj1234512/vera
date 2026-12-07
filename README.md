@@ -32,6 +32,42 @@ collected.
 
 ---
 
+## Result videos
+
+All videos show Samhita's rig in MuJoCo, with audio. Click a link to open it on GitHub.
+
+**DyaPlex reproduction**
+
+| Video | What it shows |
+| --- | --- |
+| [`rig.mp4`](runs/dyaplex-e2e/rig/rig.mp4) | The reproduced DyaPlex pipeline end to end (speech tower → motion tower → codecs → rig) on a 20 s real Seamless conversation. Jaw follows speech at r = 0.31, against a 0.44 reference. It uses the tiny overfit test model |
+| [`dyaplex_speech_blind_vs_a2f.mp4`](demos/server/dyaplex_speech_blind_vs_a2f.mp4) | The trained speech-blind DyaPlex control compared with released A2F on a held-out conversation, with identical audio |
+| [`dyaplex_partner_aligned_vs_delayed.mp4`](demos/server/dyaplex_partner_aligned_vs_delayed.mp4) | DyaPlex given the partner's face motion on time (left) vs delayed 1.6 s (right). Delay changes most generated motion |
+| [`dyaplex_vs_a2f.mp4`](nvidia-audio2face-audio2emotion/demos/dyaplex_vs_a2f.mp4) | The DyaPlex e2e conversation driven by DyaPlex (left) and by Audio2Face + behaviors (right) |
+
+**NVIDIA Audio2Face-3D + Audio2Emotion**
+
+| Video | What it shows |
+| --- | --- |
+| [`vera_vs_sdk_default.mp4`](nvidia-audio2face-audio2emotion/demos/vera_vs_sdk_default.mp4) | On a held-out real conversation, NVIDIA's raw emotion model paints everyday talk as sad or fearful (top). The calibrated, gated version keeps the face neutral and nods at learned times (bottom) |
+| [`a2f_vs_loudness_jaw.mp4`](demos/server/a2f_vs_loudness_jaw.mp4) | Released A2F vs a loudness-driven jaw on a held-out role. A2F jaw-vs-face r .475 vs .142 |
+| [`a2f_auto_barge_in.mp4`](demos/server/a2f_auto_barge_in.mp4) | Automatic barge-in. The partner interrupts, the robot stops within about 250 ms and its mouth settles, then it resumes |
+| [`a2f_cuda_interruption_080s_hold.mp4`](demos/server/a2f_cuda_interruption_080s_hold.mp4) | Scripted interruptions and recovery on CUDA with the 0.80 s playback hold |
+| [`a2f_gaze_cues.mp4`](demos/server/a2f_gaze_cues.mp4) | Gaze and neck direction cues, including dropout recovery, while speaking and being interrupted |
+| [`a2f_neutral_vs_dialogue_emotion.mp4`](demos/server/a2f_neutral_vs_dialogue_emotion.mp4) | The same held-out speech with no emotion (left) vs authored dialogue emotion (right) |
+| [`vera_turns.mp4`](nvidia-audio2face-audio2emotion/demos/vera_turns.mp4) | Turn taking: the robot speaks (neutral, joy, anger) and listens, with a "sympathetic" cue while listening |
+| [`emotions.mp4`](nvidia-audio2face-audio2emotion/demos/emotions.mp4) | One sentence with six emotion inputs. The emotion carries onto the limited-joint rig through brows, lids and mouth corners |
+| [`a2e_anger.mp4`](nvidia-audio2face-audio2emotion/demos/a2e_anger.mp4) | Audio2Emotion picks up anger from the voice alone and drives the face with it |
+| [`retarget_methods.mp4`](nvidia-audio2face-audio2emotion/demos/retarget_methods.mp4) | Four ways of mapping A2F onto the 27 actuators. Landmark retargeting, the default, is the best |
+| [`partner_bleed.mp4`](nvidia-audio2face-audio2emotion/demos/partner_bleed.mp4) | Without gating, A2F lip-syncs the partner's voice. Own-voice gating fixes it |
+| [`noise_vs_silence.mp4`](nvidia-audio2face-audio2emotion/demos/noise_vs_silence.mp4) | White noise moves the mouth and silence does not, so the input must be the robot's own speech only |
+| [`identities.mp4`](nvidia-audio2face-audio2emotion/demos/identities.mp4) | Claire, James and Mark identities on the same audio. Claire transfers best |
+
+The `demos/server/` videos were copied from `runs/vera-face-20261202-jlian2/` on jlian2, which is not
+in git.
+
+---
+
 ## Repository layout
 
 | Path | What it is |
