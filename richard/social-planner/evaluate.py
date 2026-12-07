@@ -71,9 +71,12 @@ def main():
     ap.add_argument("--g", type=Path, required=True, help="Rishabh's G checkpoint (trained with the same R)")
     ap.add_argument("--slow-g", type=Path, help="G-slow checkpoint from train.py")
     ap.add_argument("--full-g", type=Path, help="control: train.py --policy full checkpoint (same trainer, no split)")
+    ap.add_argument("--fast-lids", action="store_true", help="stream the eyelids too (FAST + LIDS)")
     ap.add_argument("--delay-frames", type=int, default=1)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
+    if args.fast_lids:
+        planner.set_fast(planner.FAST + planner.LIDS)
     labels, all_trials = trial_io.load(args.manifest)
     rows = trial_io.evaluation_rows(all_trials)
     data = trial_io.with_retarget(rows)

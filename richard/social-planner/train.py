@@ -61,10 +61,13 @@ def main():
     ap.add_argument("--demo-weight", type=float, default=1.0)
     ap.add_argument("--meaning-weight", type=float, default=3.0)
     ap.add_argument("--smooth-weight", type=float, default=0.15)
+    ap.add_argument("--fast-lids", action="store_true", help="stream the eyelids too (FAST + LIDS)")
     ap.add_argument("--delay-frames", type=int, default=1, help="streaming latency of the fast channels (50 ms each)")
     ap.add_argument("--policy", choices=("split", "full"), default="split",
                     help="full = control run: same trainer and frozen R, but G plans all 27 channels (no split)")
     args = ap.parse_args()
+    if args.fast_lids:
+        planner.set_fast(planner.FAST + planner.LIDS)
     torch.set_num_threads(1)
     torch.manual_seed(args.seed)
 

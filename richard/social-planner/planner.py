@@ -27,6 +27,20 @@ FAST = ("jaw_open", "upper_lip_raise", "upper_lip_left", "upper_lip_right",
 # Everything else is social and slower: neck (nods), gaze, brows, lids, smile corners, cheeks, nose.
 SLOW = tuple(c for c in CHANNELS if c not in FAST)
 FAST_MASK = torch.tensor([c in FAST for c in CHANNELS], dtype=torch.float32)
+# Optional extension: blinks and lid squints are also fast (100-300 ms), and the split G kept
+# lids at 6.5 mm against the retarget's 11.4 mm, so they may belong with the streamed channels.
+LIDS = ("left_eyelid_close", "right_eyelid_close")
+
+
+def set_fast(names) -> None:
+    """Rebind FAST/SLOW/FAST_MASK (call once, before training or evaluating)."""
+    global FAST, SLOW, FAST_MASK
+    unknown = set(names) - set(CHANNELS)
+    if unknown:
+        raise ValueError(f"unknown channels: {sorted(unknown)}")
+    FAST = tuple(c for c in CHANNELS if c in set(names))
+    SLOW = tuple(c for c in CHANNELS if c not in FAST)
+    FAST_MASK = torch.tensor([c in FAST for c in CHANNELS], dtype=torch.float32)
 
 
 def streaming_fast(retarget_future: torch.Tensor, state: torch.Tensor, limits: torch.Tensor,

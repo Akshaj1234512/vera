@@ -85,6 +85,17 @@ def main():
         assert set(report["policies"]) == {"retarget_upper_bound", "streaming_retarget", "hold", "g",
                                            "g_split", "slow_g_split", "full_g_retrained"}
 
+        subprocess.run(run + [str(HERE / "train.py"), str(dev), "--out", str(tmp / "lids"), "--observer",
+                              str(tmp / "gr/r.pt"), "--epochs", "2", "--refine-epochs", "2", "--fast-lids"],
+                       check=True)
+        lids_eval = run + [str(HERE / "evaluate.py"), str(test), "--observer", str(tmp / "gr/r.pt"), "--g",
+                           str(tmp / "gr/g.pt"), "--slow-g", str(tmp / "lids/g-slow.pt"), "--out",
+                           str(tmp / "eval-lids.json")]
+        assert subprocess.run(lids_eval, capture_output=True).returncode != 0, "lids G needs --fast-lids"
+        subprocess.run(lids_eval + ["--fast-lids"], check=True)
+        lids_report = json.loads((tmp / "eval-lids.json").read_text())
+        assert set(lids_report["fast_channels"]) == set(planner.FAST + planner.LIDS)
+
         _, rows = trial_io.load(test)
         data = trial_io.with_retarget(trial_io.evaluation_rows(rows))
         g, _, _ = load_models(tmp / "gr/g.pt", tmp / "gr/r.pt")
