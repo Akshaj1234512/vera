@@ -6,13 +6,13 @@ its own timestamp) and its timestamp is no older than a source-specific limit.
 """
 
 from dataclasses import dataclass
-import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 
 from .audio import FEATURE_NAMES, FRAME_S, extract, load_tracks, normalized
+from .artifacts import file_digest
 from .gr_model import CHANNELS, HUMAN_DIM, ROBOT_DIM, SCALE, STEPS, capability, normalized_limits
 from .human import HUMAN_CHANNELS
 
@@ -52,11 +52,6 @@ def clock(data, key: str = "time_s") -> np.ndarray:
             or times[0] < 0 or (np.diff(times) <= 0).any()):
         raise ValueError(f"{key} needs nonnegative, finite and strictly increasing times")
     return times
-
-
-def file_digest(path: Path) -> str:
-    with path.open("rb") as file:
-        return hashlib.file_digest(file, "sha256").hexdigest()
 
 
 # --------------------------------------------------------------------------- #

@@ -9,6 +9,7 @@ token so cached, uncached and chunked runs are directly comparable.
 
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass, field
 import time
 
@@ -113,47 +114,88 @@ def evaluate(model: MotionTower, examples: list[Example], cfg: C.TowerConfig, de
 class Session:
     """Per-conversation state: flat tokens, KV caches, sampler RNG, frame counter."""
     model: MotionTower
-    speech: list[torch.Tensor]             # L x [1, F_avail, d_s] (grows in live use)
+    speech: list[torch.Tensor]             # L x [1, F_avail, d_s] or an empty list in incremental mode
     sample: C.SampleConfig
     seed: int = 0
     use_cache: bool = True
     tokens: list[int] = field(default_factory=list)
     frame: int = 0
     log: list[dict] = field(default_factory=list)
+    record_logits: bool = False
 
     def __post_init__(self):
-        self.rng = torch.Generator().manual_seed(self.seed)
+        self.device = next(self.model.parameters()).device
+        self.rng_device = torch.device("cpu") if self.device.type == "mps" else self.device
+        self.rng = torch.Generator(device=self.rng_device).manual_seed(self.seed)
         self.caches = [dict() for _ in self.model.blocks] if self.use_cache else None
         self.fed = 0                     # tokens already pushed through the cached model
         self.window = self.model.cfg.window_tokens
         self.timing = {"tower_s": 0.0, "tokens_sampled": 0}
-        self.device = next(self.model.parameters()).device
-        self.speech = [h.to(self.device) for h in self.speech]
-        self._held: list[int] = []
+        self.speech = [h.to(device=self.device, dtype=self.model.embed.weight.dtype) for h in self.speech]
+        self._held = None
+        self.tag_a = torch.tensor([C.TAG_A], device=self.device)
+        self.tag_b = torch.tensor([C.TAG_B], device=self.device)
+        self.layout = layout.LAYOUTS[self.model.cfg.motion_layout]
+        self.speech_window = self.model.blocks[0].cross_attn.window_frames
+        self.projected = deque(maxlen=self.speech_window + 1)
+        self.live_speech = deque(maxlen=self.speech_window + 1)
+        self.received = 0
+        self._projection = None
 
-    def _speech_kv(self):
-        frames = self.frame + 1
-        s_pos = torch.arange(frames, device=self.device)
-        return self.model.project_speech([h[:, :frames] for h in self.speech], s_pos), s_pos
+    def append_speech(self, states: torch.Tensor) -> None:
+        """Admit exactly one currently available [layers, width] speech state."""
+        if self.speech or self.received != self.frame or not self.use_cache:
+            raise ValueError("Speech must be admitted exactly once per frame in incremental cache mode")
+        if states.shape != (len(self.model.blocks), self.model.cfg.speech_dim):
+            raise ValueError("Invalid incremental speech state shape")
+        self.live_speech.append(states.detach().to(device=self.device, dtype=self.model.embed.weight.dtype))
+        self.received += 1
+
+    def _speech_kv(self, pos):
+        if not self.model.requires_speech:
+            return None, None
+        frame = self.frame
+        if not self.use_cache:
+            lo = max(0, int(pos[0]) // self.layout.step - self.speech_window + 1)
+            s_pos = torch.arange(lo, frame + 1, device=self.device)
+            return self.model.project_speech([h[:, lo:frame + 1] for h in self.speech], s_pos), s_pos
+        if self.projected and self.projected[-1][0] == frame:
+            return self._projection
+        if not self.projected or self.projected[-1][0] != frame:
+            if self.speech:
+                states = [h[:, frame:frame + 1] for h in self.speech]
+            elif self.received == frame + 1:
+                states = [h[None, None] for h in self.live_speech[-1]]
+            else:
+                raise ValueError("No causally available speech state for this motion frame")
+            position = torch.tensor([frame], device=self.device)
+            kv = self.model.project_speech(states, position)
+            self.projected.append((frame, kv))
+        start = self.projected[0][0]
+        s_pos = torch.arange(start, frame + 1, device=self.device)
+        per_layer = zip(*(kv for _, kv in self.projected))
+        self._projection = [tuple(torch.cat(p, dim=2) for p in zip(*layer)) for layer in per_layer], s_pos
+        return self._projection
 
     @torch.no_grad()
-    def _push(self, new: list[int]) -> torch.Tensor:
+    def _push(self, new: torch.Tensor) -> torch.Tensor:
         """Append tokens (plus any held token) and return logits at the last appended position."""
-        new = self._held + new
-        self._held = []
+        if self._held is not None:
+            new = torch.cat((self._held, new))
+            self._held = None
         start = time.perf_counter()
-        self.tokens.extend(new)
-        kv, s_pos = self._speech_kv()
         if self.use_cache:
-            pos = torch.arange(self.fed, len(self.tokens), device=self.device)
-            x = torch.tensor([self.tokens[self.fed:]], device=self.device)
-            self.fed = len(self.tokens)
+            pos = torch.arange(self.fed, self.fed + len(new), device=self.device)
+            x = new[None]
         else:
-            lo = max(0, len(self.tokens) - self.window)
-            pos = torch.arange(lo, len(self.tokens), device=self.device)
-            x = torch.tensor([self.tokens[lo:]], device=self.device)
-        logits, _ = self.model(x, pos, pos // C.L_STEP, kv, s_pos, self.caches)
-        out = logits[0, -1].float().cpu()
+            self.tokens.extend(new.tolist())
+            self.tokens = self.tokens[-self.window:]
+            pos = torch.arange(self.fed + len(new) - len(self.tokens), self.fed + len(new), device=self.device)
+            x = torch.tensor([self.tokens], device=self.device)
+        self.fed += len(new)
+        kv, s_pos = self._speech_kv(pos)
+        logits, _ = self.model(x, pos, pos // self.layout.step, kv, s_pos, self.caches)
+        out = logits[0, -1].float()
         self.timing["tower_s"] += time.perf_counter() - start
         return out
 
@@ -161,48 +203,61 @@ class Session:
     def prefill(self, a_codes: np.ndarray, b_codes: np.ndarray) -> None:
         """Teacher-force whole frames (e.g. to fill the context before timing steady-state frames)."""
         for a, b in zip(a_codes, b_codes):
-            self._push([C.TAG_A] + [int(c) for c in a] + [C.TAG_B] + [int(c) for c in b])
+            ids = [C.TAG_A, *(int(c) for c in a), C.TAG_B, *(int(c) for c in b)]
+            self._push(torch.tensor(ids, device=self.device))
             self.frame += 1
 
-    def _sample(self, logits: torch.Tensor, slot: int) -> int:
-        band = torch.tensor(layout.SLOT_PART[slot])
-        masked = masked_logits(logits[None], band[None])[0] / self.sample.temperature
+    def _sample(self, logits: torch.Tensor, slot: int) -> torch.Tensor:
+        band = int(self.layout.bands[slot])
+        lo = band * C.CODEBOOK_SIZE
+        masked = logits[lo:lo + C.CODEBOOK_SIZE] / self.sample.temperature
         if self.sample.top_k is not None:
             kth = torch.topk(masked, self.sample.top_k).values[-1]
             masked = masked.masked_fill(masked < kth, float("-inf"))
-        probs = torch.softmax(masked.double(), dim=-1)
-        u = torch.rand((), generator=self.rng, dtype=torch.float64)
-        idx = int(torch.searchsorted(torch.cumsum(probs, 0), u * probs.sum()).clamp(max=C.VOCAB - 1))
-        self.log.append({"frame": self.frame, "slot": slot, "token": idx, "logits": logits.detach().clone()})
+        probs = torch.softmax(masked.to(device=self.rng_device, dtype=torch.float64), dim=-1)
+        u = torch.rand((), generator=self.rng, dtype=torch.float64, device=self.rng_device)
+        idx = lo + torch.searchsorted(probs.cumsum(0), u * probs.sum()).clamp(max=C.CODEBOOK_SIZE - 1)
+        if self.record_logits:
+            self.log.append({"frame": self.frame, "slot": slot, "token": int(idx), "logits": logits.detach().cpu()})
         self.timing["tokens_sampled"] += 1
-        return idx
+        return idx.reshape(1).to(device=self.device)
 
     @torch.no_grad()
-    def step_frame(self, partner_codes: np.ndarray | None) -> tuple[np.ndarray, np.ndarray]:
-        """One 80 ms frame. partner_codes [22] (agent-only mode) or None (both-speaker mode).
+    def step_frame(self, partner_codes: np.ndarray | None, *, partner_missing=False) -> tuple[np.ndarray, np.ndarray]:
+        """One 80 ms frame of observed or jointly sampled motion codes.
 
         The frame's last sampled code is held and fed together with the next frame's [A] tag.
         """
+        if partner_missing:
+            if self.layout != layout.FACE or partner_codes is not None:
+                raise ValueError("Missing partner cue is supported for face-v1 only")
+            partner_codes = np.full(self.layout.codes, C.TAG_A, dtype=int)
         if partner_codes is not None:
-            a = [int(c) for c in partner_codes]
-            logits = self._push([C.TAG_A] + a + [C.TAG_B])          # deterministic tags + observed partner
+            if partner_codes.shape != (self.layout.codes,) or (
+                    not partner_missing and not layout.in_band(partner_codes[None], self.layout)):
+                raise ValueError("Partner observation does not match the motion layout")
+            observed = torch.tensor(partner_codes.tolist(), dtype=torch.long, device=self.device)
+            a = [observed]
+            logits = self._push(torch.cat((self.tag_a, observed, self.tag_b)))
         else:
             a = []
-            logits = self._push([C.TAG_A])
-            for slot in range(C.K):
+            logits = self._push(self.tag_a)
+            for slot in range(self.layout.codes):
                 tok = self._sample(logits, slot)
                 a.append(tok)
-                logits = self._push([tok] + ([C.TAG_B] if slot == C.K - 1 else []))
+                logits = self._push(torch.cat((tok, self.tag_b)) if slot == self.layout.codes - 1 else tok)
         b = []
-        for slot in range(C.K):
+        for slot in range(self.layout.codes):
             tok = self._sample(logits, slot)
             b.append(tok)
-            if slot < C.K - 1:
-                logits = self._push([tok])
+            if slot < self.layout.codes - 1:
+                logits = self._push(tok)
             else:
-                self._held = [tok]
+                self._held = tok
         self.frame += 1
-        return np.array(a), np.array(b)
+        # Codec and public callers take host arrays. Transfer once after sampling the complete frame.
+        result = torch.cat(a + b).cpu().numpy()
+        return result[:self.layout.codes], result[self.layout.codes:]
 
 
 def generate(model: MotionTower, speech: np.ndarray, frames: int, sample: C.SampleConfig, seed: int,
@@ -220,7 +275,7 @@ def generate(model: MotionTower, speech: np.ndarray, frames: int, sample: C.Samp
 
 def _generate(model, speech, frames, sample, seed, partner, use_cache):
     session = Session(model, [torch.tensor(speech[l][None], dtype=torch.float32) for l in range(speech.shape[0])],
-                      sample, seed, use_cache)
+                      sample, seed, use_cache, record_logits=True)
     a_out, b_out = [], []
     for f in range(frames):
         a, b = session.step_frame(None if partner is None else partner[f])

@@ -18,3 +18,10 @@ runs/dyaplex-extract-tiny/*.npy
 
 /data/dyaplex-laptop/
 /runs/dyaplex-laptop/
+
+# Server-local VERA face environments and experiment outputs
+/.venv-gpu/
+/.venv-a2f-cpu/
+/.venv-a2f-cuda/
+/.cache/vera/
+/runs/vera-face-*/

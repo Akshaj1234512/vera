@@ -17,6 +17,16 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from . import config as C
+from .layout import LAYOUTS
+
+ABLATION_MODES = {
+    "none": (),
+    "no_self_attn": ("no_self_attn",),
+    "no_partner": ("no_partner",),
+    "no_cross_attn": ("no_cross_attn",),
+    "no_cross_rope": ("no_cross_rope",),
+    "no_cross_attn_no_partner": ("no_cross_attn", "no_partner"),
+}
 
 
 class RMSNorm(nn.Module):
@@ -29,19 +39,27 @@ class RMSNorm(nn.Module):
         return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps) * self.weight
 
 
-def rope(x: torch.Tensor, pos: torch.Tensor, max_period: float) -> torch.Tensor:
-    """RoFormer rotation of adjacent pairs [P cites 32]. x [B, H, T, D], pos [T] (or [B, T])."""
-    d = x.shape[-1]
-    freqs = torch.exp(-math.log(max_period) * torch.arange(0, d, 2, dtype=torch.float32, device=x.device) / d)
+def rotary_factors(pos: torch.Tensor, d: int, max_period: float):
+    """RoFormer factors for one shared position grid [T] or [B, T]."""
+    freqs = torch.exp(-math.log(max_period) * torch.arange(0, d, 2, dtype=torch.float32, device=pos.device) / d)
     angle = pos.to(torch.float32)[..., None] * freqs                      # [..., T, D/2]
     if angle.dim() == 2:
         angle = angle[None, None]
     else:
         angle = angle[:, None]
-    cos, sin = angle.cos(), angle.sin()
+    return angle.cos(), angle.sin()
+
+
+def rotate_pairs(x: torch.Tensor, factors) -> torch.Tensor:
+    cos, sin = factors
     x1, x2 = x[..., 0::2], x[..., 1::2]
     out = torch.stack([x1 * cos - x2 * sin, x1 * sin + x2 * cos], dim=-1)
     return out.flatten(-2)
+
+
+def rope(x: torch.Tensor, pos: torch.Tensor, max_period: float) -> torch.Tensor:
+    """RoFormer rotation of adjacent pairs [P cites 32]. x [B, H, T, D], pos [T] (or [B, T])."""
+    return rotate_pairs(x, rotary_factors(pos, x.shape[-1], max_period))
 
 
 def attend(q, k, v, allowed, need_weights: bool = False):
@@ -64,12 +82,16 @@ class SelfAttention(nn.Module):
         self.qkv = nn.Linear(cfg.d_model, 3 * cfg.d_model, bias=False)
         self.out = nn.Linear(cfg.d_model, cfg.d_model, bias=False)
         self.max_period, self.window = cfg.rope_max_period, cfg.window_tokens
+        self.layout = LAYOUTS[cfg.motion_layout]
         self.partner_visible = True        # False = Table 2 'w/o Partner' ablation
 
-    def forward(self, x, pos, cache=None):
+    def forward(self, x, pos, cache=None, *, factors=None):
         b, t, _ = x.shape
-        q, k, v = self.qkv(x).view(b, t, 3, self.h, self.dh).permute(2, 0, 3, 1, 4)
-        q, k = rope(q, pos, self.max_period), rope(k, pos, self.max_period)
+        qkv = self.qkv(x).view(b, t, 3, self.h, self.dh).permute(2, 0, 3, 1, 4)
+        if factors is None:
+            factors = rotary_factors(pos, self.dh, self.max_period)
+        q, k = rotate_pairs(qkv[:2], factors).unbind(0)
+        v = qkv[2]
         if cache is not None:
             if cache.get("k") is not None:
                 k = torch.cat([cache["k"], k], dim=2)
@@ -77,18 +99,17 @@ class SelfAttention(nn.Module):
                 kpos = torch.cat([cache["pos"], pos])
             else:
                 kpos = pos
-            if int(kpos[0]) <= int(pos[-1]) - self.window:  # sliding window of window_tokens
-                keep = kpos > pos[-1] - self.window
-                k, v, kpos = k[:, :, keep], v[:, :, keep], kpos[keep]
-            cache.update(k=k, v=v, pos=kpos)
+            needed = self.window + t - 1  # early queries in a batched append keep their own history
+            k, v, kpos = k[:, :, -needed:], v[:, :, -needed:], kpos[-needed:]
+            cache.update(k=k[:, :, -self.window:], v=v[:, :, -self.window:], pos=kpos[-self.window:])
         else:
             kpos = pos
         allowed = (kpos[None, :] <= pos[:, None]) & (kpos[None, :] > pos[:, None] - self.window)
         if not self.partner_visible:
             # [A] w/o Partner: agent ([B]) positions never attend partner ([A]) positions, in any layer,
             # so no partner-motion information reaches the agent's predictions (Delta-User = 0 by design).
-            agent_q = (pos % C.L_STEP) >= C.K + 1
-            agent_k = (kpos % C.L_STEP) >= C.K + 1
+            agent_q = (pos % self.layout.step) >= self.layout.codes + 1
+            agent_k = (kpos % self.layout.step) >= self.layout.codes + 1
             allowed = allowed & ~(agent_q[:, None] & ~agent_k[None, :])
         y, _ = attend(q, k, v, allowed)
         return self.out(y.transpose(1, 2).reshape(b, t, -1))
@@ -106,24 +127,24 @@ class CrossAttention(nn.Module):
         self.wv = nn.Linear(cfg.speech_dim, inner, bias=False)   # W_v in R^{d_s x h_c d_c}
         self.out = nn.Linear(inner, cfg.d_model, bias=False)     # [A] back to d_m
         self.max_period = cfg.rope_max_period
-        self.window_frames = cfg.speech_window_frames or cfg.window_tokens // C.L_STEP
+        self.window_frames = cfg.speech_window_frames or cfg.window_tokens // LAYOUTS[cfg.motion_layout].step
         self.use_rope = True
         self.last_weights = None
 
-    def project(self, speech, s_pos):
+    def project(self, speech, s_pos, *, factors=None):
         """speech [B, S, d_s], s_pos [S] -> rotated keys and values [B, h, S, d_c]."""
         b, s, _ = speech.shape
         k = self.wk(speech).view(b, s, self.h, self.dc).transpose(1, 2)
         v = self.wv(speech).view(b, s, self.h, self.dc).transpose(1, 2)
         if self.use_rope:
-            k = rope(k, s_pos, self.max_period)                  # Eq. 3: k~_s = RoPE(K[s], s)
+            k = rotate_pairs(k, factors) if factors is not None else rope(k, s_pos, self.max_period)
         return k, v
 
-    def forward(self, x, q_frames, kv, s_pos, keep_weights=False):
+    def forward(self, x, q_frames, kv, s_pos, keep_weights=False, *, factors=None):
         b, t, _ = x.shape
         q = self.wq(x).view(b, t, self.h, self.dc).transpose(1, 2)
         if self.use_rope:
-            q = rope(q, q_frames, self.max_period)               # Eq. 3: q~_t = RoPE(q_t, q_pos(t))
+            q = rotate_pairs(q, factors) if factors is not None else rope(q, q_frames, self.max_period)
         k, v = kv
         # Eq. 4 causal mask s <= q_pos(t), limited to the speech window [P §4.2]
         allowed = (s_pos[None, :] <= q_frames[:, None]) & (s_pos[None, :] > q_frames[:, None] - self.window_frames)
@@ -152,11 +173,11 @@ class Block(nn.Module):
         self.self_attn, self.cross_attn, self.mlp = SelfAttention(cfg), CrossAttention(cfg), SwiGLU(cfg)
         self.use_self_attn = self.use_cross_attn = True
 
-    def forward(self, x, pos, q_frames, kv, s_pos, cache=None, keep_weights=False):
+    def forward(self, x, pos, q_frames, kv, s_pos, cache=None, keep_weights=False, *, self_factors=None, cross_factors=None):
         if self.use_self_attn:
-            x = x + self.self_attn(self.norm1(x), pos, cache)
+            x = x + self.self_attn(self.norm1(x), pos, cache, factors=self_factors)
         if self.use_cross_attn:
-            x = x + self.cross_attn(self.norm2(x), q_frames, kv, s_pos, keep_weights)
+            x = x + self.cross_attn(self.norm2(x), q_frames, kv, s_pos, keep_weights, factors=cross_factors)
         return x + self.mlp(self.norm3(x))
 
 
@@ -179,35 +200,53 @@ class MotionTower(nn.Module):
                 nn.init.zeros_(module.bias)
 
     def ablate(self, name: str) -> "MotionTower":
-        """Table 2 ablations: no_self_attn, no_partner, no_cross_attn, no_cross_rope.
+        """Apply a reference ablation or the combined face-pilot control.
 
         no_partner should be trained with supervise_speakers="B" (only the agent is predicted)."""
-        if name not in ("no_self_attn", "no_partner", "no_cross_attn", "no_cross_rope"):
+        if name not in ABLATION_MODES:
             raise ValueError(name)
+        disabled = ABLATION_MODES[name]
         for block in self.blocks:
-            if name == "no_partner":
+            if "no_partner" in disabled:
                 block.self_attn.partner_visible = False
-            elif name == "no_self_attn":
+            if "no_self_attn" in disabled:
                 block.use_self_attn = False
-            elif name == "no_cross_attn":
+            if "no_cross_attn" in disabled:
                 block.use_cross_attn = False
-            elif name == "no_cross_rope":
+            if "no_cross_rope" in disabled:
                 block.cross_attn.use_rope = False
         return self
 
     def project_speech(self, speech: list[torch.Tensor], s_pos: torch.Tensor):
         """speech: L tensors [B, S, d_s] (one per PersonaPlex layer, paired one-to-one)."""
         assert len(speech) == len(self.blocks), "motion blocks pair one-to-one with speech layers"
-        return [block.cross_attn.project(h, s_pos) for block, h in zip(self.blocks, speech)]
+        factors = None
+        if any(block.cross_attn.use_rope for block in self.blocks):
+            factors = rotary_factors(s_pos, self.cfg.cross_head_dim, self.cfg.rope_max_period)
+        return [block.cross_attn.project(h, s_pos, factors=factors) for block, h in zip(self.blocks, speech)]
+
+    @property
+    def requires_speech(self) -> bool:
+        return any(block.use_cross_attn for block in self.blocks)
 
     def forward(self, tokens, pos, q_frames, speech_kv, s_pos, caches=None, keep_weights=False):
         """speech_kv: per-layer projected (k, v) from project_speech, or raw per-layer states [B, S, d_s]
-        (projected here, so DDP sees the projection inside forward)."""
-        if isinstance(speech_kv[0], torch.Tensor):
+        (projected here, so DDP sees the projection inside forward). Disabled cross-attention needs no states."""
+        if not self.requires_speech:
+            speech_kv = (None,) * len(self.blocks)
+        elif speech_kv is None or not len(speech_kv):
+            raise ValueError("Speech conditioning requires available speech states")
+        elif isinstance(speech_kv[0], torch.Tensor):
             speech_kv = self.project_speech(speech_kv, s_pos)
+        self_factors = cross_factors = None
+        if any(block.use_self_attn for block in self.blocks):
+            self_factors = rotary_factors(pos, self.cfg.d_model // self.cfg.heads, self.cfg.rope_max_period)
+        if any(block.use_cross_attn and block.cross_attn.use_rope for block in self.blocks):
+            cross_factors = rotary_factors(q_frames, self.cfg.cross_head_dim, self.cfg.rope_max_period)
         x = self.embed(tokens)
         for i, block in enumerate(self.blocks):
-            x = block(x, pos, q_frames, speech_kv[i], s_pos, None if caches is None else caches[i], keep_weights)
+            x = block(x, pos, q_frames, speech_kv[i], s_pos, cache=None if caches is None else caches[i],
+                      keep_weights=keep_weights, self_factors=self_factors, cross_factors=cross_factors)
         x = self.norm(x)
         return self.head(x), self.va_head(x).squeeze(-1)
 
@@ -224,8 +263,11 @@ def loss_fn(logits, va_logits, labels, band, va_labels, beta: float):
     """L = L_CE (band-masked, supervised code positions) + beta * L_VA [P §4.3]."""
     supervised = labels >= 0
     masked = masked_logits(logits[supervised], band[supervised])
+    if not supervised.any():
+        raise ValueError("motion window has no valid supervised targets")
     ce = F.cross_entropy(masked, labels[supervised])
     valid = va_labels >= 0
-    va = F.binary_cross_entropy_with_logits(va_logits[valid], va_labels[valid].float())
+    va = (F.binary_cross_entropy_with_logits(va_logits[valid], va_labels[valid].float())
+          if valid.any() else va_logits.sum() * 0)
     accuracy = (masked.argmax(-1) == labels[supervised]).float().mean()
     return ce + beta * va, {"ce": float(ce.detach()), "va": float(va.detach()), "token_acc": float(accuracy)}

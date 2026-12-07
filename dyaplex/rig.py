@@ -43,10 +43,26 @@ def human_channels(parts: dict[str, np.ndarray], stats: dict) -> tuple[np.ndarra
     return human, {"jaw_angle_rad": jaw_angle, "head_deg": angles}
 
 
-def write_teacher(path: Path, human: np.ndarray, start_s: float = 0.0, source: str = SOURCE) -> Path:
+def face_human_channels(face: np.ndarray, stats: dict, source: str) -> tuple[np.ndarray, dict]:
+    """FAU/jaw only. Gaze and head/neck are neutral in this representation."""
+    from .face_data import FAU
+    from speech_ai.human import AUS, SEAMLESS_AUS, _AU_SOURCE
+
+    if source != FAU:
+        raise ValueError("Face codec representation is not the calibrated FAU proxy")
+    raw = denormalize(face, stats)
+    jaw_angle = rotation_6d_to_axis_angle(raw[:, :6])[:, 0]
+    aus = np.column_stack([np.clip(raw[:, 6 + SEAMLESS_AUS.index(_AU_SOURCE[name])], -1, 1) for name in AUS])
+    aus[:, AUS.index("jaw_drop")] = np.clip(jaw_angle / JAW_MAX_RAD, 0, 1)
+    return np.column_stack((np.zeros((len(raw), 5)), aus)).astype(np.float32), {"jaw_angle_rad": jaw_angle}
+
+
+def write_teacher(path: Path, human: np.ndarray, start_s: float = 0.0, source: str = SOURCE,
+                  causal_codec: bool = False) -> Path:
     from speech_ai.human import HUMAN_CHANNELS
     times = start_s + np.arange(len(human)) / C.MOTION_FPS + 1e-6
-    np.savez_compressed(path, time_s=times, channels=np.array(HUMAN_CHANNELS), human=human,
+    arrival = start_s + (np.arange(len(human)) // 2 + 1) / C.TOKEN_HZ if causal_codec else times
+    np.savez_compressed(path, time_s=times, arrival_s=arrival, channels=np.array(HUMAN_CHANNELS), human=human,
                         human_valid=np.ones(len(human), np.float32), source=np.array(source))
     return path
 

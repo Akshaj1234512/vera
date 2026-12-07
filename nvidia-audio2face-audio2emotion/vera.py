@@ -137,8 +137,11 @@ class Head:
         self.loud_hist: list[float] = []
         self.last_onset = -10 ** 6
 
-    def nod(self, frame: int, depth_deg: float, duration: float = 0.6) -> None:
-        self.pending.append((frame, self.kernel(self.fps, depth_deg, duration)))
+    def nod(self, frame: int, depth_deg: float, duration: float = 0.6) -> int:
+        """Schedule the neck offset and return its nominal bottom frame."""
+        kernel = self.kernel(self.fps, depth_deg, duration)
+        self.pending.append((frame, kernel))
+        return frame + int(np.argmin(kernel))
 
     def speaking_onset(self, frame: int, db: float, prev_db: float) -> None:
         """Loudness-rise nods while speaking (threshold: running 90th percentile of rises, 1.2 s refractory)."""
@@ -205,9 +208,10 @@ class Blinks:
 class VeraEngine:
     def __init__(self, identity: str = "Claire", rig: Rig | None = None, calibration=CALIBRATION,
                  use_a2e: bool = True, listener=None, policy: EmotionPolicy | None = None, hold_s: float = HOLD_S,
-                 seed: int = 0, a2e_every_s: float = A2E_EVERY_S, async_a2e: bool = False, a2e_threads: int = 3):
+                 seed: int = 0, a2e_every_s: float = A2E_EVERY_S, async_a2e: bool = False, a2e_threads: int = 3,
+                 provider: str = "cpu", threads: int = 0):
         self.rig = rig or Rig()
-        self.face = StreamingFace(identity, None, "landmark", self.rig, seed=seed)
+        self.face = StreamingFace(identity, None, "landmark", self.rig, seed=seed, provider=provider, threads=threads)
         self.fps = self.face.m.fps
         self.hold = int(round(hold_s / STEP_S))
         self.a2e_every = a2e_every_s
@@ -216,7 +220,7 @@ class VeraEngine:
         self.a2e = None
         if use_a2e:
             import a2e as A2E
-            self.a2e = A2E.Audio2Emotion(threads=a2e_threads if async_a2e else 0)
+            self.a2e = A2E.Audio2Emotion(provider=provider, threads=a2e_threads if async_a2e else threads)
             self.a2e_len = self.a2e.buffer_len
         self.pending = None
         self.pool = None
@@ -346,14 +350,14 @@ def parse_dialogue(spec: str | None) -> list[tuple[float, str]]:
 def conversation(own: np.ndarray, partner: np.ndarray, out: Path, dialogue=(), identity: str = "Claire",
                  listener=None, use_a2e: bool = True, calibration=CALIBRATION, render: bool = True,
                  title: str = "VERA: A2F-3D + A2E", seed: int = 0, size: int = 480, a2e_every_s: float = A2E_EVERY_S,
-                 mirror_gain: float = 0.0, realtime: bool = False) -> dict:
+                 mirror_gain: float = 0.0, realtime: bool = False, provider: str = "cpu", threads: int = 0) -> dict:
     """realtime: pace the 50 ms ticks on the wall clock, run A2E in a worker thread, and check every
     A2F frame against its display deadline (frame k must exist by wall time k / fps)."""
     """Run the engine over a recorded two-channel conversation exactly as it would run live, then render."""
     n = min(len(own), len(partner))
     own, partner = own[:n].astype(np.float32), partner[:n].astype(np.float32)
     eng = VeraEngine(identity, calibration=calibration if use_a2e else None, use_a2e=use_a2e, listener=listener, seed=seed,
-                     a2e_every_s=a2e_every_s, policy=EmotionPolicy(mirror_gain=mirror_gain), async_a2e=realtime)
+                     a2e_every_s=a2e_every_s, policy=EmotionPolicy(mirror_gain=mirror_gain), async_a2e=realtime, provider=provider, threads=threads)
     hop = int(STEP_S * SR)
     dlg = list(dialogue)
     for j in range(eng.hold):                      # TTS generated ahead of wall time 0 (during the hold)
@@ -484,6 +488,8 @@ def main(argv=None):
     cv.add_argument("--no-gate", action="store_true", help="robot channel is clean TTS: skip the bleed gate "
                     "(default gates a recorded human channel, behavior.gate_own_voice, so it looks like TTS)")
     cv.add_argument("--out", type=Path, default=HERE / "outputs" / "vera")
+    cv.add_argument("--provider", choices=("cpu", "cuda", "coreml"), default="cpu")
+    cv.add_argument("--threads", type=int, default=4)
     a = ap.parse_args(argv)
     own, partner = load_audio(a.robot), load_audio(a.partner)
     s0 = int(a.start * SR)
@@ -498,7 +504,8 @@ def main(argv=None):
         listener = LS.LearnedListener.load(a.listener)
     rep = conversation(own, partner, a.out, parse_dialogue(a.dialogue), a.identity, listener,
                        use_a2e=not a.no_a2e, calibration=None if a.raw_a2e else CALIBRATION, render=not a.no_video,
-                       title=a.title, a2e_every_s=a.a2e_every, mirror_gain=a.mirror, realtime=a.realtime)
+                       title=a.title, a2e_every_s=a.a2e_every, mirror_gain=a.mirror, realtime=a.realtime,
+                       provider=a.provider, threads=a.threads)
     print(json.dumps(rep, indent=1))
 
 

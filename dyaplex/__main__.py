@@ -36,14 +36,17 @@ def main() -> None:
     inf = sub.add_parser("infer", help="trained checkpoint -> agent motion on Samhita's rig for a recorded pair")
     inf.add_argument("--prepared", type=Path, required=True)
     inf.add_argument("--tokens", type=Path, required=True)
+    inf.add_argument("--speech-cache", type=Path, help="optional verified cached role-prefix states")
     inf.add_argument("--codecs", type=Path, required=True)
     inf.add_argument("--tower", type=Path, required=True)
     inf.add_argument("--pair", required=True)
     inf.add_argument("--agent", required=True)
     inf.add_argument("--start-s", type=float, default=0.0)
     inf.add_argument("--seconds", type=float, default=20.0)
-    inf.add_argument("--config", choices=("reference", "tiny", "laptop"), default="reference")
+    inf.add_argument("--config", choices=("reference", "tiny", "laptop", "face-pilot", "face-fixture"), default="reference")
     inf.add_argument("--top-k", type=int, default=200)
+    inf.add_argument("--partner-mode", choices=("matched", "delayed", "absent"), default="matched")
+    inf.add_argument("--partner-delay-ticks", type=int, default=0, help="Positive lag in 80 ms ticks or matched validity support")
     inf.add_argument("--out", type=Path, required=True)
     inf.add_argument("--no-video", action="store_true")
     inf.add_argument("--device", default="auto")
@@ -67,10 +70,14 @@ def main() -> None:
     bs.add_argument("--prepared", type=Path, required=True)
     bs.add_argument("--mode", choices=("real", "tiny"), required=True)
     bs.add_argument("--device", default="cuda")
-    bs.add_argument("--mimi-batch", action="store_true", help="non-streaming Mimi encode per file (laptop; 98.6%% identical codes)")
+    bs.add_argument("--mimi-batch", action="store_true", help="non-streaming Mimi approximation; use a separate stream cache")
+    bs.add_argument("--tokenizer-dir", type=Path, help="local copy of the two hash-verified PersonaPlex tokenizers")
+    bs.add_argument("--pair", action="append", help="process both recordings of this prepared pair; repeat to select pairs")
+    bs.add_argument("--upstream-resample", action="store_true", help="original offline file resampler for diagnostics")
     bs.add_argument("--shard", default="0/1", help="i/n: every n-th participant from i")
     sub.add_parser("train-tower", help="motion tower training (use torchrun -m dyaplex.train_tower for multi-GPU)",
                    add_help=False)
+    sub.add_parser("cache-speech", help="capture bounded role-prefix states for a face pilot", add_help=False)
     tc = sub.add_parser("train-codec", help="train one part RVQ-VAE (GestureLSM recipe, one GPU)")
     tc.add_argument("--prepared", type=Path, required=True)
     tc.add_argument("--part", choices=("upper", "hands", "lower_trans", "face"), required=True)
@@ -84,6 +91,7 @@ def main() -> None:
     tk.add_argument("--codecs", type=Path, required=True)
     tk.add_argument("--out", type=Path, required=True)
     tk.add_argument("--device", default="auto")
+    tk.add_argument("--face-only", action="store_true", help="four FAU/jaw codes per participant, no body codecs")
     tk.add_argument("--shard", default="0/1", help="i/n: every n-th participant from i")
     pr = sub.add_parser("prepare", help="Seamless download -> filtered, normalized DyaPlex features + splits")
     pr.add_argument("--root", type=Path, required=True, help="official download root or per-participant folders")
@@ -113,6 +121,9 @@ def main() -> None:
     if len(sys.argv) > 1 and sys.argv[1] == "train-tower":
         from .train_tower import main as train_tower
         return train_tower(sys.argv[2:])
+    if len(sys.argv) > 1 and sys.argv[1] == "cache-speech":
+        from .speech_cache import main as cache_speech
+        return cache_speech(sys.argv[2:])
     args = parser.parse_args()
     if args.command == "fetch-upstream":
         from .vendor import fetch_upstream
@@ -141,11 +152,20 @@ def main() -> None:
         print(json.dumps(train(args.prepared, args.part, args.out, cfg, args.device, eval_every=args.eval_every),
                          indent=2))
     elif args.command == "tokenize":
-        from .codec_train import tokenize
-        print(json.dumps(tokenize(args.prepared, args.codecs, args.out, args.device, args.shard), indent=2))
+        if args.face_only:
+            from .face_data import tokenize
+            if args.shard != "0/1" or args.device not in ("cpu", "cuda", "cuda:0"):
+                parser.error("--face-only uses one process and requires an explicit --device cpu or cuda")
+            report = tokenize(args.prepared, args.codecs, args.out, args.device)
+        else:
+            from .codec_train import tokenize
+            report = tokenize(args.prepared, args.codecs, args.out, args.device, args.shard)
+        print(json.dumps(report, indent=2))
     elif args.command == "build-streams":
         from .streams import build
-        print(json.dumps(build(args.prepared, args.mode, args.device, args.shard, mimi_batch=args.mimi_batch), indent=2))
+        print(json.dumps(build(args.prepared, args.mode, args.device, args.shard, log=lambda msg: print(msg, flush=True),
+                               mimi_batch=args.mimi_batch, tokenizer_dir=args.tokenizer_dir, pairs=args.pair,
+                               upstream_resample=args.upstream_resample), indent=2))
     elif args.command == "evaluate":
         from .evaluate import run as evaluate
         result = evaluate(args.prepared, args.tokens, args.out, args.split, args.codecs, args.tower, args.smplx,
@@ -156,7 +176,8 @@ def main() -> None:
         from .infer import run as infer
         print(json.dumps(infer(args.prepared, args.tokens, args.codecs, args.tower, args.pair, args.agent, args.out,
                                args.start_s, args.seconds, args.config, args.top_k or None, device=args.device,
-                               video=not args.no_video), indent=2))
+                               video=not args.no_video, speech_cache=args.speech_cache, partner_mode=args.partner_mode,
+                               partner_delay_ticks=args.partner_delay_ticks), indent=2))
     elif args.command == "export-baselines":
         from .baselines import run as export
         print(json.dumps(export(args.prepared, args.out, tuple(args.splits)), indent=2))

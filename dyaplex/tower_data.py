@@ -35,40 +35,58 @@ class Item:
 
 
 class SpeechTower:
-    """Frozen PersonaPlex wrapper: [prompt + chunk] -> per-layer states for the chunk's frames."""
+    """Frozen PersonaPlex states, or only the matching prompt and context for a speech-blind control."""
 
-    def __init__(self, lm, speech_cfg: C.SpeechConfig, text_prompt: list[int]):
+    def __init__(self, lm, speech_cfg: C.SpeechConfig, text_prompt: list[int], layers=()):
         self.lm, self.cfg, self.text_prompt = lm, speech_cfg, text_prompt
-        self.device = next(lm.parameters()).device
+        self.device = next(lm.parameters()).device if lm is not None else None
+        self.context = int(lm.context) if lm is not None else self.cfg.context
+        self.layers = layers
 
     def prompt_frames(self, voice: np.ndarray) -> int:
         return voice.shape[1] + 2 * self.cfg.silence_frames + len(self.text_prompt)
 
     @torch.no_grad()
-    def states(self, agent: dict, user: dict, c0: int, c1: int) -> torch.Tensor:
+    def states(self, agent: dict, user: dict, c0: int, c1: int, *, role=None) -> torch.Tensor | None:
         """[L, c1 - c0, d] for conversation frames c0..c1-1 of this role order."""
+        if self.lm is None:
+            return None
         st = S.build_streams(agent["audio"][:, c0:c1].astype(np.int64), user["audio"][:, c0:c1].astype(np.int64),
                              agent["text"][c0:c1].astype(np.int64), agent["voice"].astype(np.int64), self.text_prompt,
                              self.cfg)
         tokens = torch.tensor(st.tokens[None], device=self.device)
-        hidden = S.teacher_forced_fast(self.lm, tokens)
-        start = st.prompt_frames + self.cfg.state_offset
-        return hidden[:, start:start + (c1 - c0)]
+        hidden = S.teacher_forced_fast(self.lm, tokens, self.layers)
+        result = S.conversation_states(hidden, st, self.cfg.state_offset)
+        if result.shape[1] != c1 - c0:
+            raise ValueError("speech alignment would use unavailable frames")
+        return result
 
 
 class PairData:
     def __init__(self, prepared: Path, split: str, tokens_dir: Path, speech: SpeechTower, window_frames: int,
-                 limit: int | None = None):
+                 limit: int | None = None, spec=layout.REFERENCE, context_frames=None):
         self.prepared, self.tokens_dir, self.speech, self.window = prepared, tokens_dir, speech, window_frames
+        self.spec = spec
         self.items: list[Item] = []
-        context = int(speech.lm.context)
+        self.valid_starts = {}
+        context = speech.context
         for key, a, b in split_pairs(prepared, split)[:limit]:
             for user, agent in ((a, b), (b, a)):                    # both role orders [A]
                 frames = min(self._tokens(a).shape[0], self._tokens(b).shape[0],
                              self._streams(a)["audio"].shape[1], self._streams(b)["audio"].shape[1])
                 chunk = context - speech.prompt_frames(self._streams(agent)["voice"])
+                if context_frames is not None:
+                    chunk = min(chunk, context_frames)
+                if chunk < window_frames:
+                    raise ValueError("speech context after prefix cannot fit one motion window")
                 chunks = [(c0, min(frames, c0 + chunk)) for c0 in range(0, frames, chunk)]
                 chunks = [c for c in chunks if c[1] - c[0] >= window_frames]
+                if spec == layout.FACE:
+                    ok = self._frame_info(agent)["face"][:frames]
+                    starts = [np.flatnonzero(np.convolve(ok[c0:c1], np.ones(window_frames, int), "valid") > 0) + c0
+                              for c0, c1 in chunks]
+                    self.valid_starts[(user, agent)] = {c[0]: ii for c, ii in zip(chunks, starts) if ii.size}
+                    chunks = [c for c in chunks if c[0] in self.valid_starts[(user, agent)]]
                 if chunks:
                     self.items.append(Item(key, user, agent, frames, chunks))
         if not self.items:
@@ -82,7 +100,7 @@ class PairData:
 
     @lru_cache(maxsize=4096)
     def _streams(self, fid: str) -> dict:
-        return ST.load(self.prepared, fid)
+        return ST.validated_load(self.prepared, fid) if self.spec == layout.FACE else ST.load(self.prepared, fid)
 
     @lru_cache(maxsize=4096)
     def _frame_info(self, fid: str) -> dict:
@@ -97,13 +115,16 @@ class PairData:
         it = self.items[rng.choice(len(self.items), p=self.weights)]
         lengths = np.array([c1 - c0 - self.window + 1 for c0, c1 in it.chunks], float)
         c0, c1 = it.chunks[rng.choice(len(it.chunks), p=lengths / lengths.sum())]
-        starts = np.sort(rng.integers(c0, c1 - self.window + 1, size=count))
+        starts = (rng.choice(self.valid_starts[(it.user, it.agent)][c0], size=count) if self.spec == layout.FACE
+                  else rng.integers(c0, c1 - self.window + 1, size=count))
+        starts.sort()
         return self.windows(it, c0, [int(s) for s in starts])
 
     def windows(self, it: Item, c0: int, starts: list[int]) -> dict:
         end = max(starts) + self.window
-        hidden = self.speech.states(self._streams(it.agent), self._streams(it.user), c0, end)
-        speech = torch.stack([hidden[:, s - c0: s - c0 + self.window] for s in starts], dim=1)   # [L, B, W, d]
+        hidden = self.speech.states(self._streams(it.agent), self._streams(it.user), c0, end, role=(it.user, it.agent))
+        speech = (torch.stack([hidden[:, s - c0: s - c0 + self.window] for s in starts], dim=1)
+                  if hidden is not None else None)   # [L, B, W, d]
         info_a, info_b = self._frame_info(it.user), self._frame_info(it.agent)
         return {"item": it, "starts": starts, "speech": speech,
                 "a": np.stack([self._tokens(it.user)[s:s + self.window] for s in starts]),
@@ -117,36 +138,48 @@ class PairData:
         for _ in range(count):
             it = self.items[rng.choice(len(self.items), p=self.weights)]
             c0, c1 = it.chunks[rng.integers(len(it.chunks))]
-            out.append((it, c0, [int(rng.integers(c0, c1 - self.window + 1))]))
+            start = (rng.choice(self.valid_starts[(it.user, it.agent)][c0]) if self.spec == layout.FACE
+                     else rng.integers(c0, c1 - self.window + 1))
+            out.append((it, c0, [int(start)]))
         return out
 
 
-def mask_invalid(labels: np.ndarray, info_a: dict, info_b: dict) -> np.ndarray:
+def mask_invalid(labels: np.ndarray, info_a: dict, info_b: dict, spec=layout.REFERENCE) -> np.ndarray:
     """-100 for targets whose owning speaker's frame is invalid (body codes: body validity; face codes:
     face validity)."""
     length = len(labels) + 1
-    speaker, is_code, slot = layout.token_role(length)
-    frame = layout.q_pos(length)
+    speaker, is_code, slot = layout.token_role(length, spec=spec)
+    frame = layout.q_pos(length, spec=spec)
     sp, code, sl, fr = speaker[1:], is_code[1:], slot[1:], frame[1:]
     body_ok = np.where(sp == 0, info_a["body"][fr], info_b["body"][fr])
     face_ok = np.where(sp == 0, info_a["face"][fr], info_b["face"][fr])
-    ok = np.where(sl >= C.BODY_CODES, face_ok, body_ok)
+    ok = np.where(spec.bands[np.maximum(sl, 0)] == C.PARTS.index("face"), face_ok, body_ok)
     return np.where(code & ~ok, -100, labels)
 
 
 def make_batch(sample: dict, cfg: C.TowerConfig, dev) -> tuple:
+    spec = layout.LAYOUTS[cfg.motion_layout]
     tokens, labels, bands, vas = [], [], [], []
     for a, b, ia, ib in zip(sample["a"], sample["b"], sample["info_a"], sample["info_b"]):
-        seq = layout.interleave(a, b)
-        lab, band = layout.targets(seq, cfg.supervise, cfg.supervise_speakers)
+        seq = layout.interleave(a, b, spec)
+        lab, band = layout.targets(seq, cfg.supervise, cfg.supervise_speakers, spec)
+        valid_labels = mask_invalid(lab, ia, ib, spec)
+        va = layout.va_labels(len(seq) - 1, ia["vad"], ib["vad"], spec=spec)
+        if spec == layout.FACE:
+            va = np.where(layout.interleave(ia["face"][:, None].repeat(spec.codes, 1),
+                                          ib["face"][:, None].repeat(spec.codes, 1), spec)[:-1], va, -1)
+            seq = layout.interleave(np.where(ia["face"][:, None], a, C.TAG_A),
+                                    np.where(ib["face"][:, None], b, C.TAG_B), spec)
         tokens.append(seq[:-1])
-        labels.append(mask_invalid(lab, ia, ib))
+        labels.append(valid_labels)
         bands.append(band)
-        vas.append(layout.va_labels(len(seq) - 1, ia["vad"], ib["vad"]))
+        vas.append(va)
     t = lambda x: torch.tensor(np.stack(x), device=dev)
     length = len(tokens[0])
     pos = torch.arange(length, device=dev)
-    speech = sample["speech"].to(dev)
-    frames = speech.shape[2]
-    return t(tokens), t(labels), t(bands), t(vas), pos, pos // C.L_STEP, \
-        [speech[l].float() for l in range(speech.shape[0])], torch.arange(frames, device=dev)
+    speech, s_pos = sample["speech"], None
+    if speech is not None:
+        speech = speech.to(device=dev, dtype=torch.float32)
+        s_pos = torch.arange(speech.shape[2], device=dev)
+        speech = list(speech.unbind(0))
+    return t(tokens), t(labels), t(bands), t(vas), pos, pos // spec.step, speech, s_pos

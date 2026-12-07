@@ -28,7 +28,7 @@ import torch
 from . import config as C
 from . import data as D
 from . import speech as S
-from .vendor import PERSONAPLEX_CHECKPOINT, PINS
+from .vendor import PERSONAPLEX_CHECKPOINT, PINS, personaplex_tokenizer_files
 
 BASE = D.BASE
 
@@ -76,14 +76,12 @@ class RealTower:
 
     def __init__(self, device: str = "cuda"):
         import sentencepiece
-        from huggingface_hub import hf_hub_download
         from moshi.models import loaders
         from moshi.models.lm import _iterate_audio, encode_from_sphn, load_audio, normalize_audio
         from moshi.offline import wrap_with_system_tags
-        repo, revision = PERSONAPLEX_CHECKPOINT
-        self.lm, self.mimi = S.load_real_lm(device)
-        self.tok = sentencepiece.SentencePieceProcessor(
-            model_file=hf_hub_download(repo, loaders.TEXT_TOKENIZER_NAME, revision=revision))
+        tokenizers = personaplex_tokenizer_files(local_files_only=True)
+        self.lm, self.mimi = S.load_real_lm(device, tokenizers=tokenizers)
+        self.tok = sentencepiece.SentencePieceProcessor(model_file=str(tokenizers[loaders.TEXT_TOKENIZER_NAME]))
         self._iterate, self._encode, self._load, self._normalize = _iterate_audio, encode_from_sphn, load_audio, normalize_audio
         self.text_prompt = self.tok.encode(wrap_with_system_tags(C.REFERENCE["speech"].text_prompt))
         self.sr = int(self.mimi.sample_rate)

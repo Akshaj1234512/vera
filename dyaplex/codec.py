@@ -27,8 +27,9 @@ from .vendor import use_gesturelsm
 
 use_gesturelsm()
 from models.vq import quantizer as _quantizer  # noqa: E402  (GestureLSM)
-from models.vq.encdec import Decoder, Encoder  # noqa: E402
+from models.vq.encdec import CausalConv1d, Decoder, Encoder  # noqa: E402
 from models.vq.residual_vq import ResidualVQ  # noqa: E402
+from models.vq.resnet import CausalResConv1DBlock, CausalResnet1D  # noqa: E402
 
 
 def _reset_codebook(self):  # identical to GestureLSM except for the hard-coded .cuda()
@@ -76,8 +77,87 @@ class PartCodec(nn.Module):
     @torch.no_grad()
     def decode(self, codes: torch.Tensor) -> torch.Tensor:
         """codes [B, T', Q] -> [B, 2 T', D]."""
-        latent = self.quantizer.get_codes_from_indices(codes).sum(dim=0).permute(0, 2, 1)
-        return self.decoder(latent).contiguous()
+        return self.decoder(self._dequantize(codes)).contiguous()
+
+    def _dequantize(self, codes):
+        return self.quantizer.get_codes_from_indices(codes).sum(dim=0).permute(0, 2, 1)
+
+
+class _CausalFaceCodec:
+    """Session-local left padding for the pinned GestureLSM face network."""
+
+    def __init__(self, codec: PartCodec):
+        if codec.part != "face" or not codec.cfg.causal or codec.cfg.down_t != 1 or codec.cfg.stride_t != 2:
+            raise ValueError("Streaming requires the causal stride-2 face codec")
+        self.codec = codec
+        self.reset()
+
+    def reset(self):
+        self.history = {}
+        self.batch = None
+
+    def _convolve(self, conv, x, pad, history):
+        if pad == 0:
+            return conv(x)
+        previous = history.get(conv)
+        x = F.pad(x, (pad, 0)) if previous is None else torch.cat((previous, x), dim=-1)
+        # Copy just the left context for the next chunk, without retaining a view of this chunk.
+        history[conv] = x[..., -pad:].clone()
+        return conv(x)
+
+    def _layer(self, layer, x, history):
+        if isinstance(layer, CausalResnet1D):
+            return self._layer(layer.model, x, history)
+        if isinstance(layer, nn.Sequential):
+            for child in layer:
+                x = self._layer(child, x, history)
+            return x
+        if isinstance(layer, CausalConv1d):
+            return self._convolve(layer.conv, x, layer.pad, history)
+        if isinstance(layer, CausalResConv1DBlock) and layer.norm is None:
+            y = self._convolve(layer.conv1, layer.activation1(layer.norm1(x)), layer.left_padding, history)
+            return layer.conv2(layer.activation2(layer.norm2(y))) + x
+        if isinstance(layer, (nn.ReLU, nn.Upsample)):
+            return layer(x)
+        raise TypeError(f"Unsupported face codec layer {type(layer).__name__}")
+
+    def _chunk(self, layers, x):
+        if self.codec.training:
+            raise ValueError("Streaming face coding requires eval mode")
+        if self.batch is not None and x.shape[0] != self.batch:
+            raise ValueError("Reset the face codec before changing batch size")
+        history = self.history.copy()
+        return self._layer(layers, x, history), history
+
+
+class FaceCodecEncoder(_CausalFaceCodec):
+    """Encode complete pairs of 25 Hz frames without shifting the 12.5 Hz grid."""
+
+    @torch.no_grad()
+    def push(self, frames: torch.Tensor) -> torch.Tensor:
+        if (frames.ndim != 3 or not frames.shape[0] or not frames.shape[1] or frames.shape[1] % 2
+                or frames.shape[-1] != self.codec.input_dim):
+            raise ValueError("Expected nonempty [B, even T, face features] frames")
+        x, history = self._chunk(self.codec.encoder.model, frames.transpose(1, 2).float())
+        codes = self.codec.quantizer.quantize(x)
+        self.history, self.batch = history, frames.shape[0]
+        return codes
+
+
+class FaceCodecDecoder(_CausalFaceCodec):
+    """Incremental inference over the frozen stride-2 face decoder's causal pads."""
+
+    implementation = "gesturelsm-causal-pads-v1"
+
+    @torch.no_grad()
+    def push(self, codes: torch.Tensor) -> torch.Tensor:
+        """Decode only new [B, T, Q] code rows and return their 25 Hz frames."""
+        if (codes.ndim != 3 or not codes.shape[0] or not codes.shape[1]
+                or codes.shape[-1] > self.codec.num_quantizers):
+            raise ValueError("Expected nonempty [B, T, Q] face code rows within the quantizer count")
+        x, history = self._chunk(self.codec.decoder.model, self.codec._dequantize(codes))
+        self.history, self.batch = history, codes.shape[0]
+        return x.transpose(1, 2).contiguous()
 
 
 def device() -> torch.device:

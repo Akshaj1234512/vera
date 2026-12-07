@@ -36,22 +36,20 @@ def emotion_vector(spec: str | dict | None) -> np.ndarray:
     return v
 
 
-def model(identity: str, provider: str = "cpu", **params) -> Audio2Face3D:
-    key = (identity, provider, tuple(sorted(params.items())))
+def model(identity: str, provider: str = "cpu", threads: int = 0, **params) -> Audio2Face3D:
+    key = (identity, provider, threads, tuple(sorted(params.items())))
     if key not in _MODELS:
         base = FaceParams.from_json(MODEL_DIR / f"model_config_{identity}.json", **params)
-        _MODELS[key] = Audio2Face3D(identity, provider=provider, params=base)
+        _MODELS[key] = Audio2Face3D(identity, provider=provider, params=base, threads=threads)
     return _MODELS[key]
 
 
-def eye_rest(identity: str) -> np.ndarray:
-    path = CACHE / f"eye_rest_{identity}.npy"
+def eye_rest(identity: str, provider: str = "cpu", threads: int = 0) -> np.ndarray:
+    path = CACHE / f"eye_rest_{identity}_{provider}.npy"
     if not path.exists():
-        m = model(identity)
+        m = model(identity, provider, threads)
         raw, _ = m.run_network(np.zeros(3 * 16000, np.float32))
-        saved, m.params.saccade_strength = m.params.saccade_strength, 0.0
-        rest = m.postprocess(raw).eyes.mean(0)
-        m.params.saccade_strength = saved
+        rest = m.postprocess(raw, use_saccades=False).eyes.mean(0)
         path.parent.mkdir(parents=True, exist_ok=True)
         np.save(path, rest)
     return np.load(path)
@@ -59,7 +57,7 @@ def eye_rest(identity: str) -> np.ndarray:
 
 def analyze(audio: str | Path | np.ndarray, identity: str = "Claire", emotion=None, seed: int = 0,
             use_a2e: bool = False, provider: str = "cpu", tag: str | None = None, refresh: bool = False,
-            a2e_calibration: str | None = None, **params) -> dict:
+            a2e_calibration: str | None = None, threads: int = 0, **params) -> dict:
     """Run A2F-3D (and A2E if requested and available) and return the cached compact result."""
     global _LANDMARK_SETS
     if isinstance(audio, (str, Path)):
@@ -67,7 +65,7 @@ def analyze(audio: str | Path | np.ndarray, identity: str = "Claire", emotion=No
     else:
         samples, name = np.asarray(audio, np.float32), tag or "array"
     emo = emotion_vector(emotion) if not isinstance(emotion, np.ndarray) else emotion
-    digest = hashlib.sha1(samples.tobytes() + json.dumps([identity, emo.tolist(), seed, use_a2e, sorted(params.items())]
+    digest = hashlib.sha1(samples.tobytes() + json.dumps([identity, emo.tolist(), seed, use_a2e, provider, sorted(params.items())]
                                                     + ([Path(a2e_calibration).read_text()] if use_a2e and a2e_calibration else []))
                           .encode()).hexdigest()[:16]
     path = CACHE / f"{identity}-{digest}.npz"
@@ -76,7 +74,7 @@ def analyze(audio: str | Path | np.ndarray, identity: str = "Claire", emotion=No
             out = {k: z[k] for k in z.files}
         out["meta"] = json.loads(str(out["meta"]))
         return out
-    m = model(identity, provider, **params)
+    m = model(identity, provider, threads, **params)
     n_frames = int(np.floor((len(samples) - 1) * m.fps / m.rate)) + 1
     meta = {"audio": name, "identity": identity, "seed": seed, "params": params, "emotion_input": emo.tolist(),
             "a2e": None, "audio_s": len(samples) / m.rate,
@@ -86,7 +84,7 @@ def analyze(audio: str | Path | np.ndarray, identity: str = "Claire", emotion=No
             raise RuntimeError("Audio2Emotion v3.0 weights are not downloaded (gated repo; accept its license first)")
         key = ("a2e", provider, str(a2e_calibration))
         if key not in _MODELS:
-            _MODELS[key] = A2E.Audio2Emotion(provider=provider, calibration=a2e_calibration)
+            _MODELS[key] = A2E.Audio2Emotion(provider=provider, calibration=a2e_calibration, threads=threads)
         emo_model = _MODELS[key]
         track = emo_model.track(samples, m.emotions, m.fps, n_frames)
         emotion_track = track["emotion"] + emo[None]  # manual vector acts as an additive bias
@@ -107,7 +105,7 @@ def analyze(audio: str | Path | np.ndarray, identity: str = "Claire", emotion=No
     frontal = bs["frontalMask"]
     meta["timing"] = timing
     out = {"fps": np.float32(m.fps), "blendshapes": weights, "jaw": RT.jaw_angle(result.jaw).astype(np.float32),
-           "eyes": result.eyes.astype(np.float32), "eye_rest": eye_rest(identity).astype(np.float32),
+           "eyes": result.eyes.astype(np.float32), "eye_rest": eye_rest(identity, provider, threads).astype(np.float32),
            "features": RT.a2f_features(result.skin, m.neutral_skin, _LANDMARK_SETS),
            "frontal": frontal, "frontal_skin": result.skin[:, frontal].astype(np.float32),
            "emotion": emotion_track.astype(np.float32), "meta": np.array(json.dumps(meta))}
@@ -125,7 +123,9 @@ def retargeter(kind: str, rig, identity: str = "Claire", **kw):
     if key not in _RETARGETERS:
         if kind == "landmark":
             lm = RT.LandmarkRetarget(rig, **kw)
-            lm.calibrate(corpus_features())
+            saved = json.loads((HERE / "results" / "retarget_compare.json").read_text())["landmark_calibration"]
+            lm.scale_up = np.array([saved["up_cm"][name] for name in RT.FEATURES])
+            lm.scale_down = np.array([saved["down_cm"][name] for name in RT.FEATURES])
             _RETARGETERS[key] = lm
         elif kind == "geometry":
             _RETARGETERS[key] = RT.GeometryRetarget(rig, identity, **kw)

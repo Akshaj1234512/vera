@@ -117,6 +117,12 @@ dialogue state (optional label from the dialogue manager) ──┘          ▼
 | `listener.py` | Learned listener-nod timing (GRU) trained and scored on real Seamless listeners |
 | `test_vera.py` | Fast checks of the above (`.venv/bin/python -m unittest test_vera`) |
 
+The two-channel `duplex.py` replay and `device_duplex.py` accept `--experimental-right-pad-ms` with Audio2Emotion off.
+It zeroes the chosen audio suffix and keeps the standard center crop. On jlian2, 150 ms of padding
+met the frozen speaking and overlap tolerances and supported a paced CUDA replay with a 0.65 s
+playback hold. The default is the full window. See the [VERA handoff](../VERA_FACE_HANDOFF.md#shorter-right-context-in-the-released-audio2face-graph)
+for the CPU timing, held-out measurements, PortAudio device checks and reproduction commands.
+
 ## Results (all measured in this folder; details in `results/*.json` and `CHECKPOINT.md`)
 
 | Question | Result |

@@ -65,21 +65,13 @@ def load_audio(path: str | Path, rate: int = 16000) -> np.ndarray:
 _SESSIONS: dict = {}
 
 
-def _session(path: Path, provider: str):
-    key = (str(path), provider)
+def _session(path: Path, provider: str, threads: int = 0):
+    from ort_session import create
+
+    key = (str(path), provider, threads)
     if key not in _SESSIONS:
-        _SESSIONS[key] = _new_session(path, provider)
+        _SESSIONS[key] = create(path, provider, threads)
     return _SESSIONS[key]
-
-
-def _new_session(path: Path, provider: str):
-    import onnxruntime as ort
-
-    options = ort.SessionOptions()
-    options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-    providers = {"cpu": ["CPUExecutionProvider"],
-                 "coreml": [("CoreMLExecutionProvider", {"MLComputeUnits": "ALL"}), "CPUExecutionProvider"]}[provider]
-    return ort.InferenceSession(str(path), options, providers=providers)
 
 
 @dataclass
@@ -137,7 +129,7 @@ class A2FResult:
 
 class Audio2Face3D:
     def __init__(self, identity: str = "Claire", model_dir: Path = MODEL_DIR, provider: str = "cpu",
-                 params: FaceParams | None = None):
+                 params: FaceParams | None = None, threads: int = 0):
         self.dir = Path(model_dir)
         self.info = json.loads((self.dir / "network_info.json").read_text())
         p, a = self.info["params"], self.info["audio_params"]
@@ -167,7 +159,7 @@ class Audio2Face3D:
         mask = 1 / (1 + np.exp(-(level - (y - y.min()) / (y.max() - y.min())) / soft))
         self.lower_mask = np.repeat(mask, 3).astype(np.float32)  # 1 = lower face
         t0 = time.perf_counter()
-        self.session = _session(self.dir / "network.onnx", provider)
+        self.session = _session(self.dir / "network.onnx", provider, threads)
         self.load_s = time.perf_counter() - t0
         self.provider = provider
 
@@ -223,7 +215,7 @@ class Audio2Face3D:
         return out, timing
 
     # ------------------------------------------------------------------ SDK post-processing
-    def postprocess(self, raw: np.ndarray, timing: dict | None = None, state: dict | None = None) -> A2FResult:
+    def postprocess(self, raw: np.ndarray, timing: dict | None = None, state: dict | None = None, *, use_saccades: bool = True) -> A2FResult:
         """``state`` (returned in result.timing['state']) continues smoothing / saccades across chunks."""
         p = self.params
         skin_n, tongue_n, jaw_n, eyes_n = self.sizes
@@ -273,7 +265,9 @@ class Audio2Face3D:
                             [p.left_eye_rot_x_offset, p.left_eye_rot_y_offset]], np.float32)
         live = (p.eye_saccade_seed + (start + np.arange(len(raw))) * dt * 30.0) % len(self.saccade)
         sacc = self.saccade[live.astype(int)]  # [T, 2]
-        eyes = offsets[None] + eyes_raw.reshape(-1, 2, 2) * p.eyeballs_strength + p.saccade_strength * sacc[:, None, :]
+        eyes = offsets[None] + eyes_raw.reshape(-1, 2, 2) * p.eyeballs_strength
+        if use_saccades:
+            eyes += p.saccade_strength * sacc[:, None, :]
         timing = dict(timing or {})
         timing["state"] = {"l1": l1, "l2": l2, "u1": u1, "u2": u2, "frame": start + len(raw)}
         return A2FResult(fps=self.fps, skin=skin.reshape(len(raw), -1, 3), skin_delta_raw=skin_raw, jaw=jaw,

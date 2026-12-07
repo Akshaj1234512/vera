@@ -19,7 +19,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root (read-only import of speech_ai)
-from speech_ai.embodiment import CHANNELS, GROUPS, RANGES, RIG_PATH, SCALE, SIM_LIMITS, UNITS, compile_rig  # noqa: E402
+from speech_ai.embodiment import CHANNELS, GROUPS, RANGES, RIG_PATH, SCALE, SIM_LIMITS, UNITS, compile_rig, eye_axes  # noqa: E402
 
 LOW = SIM_LIMITS[:, 1].astype(np.float64)
 HIGH = SIM_LIMITS[:, 2].astype(np.float64)
@@ -96,7 +96,8 @@ class Rig:
         return out
 
     def simulate(self, targets: np.ndarray, fps: float, video: Path | None = None, audio: Path | None = None,
-                 camera: str = "front", size: int = 480, overlay=None, render_fps: int = 30) -> dict:
+                 camera: str = "front", size: int = 480, overlay=None, render_fps: int = 30, measure_gaze=False,
+                 *, shadows=True, reflections=True) -> dict:
         """Drive the rig with ``targets`` [T, 27] (physical units) sampled at ``fps``.
 
         Returns measured qpos [T, 27] at the target timestamps plus constraint statistics.
@@ -112,6 +113,7 @@ class Rig:
         current = np.zeros(len(CHANNELS))
         measured = np.zeros_like(wanted)
         landmarks = np.zeros((len(wanted), len(self.landmark_idx), 3))
+        axes = np.empty((len(wanted), 2, 3)) if measure_gaze else None
         rate_limited = np.zeros(len(CHANNELS))
         renderer = pipe = scratch = None
         if video is not None:
@@ -135,6 +137,10 @@ class Rig:
             while d.time < (t + 1) / fps - 1e-9:  # time-based, so any fps stays in sync with audio
                 if pipe is not None and d.time + 1e-9 >= frames_out / render_fps:
                     renderer.update_scene(d, camera=cam)
+                    if not shadows:
+                        renderer.scene.flags[mj.mjtRndFlag.mjRND_SHADOW] = False
+                    if not reflections:
+                        renderer.scene.flags[mj.mjtRndFlag.mjRND_REFLECTION] = False
                     rgb = renderer.render()
                     if overlay is not None:
                         rgb = overlay(min(t, len(wanted) - 1), rgb)
@@ -148,6 +154,9 @@ class Rig:
                 total_steps += 1
             measured[t] = d.qpos[self.qadr]
             landmarks[t] = self.skin_landmarks()
+            if axes is not None:
+                mj.mj_kinematics(m, d)
+                axes[t] = eye_axes(m, d)
         report ={"frames": len(wanted), "fps": fps, "finite": bool(np.isfinite(measured).all()),
                   "range_clipped_fraction": dict(zip(CHANNELS, np.round(
                       ((wanted_raw < LOW - 1e-9) | (wanted_raw > HIGH + 1e-9)).mean(0), 4).tolist())),
@@ -162,7 +171,8 @@ class Rig:
                             "-movflags", "+faststart", str(video)], check=True)
             scratch.cleanup()
             report["video"] = str(video)
-        return {"measured": measured, "commanded": wanted, "landmarks": landmarks, "report": report}
+        return {"measured": measured, "commanded": wanted, "landmarks": landmarks, "report": report,
+                **({"eye_axis": axes} if axes is not None else {})}
 
 
 def lip_aperture(landmarks: np.ndarray, names=tuple(Rig.LANDMARK_BONES)) -> np.ndarray:

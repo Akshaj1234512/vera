@@ -1,0 +1,10 @@
+# CPython 3.10, Linux x86_64. The learned listener uses a separate optional torch install.
+huggingface-hub==0.30.2
+matplotlib==3.10.3
+mujoco==3.3.3
+numpy==1.26.4
+onnxruntime==1.20.1
+pillow==11.2.1
+scipy==1.15.3
+sounddevice==0.5.2
+soundfile==0.13.1

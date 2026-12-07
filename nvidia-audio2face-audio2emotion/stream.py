@@ -17,6 +17,7 @@ remember A2F lip-syncs whatever it hears (results/robustness.json), so it mouths
 from __future__ import annotations
 
 import argparse
+from collections import deque
 import queue
 import sys
 import threading
@@ -33,73 +34,190 @@ from rig import CHANNELS, Rig
 
 class StreamingFace:
     def __init__(self, identity: str = "Claire", emotion=None, method: str = "landmark", rig: Rig | None = None,
-                 seed: int = 0, jaw_gain: float = 2.5, a2e: bool = False):
-        self.m = P.model(identity)
+                 seed: int = 0, jaw_gain: float = 2.5, a2e: bool = False, provider: str = "cpu", threads: int = 0,
+                 right_pad_ms: int = 0, reuse_silent_start: bool = False):
+        self.m = P.model(identity, provider, threads)
+        self.right_pad_samples = self.m.rate * right_pad_ms // 1000
+        if (right_pad_ms < 0 or right_pad_ms % 50
+                or self.right_pad_samples > self.m.buffer - self.m.target_offset - self.m.stride):
+            raise ValueError('Experimental right padding must use 50 ms steps within the model right context')
         self.rig = rig or Rig()
         self.emotion = P.emotion_vector(emotion) if not isinstance(emotion, np.ndarray) else emotion
         self.method, self.jaw_gain = method, jaw_gain
-        self.rng = np.random.default_rng(seed)
-        self.audio = np.zeros(self.m.pad_left, np.float32)  # the SDK's left padding
-        self.window = 0
-        self.latents = np.zeros((self.m.steps, self.m.layers, 1, self.m.latent), np.float32)
-        self.post_state = None
-        self.solver = BlendshapeSolver(self.m.dir, identity)
-        self.solver_prev, self.solver_state = np.zeros(self.solver.n), None
+        self.solver = BlendshapeSolver(self.m.dir, identity) if method != "landmark" else None
         self.identity_vec = np.zeros((1, len(self.m.identities)), np.float32)
         self.identity_vec[0, self.m.identities.index(identity)] = 1
-        self.eye_rest = P.eye_rest(identity)
+        self.eye_rest = P.eye_rest(identity, provider, threads)
         self.sets = RT.a2f_landmark_vertices()
         self.lm = P.retargeter("landmark", self.rig) if method == "landmark" else None
-        self.lm_prev, self.lm_state = np.zeros(len(self.lm.vars)) if self.lm else None, None
-        self.frames_out = 0
-        self.compute_s = []
-        # Live Audio2Emotion: causal variant (window = the latest 3.75 s, not centered as in the SDK, which
-        # would need 1.9 s of future audio); one inference per 31/30 s, post-processed per 30 fps frame.
         self.a2e = None
         if a2e:
             import a2e as A2E
 
-            self.a2e = P._MODELS.setdefault(("a2e", "cpu"), A2E.Audio2Emotion())
-            self.a2e_next, self.a2e_state, self.a2e_frames = 0, {}, []
+            self.a2e = A2E.Audio2Emotion(provider=provider, threads=threads)
             self.manual_emotion = self.emotion.copy()
+        self.compute_s = deque(maxlen=2048)
+        self.neural_s = deque(maxlen=2048)
+        self.noise_s = deque(maxlen=2048)
+        self.prefetch_s = deque(maxlen=2048)
+        self.retarget_s = deque(maxlen=2048)
+        self.a2e_frames = deque(maxlen=2048)
+        self.reuse_silent_start = reuse_silent_start
+        self.silent_start_cache = None
+        self.silent_start_hits = 0
+        self.reset(seed)
+
+    @property
+    def max_window_lookahead_ms(self):
+        return 1000 * (self.m.buffer - self.m.target_offset - self.right_pad_samples) / self.m.rate
+
+    def warm_start(self, seed: int = 0) -> float:
+        """Prime the resident graph and solvers before opening the session clock."""
+        if self.window or len(self.audio) != self.m.pad_left:
+            raise RuntimeError("Warm-start before admitting conversation audio")
+        started = time.perf_counter()
+        self.reset(seed)
+        n = max(self.m.stride, self.m.buffer + self.m.stride - self.m.pad_left)
+        self.push(np.zeros(n, dtype=np.float32))
+        self.reset(seed)
+        self.compute_s.clear()
+        self.neural_s.clear()
+        self.noise_s.clear()
+        self.prefetch_s.clear()
+        self.retarget_s.clear()
+        self.a2e_frames.clear()
+        self.silent_start_hits = 0
+        if self.a2e is not None:
+            self.emotion = self.manual_emotion.copy()
+        return time.perf_counter() - started
+
+    def reset(self, seed: int = 0) -> None:
+        """Reset the utterance clocks and recurrent/filter state, keeping frozen sessions resident."""
+        self.seed = seed
+        self.rng = np.random.default_rng(seed)
+        self.next_noise = None
+        self.audio = np.zeros(self.m.pad_left, np.float32)
+        self.audio_start = self.window = self.frames_out = 0
+        self.emotion_start = 0
+        self.emotion_track = None
+        self.last_output_emotion = np.empty((0, len(self.m.emotions)), np.float32)
+        self.latents = np.zeros((self.m.steps, self.m.layers, 1, self.m.latent), np.float32)
+        self.post_state = self.solver_state = self.lm_state = None
+        self.solver_prev = np.zeros(self.solver.n) if self.solver else None
+        self.lm_prev = np.zeros(len(self.lm.vars)) if self.lm else None
+        self.a2e_next, self.a2e_state = 0, {}
 
     def set_emotion(self, emotion) -> None:
         self.emotion = P.emotion_vector(emotion) if not isinstance(emotion, np.ndarray) else emotion
 
-    def push(self, chunk: np.ndarray, final: bool = False) -> np.ndarray:
-        """Append 16 kHz audio; return the rig targets [k, 27] for every newly completed frame."""
+    def _sample_noise(self):
         m = self.m
-        self.audio = np.concatenate([self.audio, np.asarray(chunk, np.float32) * m.params.input_strength])
+        return self.rng.standard_normal((1, m.steps + 1, m.frames_per_window, sum(m.sizes)), dtype=np.float32)
+
+    def prefetch_noise(self):
+        """Generate one future window's deterministic noise on the face worker thread."""
+        if self.next_noise is None:
+            started = time.perf_counter()
+            self.next_noise = self._sample_noise()
+            self.prefetch_s.append(time.perf_counter() - started)
+
+    def _network_window(self, start, prefix, emotion):
+        m = self.m
+        noise_start = time.perf_counter()
+        if self.next_noise is None:
+            noise = self._sample_noise()
+            self.noise_s.append(time.perf_counter() - noise_start)
+        else:
+            noise, self.next_noise = self.next_noise, None
+        local = start - self.audio_start
+        # Always mask the same suffix so larger caller chunks cannot reveal extra future audio.
+        audio_window = self.audio[local:local + prefix]
+        if self.right_pad_samples:
+            audio_window = np.pad(audio_window, (0, self.right_pad_samples))
+        neural_start = time.perf_counter()
+        pred, self.latents = m.session.run(None, {"window": audio_window[None],
+                                                  "identity": self.identity_vec, "emotion": emotion,
+                                                  "input_latents": self.latents, "noise": noise})
+        self.neural_s.append(time.perf_counter() - neural_start)
+        return pred
+
+    def push(self, chunk: np.ndarray, final: bool = False, *, emotion_frames=None) -> np.ndarray:
+        """Return completed targets. Optional emotion frames share the admitted audio's media clock."""
+        m = self.m
+        chunk = np.asarray(chunk, np.float32)
+        if emotion_frames is not None:
+            new = np.asarray(emotion_frames, np.float32)
+            count, remainder = divmod(len(chunk) * m.center, m.stride)
+            received = self.audio_start + len(self.audio) - m.pad_left
+            if (self.a2e is not None or remainder or new.shape != (count, len(m.emotions)) or not np.isfinite(new).all()
+                    or self.emotion_track is None and (received or not count)):
+                raise ValueError('Frame-specific animation controls must cover each audio block from session start')
+            self.emotion_track = new.copy() if self.emotion_track is None else np.concatenate((self.emotion_track, new))
+        elif self.emotion_track is not None and len(chunk):
+            raise ValueError('Expected animation controls for every admitted audio block')
+        self.audio = np.concatenate([self.audio, chunk * m.params.input_strength])
         if final:
             self.audio = np.concatenate([self.audio, np.zeros(2 * m.buffer, np.float32)])
         spf = m.stride / m.center
         if self.a2e is not None:
             self._update_emotion()
-        outs = []
-        while len(self.audio) >= self.window * m.stride + m.buffer:  # window [start, start + 1 s) is complete
+        outs, effective = [], []
+        prefix = m.buffer - self.right_pad_samples
+        while self.audio_start + len(self.audio) >= self.window * m.stride + prefix:
             start = self.window * m.stride
             t0 = time.perf_counter()
-            emo = np.broadcast_to(self.emotion, (1, m.center, len(m.emotions))).astype(np.float32)
-            noise = self.rng.standard_normal((1, m.steps + 1, m.frames_per_window, sum(m.sizes)), dtype=np.float32)
-            pred, self.latents = m.session.run(None, {"window": self.audio[start:start + m.buffer][None],
-                                                      "identity": self.identity_vec, "emotion": emo,
-                                                      "input_latents": self.latents, "noise": noise})
             m0 = int(round((start - m.pad_left + m.target_offset) / spf))
+            if self.emotion_track is None:
+                emo = np.broadcast_to(self.emotion, (1, m.center, len(m.emotions))).astype(np.float32)
+            else:
+                offsets = np.arange(m0, m0 + m.center) - self.emotion_start
+                emo = self.emotion_track[np.clip(offsets, 0, len(self.emotion_track) - 1)][None]
             keep = [j for j in range(m.center) if m0 + j >= self.frames_out]
+            # A reset starts with fixed zero audio and latents. Only reuse that exact neutral
+            # first window if every output frame would be discarded.
+            cacheable = (self.reuse_silent_start and self.window == 0 and m.pad_left >= m.buffer
+                         and not keep and self.a2e is None and not np.any(emo.view(np.uint32)))
+            cache = self.silent_start_cache
+            if cacheable and cache is not None and cache[0] == self.seed and self.next_noise is None:
+                _, latents, rng_state = cache
+                self.latents = latents.copy()
+                self.rng.bit_generator.state = rng_state
+                self.silent_start_hits += 1
+                pred = None
+            else:
+                pred = self._network_window(start, prefix, emo)
+                if cacheable:
+                    self.silent_start_cache = (self.seed, self.latents.copy(), self.rng.bit_generator.state)
             if keep:
+                solve_start = time.perf_counter()
                 outs.append(self._frames(pred[0, m.left + keep[0]:m.left + keep[-1] + 1]))
+                effective.append(emo[0, keep[0]:keep[-1] + 1])
+                self.retarget_s.append(time.perf_counter() - solve_start)
                 self.frames_out = m0 + keep[-1] + 1
             self.compute_s.append(time.perf_counter() - t0)
             self.window += 1
+        retain = self.window * m.stride
+        if self.a2e is not None:
+            retain = min(retain, max(0, m.pad_left + self.a2e_next - self.a2e.buffer_len))
+        if retain > self.audio_start:
+            self.audio = self.audio[retain - self.audio_start:].copy()
+            self.audio_start = retain
+        if self.emotion_track is not None:
+            next_frame = int(round((self.window * m.stride - m.pad_left + m.target_offset) / spf))
+            trim = min(max(0, next_frame - self.emotion_start), len(self.emotion_track) - 1)
+            if trim:
+                self.emotion_track = self.emotion_track[trim:].copy()
+                self.emotion_start += trim
+        self.last_output_emotion = np.vstack(effective) if effective else np.empty((0, len(m.emotions)), np.float32)
         return np.vstack(outs) if outs else np.zeros((0, len(CHANNELS)))
 
     def _update_emotion(self) -> None:
         e = self.a2e
-        received = len(self.audio) - self.m.pad_left
+        received = self.audio_start + len(self.audio) - self.m.pad_left
         stride = int(round(e.rate * (e.skip + 1) / e.frame_rate))
         while received >= self.a2e_next:
             end = self.m.pad_left + self.a2e_next
-            window = self.audio[max(0, end - e.buffer_len):end] if self.a2e_next else np.zeros(0, np.float32)
+            window = self.audio[max(0, end - e.buffer_len) - self.audio_start:end - self.audio_start] if self.a2e_next else np.zeros(0, np.float32)
             window = np.concatenate([np.zeros(e.buffer_len - len(window), np.float32), window])
             t0 = time.perf_counter()
             logits = np.asarray(e.session.run(None, {e.input_name: window[None]})[0]).reshape(1, -1)
@@ -113,6 +231,10 @@ class StreamingFace:
         m = self.m
         res = m.postprocess(raw, state=self.post_state)
         self.post_state = res.timing["state"]
+        if self.method == "landmark":
+            feats = RT.a2f_features(res.skin, m.neutral_skin, self.sets)
+            q = self._landmark(feats)
+            return RT.assemble(q, q[:, RT.channel("jaw_open")], RT.eyes_to_rig(res.eyes, self.eye_rest), 1.0)
         weights = np.zeros((len(raw), 52), np.float32)
         frames = res.skin.reshape(len(raw), -1)[:, self.solver.rows].astype(np.float64) - self.solver.neutral
         for t in range(len(raw)):
@@ -127,10 +249,6 @@ class StreamingFace:
             weights[t, self.solver.active] = x
         weights = weights * self.solver.multipliers + self.solver.offsets
         jaw, eyes4 = RT.jaw_angle(res.jaw), RT.eyes_to_rig(res.eyes, self.eye_rest)
-        if self.method == "landmark":
-            feats = RT.a2f_features(res.skin, m.neutral_skin, self.sets)
-            q = self._landmark(feats)
-            return RT.assemble(q, q[:, RT.channel("jaw_open")], eyes4, 1.0)
         face = RT.direct_method(weights) if self.method == "direct" else RT.au_method(weights)
         return RT.assemble(face, jaw, eyes4, self.jaw_gain)
 
@@ -150,20 +268,20 @@ class StreamingFace:
         return q
 
 
-def check(wav: Path, chunk_ms: float = 100.0, identity: str = "Claire") -> dict:
+def check(wav: Path, chunk_ms: float = 100.0, identity: str = "Claire", provider: str = "cpu", threads: int = 0, out: Path | None = None) -> dict:
     """Stream a file in chunks and compare with the offline pipeline; measure when each frame appears."""
     import json
 
     rig = Rig()
     samples = load_audio(wav)
-    offline = P.targets(P.analyze(wav, identity), "landmark", rig)
-    face = StreamingFace(identity, rig=rig)
+    offline = P.targets(P.analyze(wav, identity, provider=provider, threads=threads), "landmark", rig)
+    face = StreamingFace(identity, rig=rig, provider=provider, threads=threads)
     hop = int(16000 * chunk_ms / 1000)
     frames, ready_at = [], []
     for k in range(0, len(samples), hop):
-        out = face.push(samples[k:k + hop])
-        frames.append(out)
-        ready_at += [min(k + hop, len(samples)) / 16000] * len(out)  # audio time when the frame became available
+        block = face.push(samples[k:k + hop])
+        frames.append(block)
+        ready_at += [min(k + hop, len(samples)) / 16000] * len(block)  # audio time when the frame became available
     frames.append(face.push(np.zeros(0), final=True))
     streamed = np.vstack(frames)[: len(offline)]
     n = min(len(streamed), len(ready_at))
@@ -173,10 +291,11 @@ def check(wav: Path, chunk_ms: float = 100.0, identity: str = "Claire") -> dict:
               "structural_latency_s": {"min": float(lag.min()), "mean": float(lag.mean()), "max": float(lag.max())},
               "compute_ms_per_window": {"mean": 1e3 * float(np.mean(face.compute_s)),
                                         "max": 1e3 * float(np.max(face.compute_s))},
-              "chunk_ms": chunk_ms}
+              "chunk_ms": chunk_ms, "provider": provider, "threads": threads,
+              "placement": getattr(face.m.session, "placement", None)}
     print(json.dumps(report, indent=1))
-    out = Path(__file__).resolve().parent / "results" / "streaming.json"
-    out.write_text(json.dumps(report, indent=2) + "\n")
+    if out is not None:
+        out.write_text(json.dumps(report, indent=2) + "\n")
     return report
 
 
@@ -317,6 +436,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("audio", type=Path); c.add_argument("--chunk-ms", type=float, default=100)
+    c.add_argument("--provider", choices=("cpu", "cuda", "coreml"), default="cpu")
+    c.add_argument("--threads", type=int, default=4)
+    c.add_argument("--out", type=Path)
     lv = sub.add_parser("live"); lv.add_argument("--mic", action="store_true"); lv.add_argument("--file", type=Path)
     lv.add_argument("--mute", action="store_true", help="do not play the file aloud"); lv.add_argument("--seconds", type=float)
     lv.add_argument("--a2e", action="store_true", help="live Audio2Emotion (causal window)")
@@ -328,7 +450,7 @@ if __name__ == "__main__":
     rt.add_argument("--a2e", action="store_true", help="live Audio2Emotion (causal window) drives the A2F emotion input")
     a = ap.parse_args()
     if a.cmd == "check":
-        check(a.audio, a.chunk_ms)
+        check(a.audio, a.chunk_ms, provider=a.provider, threads=a.threads, out=a.out)
     elif a.cmd == "realtime":
         realtime(a.mic, a.file, a.seconds, a.out, a.identity, a.emotion, a.method, a2e=a.a2e)
     else:

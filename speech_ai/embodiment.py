@@ -107,6 +107,13 @@ def compile_rig(path: Path = RIG_PATH):
     return spec.compile()
 
 
+def eye_axes(model, data):
+    """Left and right optical axes from the MuJoCo eye centers to pupil geoms."""
+    vectors = np.array([data.geom_xpos[model.geom(f'{side}_eye_pupil').id] - data.xpos[model.body(f'{side}_eye').id]
+                        for side in ('left', 'right')])
+    return vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
+
+
 def calibration_json() -> dict:
     """The simulator calibration in the ``--calibration`` JSON shape."""
     return {name: SIM_LIMITS[i].tolist() for i, name in enumerate(CHANNELS)}

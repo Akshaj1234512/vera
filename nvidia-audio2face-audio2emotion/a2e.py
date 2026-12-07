@@ -21,6 +21,8 @@ only for use with Audio2Face, not as a standalone emotion recognizer). Python po
 from __future__ import annotations
 
 import json
+import os
+import sys
 import time
 from pathlib import Path
 
@@ -28,21 +30,29 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 MODEL_DIR = HERE / "models" / "Audio2Emotion-v3.0"
+if str(HERE.parent) not in sys.path:
+    sys.path.insert(0, str(HERE.parent))
+from speech_ai.model_assets import A2E_RUNTIME_ASSETS, verify_a2e  # noqa: E402
 
 
-def available(model_dir: Path = MODEL_DIR) -> bool:
-    return (Path(model_dir) / "network.onnx").exists() and (Path(model_dir) / "model_config.json").exists()
+def model_directory(model_dir=None):
+    return Path(model_dir or os.environ.get('VERA_A2E_MODEL_DIR') or MODEL_DIR).expanduser()
+
+
+def available(model_dir: Path | None = None) -> bool:
+    return all((model_directory(model_dir) / name).is_file() for name in A2E_RUNTIME_ASSETS)
 
 
 class Audio2Emotion:
-    def __init__(self, model_dir: Path = MODEL_DIR, provider: str = "cpu", buffer_len: int = 60000,
+    def __init__(self, model_dir: Path | None = None, provider: str = "cpu", buffer_len: int = 60000,
                  frame_rate: float = 30.0, inferences_to_skip: int = 30, calibration=None, threads: int = 0,
                  **post_overrides):
         """calibration: emotion.Calibration (or a path to its JSON) applied to the logits before the SDK
         post-processing; None keeps NVIDIA's raw outputs (the SDK behaviour)."""
-        import onnxruntime as ort
+        from ort_session import create
 
-        self.dir = Path(model_dir)
+        self.dir = model_directory(model_dir)
+        self.provenance = verify_a2e(self.dir)
         self.info = json.loads((self.dir / "network_info.json").read_text())
         cfg = json.loads((self.dir / "model_config.json").read_text())
         self.post = dict(cfg["post_processing_config"])
@@ -50,12 +60,8 @@ class Audio2Emotion:
         self.emotions = tuple(self.info["emotions"])
         self.rate = int(self.info["audio_params"]["samplerate"])
         self.buffer_len, self.frame_rate, self.skip = buffer_len, frame_rate, inferences_to_skip
-        providers = ["CPUExecutionProvider"] if provider == "cpu" else ["CoreMLExecutionProvider", "CPUExecutionProvider"]
         t0 = time.perf_counter()
-        options = ort.SessionOptions()
-        if threads:                     # VERA runs A2E beside A2F: cap its cores so they do not fight
-            options.intra_op_num_threads = threads
-        self.session = ort.InferenceSession(str(self.dir / "network.onnx"), options, providers=providers)
+        self.session = create(self.dir / "network.onnx", provider, threads)
         self.load_s = time.perf_counter() - t0
         self.input_name = self.session.get_inputs()[0].name
         if calibration is not None and not hasattr(calibration, "apply"):

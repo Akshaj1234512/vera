@@ -99,6 +99,9 @@ class SpeechConfig:
     state_offset: int = 0
 
 
+CAUSAL_STATE_OFFSETS = (-1, 0)
+
+
 @dataclass(frozen=True)
 class TowerConfig:
     layers: int = 32             # [P §4.2] one per PersonaPlex layer
@@ -114,6 +117,8 @@ class TowerConfig:
     norm_eps: float = 1e-5       # [A] RMSNorm, pre-norm
     supervise: str = "body"      # "body" = 18 codes [P §4.3]; "all" = 22 codes (face variant) [A]
     supervise_speakers: str = "AB"   # [A] both speakers (X-6 in the review)
+    motion_layout: str = "reference"
+    speech_layers: tuple[int, ...] = ()  # empty selects all layers in order
     beta_va: float = 0.01        # [P §4.3]
 
 
@@ -181,3 +186,18 @@ LAPTOP = {
 }
 CONFIGS = {"reference": REFERENCE, "tiny": TINY, "laptop": LAPTOP}
 
+
+# VERA FAU/jaw face adaptation. Retain global face code IDs, omit body slots.
+FACE_PILOT = {
+    **REFERENCE,
+    "tower": replace(TowerConfig(), layers=8, d_model=128, heads=4, cross_heads=2, cross_head_dim=32,
+                     window_tokens=200, supervise="all", supervise_speakers="B", motion_layout="face-v1",
+                     speech_layers=tuple(range(3, 32, 4))),
+    "tower_train": replace(TowerTrainConfig(), batch_size=1, iterations=20),
+}
+FACE_FIXTURE = {
+    **TINY,
+    "tower": replace(FACE_PILOT["tower"], layers=2, speech_dim=64, speech_layers=(15, 31)),
+    "tower_train": replace(TowerTrainConfig(), batch_size=1, iterations=4),
+}
+CONFIGS.update({"face-pilot": FACE_PILOT, "face-fixture": FACE_FIXTURE})

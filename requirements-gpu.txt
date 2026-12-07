@@ -11,4 +11,5 @@ pyloudnorm                  # PersonaPlex voice-prompt loudness normalization (b
 librosa>=0.10               # BeatAlign onsets
 matplotlib>=3.8
 pillow>=10
-mujoco>=3.1                 # only for `dyaplex infer` rig videos
+mujoco>=3.1                # Samhita simulation and rendering
+sounddevice==0.5.0         # PortAudio input and playback via `python -m dyaplex.live_face`

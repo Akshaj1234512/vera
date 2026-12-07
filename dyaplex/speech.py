@@ -21,6 +21,7 @@ Prompt [P D.1; I lm.py _step_voice_prompt/_step_audio_silence/_step_text_prompt,
 
 from __future__ import annotations
 
+from collections import deque
 from contextlib import contextmanager
 from dataclasses import dataclass
 
@@ -28,7 +29,7 @@ import numpy as np
 import torch
 
 from . import config as C
-from .vendor import use_personaplex
+from .vendor import personaplex_lm_file, personaplex_tokenizer_files, use_personaplex, verify
 
 use_personaplex()
 from moshi.models import loaders  # noqa: E402
@@ -50,28 +51,38 @@ def build_lm(cfg: C.SpeechConfig, seed: int = 0) -> LMModel:
     return lm.eval()
 
 
-def load_real_lm(device: str = "cuda"):
-    """GPU host only: the released checkpoint (gated; accept the license on Hugging Face first)."""
-    from huggingface_hub import hf_hub_download
-    from .vendor import PERSONAPLEX_CHECKPOINT
-    repo, revision = PERSONAPLEX_CHECKPOINT
-    weight = hf_hub_download(repo, loaders.MOSHI_NAME, revision=revision)
-    mimi = loaders.get_mimi(hf_hub_download(repo, loaders.MIMI_NAME, revision=revision), device)
-    lm = loaders.get_moshi_lm(weight, device=device)
-    return lm.eval(), mimi
+def load_frozen_lm(device):
+    """Load the verified release through the pinned upstream BF16 loader."""
+    source = verify(('personaplex',))['personaplex']
+    weight, release = personaplex_lm_file()
+    lm = loaders.get_moshi_lm(weight, device=device).eval().requires_grad_(False)
+    if (len(lm.transformer.layers), lm.dim) != (32, 4096):
+        raise ValueError("Unexpected pretrained PersonaPlex architecture")
+    lm.vera_release = {**release, 'source_revision': source,
+                       'parameter_count': sum(p.numel() for p in lm.parameters()),
+                       'parameter_dtypes': sorted({str(p.dtype) for p in lm.parameters()})}
+    return lm
+
+
+def load_real_lm(device: str = "cuda", *, tokenizers=None):
+    """Load the released checkpoint and Mimi for the original extraction entry point."""
+    assets = personaplex_tokenizer_files(local_files_only=True) if tokenizers is None else tokenizers
+    lm = load_frozen_lm(device)
+    mimi = loaders.get_mimi(assets[loaders.MIMI_NAME], device).eval().requires_grad_(False)
+    return lm, mimi
 
 
 class LayerTap:
     """Forward hooks on every main-transformer block; records [T, d] per layer per call."""
 
-    def __init__(self, lm: LMModel, keep_dtype: bool = False):
-        self.layers = list(lm.transformer.layers)
-        self.calls: list[list[torch.Tensor]] = []
+    def __init__(self, lm: LMModel, keep_dtype: bool = False, layers=(), *, last_only=False):
+        self.layers = [lm.transformer.layers[i] for i in layers] if layers else list(lm.transformer.layers)
+        self.calls = deque(maxlen=1) if last_only else []
         self.handles = []
         self.keep_dtype = keep_dtype
 
     def __enter__(self):
-        self.calls = []
+        self.calls.clear()
         current: list[torch.Tensor] = []
 
         def make(index):
@@ -95,6 +106,12 @@ class LayerTap:
     def stacked(self) -> torch.Tensor:
         """[L, T_total, d] concatenating calls in time order."""
         return torch.stack([torch.cat([call[l] for call in self.calls], dim=0) for l in range(len(self.layers))])
+
+    def last(self) -> torch.Tensor:
+        """Last captured token from each selected layer as [L, d]."""
+        if not self.calls:
+            raise RuntimeError('PersonaPlex produced no speech state for this step')
+        return torch.stack([value[-1] for value in self.calls[-1]])
 
 
 @dataclass
@@ -141,7 +158,7 @@ def teacher_forced_states(lm: LMModel, streams: Streams) -> torch.Tensor:
 
 
 @torch.no_grad()
-def teacher_forced_fast(lm: LMModel, tokens: torch.Tensor) -> torch.Tensor:
+def teacher_forced_fast(lm: LMModel, tokens: torch.Tensor, layers=()) -> torch.Tensor:
     """Same states as teacher_forced_states without running the depth transformer.
 
     tokens: [1, 17, N] long on the LM's device. Builds exactly forward_train's input
@@ -151,28 +168,44 @@ def teacher_forced_fast(lm: LMModel, tokens: torch.Tensor) -> torch.Tensor:
     codes = tokens[:, :, 1:]
     initial = lm._get_initial_token().expand(codes.shape[0], -1, -1)
     delayed = torch.cat([initial, _delay_sequence(lm.delays, codes, initial)], dim=2)
-    with LayerTap(lm, keep_dtype=True) as tap:
+    with LayerTap(lm, keep_dtype=True, layers=layers) as tap:
         lm.forward_codes(delayed[:, :, :-1])
     hidden = torch.stack([tap.calls[0][l] for l in range(len(tap.layers))])        # [L, N-1, d]
     return torch.cat([torch.zeros_like(hidden[:, :1]), hidden], dim=1)
 
 
+def enable_streaming_taps(gen: LMGen) -> None:
+    """Use eager backbone forwards so Python hooks fire on every CUDA step.
+
+    The pinned upstream generator owns its graph wrappers per streaming session.
+    The depth/sampling graph has no motion taps and retains its normal behavior.
+    """
+    state = gen._streaming_state
+    if state is None:
+        raise RuntimeError("Enable the taps inside LMGen.streaming")
+    state.graphed_main.disable = True
+    state.graphed_embeddings.disable = True
+
+
 @torch.no_grad()
-def streaming_states(lm: LMModel, streams: Streams, seed: int = 0) -> torch.Tensor:
+def streaming_states(lm: LMModel, streams: Streams, seed: int = 0, layers=()) -> torch.Tensor:
     """LMGen.step with every stream forced (the live loop with known inputs). Returns [L, N, d]."""
     torch.manual_seed(seed)
-    gen = LMGen(lm, device="cpu")
-    tok = torch.tensor(streams.tokens[None])
+    device = next(lm.parameters()).device
+    gen = LMGen(lm, device=device)
+    tok = torch.tensor(streams.tokens[None], device=device)
     out = []
-    with gen.streaming(1), LayerTap(lm) as tap:
+    with gen.streaming(1), LayerTap(lm, layers=layers) as tap:
+        enable_streaming_taps(gen)
         for f in range(tok.shape[2]):
-            before = len(tap.calls)
             gen.step(input_tokens=tok[:, 9:17, f:f + 1], moshi_tokens=tok[:, 1:9, f:f + 1],
                      text_token=tok[:, 0, f])
-            if len(tap.calls) == before:          # frame 0: initial step, no transformer call
-                out.append(torch.zeros(len(tap.layers), lm.dim))
-            else:
-                out.append(torch.stack([layer[-1] for layer in tap.calls[-1]]))
+            if f == 0 and not tap.calls:          # frame 0: initial step, no transformer call
+                out.append(torch.zeros(len(tap.layers), lm.dim, device=device))
+                continue
+            if len(tap.calls) != 1:
+                raise RuntimeError(f"Expected one speech tap at stream frame {f}, saw {len(tap.calls)}")
+            out.append(torch.stack([layer[-1] for layer in tap.calls.pop()]))
     return torch.stack(out, dim=1)
 
 
@@ -181,14 +214,16 @@ def sampled_tokens(lm: LMModel, user: np.ndarray, frames: int, seed: int, tap: b
     """Free-running generation of agent text+audio from user audio; used to prove the taps
     do not change PersonaPlex's outputs."""
     torch.manual_seed(seed)
-    gen = LMGen(lm, device="cpu")
+    device = next(lm.parameters()).device
+    gen = LMGen(lm, device=device)
     outs = []
     ctx = LayerTap(lm) if tap else _null()
     with gen.streaming(1), ctx:
+        enable_streaming_taps(gen)
         for f in range(frames):
-            out = gen.step(input_tokens=torch.tensor(user[None, :, f:f + 1]))
+            out = gen.step(input_tokens=torch.tensor(user[None, :, f:f + 1], device=device))
             if out is not None:
-                outs.append(out[0, :, 0].numpy())
+                outs.append(out[0, :, 0].cpu().numpy())
     return np.stack(outs) if outs else np.zeros((0, 17))
 
 
@@ -200,7 +235,10 @@ def _null():
 def conversation_states(states: torch.Tensor, streams: Streams, offset: int = 0) -> torch.Tensor:
     """Slice H for conversation frames j = 0..F-1 -> [L, F, d] (stream frame = prompt + j + offset)."""
     start = streams.prompt_frames + offset
-    return states[:, start:start + streams.tokens.shape[1] - streams.prompt_frames]
+    end = start + streams.tokens.shape[1] - streams.prompt_frames
+    if offset not in C.CAUSAL_STATE_OFFSETS or not 0 <= start <= end <= states.shape[1]:
+        raise ValueError('Speech alignment would use unavailable frames')
+    return states[:, start:end]
 
 
 # --------------------------------------------------------------------------- #
@@ -223,14 +261,15 @@ def standin_audio_codes(audio: np.ndarray, rate: int, frames: int, card: int = 2
     return np.clip(((log + 12.0) / 14.0 * card).astype(np.int64), 0, card - 1)
 
 
-def inner_monologue(words: list[tuple[float, str]], tokenize, frames: int) -> np.ndarray:
+def inner_monologue(words: list[tuple[float, str]], tokenize, frames: int, causal_epad=False) -> np.ndarray:
     """Dense text stream [P D.1; I Moshi format]: a word's subword tokens start at the word's
     onset frame; other frames hold PAD, and the frame before a word's first token holds EPAD [A
     exact EPAD placement]. ``words``: (onset seconds, word)."""
     text = np.full(frames, TEXT_PAD, dtype=np.int64)
     cursor = 0
     for onset, word in sorted(words):
-        start = max(int(round(onset * C.TOKEN_HZ)), cursor)
+        onset_frame = int(np.ceil(onset * C.TOKEN_HZ)) if causal_epad else int(round(onset * C.TOKEN_HZ))
+        start = max(onset_frame + int(causal_epad), cursor)
         if start >= frames:                 # transcript runs past the audio (seen on real Seamless files)
             break
         ids = tokenize(" " + word)

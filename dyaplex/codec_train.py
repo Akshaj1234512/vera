@@ -136,10 +136,12 @@ def train(prepared: Path, part: str, out: Path, cfg: C.CodecConfig, device: str 
             "train_participants": len(train_ids), "val_participants": len(val_ids)}
 
 
-def load_codecs(directory: Path, device: str = "cpu") -> dict[str, PartCodec]:
+def load_codecs(directory: Path, device: str = "cpu", parts=C.PARTS) -> dict[str, PartCodec]:
     codecs = {}
-    for part in C.PARTS:
+    for part in parts:
         ck = torch.load(directory / f"{part}.pt", map_location="cpu", weights_only=False)
+        if ck.get("part") != part:
+            raise ValueError(f"Wrong codec part in {directory / (part + '.pt')}")
         cfg = C.CodecConfig(**{k: tuple(v) if isinstance(v, list) else v for k, v in ck["config"].items()})
         codecs[part] = load_codec(part, cfg, ck["state"]).to(device).eval()
     return codecs

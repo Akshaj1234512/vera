@@ -1,0 +1,242 @@
+{
+  "frozen_utc": "2026-12-02T11:54:27.870339+00:00",
+  "seed": 0,
+  "sample_revision": "a2d0150",
+  "source_manifest_sha256": "4a094be85bf464621b24117bc1fc5964d8c1d09c45ad69bdfac6f98dca8cb46b",
+  "heldout_rule": "Official test; three distinct sessions and six distinct raw participant suffixes. Both role orders. Pick 30 s by maximizing the smallest count across A only, B only, overlap, and silence in metadata VAD, before inference.",
+  "label_status": "No independent human action or interruption labels. The listener artifact lists these subjects in its historical test. Exact identity beyond source suffix and arbitrary legacy training overlaps remain unverified.",
+  "diagnostic": "Official Claire clips and scripted interruption, transitions, and crosstalk are systems checks outside the natural holdout.",
+  "pairs": [
+    {
+      "pair": "V00_S0050_I00000132",
+      "session": "S0050",
+      "participants": [
+        "V00_S0050_I00000132_P0077",
+        "V00_S0050_I00000132_P0078"
+      ],
+      "participant_suffixes": [
+        "P0077",
+        "P0078"
+      ],
+      "split": "train",
+      "official_split": "train",
+      "role_orders": [
+        [
+          "V00_S0050_I00000132_P0077",
+          "V00_S0050_I00000132_P0078"
+        ],
+        [
+          "V00_S0050_I00000132_P0078",
+          "V00_S0050_I00000132_P0077"
+        ]
+      ],
+      "duration_s": 238.0,
+      "windows": [],
+      "face_source": "standin_seamless_fau_not_spectre_flame",
+      "modalities": [
+        "recorded audio",
+        "cached face FAU/jaw proxy",
+        "metadata VAD",
+        "metadata words"
+      ]
+    },
+    {
+      "pair": "V00_S0052_I00000383",
+      "session": "S0052",
+      "participants": [
+        "V00_S0052_I00000383_P0080",
+        "V00_S0052_I00000383_P0081"
+      ],
+      "participant_suffixes": [
+        "P0080",
+        "P0081"
+      ],
+      "split": "train",
+      "official_split": "train",
+      "role_orders": [
+        [
+          "V00_S0052_I00000383_P0080",
+          "V00_S0052_I00000383_P0081"
+        ],
+        [
+          "V00_S0052_I00000383_P0081",
+          "V00_S0052_I00000383_P0080"
+        ]
+      ],
+      "duration_s": 252.0,
+      "windows": [],
+      "face_source": "standin_seamless_fau_not_spectre_flame",
+      "modalities": [
+        "recorded audio",
+        "cached face FAU/jaw proxy",
+        "metadata VAD",
+        "metadata words"
+      ]
+    },
+    {
+      "pair": "V00_S0360_I00000371",
+      "session": "S0360",
+      "participants": [
+        "V00_S0360_I00000371_P0484",
+        "V00_S0360_I00000371_P0485"
+      ],
+      "participant_suffixes": [
+        "P0484",
+        "P0485"
+      ],
+      "split": "val",
+      "official_split": "dev",
+      "role_orders": [
+        [
+          "V00_S0360_I00000371_P0484",
+          "V00_S0360_I00000371_P0485"
+        ],
+        [
+          "V00_S0360_I00000371_P0485",
+          "V00_S0360_I00000371_P0484"
+        ]
+      ],
+      "duration_s": 268.0,
+      "windows": [],
+      "face_source": "standin_seamless_fau_not_spectre_flame",
+      "modalities": [
+        "recorded audio",
+        "cached face FAU/jaw proxy",
+        "metadata VAD",
+        "metadata words"
+      ]
+    },
+    {
+      "pair": "V00_S0062_I00000462",
+      "session": "S0062",
+      "participants": [
+        "V00_S0062_I00000462_P0092",
+        "V00_S0062_I00000462_P0093"
+      ],
+      "participant_suffixes": [
+        "P0092",
+        "P0093"
+      ],
+      "split": "test",
+      "official_split": "test",
+      "role_orders": [
+        [
+          "V00_S0062_I00000462_P0092",
+          "V00_S0062_I00000462_P0093"
+        ],
+        [
+          "V00_S0062_I00000462_P0093",
+          "V00_S0062_I00000462_P0092"
+        ]
+      ],
+      "duration_s": 72.0,
+      "windows": [
+        {
+          "start_s": 20,
+          "seconds": 30,
+          "vad_seconds_both_roles": [
+            6.75,
+            16.0,
+            1.3,
+            5.95
+          ]
+        }
+      ],
+      "face_source": "standin_seamless_fau_not_spectre_flame",
+      "modalities": [
+        "recorded audio",
+        "cached face FAU/jaw proxy",
+        "metadata VAD",
+        "metadata words"
+      ]
+    },
+    {
+      "pair": "V00_S0589_I00000309",
+      "session": "S0589",
+      "participants": [
+        "V00_S0589_I00000309_P0742",
+        "V00_S0589_I00000309_P0743"
+      ],
+      "participant_suffixes": [
+        "P0742",
+        "P0743"
+      ],
+      "split": "test",
+      "official_split": "test",
+      "role_orders": [
+        [
+          "V00_S0589_I00000309_P0742",
+          "V00_S0589_I00000309_P0743"
+        ],
+        [
+          "V00_S0589_I00000309_P0743",
+          "V00_S0589_I00000309_P0742"
+        ]
+      ],
+      "duration_s": 222.0,
+      "windows": [
+        {
+          "start_s": 100,
+          "seconds": 30,
+          "vad_seconds_both_roles": [
+            4.25,
+            2.8,
+            2.25,
+            20.7
+          ]
+        }
+      ],
+      "face_source": "standin_seamless_fau_not_spectre_flame",
+      "modalities": [
+        "recorded audio",
+        "cached face FAU/jaw proxy",
+        "metadata VAD",
+        "metadata words"
+      ]
+    },
+    {
+      "pair": "V00_S0896_I00000132",
+      "session": "S0896",
+      "participants": [
+        "V00_S0896_I00000132_P0977",
+        "V00_S0896_I00000132_P0999"
+      ],
+      "participant_suffixes": [
+        "P0977",
+        "P0999"
+      ],
+      "split": "test",
+      "official_split": "test",
+      "role_orders": [
+        [
+          "V00_S0896_I00000132_P0977",
+          "V00_S0896_I00000132_P0999"
+        ],
+        [
+          "V00_S0896_I00000132_P0999",
+          "V00_S0896_I00000132_P0977"
+        ]
+      ],
+      "duration_s": 150.0,
+      "windows": [
+        {
+          "start_s": 95,
+          "seconds": 30,
+          "vad_seconds_both_roles": [
+            6.4,
+            12.7,
+            5.65,
+            5.25
+          ]
+        }
+      ],
+      "face_source": "standin_seamless_fau_not_spectre_flame",
+      "modalities": [
+        "recorded audio",
+        "cached face FAU/jaw proxy",
+        "metadata VAD",
+        "metadata words"
+      ]
+    }
+  ]
+}
