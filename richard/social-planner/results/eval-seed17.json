@@ -210,6 +210,38 @@
         "full / neutral_ack": 0.24591051042079926,
         "full / enthusiastic_ack": 0.3957630395889282
       }
+    },
+    "full_g_retrained": {
+      "macro_p_intent": 0.43816311409076053,
+      "top1": 0.6450693011283875,
+      "range_5_95_full": {
+        "neck": 17.47890281677246,
+        "eyes": 17.75247573852539,
+        "brows": 9.615978240966797,
+        "lids": 3.4629580974578857,
+        "jaw": 4.106106758117676,
+        "mouth": 5.138697624206543,
+        "cheeks/nose": 2.831047773361206
+      },
+      "demo_mae_full": {
+        "slow": 3.124811887741089,
+        "fast": 1.3982248306274414
+      },
+      "smoothness": 0.09180126339197159,
+      "cells": {
+        "fixed-eyes / no_signal": 0.6702170968055725,
+        "fixed-eyes / neutral_ack": 0.22001361846923828,
+        "fixed-eyes / enthusiastic_ack": 0.43454986810684204,
+        "fixed-neck / no_signal": 0.643752932548523,
+        "fixed-neck / neutral_ack": 0.22657035291194916,
+        "fixed-neck / enthusiastic_ack": 0.43213412165641785,
+        "fixed-neck-pitch / no_signal": 0.6348803639411926,
+        "fixed-neck-pitch / neutral_ack": 0.23839721083641052,
+        "fixed-neck-pitch / enthusiastic_ack": 0.4371943175792694,
+        "full / no_signal": 0.6867152452468872,
+        "full / neutral_ack": 0.21468059718608856,
+        "full / enthusiastic_ack": 0.4188516438007355
+      }
     }
   }
 }

@@ -35,7 +35,7 @@ This folder implements and evaluates that split.
 | --- | --- |
 | `planner.py` | Fast/slow channel sets, the streaming follower, and the combined policy |
 | `trials.py` | Loads gr-dataset manifests and attaches each chunk's retarget stream to its variants |
-| `train.py` | Trains G-slow against a frozen R (Rishabh's, via `--observer`) or one it trains itself |
+| `train.py` | Trains G-slow against a frozen R (Rishabh's, via `--observer`) or one it trains itself; `--policy full` trains the no-split control |
 | `evaluate.py` | Scores retarget upper bound, streaming retarget, hold, G, G split and G-slow split under one frozen R on held-out people. Metrics: R's P(intended meaning), expressiveness (5–95 % range per channel group), error vs the retarget and smoothness |
 | `smoke_test.py` | End-to-end plumbing check on a fake manifest; no real data needed |
 
@@ -49,6 +49,7 @@ The run used the 244 server, on CPU.
 - **Judge:** his `r.pt`, used for every policy.
 - **Check:** `evaluate.py` reproduces his own `gr-score` exactly: retarget 0.451, hold 0.320, G 0.461.
 - **G-slow:** trained with his recipe and seed 17, plus seeds 18 and 19 to show the spread.
+- **Control:** `train.py --policy full`, the same trainer and seeds with G planning all 27 channels.
 
 Per-seed files are in [`results/`](results/).
 
@@ -56,17 +57,28 @@ Per-seed files are in [`results/`](results/).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Human retarget (upper bound) | 0.451 | 11.6 | 6.57 | 10.5 | 11.4 | 21.6 | 0.014 |
 | Hold last frame | 0.320 | 12.5 | 6.61 | 10.8 | 11.8 | 21.0 | 0.001 |
-| Rishabh's G | **0.461** | 8.6 | 5.58 | 9.0 | 6.8 | 16.5 | 0.084 |
-| G + split (no retraining) | 0.418 | **11.7** | 6.34 | 9.0 | 6.8 | 16.5 | **0.060** |
-| G-slow + split (3 seeds) | 0.439 ± 0.019 | **11.7** | 6.44 | **10.3** | 6.5 | **19.0** | 0.094 |
+| Rishabh's selected G (1 run) | 0.461 | 8.6 | 5.58 | 9.0 | 6.8 | 16.5 | 0.084 |
+| G + split, no retraining | 0.418 | 11.7 | 6.34 | 9.0 | 6.8 | 16.5 | 0.060 |
+| **Control:** same trainer, no split (3 seeds) | 0.434 ± 0.014 | 2.8 | 5.10 | 9.1 | 4.1 | 17.4 | 0.086 |
+| **G-slow + split** (3 seeds) | **0.439 ± 0.019** | **11.7** | **6.44** | **10.3** | **6.5** | **19.0** | 0.094 |
 
 Ranges are the 5–95 % spread of each channel group under the full profile; closer to the human retarget means more expressive. Smoothness is gr-train's penalty, where lower is smoother.
 
-- **The split fixes the flat mouth.** Jaw range goes from 8.6° to 11.7°, matching the human's 11.6°. Retraining G for the split also brings brows, eyes and cheeks closer to human range.
-- **Meaning, as read by R, is about the same or slightly lower.** G-slow scores 0.414–0.460 across seeds, against 0.461 for Rishabh's G (a single seed, so its own seed spread is unknown).
-- **The loss is concentrated in enthusiastic acknowledgments under restricted profiles.** Swapping in the streamed jaw without retraining drops those cells from about 0.47–0.55 to 0.32, so Rishabh's G was using jaw and lip motion to signal enthusiasm to R. Retraining for the split recovers part of it (0.37–0.53).
-- **Eyelids stay flat** (6.5 mm vs 11.4 mm for the human). Lids are still planned by G, so the split doesn't help them.
-- **Caveat:** R is trained on synthetic rule-based votes, so "meaning" here means meaning under that rule, not under human observers.
+The fair comparison is **control vs G-slow + split**. Both use the same trainer, the same frozen R and the same seeds (17, 18, 19); the only difference is the split.
+
+- **Meaning is unchanged.** The split scores +0.003, 0.000 and +0.012 against the control, seed for seed. It is slightly better on neutral acknowledgments in every profile (0.27 vs 0.22) and about equal on enthusiastic ones.
+- **Expressiveness is much better.**
+  - Jaw: 11.7° vs 2.8°. One control seed barely moves the jaw at all.
+  - Lids: 6.5 vs 4.1 mm.
+  - Brows: 10.3 vs 9.1 mm.
+  - Gaze: 19.0° vs 17.4°.
+
+  Jaw and mouth now match the human retarget.
+- **Rishabh's selected G (0.461) is a single run, and it sits at the top of the control's seed range** (0.415–0.449). His run also trained its own R jointly with G. So its edge over G-slow is within seed noise, not an effect of the split.
+- **Without retraining,** the split costs meaning (0.418), mostly in enthusiastic acknowledgments. G had learned to use jaw and lip motion to signal enthusiasm to R, so it needs retraining for the split.
+- **Still open:**
+  - Eyelids are still flatter than a human's (6.5 vs 11.4 mm), and the planned channels are a little less smooth (0.094 vs 0.086).
+  - R is trained on synthetic rule-based votes, so "meaning" means meaning under that rule, not under human observers.
 
 ## Status
 
@@ -77,7 +89,6 @@ Ranges are the 5–95 % spread of each channel group under the full profile; clo
   - Zero-latency streaming reproduces the upper bound.
 - **Real-data comparison:** done (above).
 - **Natural next steps:**
-  - Retrain Rishabh's full G over the same 3 seeds, to know its own spread.
   - Try a variance-preserving loss for the slow channels, to fix the flat lids.
   - Put the 3 policies side by side in his rig video tool.
 
