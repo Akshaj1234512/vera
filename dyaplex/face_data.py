@@ -12,7 +12,7 @@ import numpy as np
 from speech_ai.artifacts import file_digest
 from . import config as C
 from .layout import FACE, LAYOUTS, in_band
-from .prepare import load_meta, load_norm, load_part, load_valid, split_pairs
+from .prepare import has_part, load_meta, load_norm, load_part, load_valid, split_pairs
 
 FAU = 'standin_seamless_fau_not_spectre_flame'
 
@@ -126,6 +126,9 @@ def tokenize(prepared, codec_dir, out, device, layout='face-v1'):
                     raw = load_part(prepared, part, fid, mmap=False)
                     raw = raw[:2 * (len(raw) // 2)]
                     valid = (valid_all['face'] if part == 'face' else valid_all['body'] & valid_all['face'])[:len(raw)]
+                    if part == 'head' and not has_part(prepared, 'head', fid):
+                        valid = np.zeros_like(valid)          # no gaze: neutral input, never a training target
+                        info.setdefault('head_without_gaze', []).append(fid)
                     x = normalize_face_frames(raw, valid, norms[part])
                     enc = models[part].encode(torch.as_tensor(x[None], device=device))[0].cpu().numpy()
                     if len(enc) * 2 != len(x):

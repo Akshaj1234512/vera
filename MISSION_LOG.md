@@ -344,3 +344,103 @@ The early renders on the 11-actuator head (`heldout_arms_on_kian`, `human_head_v
 full-face renders replace them. `a2f_samhita_vs_kian.mp4` was re-rendered on the full face (P0743, 10.5–18.5 s):
 the same A2F commands open Samhita's lips 1.3 mm and Kian's ~11.5 mm. `demos/kian/` now holds
 `final_neck_up_on_kian`, `gr_on_kian_full_face` and `a2f_samhita_vs_kian`, each with a stats JSON.
+
+### 2026-12-06: checkpoint commit
+
+Committed and pushed to `rishabh-dyaplex` as 6f5b1ef (imports, Kian full-face head, DyaPlex head part, pilot-scale
+neck-and-up results, README summary). 78 repo tests pass. The large-cohort run continues on jlian2.
+
+### 2026-12-06: large cohort — streams, speech states, and a missing-gaze fix
+
+- Streams for all 326 recordings built (20:35 → 21:38), pre-session voice applied, speech states cached:
+  13,576 chunks, 56 GB (21:38 → 22:01).
+- Head-face tokenization then failed: 16 of the 326 recordings have no eye-gaze file (no G/R teacher; 10 train,
+  6 val, none in the test pairs). Rebuilding the cohort without them would have meant re-caching 56 GB, so:
+  `prepare.load_part("head")` gives them neutral gaze, the tokenizer marks their head frames invalid and lists them
+  (`head_without_gaze` in tokens.json), and `tower_data` never uses their frames as targets (they stay as partner
+  context). The head codec sampler already skipped them. New test `MissingGaze`; 79 repo tests pass.
+- `expand_head_face_cohort.sh` now skips finished steps (streams, voice, cache) and was relaunched at tokenization;
+  the failed log is kept as `head-face-tokenize-large-failed-no-gaze.log`.
+
+### 2026-12-06: large-cohort head-face tower trained
+
+`large-head-face` (137 train conversations, 8,000 steps, 22:06 → 22:45): validation CE on 256 windows of the 23 val
+conversations falls monotonically, with no turn-up:
+
+| step | 500 | 1,000 | 2,000 | 3,000 | 4,000 | 5,000 | 6,000 | 7,000 | 8,000 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| val CE | 6.635 | 6.443 | 6.265 | 6.186 | 6.088 | 5.993 | 5.868 | 5.790 | **5.726** |
+| token acc | 0.011 | 0.021 | 0.022 | 0.024 | 0.030 | 0.036 | 0.049 | 0.055 | 0.062 |
+
+The 8-conversation pilot's best was 6.607 at step 2,000 (on its own 3 val conversations), after which it overfit.
+Uniform is 6.93. More data removed the overfitting, and the curve was still falling at 8,000 steps, so a longer run
+should help further. The speech-blind control (`large-head-face-blind`) started at 22:45.
+
+### 2026-12-06: large-cohort tower on the frozen held-out suite
+
+`heldout-large-head-face` (best checkpoint = step 8,000), conversation means over the 6 held-out roles. Cell = % of
+range (person's %) and r with the person.
+
+| arm, phase | neck | eyes | brows | lids | jaw | lips | corners | cheeks | nose | chin | neck °/s | jaw~voice |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| pilot, speaking | 20, 0.00 | 21, −0.01 | 30, 0.16 | 67, 0.06 | 41, 0.11 | 43, 0.04 | 45, 0.13 | 43, 0.13 | 20, −0.05 | 24, 0.02 | 14.8 (12.6) | 0.15 |
+| large, speaking | 19, 0.03 | 22, −0.15 | 50, −0.27 | 68, −0.03 | 44, 0.18 | 42, 0.04 | 40, 0.03 | 25, −0.24 | 15, −0.03 | 24, 0.19 | 9.6 (12.6) | 0.09 |
+| pilot, listening | 20, 0.10 | 21, −0.04 | 22, 0.07 | 60, 0.03 | 25, 0.05 | 37, 0.04 | 35, 0.01 | 47, 0.09 | 34, 0.07 | 41, 0.04 | 12.3 (9.4) | – |
+| large, listening | 21, −0.11 | 24, 0.10 | 43, 0.03 | 65, 0.10 | 41, 0.11 | 51, −0.06 | 63, −0.14 | 48, −0.22 | 28, 0.02 | 39, −0.05 | 12.2 (9.4) | – |
+
+Reading: the much lower validation CE (5.73 vs 6.61) does not show up as closer tracking of these six held-out
+people. The neck is calmer (9.6 °/s, person 12.6) and the jaw follows the person slightly more (0.18 vs 0.11), but
+brows and cheeks move against them (−0.27, −0.24), the jaw opens too much while listening (41 % vs 30 %), and it
+follows its own voice less (0.09). This is one sampled run (top-k 200, temperature 1) on 3 conversations, so the
+per-group r values are noisy. A2F's jaw (0.49 with the person, 0.46 with its voice) stays far ahead. As fixed
+beforehand, the model is chosen by validation CE, so the large tower is the DyaPlex head of the final composed arm
+(`heldout-a2f+large-head`, built by `run_large_suite.sh`).
+
+### 2026-12-06: final results (large cohort included)
+
+`scripts/gpu/run_large_suite.sh` finished at 23:20: suites for `large-head-face` and its speech-blind control, the
+composed `heldout-a2f+large-head`, and the audit over all final arms (`runs/neck-up-final/final-face-audit-large.json`
+and `final-face-audit-large-{speaking,listening,all}.txt`).
+
+Speech-blind large control, validation CE: 500 6.600 → 2,000 6.251 → 4,000 5.944 → 6,000 5.668 → 8,000 **5.429**,
+lower than the speech-conditioned tower's 5.726 at every point after step 3,000. Even with 137 conversations, cross-
+attention to PersonaPlex states does not lower the code loss. It does buy some speech timing in the jaw (speaking jaw
+r with the person 0.18 vs −0.13 blind; jaw vs own voice 0.09 vs −0.05).
+
+Final table, speaking phase (6 held-out roles, conversation means). Cell = % of range (person's %), r.
+
+| arm | neck | eyes | brows | lids | jaw | lips | corners | cheeks | nose | chin | neck °/s | jaw~voice |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| observed person | 18 | 28 | 41 | 75 | 52 | 55 | 51 | 47 | 31 | 43 | 12.6 | 0.27 |
+| A2F CPU paced | 21, 0.03 | 8, 0.02 | 5, −0.04 | 26, 0.20 | 48, 0.49 | 42, 0.24 | 45, 0.28 | 31, 0.03 | 1, 0.01 | 0 | 17.6 | 0.46 |
+| DyaPlex head-face, 8 conv. | 20, 0.00 | 21, −0.01 | 30, 0.16 | 67, 0.06 | 41, 0.11 | 43, 0.04 | 45, 0.13 | 43, 0.13 | 20, −0.05 | 24, 0.02 | 14.8 | 0.15 |
+| DyaPlex head-face, 137 conv. | 19, 0.03 | 22, −0.15 | 50, −0.27 | 68, −0.03 | 44, 0.18 | 42, 0.04 | 40, 0.03 | 25, −0.24 | 15, −0.03 | 24, 0.19 | 9.6 | 0.09 |
+| same, speech-blind | 18, 0.16 | 23, −0.01 | 44, 0.00 | 62, −0.09 | 38, −0.13 | 44, −0.11 | 45, 0.06 | 40, 0.15 | 27, 0.13 | 29, 0.05 | 8.5 | −0.05 |
+| **A2F + DyaPlex head (137)** | 19, 0.03 | 22, −0.15 | 50, −0.27 | 68, −0.03 | 48, 0.49 | 42, 0.24 | 45, 0.28 | 31, 0.03 | 15, −0.03 | 24, 0.19 | 9.6 | 0.46 |
+
+Whole window (`all`): the 137-conversation head moves the neck at exactly the person's speed (10.1 °/s vs 10.1) and
+range (22 % vs 21 %).
+
+Videos (re-rendered, P0743 10.5–18.5 s):
+- `demos/kian/final_neck_up_on_kian.mp4`: person | A2F | DyaPlex head-face (137) | A2F + DyaPlex head (137).
+  Realized in this window: lip gap person 14.6 mm, A2F 11.5, DyaPlex 11.8 (8-conv. pilot: 6.2), composed 11.5; neck
+  pitch person 10.6°, A2F 13.1°, DyaPlex 14.5° (pilot: 24.7°); chin person 7.8 mm, A2F 0, composed 4.1; nose person
+  6.3 mm, A2F 0, composed 2.8.
+- `demos/kian/dyaplex_pilot_vs_large_on_kian.mp4`: person | DyaPlex 8 conversations | 137 | 137 speech-blind.
+
+Conclusions:
+1. The arm that covers everything from the neck up best is **A2F for the mouth + DyaPlex (137 conversations) for the
+   neck, eyes, brows, lids, nose and chin**: every group moves by about a person's amount, the jaw is locked to the
+   voice (0.46) and the neck moves at a human speed. It is composed offline from two recordings; one live runtime
+   is the next engineering step.
+2. More data fixed DyaPlex's overfitting (validation CE 6.61 → 5.73) and made its motion look more natural
+   (smaller head excursions, larger lip openings), but on 3 held-out conversations it is still not in step with the
+   person, and speech conditioning does not yet beat its speech-blind control on validation loss.
+3. Next: train longer (the curves were still falling at 8,000 steps), several sampling seeds or lower temperature
+   for the held-out score, a bigger held-out set, and feeding DyaPlex's head into the A2F duplex controller live.
+
+### 2026-12-06: wrap-up
+- README updated with the 137-conversation rows, the new video and the revised next steps (status row, section 2b,
+  blocked table, where results live, history).
+- Laptop tests: 79/79 pass. jlian2 GPU 0 is idle; no jobs left running.
+- Committed and pushed to `rishabh-dyaplex` only. No other branch was edited, merged or created.

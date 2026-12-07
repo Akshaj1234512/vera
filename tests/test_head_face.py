@@ -101,3 +101,24 @@ class HeadSmoothing(unittest.TestCase):
         self.assertLess(y[51, 0], y[51, 3])                            # neck slower than the eyes
         jitter = np.random.default_rng(0).choice([-0.2, 0.2], (200, 5)).astype(np.float32)
         self.assertLess(np.abs(np.diff(smooth_head(jitter), axis=0)).mean(), 0.5 * np.abs(np.diff(jitter, axis=0)).mean())
+
+
+class MissingGaze(unittest.TestCase):
+    def test_participant_without_gaze_gets_neutral_gaze_and_no_head_part(self):
+        import tempfile
+        from pathlib import Path
+        from dyaplex.prepare import has_part, load_part
+        with tempfile.TemporaryDirectory() as tmp:
+            prepared = Path(tmp)
+            (prepared / "parts" / "upper").mkdir(parents=True)
+            (prepared / "parts" / "gaze").mkdir()
+            upper = np.random.default_rng(0).normal(size=(10, C.PART_DIM["upper"])).astype(np.float16)
+            np.save(prepared / "parts" / "upper" / "a.npy", upper)
+            np.save(prepared / "parts" / "upper" / "b.npy", upper)
+            np.save(prepared / "parts" / "gaze" / "a.npy", np.ones((10, C.GAZE_DIM), np.float32))
+            self.assertTrue(has_part(prepared, "head", "a"))
+            self.assertFalse(has_part(prepared, "head", "b"))
+            head = load_part(prepared, "head", "b")
+            self.assertEqual(head.shape, (10, C.PART_DIM["head"]))
+            np.testing.assert_array_equal(head[:, -C.GAZE_DIM:], 0)
+            np.testing.assert_array_equal(head[:, :-C.GAZE_DIM], upper[:, list(C.HEAD_COLS)])

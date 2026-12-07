@@ -68,21 +68,25 @@ if [[ ! -f $B/cohort.json ]]; then
 fi
 # GPU 0 is shared with train_head_face_pilots.sh; physical0.sh refuses a busy GPU, so wait for it to finish.
 while pgrep -f train_head_face_pilots.sh > /dev/null; do sleep 60; done
-log "streams (Mimi codes + inner-monologue text)"
-VERA_GPU_REQUIRED_FREE_MIB=8000 bash scripts/gpu/physical0.sh "$GPU" -m dyaplex build-streams --prepared "$B" --mode real --device cuda \
-    --tokenizer-dir "$TK" 2>&1 | { grep -v '^|\|^+' || true; } | tail -3
+if [[ ! -f $P/voice-view.json ]]; then   # streams are an input of the pre-session view; skip once it exists
+    log "streams (Mimi codes + inner-monologue text)"
+    VERA_GPU_REQUIRED_FREE_MIB=8000 bash scripts/gpu/physical0.sh "$GPU" -m dyaplex build-streams --prepared "$B" \
+        --mode real --device cuda --tokenizer-dir "$TK" 2>&1 | { grep -v '^|\|^+' || true; } | tail -3
+fi
 if [[ ! -f $P/voice-view.json ]]; then
     log "pre-session voice"
     VERA_GPU_REQUIRED_FREE_MIB=8000 bash scripts/gpu/physical0.sh "$GPU" -m dyaplex.voice_prompt --prepared "$B" --voice "$VOICE" \
         --voice-source 'Locally synthesized eSpeak 1.48.15 en-us preset; independent of all recordings' \
         --out "$P" --device cuda --tokenizer-dir "$TK" 2>&1 | { grep -v '^|\|^+' || true; } | tail -3
 fi
-log "speech states"
-"$GPU" -m dyaplex cache-speech --prepared "$P" --config face-pilot --max-gib 80 --device cpu \
-    --splits train val test --plan-only --out "$C.plan" > "$R/state-cache-large-plan.json"
-bash scripts/gpu/physical0.sh "$GPU" -m dyaplex cache-speech --config face-pilot --device cuda --prepared "$P" \
-    --splits train val test --max-gib 80 --out "$C" $( [[ -d $C ]] && echo --resume ) 2>&1 \
-    | { grep -v '^|\|^+' || true; } | tail -3
+if [[ ! -f $C/index.json ]]; then
+    log "speech states"
+    "$GPU" -m dyaplex cache-speech --prepared "$P" --config face-pilot --max-gib 80 --device cpu \
+        --splits train val test --plan-only --out "$C.plan" > "$R/state-cache-large-plan.json"
+    bash scripts/gpu/physical0.sh "$GPU" -m dyaplex cache-speech --config face-pilot --device cuda --prepared "$P" \
+        --splits train val test --max-gib 80 --out "$C" $( [[ -d $C ]] && echo --resume ) 2>&1 \
+        | { grep -v '^|\|^+' || true; } | tail -3
+fi
 if [[ ! -f $T/tokens.json ]]; then
     log "head-face tokens"
     "$GPU" -m dyaplex tokenize --face-only --layout head-face-v1 --device cpu --prepared "$P" \

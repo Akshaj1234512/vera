@@ -22,7 +22,7 @@ from . import data as D
 from . import layout
 from . import speech as S
 from . import streams as ST
-from .prepare import load_meta, load_valid, split_pairs
+from .prepare import has_part, load_meta, load_valid, split_pairs
 
 
 @dataclass
@@ -109,8 +109,10 @@ class PairData:
         t = len(self._tokens(fid))
         body = valid["body"][: 2 * t].reshape(t, 2).all(1)          # token frame valid iff both 25 fps frames are
         face = valid["face"][: 2 * t].reshape(t, 2).all(1)
-        return {"vad": D.vad_labels([tuple(v) for v in meta["vad"]], t), "body": body, "face": face,
-                "ok": layout.frame_valid(self.spec, body, face)}
+        ok = layout.frame_valid(self.spec, body, face)
+        if "head" in self.spec.parts and not has_part(self.prepared, "head", fid):
+            ok = np.zeros_like(ok)      # no eye gaze recorded: usable as partner context, never as a target
+        return {"vad": D.vad_labels([tuple(v) for v in meta["vad"]], t), "body": body, "face": face, "ok": ok}
 
     def sample(self, rng, count: int) -> dict:
         it = self.items[rng.choice(len(self.items), p=self.weights)]

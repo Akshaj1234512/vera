@@ -234,10 +234,16 @@ def load_meta(prepared: Path, file_id: str) -> dict:
 
 
 def load_part(prepared: Path, part: str, file_id: str, mmap: bool = True) -> np.ndarray:
-    """One part's features; ``head`` is the neck and head columns of the upper part plus eye gaze."""
+    """One part's features; ``head`` is the neck and head columns of the upper part plus eye gaze.
+
+    A participant without a gaze file (no G/R teacher) gets neutral gaze; callers must treat that participant's
+    head frames as invalid (``has_part``): the codec sampler skips them and the tower masks them as targets."""
     if part != "head":
         return np.load(prepared / "parts" / part / f"{file_id}.npy", mmap_mode="r" if mmap else None)
     upper = np.load(prepared / "parts" / "upper" / f"{file_id}.npy", mmap_mode="r")
+    if not has_part(prepared, "head", file_id):
+        return np.concatenate((np.asarray(upper[:, list(C.HEAD_COLS)]),
+                               np.zeros((len(upper), C.GAZE_DIM), upper.dtype)), axis=1)
     gaze = np.load(prepared / "parts" / "gaze" / f"{file_id}.npy")
     if len(gaze) != len(upper):
         raise ValueError(f"{file_id}: gaze and body frames differ")
