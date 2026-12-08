@@ -1,0 +1,409 @@
+{
+ "static": {
+  "CHEEK_THERMO_L:1|HEATER_pad": [
+   [
+    11.48,
+    "R_eye_globe_L:1"
+   ],
+   [
+    14.49,
+    "P04_eye_support_L:1"
+   ],
+   [
+    14.73,
+    "B_link_retainer_eye_pitch_L_motor:1"
+   ]
+  ],
+  "CHEEK_THERMO_L:1|TC_inlay": [
+   [
+    6.64,
+    "R_eye_globe_L:1"
+   ],
+   [
+    9.94,
+    "R_iris_L:1"
+   ],
+   [
+    10.53,
+    "P04_eye_support_L:1"
+   ]
+  ],
+  "CHEEK_THERMO_L:1|THERMISTOR_backup": [
+   [
+    19.9,
+    "P_motor_tray_eye_pitch_L:1"
+   ],
+   [
+    21.01,
+    "R_eye_globe_L:1"
+   ],
+   [
+    23.33,
+    "P04_eye_support_L:1"
+   ]
+  ],
+  "CHEEK_THERMO_L:1|heater_lead_exit": [
+   [
+    17.54,
+    "P_motor_tray_eye_pitch_L:1"
+   ],
+   [
+    19.11,
+    "B_link_retainer_eye_pitch_L_motor:1"
+   ],
+   [
+    19.61,
+    "R_link_eye_eye_pitch_L_motor:1"
+   ]
+  ],
+  "CHEEK_WIRING_L:1|CONNECTOR_4p_placeholder": [
+   [
+    12.5,
+    "P_motor_tray_eye_pitch_L:1"
+   ],
+   [
+    14.4,
+    "P09_jaw_bearing_block_L:1"
+   ],
+   [
+    17.19,
+    "R_motor_eye_pitch_L:1"
+   ]
+  ],
+  "CHEEK_WIRING_L:1|WIRE_tube": [
+   [
+    12.77,
+    "P_motor_tray_eye_pitch_L:1"
+   ],
+   [
+    14.89,
+    "P09_jaw_bearing_block_L:1"
+   ],
+   [
+    16.76,
+    "R_motor_eye_pitch_L:1"
+   ]
+  ],
+  "CHEEK_THERMO_R:1|HEATER_pad": [
+   [
+    11.4,
+    "R_eye_globe_R:1"
+   ],
+   [
+    13.7,
+    "B_link_retainer_eye_pitch_R_motor:1"
+   ],
+   [
+    14.23,
+    "R_link_eye_eye_pitch_R_motor:1"
+   ]
+  ],
+  "CHEEK_THERMO_R:1|TC_inlay": [
+   [
+    6.19,
+    "R_eye_globe_R:1"
+   ],
+   [
+    9.37,
+    "R_iris_R:1"
+   ],
+   [
+    9.97,
+    "P06_skin_backing_corner_R:1"
+   ]
+  ],
+  "CHEEK_THERMO_R:1|THERMISTOR_backup": [
+   [
+    19.06,
+    "P_motor_tray_eye_pitch_R:1"
+   ],
+   [
+    20.49,
+    "R_eye_globe_R:1"
+   ],
+   [
+    22.69,
+    "P04_eye_support_R:1"
+   ]
+  ],
+  "CHEEK_THERMO_R:1|heater_lead_exit": [
+   [
+    15.45,
+    "P_motor_tray_eye_pitch_R:1"
+   ],
+   [
+    17.97,
+    "B_link_retainer_eye_pitch_R_motor:1"
+   ],
+   [
+    18.31,
+    "R_link_eye_eye_pitch_R_motor:1"
+   ]
+  ],
+  "CHEEK_WIRING_R:1|CONNECTOR_4p_placeholder": [
+   [
+    12.5,
+    "P_motor_tray_eye_pitch_R:1"
+   ],
+   [
+    14.4,
+    "P09_jaw_bearing_block_R:1"
+   ],
+   [
+    17.24,
+    "R_motor_eye_pitch_R:1"
+   ]
+  ],
+  "CHEEK_WIRING_R:1|WIRE_tube": [
+   [
+    12.76,
+    "P_motor_tray_eye_pitch_R:1"
+   ],
+   [
+    14.88,
+    "P09_jaw_bearing_block_R:1"
+   ],
+   [
+    16.77,
+    "R_motor_eye_pitch_R:1"
+   ]
+  ],
+  "DRIVER_BOARD_RESERVE:1|DRIVER_BOARD_envelope_50x40x16.5": [
+   [
+    7.43,
+    "B_rod_face_brow_L:1"
+   ],
+   [
+    7.45,
+    "B_rod_face_brow_R:1"
+   ],
+   [
+    11.36,
+    "P40_face_guide_brow_L:1"
+   ]
+  ]
+ },
+ "motion": {
+  "CHEEK_THERMO_L:1|HEATER_pad": [
+   [
+    11.45,
+    "R_eye_globe_L:1",
+    "yaw +5 pitch +12"
+   ],
+   [
+    11.45,
+    "R_eye_globe_L:1",
+    "yaw -15 pitch +12"
+   ],
+   [
+    11.45,
+    "R_eye_globe_L:1",
+    "yaw +10 pitch -12"
+   ]
+  ],
+  "CHEEK_THERMO_L:1|TC_inlay": [
+   [
+    6.64,
+    "R_eye_globe_L:1",
+    "yaw -15 pitch -6"
+   ],
+   [
+    6.64,
+    "R_eye_globe_L:1",
+    "yaw +15 pitch -6"
+   ],
+   [
+    6.64,
+    "R_eye_globe_L:1",
+    "yaw +5 pitch -6"
+   ]
+  ],
+  "CHEEK_THERMO_L:1|THERMISTOR_backup": [
+   [
+    17.64,
+    "P_motor_tray_eye_pitch_L:1",
+    "yaw -15"
+   ],
+   [
+    18.4,
+    "P_motor_tray_eye_pitch_L:1",
+    "yaw -10"
+   ],
+   [
+    19.16,
+    "P_motor_tray_eye_pitch_L:1",
+    "yaw -5"
+   ]
+  ],
+  "CHEEK_THERMO_L:1|heater_lead_exit": [
+   [
+    15.82,
+    "P_motor_tray_eye_pitch_L:1",
+    "yaw -15"
+   ],
+   [
+    16.47,
+    "P_motor_tray_eye_pitch_L:1",
+    "yaw -10"
+   ],
+   [
+    16.99,
+    "P_motor_tray_eye_pitch_L:1",
+    "yaw -5"
+   ]
+  ],
+  "CHEEK_WIRING_L:1|CONNECTOR_4p_placeholder": [
+   [
+    4.06,
+    "P_motor_tray_eye_pitch_L:1",
+    "yaw -15"
+   ],
+   [
+    5.96,
+    "P_motor_tray_eye_pitch_L:1",
+    "yaw -10"
+   ],
+   [
+    9.07,
+    "P_motor_tray_eye_pitch_L:1",
+    "yaw -5"
+   ]
+  ],
+  "CHEEK_WIRING_L:1|WIRE_tube": [
+   [
+    4.57,
+    "P_motor_tray_eye_pitch_L:1",
+    "yaw -15"
+   ],
+   [
+    7.87,
+    "P_motor_tray_eye_pitch_L:1",
+    "yaw -10"
+   ],
+   [
+    9.4,
+    "R_motor_eye_pitch_L:1",
+    "yaw -15"
+   ]
+  ],
+  "CHEEK_THERMO_R:1|HEATER_pad": [
+   [
+    11.38,
+    "R_eye_globe_R:1",
+    "yaw +15 pitch +6"
+   ],
+   [
+    11.38,
+    "R_eye_globe_R:1",
+    "yaw +0 pitch +12"
+   ],
+   [
+    11.38,
+    "R_eye_globe_R:1",
+    "yaw -5 pitch +6"
+   ]
+  ],
+  "CHEEK_THERMO_R:1|TC_inlay": [
+   [
+    6.19,
+    "R_eye_globe_R:1",
+    "yaw -15 pitch -6"
+   ],
+   [
+    6.19,
+    "R_eye_globe_R:1",
+    "yaw -5 pitch +12"
+   ],
+   [
+    6.19,
+    "R_eye_globe_R:1",
+    "yaw +0 pitch +0"
+   ]
+  ],
+  "CHEEK_THERMO_R:1|THERMISTOR_backup": [
+   [
+    16.89,
+    "P_motor_tray_eye_pitch_R:1",
+    "yaw +15"
+   ],
+   [
+    17.63,
+    "P_motor_tray_eye_pitch_R:1",
+    "yaw +10"
+   ],
+   [
+    18.35,
+    "P_motor_tray_eye_pitch_R:1",
+    "yaw +5"
+   ]
+  ],
+  "CHEEK_THERMO_R:1|heater_lead_exit": [
+   [
+    13.74,
+    "P_motor_tray_eye_pitch_R:1",
+    "yaw +15"
+   ],
+   [
+    14.39,
+    "P_motor_tray_eye_pitch_R:1",
+    "yaw +10"
+   ],
+   [
+    14.92,
+    "P_motor_tray_eye_pitch_R:1",
+    "yaw +5"
+   ]
+  ],
+  "CHEEK_WIRING_R:1|CONNECTOR_4p_placeholder": [
+   [
+    4.21,
+    "P_motor_tray_eye_pitch_R:1",
+    "yaw +15"
+   ],
+   [
+    6.02,
+    "P_motor_tray_eye_pitch_R:1",
+    "yaw +10"
+   ],
+   [
+    9.09,
+    "P_motor_tray_eye_pitch_R:1",
+    "yaw +5"
+   ]
+  ],
+  "CHEEK_WIRING_R:1|WIRE_tube": [
+   [
+    4.56,
+    "P_motor_tray_eye_pitch_R:1",
+    "yaw +15"
+   ],
+   [
+    7.85,
+    "P_motor_tray_eye_pitch_R:1",
+    "yaw +10"
+   ],
+   [
+    9.34,
+    "R_motor_eye_pitch_R:1",
+    "yaw +15"
+   ]
+  ],
+  "DRIVER_BOARD_RESERVE:1|DRIVER_BOARD_envelope_50x40x16.5": [
+   [
+    37.59,
+    "P41_face_plunger_brow_R:1",
+    "slide -2.0 mm"
+   ],
+   [
+    38.06,
+    "P41_face_plunger_brow_R:1",
+    "slide -1.5 mm"
+   ],
+   [
+    38.12,
+    "P41_face_plunger_brow_L:1",
+    "slide -2.0 mm"
+   ]
+  ]
+ }
+}

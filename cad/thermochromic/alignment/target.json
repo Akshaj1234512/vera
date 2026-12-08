@@ -1,0 +1,116 @@
+{
+ "L": {
+  "patch_centre": {
+   "colour_in_heater_pct": 98.09416265022962,
+   "colour_in_inlay_pct": 100.00000000000001,
+   "IoU_heater_vs_equal_area_sim_region": 0.8614832101109191,
+   "sim_alpha_threshold_equal_area": 0.03137254901960784
+  },
+  "sim_region_centroid_offset_from_patch_centre_mm": [
+   -0.3,
+   -1.25
+  ],
+  "sim_region_major_axis_vs_long_axis_deg": 8.585474331389662,
+  "sim_region_equiv_ellipse_mm": [
+   40.3,
+   25.5
+  ],
+  "sim_lid_guard_z_cm": 12.74370015366865,
+  "p01_eye_opening_lowest_z_cm": null,
+  "p01_eye_opening_pts": 0,
+  "heater_top_z_cm": 12.787446922358088,
+  "heater_min_dist_to_eye_opening_mm": null,
+  "inlay_top_z_cm": 13.282582122215674,
+  "inlay_min_dist_to_eye_opening_mm": null,
+  "skin_thickness_under_heater_mm": {
+   "min": 1.2325290708788827,
+   "median": 3.230547722038028,
+   "max": 3.6921384824132373,
+   "n": 23
+  },
+  "frame": {
+   "c": [
+    -4.3918,
+    5.006,
+    11.408
+   ],
+   "a": [
+    0.8364,
+    0.4537,
+    -0.3076
+   ],
+   "b": [
+    0.2988,
+    0.0931,
+    0.9498
+   ],
+   "n": [
+    -0.4595,
+    0.8863,
+    0.0577
+   ],
+   "eye": [
+    -3.2778,
+    4.0832,
+    13.9655
+   ]
+  }
+ },
+ "R": {
+  "patch_centre": {
+   "colour_in_heater_pct": 98.1397286103389,
+   "colour_in_inlay_pct": 100.00000000000001,
+   "IoU_heater_vs_equal_area_sim_region": 0.8422343245239666,
+   "sim_alpha_threshold_equal_area": 0.03137254901960784
+  },
+  "sim_region_centroid_offset_from_patch_centre_mm": [
+   -0.38,
+   -1.38
+  ],
+  "sim_region_major_axis_vs_long_axis_deg": 7.613265630288851,
+  "sim_region_equiv_ellipse_mm": [
+   40.5,
+   25.2
+  ],
+  "sim_lid_guard_z_cm": 12.722896924418718,
+  "p01_eye_opening_lowest_z_cm": null,
+  "p01_eye_opening_pts": 0,
+  "heater_top_z_cm": 12.766998021069911,
+  "heater_min_dist_to_eye_opening_mm": null,
+  "inlay_top_z_cm": 13.262287773591915,
+  "inlay_min_dist_to_eye_opening_mm": null,
+  "skin_thickness_under_heater_mm": {
+   "min": 1.3239689796075338,
+   "median": 3.187134593466925,
+   "max": 3.5451192284512514,
+   "n": 23
+  },
+  "frame": {
+   "c": [
+    4.2158,
+    4.957,
+    11.3902
+   ],
+   "a": [
+    -0.8331,
+    0.4634,
+    -0.302
+   ],
+   "b": [
+    -0.2914,
+    0.0965,
+    0.9517
+   ],
+   "n": [
+    0.4702,
+    0.8809,
+    0.0547
+   ],
+   "eye": [
+    3.0965,
+    4.0462,
+    13.9447
+   ]
+  }
+ }
+}

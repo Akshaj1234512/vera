@@ -1,0 +1,120 @@
+{
+ "L": {
+  "n_vertices": 12796,
+  "sim_to_P01_surface_mm": {
+   "median": 0.6205723990376105,
+   "p90": 4.265411410380752
+  },
+  "sim_patch_centre_cad": [
+   -4.392,
+   5.006,
+   11.408
+  ],
+  "sim_alpha_centroid_cad": [
+   -4.458,
+   4.864,
+   11.45
+  ],
+  "sim_long_axis_cad": [
+   0.8366,
+   0.4529,
+   -0.3076
+  ],
+  "sim_up_axis_cad": [
+   0.2996,
+   0.0929,
+   0.9493
+  ],
+  "sim_normal_cad": [
+   -0.4597,
+   0.8865,
+   0.0577
+  ],
+  "sim_eye_cad": [
+   -3.278,
+   4.083,
+   13.965
+  ],
+  "cad_eye_globe": [
+   -3.2,
+   4.182,
+   14.088
+  ],
+  "old_heater_centre_cad": [
+   -4.255,
+   4.797,
+   10.109
+  ],
+  "old_alpha_in_heater_pct": 35.32876880720699,
+  "old_alpha_in_inlay_pct": 74.63839236063009,
+  "tilt_of_sim_long_axis_deg": 17.91422795287138,
+  "move_old_to_sim_mm": {
+   "dX": -1.3669912362596648,
+   "dY": 2.0919391451378466,
+   "dZ": 12.992850938831033,
+   "medial": -1.3669912362596648,
+   "dist": 13.230988245239024
+  },
+  "inplane_rotation_old_to_sim_deg": 17.271842344152617,
+  "normal_angle_old_plane_vs_sim_deg": 11.982201167125716
+ },
+ "R": {
+  "n_vertices": 12795,
+  "sim_to_P01_surface_mm": {
+   "median": 1.150189563603241,
+   "p90": 4.687320300851512
+  },
+  "sim_patch_centre_cad": [
+   4.216,
+   4.957,
+   11.39
+  ],
+  "sim_alpha_centroid_cad": [
+   4.297,
+   4.827,
+   11.43
+  ],
+  "sim_long_axis_cad": [
+   -0.8333,
+   0.4636,
+   -0.3021
+  ],
+  "sim_up_axis_cad": [
+   -0.2923,
+   0.0963,
+   0.9512
+  ],
+  "sim_normal_cad": [
+   0.4703,
+   0.8812,
+   0.0547
+  ],
+  "sim_eye_cad": [
+   3.096,
+   4.046,
+   13.945
+  ],
+  "cad_eye_globe": [
+   3.2,
+   4.199,
+   14.088
+  ],
+  "old_heater_centre_cad": [
+   4.18,
+   4.724,
+   10.114
+  ],
+  "old_alpha_in_heater_pct": 37.016093784146605,
+  "old_alpha_in_inlay_pct": 74.79570572258125,
+  "tilt_of_sim_long_axis_deg": 17.586201182691198,
+  "move_old_to_sim_mm": {
+   "dX": 0.3550011441030332,
+   "dY": 2.328054427939197,
+   "dZ": 12.757900580079848,
+   "medial": -0.3550011441030332,
+   "dist": 12.97343017258595
+  },
+  "inplane_rotation_old_to_sim_deg": -17.00914602862997,
+  "normal_angle_old_plane_vs_sim_deg": 11.274905405656735
+ }
+}

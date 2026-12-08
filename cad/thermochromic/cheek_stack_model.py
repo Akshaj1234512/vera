@@ -17,16 +17,21 @@ first 45 s, 20 ms for the slow cool-down out to 400 s.
 Start: steady state with the heater off.
 
 Protocols
-    constant power P (4, 6, 9, 12 W): on until the pigment top reaches 45 C, then off.
+    constant power P (3.3, 4.95, 7.4, 9.9 W = 0.49-1.46 W/cm2): on until the pigment top reaches 45 C, then off.
         Reported: time to 38 C and 45 C, peak surface (overshoot after switch-off), peak heater
         temperature, cool-down time after switch-off to below each pigment's recolor point
         (threshold - 5 C hysteresis: 38 -> 33 C, 45 -> 40 C), the switch-off temperature that would
         keep the peak at 45 C, and the steady-state surface temperature if never switched off.
-    overdrive-then-hold: 12 W until the pigment top reaches 42.0 C, then a PI controller holds the
-        surface at 43.5 C (inside the ~42-45 C pigment band; power clamped 0-12 W) for 5 s or 30 s,
+    overdrive-then-hold: 9.9 W until the pigment top reaches 42.0 C, then a PI controller holds the
+        surface at 43.5 C (inside the ~42-45 C pigment band; power clamped 0-9.9 W) for 5 s or 30 s,
         then off. Reported: hold power and the fade time from power-off to below 40 C. The
         controller is given the surface temperature directly (idealised; on the robot it is
         estimated from the thermistor under the heater).
+
+Heater area: 6.76 cm2, the as-built left heater (40 x 26 mm ellipse with its top trimmed, 2026-12-08;
+right 6.69 cm2). The model is 1D, so results depend only on power per area: the powers and PI gains
+are the 2026-12-07 values (12 W on 8.2 cm2, kp 2.0, ki 1.5) scaled by 6.76 / 8.2, which keeps the
+same W/cm2 and gives the same temperatures and times.
 
 Run:  python3 cheek_stack_model.py   -> writes cheek_stack_curves.png and cheek_stack_results.md
 """
@@ -38,7 +43,10 @@ from scipy.linalg import lu_factor, lu_solve
 # ---------------- parameters ----------------
 K, RHO, C = 0.2, 1100.0, 1300.0
 L_TC, L_HEAT, L_INS = 0.5e-3, 0.3e-3, 2.5e-3
-AREA = 8.2e-4                      # m2 (8.2 cm2 heater)
+AREA = 6.76e-4                     # m2 (6.76 cm2 trimmed heater, left; right 6.69 cm2)
+AREA_OLD = 8.2e-4                  # m2, untrimmed 40 x 26 mm ellipse (2026-12-07 model)
+POWERS = (3.3, 4.95, 7.4, 9.9)     # W: 4 / 6 / 9 / 12 W on 8.2 cm2 at the same W/cm2
+P_MAX = 9.9                        # W, overdrive (1.46 W/cm2)
 H_OUT, T_AIR = 10.0, 25.0
 H_IN, T_IN = 10.0, 35.0
 DX = 0.025e-3
@@ -155,7 +163,8 @@ def cutoff_for_peak(P, target=T_STRONG, **kw):
     return lo
 
 
-def overdrive_hold(p_max=12.0, switch=OD_SWITCH, setpoint=OD_SETPOINT, hold=30.0, t_end=T_END, kp=2.0, ki=1.5):
+def overdrive_hold(p_max=P_MAX, switch=OD_SWITCH, setpoint=OD_SETPOINT, hold=30.0, t_end=T_END,
+                   kp=2.0 * AREA / AREA_OLD, ki=1.5 * AREA / AREA_OLD):
     def fn(t, Ts, s):
         if 'hold_start' not in s:
             if Ts < switch:
@@ -189,7 +198,7 @@ def main():
     lu, b_bc, cap, g_out = build(H_IN)
     T0 = surface_temp(base, g_out)
     rows, curves = [], {}
-    for P in (4.0, 6.0, 9.0, 12.0):
+    for P in POWERS:
         t, Ts, Th, Ps, t_off = constant_power_run(P)
         i_pk = np.argmax(Ts)
         rows.append(dict(
@@ -216,11 +225,11 @@ def main():
             t45=first_cross(t, Ts, T_STRONG),
             cool40=first_cross(t, Ts, 40.0, start=off, rising=False) - off,
             cool33=first_cross(t, Ts, T_MILD - HYST, start=off, rising=False) - off))
-        curves[f'12 W overdrive, hold {OD_SETPOINT:g} °C for {hold:g} s'] = (t, Ts, Ps)
+        curves[f'{P_MAX:g} W overdrive, hold {OD_SETPOINT:g} °C for {hold:g} s'] = (t, Ts, Ps)
 
     # sensitivity: fixed 35 C inner wall (worst case for losing heat inward)
     sens = {}
-    for P in (6.0, 12.0):
+    for P in (POWERS[1], POWERS[3]):
         tt, TT, _, _, _ = constant_power_run(P, dirichlet_in=True)
         sens[P] = (first_cross(tt, TT, T_MILD), first_cross(tt, TT, T_STRONG), TT.max())
 
@@ -229,6 +238,7 @@ def main():
     lines = [
         '# Cheek stack transient model — results',
         '',
+        f'Heater area {AREA * 1e4:.2f} cm² (trimmed 40 × 26 mm ellipse, left cheek; right 6.69 cm²).',
         f'Baseline surface temperature, heater off (steady state): **{T0:.1f} °C**.',
         'Protocol: constant power until the pigment top reaches 45 °C, then power off.',
         '',
@@ -241,7 +251,7 @@ def main():
                      f"{f(r['cut_for_45'],1)} °C | {r['ss']:.0f} / {r['ss_heater']:.0f} |")
     lines += [
         '',
-        f'**Overdrive-then-hold** (12 W until the surface reaches {OD_SWITCH:g} °C, PI hold at '
+        f'**Overdrive-then-hold** ({P_MAX:g} W until the surface reaches {OD_SWITCH:g} °C, PI hold at '
         f'{OD_SETPOINT:g} °C, then off):',
         '',
         '| Hold time | t to 38 °C (s) | t to cut temp, switch to hold (s) | Surface during hold (°C) | Peak surface (°C) | Peak heater (°C) | Mean hold power (W) | Hold power at end of hold (W) | Reaches 45 °C? | Fade to < 40 °C after off (s) | Cool to < 33 °C after off (s) |',
@@ -304,7 +314,7 @@ def main():
                  f'{OD_SWITCH:g} °C, holds {OD_SETPOINT:g} °C',
                  loc='left', fontsize=11, color=ink)
     ax.legend(loc='lower right', frameon=False, fontsize=8.5)
-    axp.set_ylabel('Heater power, W'); axp.set_xlabel('Time, s (first 40 s)'); axp.set_ylim(-0.5, 13)
+    axp.set_ylabel('Heater power, W'); axp.set_xlabel('Time, s (first 40 s)'); axp.set_ylim(-0.5, P_MAX + 1)
     axl.set_ylabel('Skin surface, °C'); axl.set_xlabel('Time, s (full cool-down)')
     axl.set_title('Cool-down: the whole 3.3 mm skin has warmed and loses heat slowly (time constant ~4 min)',
                   loc='left', fontsize=10, color=ink)
