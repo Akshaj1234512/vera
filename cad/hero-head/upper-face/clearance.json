@@ -1,0 +1,94 @@
+{
+  "R": [
+    {
+      "degrees": 0,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 7,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 12,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 16,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 24,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 32,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 36,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 39,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 43,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 46.5,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 52,
+      "minimum_distance_mm": 0.3389
+    }
+  ],
+  "L": [
+    {
+      "degrees": 0,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 7,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 12,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 16,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 24,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 32,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 36,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 39,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 43,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 46.5,
+      "minimum_distance_mm": 0.3389
+    },
+    {
+      "degrees": 52,
+      "minimum_distance_mm": 0.3389
+    }
+  ]
+}
