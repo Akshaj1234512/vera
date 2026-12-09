@@ -229,6 +229,18 @@ def reblush_peak(hold_s: float, off_s: float, dt: float = 0.005) -> float:
     return peak
 
 
+def repeat_peak(on_s: float, off_s: float, n: int, dt: float = 0.005) -> float:
+    """Peak surface over n back-to-back blushes (on_s on, off_s off), then 10 s of cooling."""
+    c = Cheek("thermal")
+    peak, period = 0.0, on_s + off_s
+    for k in range(int((n * period + 10.0) / dt)):
+        t = k * dt
+        c.set_on(t < n * period and (t % period) < on_s)
+        c.advance(dt)
+        peak = max(peak, c.surface_temp)
+    return peak
+
+
 def compare_with_original(model) -> list[str]:
     """Differences in joints / actuators / bodies between this model and Samhita's original."""
     orig = mujoco.MjModel.from_xml_path(str(ORIGINAL_PATH))
@@ -336,8 +348,10 @@ def run_headless(model, timing: str, render_check: bool = True) -> bool:
             check(f"surface <= 45 C ({hold:g} s blush)", a[:, 3].max() <= 45.0, f"peak {a[:, 3].max():.2f} C")
     if timing == "thermal":
         peak = reblush_peak(5.0, 15.0)
-        print(f"  [INFO] re-blush 15 s after a 5 s blush (cheek still warm): peak {peak:.2f} C"
-              f"{'  > 45 C limit with the spec controller' if peak > 45.0 else ''}")
+        check("surface <= 45 C, re-blush 15 s after a 5 s blush (cheek still warm)", peak <= 45.0, f"peak {peak:.2f} C")
+        for on_s, off_s, n in ((3.0, 3.0, 10), (5.0, 1.0, 10), (1.0, 0.5, 20)):
+            peak = repeat_peak(on_s, off_s, n)
+            check(f"surface <= 45 C, {n} repeated blushes: on {on_s:g} s / off {off_s:g} s", peak <= 45.0, f"peak {peak:.2f} C")
     a = timing_run(model, timing, None, intensity=0.5, t_end=15.0)
     check("intensity 50 % settles near half blush (0.35-0.65)", 0.35 <= a[-1, 1] <= 0.65, f"{a[-1, 1]:.2f}")
 

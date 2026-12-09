@@ -146,9 +146,14 @@ and timing either way.
 
 ## Known limits / findings
 
-* **Re-blush overshoot:** re-activating a still-warm cheek (15 s after a 5 s blush) overshoots to
-  45.2 C with the spec controller. That is above the 45 C limit, and `--headless` reports it as INFO.
-  It is controller design feedback.
+* **Surface limit (fixed 2026-12-08):** the controller no longer cuts the overdrive at a fixed 42 C. Each
+  step it limits the heater power so that the surface peak expected after switching off stays <= 44.8 C,
+  using the model's whole temperature profile (heat still stored in the heater and skin). A warm cheek
+  therefore gets a shorter overdrive. `--headless` checks a re-blush 15 s after a 5 s blush and repeated
+  blushes (on 3 s / off 3 s, on 5 s / off 1 s, on 1 s / off 0.5 s): peak 44.80 C in every case (was 45.2 C
+  on the re-blush). Timing is unchanged (90 % at 2.2 s; skin colour again 5.8 s after a 5 s blush).
+  This is a simulation of the preliminary 1D model only, not a physical safety validation: the real
+  heater still needs the independent hardware cutoffs in `cad/thermochromic/README.md`.
 * **"Normal colour" is her colour:** Samhita's face material is blue-grey (`shell`), so the cheeks'
   normal colour is that blue-grey. A rose overlay on a blue-grey base reads slightly mauve.
 * **Viewer speed:** the face skin has 800k vertices; the viewer ran at ~50 fps on an Apple-silicon Mac.

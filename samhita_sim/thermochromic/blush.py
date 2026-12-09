@@ -6,8 +6,10 @@ This is a VISUALIZATION of the team's preliminary thermal model
 Pipeline, per cheek (left and right are fully independent):
 
     blush on/off + intensity
-      -> heater controller   (design spec: 12 W overdrive, cut 1.5 C below the hold setpoint,
-                              then PI hold; at full intensity: cut 42.0 C, hold 43.5 C)
+      -> heater controller   (12 W overdrive, then PI hold at the setpoint, 43.5 C at full intensity;
+                              a look-ahead limit caps the power so the surface peak expected after
+                              switching off stays <= 44.8 C, so the overdrive ends earlier when the
+                              cheek is still warm and repeated blushes never pass 45 C)
       -> 1D cheek-stack thermal model (same stack, materials and boundaries as
                               cheek_stack_model.py; numpy port, coarser grid, see `CheekStack`)
       -> surface temperature
@@ -57,8 +59,10 @@ DT = 5e-3                                       # 5 ms implicit Euler (reference
 # ------------------------- controller (design spec) ------------------------------------- #
 P_MAX = 12.0                 # W per cheek, overdrive
 SETPOINT_MAX = 43.5          # C, hold setpoint at full intensity (inside the pigment band)
-CUT_BELOW_SETPOINT = 1.5     # C: overdrive cut at 42.0 C for the 43.5 C hold
 KP, KI = 2.0, 1.5            # PI gains, as in cheek_stack_model.overdrive_hold
+T_CEILING = 44.8             # C: predicted surface peak never exceeds this (surface limit 45 C)
+OVERSHOOT_ALLOW = 1.4        # C above the setpoint the predicted peak may reach (keeps the fast rise)
+HORIZON_S = 4.0              # s, look-ahead for the peak after switching off
 
 # ------------------------- colour ------------------------------------------------------- #
 VIS_BAND = (38.5, 43.5)      # C: surface temperature for 0 % .. 100 % visible blush
@@ -97,6 +101,28 @@ class CheekStack:
         self.step_inv = np.linalg.inv(cond + self.cap * np.eye(n))
         self.T_cool = np.linalg.solve(cond, self.b)                 # steady state, heater off
         self.T = self.T_cool.copy()
+        # Look-ahead: surface k steps ahead if power p is applied for one step and then switched off,
+        #   s_k = R[k] @ T + c[k] + p * g[k]   (the model is linear)
+        A, c0, h = self.step_inv * self.cap, self.step_inv @ self.b, self.step_inv @ self.heat
+        gs = K / (DX / 2)
+        r, u = np.zeros(n), np.zeros(n)
+        r[0] = gs / (gs + H_OUT)
+        N = round(HORIZON_S / DT)
+        self.R, self.c, self.g = np.zeros((N, n)), np.zeros(N), np.zeros(N)
+        for k in range(N):
+            self.g[k] = r @ h
+            r, u = r @ A, A @ u + c0
+            self.R[k], self.c[k] = r, gs / (gs + H_OUT) * u[0] + H_OUT * T_AIR / (gs + H_OUT)
+
+    def max_safe_power(self, ceiling: float) -> float:
+        """Largest power for the next step after which switching off keeps the surface <= ceiling.
+
+        Uses the whole temperature profile, so heat already stored in the heater and skin (warm
+        starts, repeated blushes) is accounted for. After such a step, 0 W is always still safe."""
+        f = self.R @ self.T + self.c
+        if f.max() >= ceiling:
+            return 0.0
+        return float(min(P_MAX, np.min((ceiling - f) / self.g)))
 
     def step(self, power: float) -> None:
         self.T = self.step_inv @ (self.cap * self.T + self.b + self.heat * power)
@@ -141,7 +167,7 @@ class Cheek:
     def set_on(self, on: bool) -> None:
         if on and not self.s.on and self.stack is not None:
             self._i = 0.0
-            self.s.phase = "overdrive" if self.stack.surface < self.setpoint - CUT_BELOW_SETPOINT else "hold"
+            self.s.phase = "overdrive" if self.stack.surface < self.setpoint else "hold"
         self.s.on = on
         if not on:
             self.s.phase = "cooling" if self.s.blush > 1e-3 else "off"
@@ -150,16 +176,17 @@ class Cheek:
         if not self.s.on:
             return 0.0
         ts, sp = self.stack.surface, self.setpoint
+        p_safe = self.stack.max_safe_power(min(T_CEILING, sp + OVERSHOOT_ALLOW))
         if self.s.phase == "overdrive":
-            if ts < sp - CUT_BELOW_SETPOINT:
+            if p_safe >= P_MAX - 1e-9:
                 return P_MAX
-            self.s.phase, self._i = "hold", 0.0
+            self.s.phase, self._i = "hold", 0.0     # the limit starts to bite: end of overdrive
         e = sp - ts
         self._i += e * DT
         p = KP * e + KI * self._i
-        if p > P_MAX or p < 0:              # anti-windup, as in the reference model
+        if p > p_safe or p < 0:              # anti-windup
             self._i -= e * DT
-        return float(min(max(p, 0.0), P_MAX))
+        return float(min(max(p, 0.0), p_safe))
 
     def advance(self, dt: float) -> None:
         if self.timing == "simple":
