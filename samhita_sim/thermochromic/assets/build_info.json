@@ -1,0 +1,135 @@
+{
+  "inlay_semi_axes_m": [
+    0.022934647459446858,
+    0.016512946170801734
+  ],
+  "tilt_deg": 12.0,
+  "blush_rgb": [
+    255,
+    100,
+    150
+  ],
+  "natural_lighting": true,
+  "cheeks": [
+    {
+      "side": "left",
+      "centre": [
+        0.06585,
+        0.0399,
+        0.45588
+      ],
+      "normal": [
+        0.884,
+        0.465,
+        0.054
+      ],
+      "long_axis": [
+        0.457,
+        -0.835,
+        -0.306
+      ],
+      "up_axis": [
+        0.097,
+        -0.296,
+        0.95
+      ],
+      "nvert": 12796,
+      "nface": 25060,
+      "bones": [
+        "head",
+        "jaw_bone",
+        "mouth_left_corner_bone",
+        "upper_lip_center_bone",
+        "lower_lip_center_bone",
+        "upper_lip_left_bone",
+        "upper_lip_right_bone",
+        "lower_lip_left_bone",
+        "left_cheek_bone",
+        "right_cheek_bone",
+        "left_nostril_bone",
+        "right_nostril_bone",
+        "left_nose_wrinkle_bone",
+        "right_nose_wrinkle_bone",
+        "chin_bone"
+      ],
+      "cad_inlay_centre": [
+        0.06098,
+        0.0444,
+        0.44413
+      ],
+      "move_vs_cad_mm": {
+        "up": 11.8,
+        "outward": -4.5,
+        "forward": 4.9
+      },
+      "move_vs_cad_mm_at_cad_scale": {
+        "up": 12.8,
+        "outward": -4.9,
+        "forward": 5.3
+      },
+      "blush_within_cad_inlay_pct": 70.2,
+      "below_eye_mm": 24.1,
+      "outside_eye_mm": 9.9
+    },
+    {
+      "side": "right",
+      "centre": [
+        0.06585,
+        -0.0399,
+        0.45588
+      ],
+      "normal": [
+        0.884,
+        -0.465,
+        0.054
+      ],
+      "long_axis": [
+        0.458,
+        0.835,
+        -0.306
+      ],
+      "up_axis": [
+        0.097,
+        0.296,
+        0.95
+      ],
+      "nvert": 12795,
+      "nface": 25104,
+      "bones": [
+        "head",
+        "jaw_bone",
+        "mouth_right_corner_bone",
+        "upper_lip_center_bone",
+        "lower_lip_center_bone",
+        "upper_lip_left_bone",
+        "upper_lip_right_bone",
+        "lower_lip_right_bone",
+        "left_cheek_bone",
+        "right_cheek_bone",
+        "left_nostril_bone",
+        "right_nostril_bone",
+        "left_nose_wrinkle_bone",
+        "right_nose_wrinkle_bone",
+        "chin_bone"
+      ],
+      "cad_inlay_centre": [
+        0.06379,
+        -0.04147,
+        0.44366
+      ],
+      "move_vs_cad_mm": {
+        "up": 12.2,
+        "outward": -1.6,
+        "forward": 2.1
+      },
+      "move_vs_cad_mm_at_cad_scale": {
+        "up": 13.3,
+        "outward": -1.7,
+        "forward": 2.3
+      },
+      "blush_within_cad_inlay_pct": 70.7,
+      "below_eye_mm": 24.1,
+      "outside_eye_mm": 9.9
+    }
+  ]
+}
