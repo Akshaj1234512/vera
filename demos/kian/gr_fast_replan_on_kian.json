@@ -1,0 +1,41 @@
+{
+  "start_s": 62.0,
+  "seconds": 8.0,
+  "audio": "/private/tmp/claude-501/s/905122999405/scratchpad/s0557-mix.wav",
+  "kian_lip_mm_per_rad": 80.0,
+  "sources": {
+    "Real human": {
+      "path": "runs/gr-replay-kian/projected-human/realized-motion.npz",
+      "fps": 20.000000000001137,
+      "frames": 160,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 6.048667790531552,
+        "jaw_deg_p5_p95": 4.333363228890916,
+        "neck_yaw_deg_p5_p95": 11.737860877045978,
+        "neck_pitch_deg_p5_p95": 6.0089246655549085
+      }
+    },
+    "G (500 ms plans)": {
+      "path": "runs/gr-replay-kian/g-500ms/realized-motion.npz",
+      "fps": 20.000000000001137,
+      "frames": 160,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 1.7445556545613083,
+        "jaw_deg_p5_p95": 1.5898720860527251,
+        "neck_yaw_deg_p5_p95": 19.987989451843106,
+        "neck_pitch_deg_p5_p95": 10.916036835649566
+      }
+    },
+    "G fast-replan": {
+      "path": "runs/gr-replay-kian/g-fast-replan/realized-motion.npz",
+      "fps": 20.000000000001137,
+      "frames": 160,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 6.0415633128108235,
+        "jaw_deg_p5_p95": 4.326983946636441,
+        "neck_yaw_deg_p5_p95": 5.4117481015949895,
+        "neck_pitch_deg_p5_p95": 4.003425130392013
+      }
+    }
+  }
+}

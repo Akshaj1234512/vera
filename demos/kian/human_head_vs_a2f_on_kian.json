@@ -1,0 +1,41 @@
+{
+  "start_s": 10.8,
+  "seconds": 8.0,
+  "audio": "data/jlian2-traces/heldout-observed-head-face/V00_S0062_I00000462_P0093/playback.wav",
+  "kian_lip_mm_per_rad": 80.0,
+  "sources": {
+    "Real human (face + head)": {
+      "path": "data/jlian2-traces/heldout-observed-head-face/V00_S0062_I00000462_P0093",
+      "fps": 60.00000000000021,
+      "frames": 480,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 20.586727122922515,
+        "jaw_deg_p5_p95": 14.74801154248324,
+        "neck_yaw_deg_p5_p95": 17.564750130164366,
+        "neck_pitch_deg_p5_p95": 25.941430778788757
+      }
+    },
+    "A2F (random neck)": {
+      "path": "data/jlian2-traces/heldout-cpu-paced/V00_S0062_I00000462_P0093",
+      "fps": 60.00000000000021,
+      "frames": 480,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 17.144382077102676,
+        "jaw_deg_p5_p95": 12.294656689250852,
+        "neck_yaw_deg_p5_p95": 12.611655923990286,
+        "neck_pitch_deg_p5_p95": 12.804620084642911
+      }
+    },
+    "Old reference (face only)": {
+      "path": "data/jlian2-traces/heldout-observed-projected-v2/V00_S0062_I00000462_P0093",
+      "fps": 60.00000000000021,
+      "frames": 480,
+      "kian": {
+        "lip_gap_mm_p5_p95_est": 20.57037870231534,
+        "jaw_deg_p5_p95": 14.732448532855804,
+        "neck_yaw_deg_p5_p95": 7.183171735862485e-21,
+        "neck_pitch_deg_p5_p95": 0.0026472799102427507
+      }
+    }
+  }
+}
