@@ -60,3 +60,9 @@ open faceplex/outputs/phase1/comparison.mp4
 | `expressions-and-combined.mp4` | Neck roll lifts the left ear. Upper lips lift, lower lips drop, mouth corners pull up and out, cheeks raise, nostrils flare out, the nose wrinkles, and the chin moves forward. The clip combines expression controls with jaw, gaze, and neck motion. |
 
 The rig has no independent tongue, jaw slide, lip-pucker, or lower-eyelid actuator. It has no blushing channel. Smile, frown, and squint use combinations of the existing controls. These clips illustrate actuator motion. Speech-driven lip-sync and reaction timing belong to later phases.
+
+## One-phrase articulation check
+
+[Watch “Oh my gosh”](../outputs/phase1/articulation/oh-my-gosh.mp4) at normal speed and then half speed. The panels use identical jaw targets. The right panel adds hand-timed lip and mouth-corner targets.
+
+Audio excerpt from Meta’s [Seamless Interaction Dataset](https://huggingface.co/datasets/facebook/seamless-interaction), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The excerpt was trimmed, amplified, synchronized to the animation, and replayed at half speed.
