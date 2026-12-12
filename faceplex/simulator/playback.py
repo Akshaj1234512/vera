@@ -75,7 +75,8 @@ def record(head, motions, output, fps, size, audio):
     for instance, motion in zip(heads, motions):
         start(instance, motion)
 
-    frame_count = ceil(max(motion.duration for motion in motions) * fps)
+    frame_count = max(len(motion.targets) if motion.fps == fps else ceil(motion.duration * fps)
+                      for motion in motions)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent, prefix=".render-") as scratch:
         temporary = Path(scratch) / "render.mp4"
