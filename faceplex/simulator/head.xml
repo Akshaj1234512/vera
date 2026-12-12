@@ -17,15 +17,12 @@
                 │  (lower lid + lid folds are part of the head_skin mesh)
                 └─ brow_l / brow_r            [hinge brow_*, about forehead curvature centre]  + = raise
 
-  Face / head skin: Samhita's head scan (samhita_sim/human_head_skin.skn), fitted to this rig by
-  tools/build_scan_face.py -> scan_face.skn, eyelid_upper_scan, brow_*_scan, neck_upper_scan.
-  Eyeballs, mouth parts, neck sleeve and torso come from tools/build_head_assets.py (SDF sculpting).
-  Body positions below must match the constants in those scripts (EYE_L in build_scan_face.py;
-  TMJ, BROW_L in build_head_assets.py). Mesh vertices are authored in the head frame, so geoms on
-  child bodies carry the inverse body offset in their `pos`.
+  Kian's rig uses a fitted face scan from Samhita Konduri and meshes stored in assets/.
+  Mesh vertices are authored in the head frame, so geoms on child bodies carry the
+  inverse body offset in their `pos`.
 
   Actuated DOF (11): neck_yaw, neck_pitch, jaw, eyelid_l/r, eye_yaw_l/r, eye_pitch_l/r, brow_l/r.
-  Extending: add a <joint> + matching <position> actuator, and an entry in demo.py's JOINTS table.
+  tools/add_face_bones.py extends this base model to the 27-actuator full-face rig.
   Visual geoms never collide (class "visual"); simplified collision proxies are in
   geom group 3 (hidden by default; toggle group 3 in the viewer to see them).
 -->
@@ -245,7 +242,7 @@
     </body>
   </worldbody>
 
-  <!-- Head skin (visual only): Samhita's scanned head, one continuous surface bound to four bones.
+  <!-- Head skin (visual only): the fitted scan is bound to four bones.
        - bone "jaw"  (weight 1): chin, lower lip, jawline; cheeks blend so they stretch as the jaw opens
        - bone "head" (weight 1): cranium, ears, forehead, eyes/lids, nose, upper lip
        - bones "brow_l" / "brow_r" (partial): brow and forehead skin rides with the eyebrow hinges

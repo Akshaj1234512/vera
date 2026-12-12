@@ -1,23 +1,22 @@
-"""Give Kian's head every face channel Samhita has: lips, mouth corners, cheeks, nose, chin and neck roll.
+"""Build Kian's 27-actuator full-face rig from the base model and scan assets.
 
-    .venv/bin/python simulation/tools/add_face_bones.py        (from the repo root; a few seconds)
+    faceplex/.venv/bin/python faceplex/simulator/tools/add_face_bones.py
 
-Input  (read-only): simulation/head.xml, simulation/assets/scan_face.skn, simulation/assets/scan_mouth.skn
-Output:             simulation/head_full.xml, simulation/assets/scan_face_full.skn, simulation/assets/scan_mouth_full.skn
+Input: head.xml, assets/scan_face.skn, and assets/scan_mouth.skn in the simulator directory.
+Output: head_full.xml, assets/scan_face_full.skn, and assets/scan_mouth_full.skn.
 
 head.xml moves the scanned face with four skin bones (head, jaw, brow_l, brow_r), so only the jaw, lids, eyes, brows
 and neck show. This adds small bodies with one slide joint each, children of the head (upper lip, mouth corners,
 cheeks, nose) or of the jaw (lower lip, chin), placed on landmarks found on the skin. Each new bone takes skin weight
 from its parent bone with a smooth, compact falloff around its landmark, so a vertex there moves by that fraction of
 the joint's travel and the total weight per vertex is unchanged. The inner-lip skin gets the same treatment, so inner
-and outer lips stay together. Joint names, signs and ranges match Samhita's channels (metres), so Samhita commands
-drive them 1:1 (speech_ai.kian maps them). A neck_roll hinge is added at the neck-pitch pivot (the base of the head link), so the chin stays on the neck.
+and outer lips stay together. The neck-roll hinge is at the neck-pitch pivot so the chin stays on the neck.
 
-Signs (head frame: +x forward, +y robot's left, +z up), as in Samhita's rig:
+Signs in the head frame (+x forward, +y robot's left, +z up):
   mouth_*_corner  + = pull back/up/out (smile), - = down        upper_lip_raise / _left / _right  + = up
   lower_lip_drop / _left / _right  + = down                       *_cheek_raise  + = up/forward
   *_nostril_flare  + = out                                         *_nose_wrinkle  + = up
-  chin_protrude  + = forward/up                                     neck_roll  + = left ear up (about +x, as Samhita)
+  chin_protrude  + = forward/up                                     neck_roll  + = left ear up (about +x)
 """
 from __future__ import annotations
 
@@ -103,7 +102,7 @@ def unit(*x):
     return x / np.linalg.norm(x)
 
 
-# bone name, joint (Samhita channel), parent bone, landmark, slide axis, range (m), falloff radius (m), y-limit
+# bone name, joint, parent bone, landmark, slide axis, range (m), falloff radius (m)
 def channels(lm):
     spec = [
         ("upper_lip", "upper_lip_raise", "head", lm["upper_lip"], unit(0.25, 0, 1), (-0.004, 0.005), 0.013),
@@ -179,7 +178,7 @@ def main():
                       + jaw_bodies, 1)
     out = out.replace('    <default class="eyelid">',
                       '    <default class="face">\n'
-                      '      <!-- skin-bone slides for lips, corners, cheeks, nose and chin (metres, as Samhita).\n'
+                      '      <!-- skin-bone slides for lips, corners, cheeks, nose and chin (metres).\n'
                       '           Light and stiff (about 24 Hz, critically damped) so head motion does not shake the\n'
                       '           lips: a 5 m/s^2 head acceleration moves them about 0.2 mm. -->\n'
                       '      <joint type="slide" damping="0.006" armature="4e-5" actuatorgravcomp="true"/>\n'

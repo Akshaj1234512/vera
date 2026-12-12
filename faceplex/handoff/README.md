@@ -37,7 +37,3 @@ On Linux with an active graphical display, use `faceplex/.venv/bin/python` in pl
 [Watch Kian’s recorded full-face demo](../outputs/kian-full-face-demo.mp4).
 
 Use the Kian model’s native actuator conventions for retargeting. For example, positive lower-lip slide commands move downward in Kian’s head.
-
-## Earlier simulator reference
-
-[Samhita’s original manual walkthrough](../../samhita_sim/demo_video.mov) came from her commit `ee32c78`. The [short preset recording](../outputs/samhita-original-demo.mp4) commands 12 of the 27 actuators.
