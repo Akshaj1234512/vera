@@ -6,11 +6,12 @@ import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
+from zipfile import BadZipFile
 
 import numpy as np
 
 from .lmdb_range import RangeLMDB
-from .manifest import DATASET, FPS, REVISION, SPLITS, load_manifest, pair_info, select_samples
+from .manifest import DATASET, FPS, REVISION, SPLITS, check_samples, load_manifest, pair_info, select_samples
 
 
 AUDIO_RATE = 16000
@@ -42,6 +43,7 @@ def load_index(root: Path):
 
 
 def fetch(samples, root: Path, max_mib: int):
+    check_samples(samples)
     folder = root / "raw" / "records"
     folder.mkdir(parents=True, exist_ok=True)
     keys = dict.fromkeys(key for sample in samples for key in sample["records"])
@@ -60,43 +62,61 @@ def fetch(samples, root: Path, max_mib: int):
 
 
 def load_record(path: Path):
-    with np.load(path, allow_pickle=False) as record:
-        motion = record["motioncode"]
-        audio = record["audio"]
-        mask = record["speech_mask"]
+    try:
+        with path.open("rb") as file, np.load(file, allow_pickle=False) as record:
+            motion = record["motioncode"]
+            audio = record["audio"]
+            mask = record["speech_mask"]
+            expected_rates = {"motion_fps": FPS, "fps": FPS, "audio_rate": AUDIO_RATE,
+                              "audio_sample_rate": AUDIO_RATE, "sample_rate": AUDIO_RATE}
+            for field, expected in expected_rates.items():
+                if field in record:
+                    value = record[field]
+                    if value.ndim != 0 or value.dtype.kind not in "iuf" or value.item() != expected:
+                        raise ValueError(f"incompatible {field}, expected {expected}")
+    except (OSError, ValueError, TypeError, KeyError, BadZipFile, EOFError) as exc:
+        raise ValueError(f"Cannot use raw record {path}: {exc}") from exc
     if motion.ndim != 2 or motion.shape[1] != 112 or audio.ndim != 1 or mask.ndim != 1:
         raise ValueError(f"Unexpected motion, audio, or speech-mask shape in {path}")
-    if not (np.isfinite(motion).all() and np.isfinite(audio).all() and np.isin(mask, (0, 1)).all()):
+    if not (motion.dtype.kind in "iuf" and audio.dtype.kind in "iuf" and mask.dtype.kind in "biuf"):
+        raise ValueError(f"Unexpected motion, audio, or speech-mask dtype in {path}")
+    if not (np.isfinite(motion).all() and np.isfinite(audio).all() and np.isin(mask, (0, 1)).all()
+            and np.max(np.abs(motion.astype(np.float64)), initial=0) <= np.finfo(np.float32).max
+            and np.all((audio >= -1) & (audio <= 1))):
         raise ValueError(f"Unusable motion, audio, or speech-mask values in {path}")
     return motion, audio, mask
 
 
 def prepare(samples, root: Path):
+    check_samples(samples)
     for sample in samples:
         _, _, start = pair_info(sample)
         raw = root / "raw" / "records"
         records = [load_record(raw / f"{key}.npz") for key in sample["records"]]
         source_lengths = np.array([[len(field) for field in record] for record in records])
-        # UniLS indexes paired crop starts. Trim only incomplete trailing frames to the shared window.
-        frames = min(sample["frames"], *source_lengths[:, 0], *source_lengths[:, 2],
-                     *(source_lengths[:, 1] // SAMPLES_PER_FRAME))
-        if frames <= 0:
-            raise ValueError(f"No complete aligned frames for {sample['id']}")
+        frames = sample["frames"]
         audio_samples = frames * SAMPLES_PER_FRAME
-        motion = np.stack([motion[:frames, MOTION_COLUMNS] for motion, _, _ in records]).astype(np.float32)
-        audio = np.stack([audio[:audio_samples] for _, audio, _ in records]).astype(np.float32)
-        speech = np.stack([mask[:frames] for _, _, mask in records]).astype(bool)
+        expected = [frames, audio_samples, frames]
+        if not np.all(source_lengths == expected):
+            raise ValueError(f"{sample['id']}: expected motion/audio/mask lengths {expected} for both speakers, "
+                             f"got {source_lengths.tolist()}")
+        motion = np.stack([motion[:, MOTION_COLUMNS] for motion, _, _ in records]).astype(np.float32)
+        audio = np.stack([audio for _, audio, _ in records]).astype(np.float32)
+        speech = np.stack([mask for _, _, mask in records]).astype(bool)
         folder = root / "prepared" / sample["split"]
         folder.mkdir(parents=True, exist_ok=True)
         destination = folder / f"{sample['id']}.npz"
         with NamedTemporaryFile(dir=folder, delete=False) as temporary:
-            np.savez_compressed(temporary, motion=motion, audio=audio, speaking=speech, channels=CHANNELS,
-                                motion_time_s=np.arange(frames, dtype=np.float64) / FPS, motion_fps=FPS,
-                                audio_rate=AUDIO_RATE, source_start_s=start, source_lengths=source_lengths,
-                                indexed_frames=sample["frames"], record_keys=sample["records"], split=sample["split"])
-        Path(temporary.name).replace(destination)
-        if not np.all(source_lengths == [frames, audio_samples, frames]) or frames != sample["frames"]:
-            print(f"{sample['id']}: trimmed common tail, source motion/audio/mask lengths {source_lengths.tolist()}")
+            staged = Path(temporary.name)
+        try:
+            with staged.open("wb") as file:
+                np.savez_compressed(file, motion=motion, audio=audio, speaking=speech, channels=CHANNELS,
+                                    motion_time_s=np.arange(frames, dtype=np.float64) / FPS, motion_fps=FPS,
+                                    audio_rate=AUDIO_RATE, source_start_s=start, source_lengths=source_lengths,
+                                    indexed_frames=sample["frames"], record_keys=sample["records"], split=sample["split"])
+            staged.replace(destination)
+        finally:
+            staged.unlink(missing_ok=True)
         print(f"{destination} | {frames} frames, {frames / FPS:g} s, {audio_samples} samples per speaker")
 
 
@@ -154,4 +174,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError, KeyError) as exc:
+        raise SystemExit(str(exc)) from None

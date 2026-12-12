@@ -67,8 +67,15 @@ def select_samples(index, quotas, previous=()):
     samples = list(previous)
     check_samples(samples)
     used_speakers, used_conversations = set(), set()
+    eval_speakers = split_speakers["val"] | split_speakers["test"]
+    eval_conversations = split_conversations["val"] | split_conversations["test"]
     for sample in samples:
         conversation, speakers, _ = pair_info(sample)
+        split, sample_id = sample["split"], sample["id"]
+        if index[split].get(sample_id) != [*sample["records"], sample["frames"]]:
+            raise ValueError(f"Frozen pair {sample_id} does not match the pinned index for {split}")
+        if split == "train" and (speakers & eval_speakers or conversation in eval_conversations):
+            raise ValueError(f"Frozen training pair {sample_id} uses an upstream evaluation ID")
         used_conversations.add(conversation)
         used_speakers.update(speakers)
 
@@ -76,8 +83,8 @@ def select_samples(index, quotas, previous=()):
         count = sum(sample["split"] == split for sample in samples)
         if count > quotas[split]:
             raise ValueError(f"Requested fewer {split} pairs than are already frozen")
-        reserved_speakers = split_speakers["val"] | split_speakers["test"] if split == "train" else set()
-        reserved_conversations = split_conversations["val"] | split_conversations["test"] if split == "train" else set()
+        reserved_speakers = eval_speakers if split == "train" else set()
+        reserved_conversations = eval_conversations if split == "train" else set()
         for sample_id, (left, right, frames) in sorted(index[split].items()):
             if count == quotas[split]:
                 break
