@@ -111,7 +111,9 @@ with np.load(path, allow_pickle=False) as d:
 PY
 ```
 
-The server audit directory contains `pilot-metrics.json`, `meta-audio-comparison.json`, the source catalog and logs above, `normal-val.png`, `test-jumps.png`, `quiet-train.png`, `fresh-sample.png`, `motion-distributions.png`, `original-vs-prepared.png`, and `source-offsets.png`. `validation-stereo.wav` places the original UniLS validation tracks in left/right stereo at native rate, with no gain adjustment and with PCM16 quantization for audition. Audio and source data stay under Meta’s research-use conditions. The [Phase 2 guide](README.md) shows how to prepare additional samples.
+The [published review artifacts](../outputs/phase2/verification/) include seven plots, their contact sheet, the numerical results, and the Kian simulator regression video. The server audit directory also retains the source catalog and run logs. The [Phase 2 guide](README.md) shows how to prepare additional samples.
+
+`validation-stereo.wav` is a 16-second audition excerpt from Meta Seamless Interaction session S1304 via the UniLS-Talk release. The two validation tracks were placed in left/right stereo and quantized to PCM16 at native rate, with no gain adjustment. [Meta Seamless Interaction](https://huggingface.co/datasets/facebook/seamless-interaction) · [UniLS-Talk release](https://huggingface.co/datasets/xg-chu/UniLSTalkDataset) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 Run from your Mac terminal to copy the plots and listen to the validation excerpt.
 
