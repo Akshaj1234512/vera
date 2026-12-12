@@ -33,8 +33,4 @@ faceplex/.venv/bin/python samhita_sim/demo_expressions.py --demo --loop
 
 Run the same command without `--demo --loop` to move all 27 actuators individually in the viewer’s Control panel. The built-in sequence covers neutral, smile, frown, surprise, squint, and disgust.
 
-To copy the reference recording from the server to the Mac, run:
-
-```bash
-scp 'jiachen:~/vera/faceplex/outputs/samhita-original-demo.mp4' .
-```
+Pull `rishabh-faceplex` to get the [Phase 0 recording](../outputs/samhita-original-demo.mp4) in your checkout.

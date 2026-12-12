@@ -9,3 +9,4 @@
 - Use MuJoCo 3.3.3 in `faceplex/.venv` for Phase 0 and capture the original demo as an MP4 on a virtual display. Store the recording in `faceplex/outputs/` on the server’s data disk.
 - Use a close frontal camera angle for the recording so the mouth, cheeks, brows, and eyelids are visible.
 - Commit and push Phase 0 to `origin/rishabh-faceplex`, then pull the branch on the server. The Mac can pull the same branch from GitHub.
+- Rishabh also requested that the small Phase 0 MP4 be committed to `rishabh-faceplex` so he can access it from GitHub or a local checkout.
