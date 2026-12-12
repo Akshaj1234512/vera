@@ -10,7 +10,9 @@ Rishabh leads an independent replication of FacePlex v2 on Samhita’s existing 
 - Append a dated [WORK_LOG.md](WORK_LOG.md) entry under your agent name after each task. Include what changed and how it works, touched files, a manual run command, verification, artifact paths, limitations or paper deviations, and anything the next agent needs to know. Refer back to existing decisions instead of duplicating them. Keep entries concise and preserve earlier entries.
 - Reuse existing implementations and verify the assigned change with the minimum meaningful check. Record deviations from the paper. Seek approval before expensive GPU jobs or large downloads. Put large datasets, checkpoints, environments, and outputs in their appropriate locations on the server’s data disk. Small files can stay in their normal locations. When a task changes facial motion, save a visualization using Samhita’s simulator.
 
-## Phase 0 demo
+## Phase 0 simulator references
+
+Pull `rishabh-faceplex` to get [Samhita’s original manual slider walkthrough](../../samhita_sim/demo_video.mov). The file was recovered from her commit `ee32c78`. The VERA demo site credits her simulator clip as “27 joints, one at a time.”
 
 The server checkout is `~/vera` (`/media/Data/vera/rthakur`). The Mac checkout is expected at `~/Github/VERA`. The demo runs with Python and MuJoCo from the repository root. On a machine with Python's `venv` and `pip` available, create the environment with:
 
@@ -33,4 +35,4 @@ faceplex/.venv/bin/python samhita_sim/demo_expressions.py --demo --loop
 
 Run the same command without `--demo --loop` to move all 27 actuators individually in the viewer’s Control panel. The built-in sequence covers neutral, smile, frown, surprise, squint, and disgust.
 
-Pull `rishabh-faceplex` to get the [Phase 0 recording](../outputs/samhita-original-demo.mp4) in your checkout.
+Pull `rishabh-faceplex` to get the [short preset recording](../outputs/samhita-original-demo.mp4) in your checkout. Those presets command 12 of the 27 actuators. Use Samhita’s manual walkthrough as the reference for the individual controls.

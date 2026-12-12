@@ -10,3 +10,12 @@
 ## 2026-12-11 · Codex · Publish the Phase 0 recording
 
 - Added the existing `faceplex/outputs/samhita-original-demo.mp4` to `rishabh-faceplex` at Rishabh’s request. Open it directly in a video player. The run log and other generated outputs stay ignored.
+
+## 2026-12-11 · Codex · Recover Samhita’s manual actuator demo
+
+- Reviewed the preset recording and counted 12 actuators addressed by the preset definitions. Traced Samhita’s simulator commits and the VERA demo site credit. Her source video shows the MuJoCo Control sliders being operated manually. The repo history contains the recording and the interactive viewer, with no separate Samhita-authored automated actuator test located.
+- Restored `samhita_sim/demo_video.mov` from Samhita’s commit `ee32c7830ef65ff7281b7a33e048d10c90ead3da`. The 2:43 H.264 recording matches upstream blob `c68377ad08f935288fa17a88cec06f2be24b1aed`. Restored Samhita’s original `.gitignore` from `9dee3cf` so the recording remains on the server. Open the MOV in a video player or use the viewer command without `--demo --loop` for manual controls.
+
+## 2026-12-11 · Codex · Publish Samhita’s walkthrough
+
+- Added `samhita_sim/demo_video.mov` to `rishabh-faceplex` at Rishabh’s request. The committed video uses Samhita’s original bytes. Pull the branch and open the MOV in a video player.
