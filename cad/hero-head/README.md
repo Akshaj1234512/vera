@@ -1,6 +1,8 @@
 # VERA hero head CAD
 
-Start with the [articulated head Fusion archive](articulated-head/VERA%20articulated%20face%20v10.f3z). Import the F3Z into Fusion to open the V10 assembly with its referenced components. The same folder includes individual STEP parts and mechanism notes.
+Start with the [serviceable servo head](serviceable-head/) for the full-drive assembly, mounting sequence and routed wiring.
+
+The earlier [articulated head Fusion archive](articulated-head/VERA%20articulated%20face%20v10.f3z) opens the V10 assembly with its referenced components. The same folder includes individual STEP parts and mechanism notes.
 
 | Design | How to use it |
 | --- | --- |

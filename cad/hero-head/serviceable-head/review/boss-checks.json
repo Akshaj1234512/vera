@@ -1,0 +1,212 @@
+{
+  "Gaze pitch L - yaw cradle rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Gaze pitch L - yaw cradle rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Gaze yaw L - mounting rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Gaze yaw L - mounting rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Blink L - mounting rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Blink L - mounting rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598,
+    "journal_screw_overlap_mm3": 0.0
+  },
+  "Brow L - mounting rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Brow L - mounting rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Gaze pitch R - yaw cradle rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Gaze pitch R - yaw cradle rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Gaze yaw R - mounting rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Gaze yaw R - mounting rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Blink R - mounting rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Blink R - mounting rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598,
+    "journal_screw_overlap_mm3": 0.0
+  },
+  "Brow R - mounting rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Brow R - mounting rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Jaw - mounting rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 1.0,
+    "4.0 mm clearance": 0.36159,
+    "10.0 mm clearance": 0.30923,
+    "15.0 mm clearance": 0.31504
+  },
+  "Jaw - mounting rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.95775,
+    "4.0 mm clearance": 1.73154,
+    "10.0 mm clearance": 0.28273,
+    "15.0 mm clearance": 0.28273
+  },
+  "Corner L - mounting rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Corner L - mounting rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Corner R - mounting rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Corner R - mounting rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Upper lip - mounting rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.33726,
+    "4.0 mm clearance": 1.39778,
+    "10.0 mm clearance": 6.21274,
+    "15.0 mm clearance": 11.03046
+  },
+  "Upper lip - mounting rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.33726,
+    "4.0 mm clearance": 0.36344,
+    "10.0 mm clearance": 2.8574,
+    "15.0 mm clearance": 7.8217
+  },
+  "Lower lip - mounting rib 1": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  },
+  "Lower lip - mounting rib 2": {
+    "seat_overlap_mm3": 0.0,
+    "seat_gap_mm": 0.0,
+    "1.0 mm clearance": 0.28141,
+    "4.0 mm clearance": 0.25523,
+    "10.0 mm clearance": 0.26744,
+    "15.0 mm clearance": 3.08598
+  }
+}

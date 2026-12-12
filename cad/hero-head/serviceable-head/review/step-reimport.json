@@ -1,0 +1,409 @@
+{
+  "components": 558,
+  "groups": 37,
+  "joints": 46,
+  "servo_inputs": 13,
+  "verified_changed_parts": {
+    "Gaze pitch L - yaw cradle rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.00037384033203125
+    },
+    "Gaze pitch L - yaw cradle rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.00028228759765625
+    },
+    "Gaze yaw L - mounting rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.00021592620442589805
+    },
+    "Gaze yaw L - mounting rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0012614440917957381
+    },
+    "Blink L - fixed shutter journal": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0013271343676883873
+    },
+    "Blink L - mounting rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.00030339139537416404
+    },
+    "Blink L - mounting rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0006007862091061966
+    },
+    "Brow L - mounting rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0002876589096523219
+    },
+    "Brow L - mounting rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0006954383850095169
+    },
+    "Gaze yaw R - mounting rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0002177739484141572
+    },
+    "Gaze yaw R - mounting rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.00027343749999886313
+    },
+    "Blink R - fixed shutter journal": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0003475301730980762
+    },
+    "Blink R - mounting rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.00030219930248165383
+    },
+    "Blink R - mounting rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0006012630462643997
+    },
+    "Brow R - mounting rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0002876589096523219
+    },
+    "Brow R - mounting rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.001663298606872532
+    },
+    "Jaw - mounting rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0008456420898443895
+    },
+    "Jaw - mounting rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0004178374611214508
+    },
+    "Corner L - mounting rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0009982299804676131
+    },
+    "Corner L - mounting rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.000622959136962864
+    },
+    "Corner R - mounting rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0010630798339832381
+    },
+    "Corner R - mounting rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0005137634277332381
+    },
+    "Upper lip - tab screw -1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0007752990722593722
+    },
+    "Upper lip - tab screw 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0007752990722593722
+    },
+    "Upper lip - mounting rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0002359529068129973
+    },
+    "Upper lip - mounting rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0012857627868649857
+    },
+    "Pocketed Chassis_liner_L0": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.04714720355512014
+    },
+    "Pocketed Chassis_liner_R0": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.04714719298102921
+    },
+    "Blink L - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0012784886104855175
+    },
+    "Blink L - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394538355427e-07
+    },
+    "Blink L - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 1.5258789076710855e-06
+    },
+    "Blink R - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0035464017214303922
+    },
+    "Blink R - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394538355427e-07
+    },
+    "Blink R - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 1.5258789076710855e-06
+    },
+    "Brow L - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.00532266394242048
+    },
+    "Brow L - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394538355427e-07
+    },
+    "Brow L - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 1.5258789076710855e-06
+    },
+    "Brow R - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.006408630768081125
+    },
+    "Brow R - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394538355427e-07
+    },
+    "Brow R - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 1.5258789076710855e-06
+    },
+    "Brow feedthrough L": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.002003791332245042
+    },
+    "Brow feedthrough R": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.002003791332245042
+    },
+    "Corner L - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0007032830876338991
+    },
+    "Corner L - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394502828291e-07
+    },
+    "Corner L - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 3.8146972691777137e-07
+    },
+    "Corner R - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0013135997410049782
+    },
+    "Corner R - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394502828291e-07
+    },
+    "Corner R - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 3.8146972691777137e-07
+    },
+    "Gaze pitch L - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.001545827764545038
+    },
+    "Gaze pitch L - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394538355427e-07
+    },
+    "Gaze pitch L - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 1.5258789076710855e-06
+    },
+    "Gaze pitch R - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.002343073255424599
+    },
+    "Gaze pitch R - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394538355427e-07
+    },
+    "Gaze pitch R - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 1.5258789076710855e-06
+    },
+    "Gaze yaw L - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.007224699398229006
+    },
+    "Gaze yaw L - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394502828291e-07
+    },
+    "Gaze yaw L - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 3.8146972691777137e-07
+    },
+    "Gaze yaw R - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.003655199827733213
+    },
+    "Gaze yaw R - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394502828291e-07
+    },
+    "Gaze yaw R - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 3.8146972691777137e-07
+    },
+    "Jaw - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.006098797259767252
+    },
+    "Jaw - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394502828291e-07
+    },
+    "Jaw - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 3.8146972691777137e-07
+    },
+    "Lower lip - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0013100347578713922
+    },
+    "Lower lip - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394502828291e-07
+    },
+    "Lower lip - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 3.8146972691777137e-07
+    },
+    "Servo terminal card": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 1.5258789076710855e-06
+    },
+    "Terminal card M2 screw L": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0018719482421873934
+    },
+    "Terminal card M2 screw R": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0018719482421873934
+    },
+    "Terminal card conformal saddle": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 1.2184437494511258e-06
+    },
+    "Upper lip - flexible three core lead": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.006888773883944488
+    },
+    "Upper lip - three pin plug and boot": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 7.629394502828291e-07
+    },
+    "Upper lip - three pin socket": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 3.8146972691777137e-07
+    },
+    "Gaze pitch R - yaw cradle rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.00028249312098438395
+    },
+    "Gaze pitch R - yaw cradle rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.00028249312098438395
+    },
+    "Lower lip - mounting rib 1": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.000997276306152095
+    },
+    "Lower lip - mounting rib 2": {
+      "valid": true,
+      "solids": 1,
+      "mesh_bounds_error_mm": 0.0003835868835446732
+    }
+  },
+  "joint_errors_mm": {
+    "Gaze pitch L": 4.552447308014962e-11,
+    "Gaze yaw L": 4.552447308014962e-11,
+    "Blink L": 4.552447308014962e-11,
+    "Brow L": 4.552447308014962e-11,
+    "Gaze pitch R": 4.552447308014962e-11,
+    "Gaze yaw R": 4.552447308014962e-11,
+    "Blink R": 4.552447308014962e-11,
+    "Brow R": 4.552447308014962e-11,
+    "Jaw": 4.552447308014962e-11,
+    "Corner L": 4.552447308014962e-11,
+    "Corner R": 4.552447308014962e-11,
+    "Upper lip": 4.552447308014962e-11,
+    "Lower lip": 4.552447308014962e-11,
+    "All": 4.552447308014962e-11
+  }
+}

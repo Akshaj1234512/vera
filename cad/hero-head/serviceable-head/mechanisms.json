@@ -1,0 +1,1721 @@
+{
+  "groups": {
+    "Gaze yaw L": [
+      "Gaze pitch L - Hitec HS-40 stator",
+      "Gaze pitch L - tab screw -1",
+      "Gaze pitch L - tab screw 1",
+      "Gaze yaw L - OEM output spline",
+      "Gaze yaw L - OEM FS-X horn",
+      "Gaze yaw L - OEM horn retainer",
+      "Gaze yaw L - pinned horn adapter",
+      "Gaze pitch L - yaw cradle rib 1",
+      "Gaze pitch L - yaw cradle rib 2"
+    ],
+    "Gaze pitch L": [
+      "Gaze pitch L - OEM output spline",
+      "Gaze pitch L - OEM FS-X horn",
+      "Gaze pitch L - OEM horn retainer",
+      "Gaze pitch L - pinned horn adapter",
+      "Gaze pitch L - fork crosspin",
+      "Hollow optical shell L",
+      "Optic fork L",
+      "Limbus_L",
+      "Iris_L",
+      "Pupil_L",
+      "Clear_corneal_lens_L"
+    ],
+    "Head chassis": [
+      "Gaze yaw L - Hitec HS-40 stator",
+      "Gaze yaw L - tab screw -1",
+      "Gaze yaw L - tab screw 1",
+      "Gaze yaw L - mounting rib 1",
+      "Gaze yaw L - mounting rib 2",
+      "Blink L - Hitec HS-40 stator",
+      "Blink L - tab screw -1",
+      "Blink L - tab screw 1",
+      "Blink L - fixed shutter journal",
+      "Blink L - mounting rib 1",
+      "Blink L - mounting rib 2",
+      "Brow L - Hitec HS-40 stator",
+      "Brow L - tab screw -1",
+      "Brow L - tab screw 1",
+      "Brow L - mounting rib 1",
+      "Brow L - mounting rib 2",
+      "Gaze yaw R - Hitec HS-40 stator",
+      "Gaze yaw R - tab screw -1",
+      "Gaze yaw R - tab screw 1",
+      "Gaze yaw R - mounting rib 1",
+      "Gaze yaw R - mounting rib 2",
+      "Blink R - Hitec HS-40 stator",
+      "Blink R - tab screw -1",
+      "Blink R - tab screw 1",
+      "Blink R - fixed shutter journal",
+      "Blink R - mounting rib 1",
+      "Blink R - mounting rib 2",
+      "Brow R - Hitec HS-40 stator",
+      "Brow R - tab screw -1",
+      "Brow R - tab screw 1",
+      "Brow R - mounting rib 1",
+      "Brow R - mounting rib 2",
+      "Jaw - Hitec HS-65HB stator",
+      "Jaw - tab screw -1",
+      "Jaw - tab screw 1",
+      "Jaw - mounting rib 1",
+      "Jaw - mounting rib 2",
+      "Jaw journal support -21",
+      "Jaw journal support 21",
+      "Jaw journal support -22",
+      "Corner L - Hitec HS-40 stator",
+      "Corner L - tab screw -1",
+      "Corner L - tab screw 1",
+      "Corner L - mounting rib 1",
+      "Corner L - mounting rib 2",
+      "Corner L - guide bushing and stay",
+      "Corner R - Hitec HS-40 stator",
+      "Corner R - tab screw -1",
+      "Corner R - tab screw 1",
+      "Corner R - mounting rib 1",
+      "Corner R - mounting rib 2",
+      "Corner R - guide bushing and stay",
+      "Upper lip - Hitec HS-40 stator",
+      "Upper lip - tab screw -1",
+      "Upper lip - tab screw 1",
+      "Upper lip - mounting rib 1",
+      "Upper lip - mounting rib 2",
+      "Upper lip - guide bushing and stay",
+      "Facial drive backbone and neck flange",
+      "Upper skin reaction support 1",
+      "Upper skin reaction support -1",
+      "Pocketed Chassis_liner_L0",
+      "Pocketed Chassis_liner_R0",
+      "Hinge shaft 4 mm",
+      "Chin joint L relieved",
+      "Chin joint R relieved",
+      "Removable cheek plate L relieved",
+      "Removable cheek plate R relieved",
+      "Upper lid L pocketed",
+      "Lower lid L pocketed",
+      "Recessed orbital surround L pocketed",
+      "Supraorbital housing L pocketed",
+      "Orbital cup L pocketed",
+      "Upper lid R pocketed",
+      "Lower lid R pocketed",
+      "Recessed orbital surround R pocketed",
+      "Supraorbital housing R pocketed",
+      "Orbital cup R pocketed",
+      "Pleated oral liner",
+      "Chassis_liner_L1",
+      "Chassis_liner_L2",
+      "Rear_upper_guard_L",
+      "Rear_jaw_guard_L",
+      "Occipital_plate_L",
+      "Chassis_liner_R1",
+      "Chassis_liner_R2",
+      "Rear_upper_guard_R",
+      "Rear_jaw_guard_R",
+      "Occipital_plate_R",
+      "Rear_temple_upper_guard_L",
+      "Rear_temple_lower_guard_L",
+      "Zygomatic_shield_L",
+      "Superior_carrier_arm_L",
+      "Lower_carrier_arm_L",
+      "Jaw_bearing_rail_L",
+      "Temporal_backplate_L",
+      "Rear_temple_upper_guard_R",
+      "Rear_temple_lower_guard_R",
+      "Zygomatic_shield_R",
+      "Superior_carrier_arm_R",
+      "Lower_carrier_arm_R",
+      "Jaw_bearing_rail_R",
+      "Temporal_backplate_R",
+      "Crown_sector_L1",
+      "Crown_sector_L2",
+      "Crown_sector_L3",
+      "Crown_sector_L4",
+      "Crown_sector_R1",
+      "Crown_sector_R2",
+      "Crown_sector_R3",
+      "Crown_sector_R4",
+      "Upper_lid_margin_L",
+      "Upper_lid_margin_R",
+      "Forehead_side_panel_L",
+      "Upper_cheeks_nose_and_lip",
+      "Forehead_side_panel_R",
+      "Central_forehead_saddle",
+      "Oral_shadow",
+      "Nostril_floor_L",
+      "Nostril_floor_R",
+      "Mandible_side_shield_R",
+      "Mandible_side_shield_L",
+      "Jaw_corner_tab_R",
+      "Jaw_corner_tab_L",
+      "Folded_actuator_cover_L",
+      "Arched_temporal_frame_L",
+      "Upper_actuator_housing_L",
+      "Rear_motor_saddle_L",
+      "Lower_pivot_clevis_L",
+      "Folded_actuator_cover_R",
+      "Arched_temporal_frame_R",
+      "Upper_actuator_housing_R",
+      "Rear_motor_saddle_R",
+      "Lower_pivot_clevis_R",
+      "Upper_vault_return_L",
+      "Upper_vault_return_R",
+      "Bearing_carrier_L",
+      "Brushed_collar_L",
+      "Temple_bezel_L",
+      "Axle_ring_L",
+      "Axle_face_L",
+      "Axle_socket_L",
+      "Bearing_carrier_R",
+      "Brushed_collar_R",
+      "Temple_bezel_R",
+      "Axle_ring_R",
+      "Axle_face_R",
+      "Axle_socket_R",
+      "Bearing_L1",
+      "Bearing_face_L1",
+      "Bearing_socket_L1",
+      "Bearing_L2",
+      "Bearing_face_L2",
+      "Bearing_socket_L2",
+      "Bearing_L3",
+      "Bearing_face_L3",
+      "Bearing_socket_L3",
+      "Bearing_L4",
+      "Bearing_face_L4",
+      "Bearing_socket_L4",
+      "Bearing_L5",
+      "Bearing_face_L5",
+      "Bearing_socket_L5",
+      "Bearing_R1",
+      "Bearing_face_R1",
+      "Bearing_socket_R1",
+      "Bearing_R2",
+      "Bearing_face_R2",
+      "Bearing_socket_R2",
+      "Bearing_R3",
+      "Bearing_face_R3",
+      "Bearing_socket_R3",
+      "Bearing_R4",
+      "Bearing_face_R4",
+      "Bearing_socket_R4",
+      "Bearing_R5",
+      "Bearing_face_R5",
+      "Bearing_socket_R5",
+      "Brow_screw_L",
+      "Brow_socket_L",
+      "Brow_screw_R",
+      "Brow_socket_R",
+      "Jaw_panel_screw_R",
+      "Jaw_panel_socket_R",
+      "Jaw_panel_screw_L",
+      "Jaw_panel_socket_L",
+      "Crown_fastener_AR",
+      "Crown_socket_AR",
+      "Crown_fastener_AL",
+      "Crown_socket_AL",
+      "Crown_fastener_BR",
+      "Crown_socket_BR",
+      "Crown_fastener_BL",
+      "Crown_socket_BL",
+      "Crown_fastener_CR",
+      "Crown_socket_CR",
+      "Crown_fastener_CL",
+      "Crown_socket_CL",
+      "Side_captive_L0",
+      "Side_drive_L0",
+      "Side_captive_L1",
+      "Side_drive_L1",
+      "Side_captive_L2",
+      "Side_drive_L2",
+      "Side_captive_L3",
+      "Side_drive_L3",
+      "Side_captive_L4",
+      "Side_drive_L4",
+      "Idler_drive_L1-1",
+      "Idler_drive_L1-2",
+      "Idler_drive_L1-3",
+      "Idler_drive_L2-1",
+      "Idler_drive_L2-2",
+      "Idler_drive_L2-3",
+      "Idler_drive_L3-1",
+      "Idler_drive_L3-2",
+      "Idler_drive_L3-3",
+      "Idler_drive_L4-1",
+      "Idler_drive_L4-2",
+      "Idler_drive_L4-3",
+      "Idler_drive_L5-1",
+      "Idler_drive_L5-2",
+      "Idler_drive_L5-3",
+      "Side_captive_R0",
+      "Side_drive_R0",
+      "Side_captive_R1",
+      "Side_drive_R1",
+      "Side_captive_R2",
+      "Side_drive_R2",
+      "Side_captive_R3",
+      "Side_drive_R3",
+      "Side_captive_R4",
+      "Side_drive_R4",
+      "Idler_drive_R1-1",
+      "Idler_drive_R1-2",
+      "Idler_drive_R1-3",
+      "Idler_drive_R2-1",
+      "Idler_drive_R2-2",
+      "Idler_drive_R2-3",
+      "Idler_drive_R3-1",
+      "Idler_drive_R3-2",
+      "Idler_drive_R3-3",
+      "Idler_drive_R4-1",
+      "Idler_drive_R4-2",
+      "Idler_drive_R4-3",
+      "Idler_drive_R5-1",
+      "Idler_drive_R5-2",
+      "Idler_drive_R5-3",
+      "Cover_socket_head_L1",
+      "Cover_socket_head_L2",
+      "Cover_socket_head_L3",
+      "Cover_socket_head_R1",
+      "Cover_socket_head_R2",
+      "Cover_socket_head_R3",
+      "Crown_fastener_DR",
+      "Crown_socket_DR",
+      "Crown_fastener_DL",
+      "Crown_socket_DL",
+      "Temporal_conduit_L1",
+      "Temporal_conduit_L2",
+      "Temporal_conduit_L3",
+      "Temporal_conduit_L4",
+      "Temporal_conduit_R1",
+      "Temporal_conduit_R2",
+      "Temporal_conduit_R3",
+      "Temporal_conduit_R4",
+      "Cheek_joint_L",
+      "Lower_orbital_joint_L",
+      "Brow_joint_L",
+      "Cheek_joint_R",
+      "Lower_orbital_joint_R",
+      "Brow_joint_R",
+      "Crown_panel_joint_0",
+      "Crown_panel_joint_1",
+      "Crown_panel_joint_2",
+      "Crown_panel_joint_4",
+      "Crown_panel_joint_5",
+      "Crown_panel_joint_6",
+      "Crown_sill_seal_L1",
+      "Crown_sill_seal_L2",
+      "Crown_sill_seal_R1",
+      "Crown_sill_seal_R2",
+      "Pivot_spacer_L",
+      "Signal_loom_L",
+      "Lower_return_loom_L",
+      "Lower_signal_pair_L",
+      "Carrier_bridge_L",
+      "Outer_ground_race_Temple_bezel_L",
+      "Spindle_seat_Temple_bezel_L",
+      "Outer_ground_race_Axle_face_L",
+      "Spindle_seat_Axle_face_L",
+      "Outer_ground_race_Bearing_face_L1",
+      "Spindle_seat_Bearing_face_L1",
+      "Outer_ground_race_Bearing_face_L2",
+      "Spindle_seat_Bearing_face_L2",
+      "Outer_ground_race_Bearing_face_L3",
+      "Spindle_seat_Bearing_face_L3",
+      "Outer_ground_race_Bearing_face_L4",
+      "Spindle_seat_Bearing_face_L4",
+      "Outer_ground_race_Bearing_face_L5",
+      "Spindle_seat_Bearing_face_L5",
+      "Pivot_spacer_R",
+      "Signal_loom_R",
+      "Lower_return_loom_R",
+      "Lower_signal_pair_R",
+      "Carrier_bridge_R",
+      "Outer_ground_race_Temple_bezel_R",
+      "Spindle_seat_Temple_bezel_R",
+      "Outer_ground_race_Axle_face_R",
+      "Spindle_seat_Axle_face_R",
+      "Outer_ground_race_Bearing_face_R1",
+      "Spindle_seat_Bearing_face_R1",
+      "Outer_ground_race_Bearing_face_R2",
+      "Spindle_seat_Bearing_face_R2",
+      "Outer_ground_race_Bearing_face_R3",
+      "Spindle_seat_Bearing_face_R3",
+      "Outer_ground_race_Bearing_face_R4",
+      "Spindle_seat_Bearing_face_R4",
+      "Outer_ground_race_Bearing_face_R5",
+      "Spindle_seat_Bearing_face_R5",
+      "Superior_guard_screw_L1",
+      "Superior_guard_screw_L2",
+      "Superior_guard_screw_L3",
+      "Superior_temple_guard_L",
+      "Inferior_guard_screw_L1",
+      "Inferior_guard_screw_L2",
+      "Inferior_guard_screw_L3",
+      "Inferior_temple_guard_L",
+      "Superior_guard_screw_R1",
+      "Superior_guard_screw_R2",
+      "Superior_guard_screw_R3",
+      "Superior_temple_guard_R",
+      "Inferior_guard_screw_R1",
+      "Inferior_guard_screw_R2",
+      "Inferior_guard_screw_R3",
+      "Inferior_temple_guard_R",
+      "Lower_socket_bevel_L",
+      "Lower_socket_bevel_R",
+      "Outer_canthus_plate_L",
+      "Outer_canthus_plate_R",
+      "Roll shaft saddle and head flange",
+      "Roll purchased horn and adapter",
+      "Blink L - flexible three core lead",
+      "Blink L - three pin plug and boot",
+      "Blink L - three pin socket",
+      "Blink R - flexible three core lead",
+      "Blink R - three pin plug and boot",
+      "Blink R - three pin socket",
+      "Brow L - flexible three core lead",
+      "Brow L - three pin plug and boot",
+      "Brow L - three pin socket",
+      "Brow R - flexible three core lead",
+      "Brow R - three pin plug and boot",
+      "Brow R - three pin socket",
+      "Brow feedthrough L",
+      "Brow feedthrough R",
+      "Corner L - flexible three core lead",
+      "Corner L - three pin plug and boot",
+      "Corner L - three pin socket",
+      "Corner R - flexible three core lead",
+      "Corner R - three pin plug and boot",
+      "Corner R - three pin socket",
+      "Gaze pitch L - flexible three core lead",
+      "Gaze pitch L - three pin plug and boot",
+      "Gaze pitch L - three pin socket",
+      "Gaze pitch R - flexible three core lead",
+      "Gaze pitch R - three pin plug and boot",
+      "Gaze pitch R - three pin socket",
+      "Gaze yaw L - flexible three core lead",
+      "Gaze yaw L - three pin plug and boot",
+      "Gaze yaw L - three pin socket",
+      "Gaze yaw R - flexible three core lead",
+      "Gaze yaw R - three pin plug and boot",
+      "Gaze yaw R - three pin socket",
+      "Jaw - flexible three core lead",
+      "Jaw - three pin plug and boot",
+      "Jaw - three pin socket",
+      "Lower lip - flexible three core lead",
+      "Lower lip - three pin plug and boot",
+      "Lower lip - three pin socket",
+      "Servo terminal card",
+      "Terminal card M2 screw L",
+      "Terminal card M2 screw R",
+      "Terminal card conformal saddle",
+      "Upper lip - flexible three core lead",
+      "Upper lip - three pin plug and boot",
+      "Upper lip - three pin socket"
+    ],
+    "Blink L servo horn": [
+      "Blink L - OEM output spline",
+      "Blink L - OEM FS-X horn",
+      "Blink L - OEM horn retainer",
+      "Blink L - motor clevis pin"
+    ],
+    "Blink L": [
+      "Blink L - shutter rocker",
+      "Blink L - shutter clevis pin",
+      "Blink L - keyed shutter hub",
+      "Blink shutter L"
+    ],
+    "Blink L connecting rod": [
+      "Blink L - rigid pushrod"
+    ],
+    "Brow L": [
+      "Brow L - OEM output spline",
+      "Brow L - OEM FS-X horn",
+      "Brow L - OEM horn retainer",
+      "Brow L - pinned horn adapter",
+      "Brushed_brow_insert_L"
+    ],
+    "Gaze yaw R": [
+      "Gaze pitch R - Hitec HS-40 stator",
+      "Gaze pitch R - tab screw -1",
+      "Gaze pitch R - tab screw 1",
+      "Gaze yaw R - OEM output spline",
+      "Gaze yaw R - OEM FS-X horn",
+      "Gaze yaw R - OEM horn retainer",
+      "Gaze yaw R - pinned horn adapter",
+      "Gaze pitch R - yaw cradle rib 1",
+      "Gaze pitch R - yaw cradle rib 2"
+    ],
+    "Gaze pitch R": [
+      "Gaze pitch R - OEM output spline",
+      "Gaze pitch R - OEM FS-X horn",
+      "Gaze pitch R - OEM horn retainer",
+      "Gaze pitch R - pinned horn adapter",
+      "Gaze pitch R - fork crosspin",
+      "Hollow optical shell R",
+      "Optic fork R",
+      "Limbus_R",
+      "Iris_R",
+      "Pupil_R",
+      "Clear_corneal_lens_R"
+    ],
+    "Blink R servo horn": [
+      "Blink R - OEM output spline",
+      "Blink R - OEM FS-X horn",
+      "Blink R - OEM horn retainer",
+      "Blink R - motor clevis pin"
+    ],
+    "Blink R": [
+      "Blink R - shutter rocker",
+      "Blink R - shutter clevis pin",
+      "Blink R - keyed shutter hub",
+      "Blink shutter R"
+    ],
+    "Blink R connecting rod": [
+      "Blink R - rigid pushrod"
+    ],
+    "Brow R": [
+      "Brow R - OEM output spline",
+      "Brow R - OEM FS-X horn",
+      "Brow R - OEM horn retainer",
+      "Brow R - pinned horn adapter",
+      "Brushed_brow_insert_R"
+    ],
+    "Jaw motor horn": [
+      "Jaw - OEM output spline",
+      "Jaw - splined input rocker",
+      "Jaw - spline retaining screw",
+      "Jaw - motor connecting pin"
+    ],
+    "Jaw crank": [
+      "Jaw - keyed shaft rocker",
+      "Jaw - rocker connecting pin",
+      "Crank clevis pin 3 mm",
+      "Jaw drive crank",
+      "Jaw crank journal"
+    ],
+    "Jaw motor link": [
+      "Jaw - remote motor connecting rod"
+    ],
+    "Corner L servo horn": [
+      "Corner L - OEM output spline",
+      "Corner L - OEM FS-X horn",
+      "Corner L - OEM horn retainer",
+      "Corner L - horn pin"
+    ],
+    "Corner L coupler": [
+      "Corner L - connecting rod"
+    ],
+    "Corner L": [
+      "Corner L - slider pin",
+      "Corner L - guided stem and offset tip",
+      "Corner L - guide tail",
+      "Lip corner bond shoe L",
+      "Steel armature 6 x 1 L",
+      "Magnet 6 x 2 L",
+      "Locating magnet socket L"
+    ],
+    "Corner R servo horn": [
+      "Corner R - OEM output spline",
+      "Corner R - OEM FS-X horn",
+      "Corner R - OEM horn retainer",
+      "Corner R - horn pin"
+    ],
+    "Corner R coupler": [
+      "Corner R - connecting rod"
+    ],
+    "Corner R": [
+      "Corner R - slider pin",
+      "Corner R - guided stem and offset tip",
+      "Corner R - guide tail",
+      "Lip corner bond shoe R",
+      "Steel armature 6 x 1 R",
+      "Magnet 6 x 2 R",
+      "Locating magnet socket R"
+    ],
+    "Upper lip servo horn": [
+      "Upper lip - OEM output spline",
+      "Upper lip - OEM FS-X horn",
+      "Upper lip - OEM horn retainer",
+      "Upper lip - horn pin"
+    ],
+    "Upper lip coupler": [
+      "Upper lip - connecting rod"
+    ],
+    "Upper lip": [
+      "Upper lip - slider pin",
+      "Upper lip - guided stem and offset tip",
+      "Upper lip - guide tail",
+      "Upper lip bond land"
+    ],
+    "Jaw": [
+      "Lower lip - Hitec HS-40 stator",
+      "Lower lip - tab screw -1",
+      "Lower lip - tab screw 1",
+      "Lower lip - mounting rib 1",
+      "Lower lip - mounting rib 2",
+      "Lower lip - guide bushing and stay",
+      "Jaw cradle and driven lever",
+      "Jaw clevis pin 3 mm",
+      "Mandibular_plate_and_lower_lip",
+      "Chin_service_hatch",
+      "Chin_screw_L",
+      "Chin_socket_L",
+      "Chin_screw_R",
+      "Chin_socket_R"
+    ],
+    "Lower lip servo horn": [
+      "Lower lip - OEM output spline",
+      "Lower lip - OEM FS-X horn",
+      "Lower lip - OEM horn retainer",
+      "Lower lip - horn pin"
+    ],
+    "Lower lip coupler": [
+      "Lower lip - connecting rod"
+    ],
+    "Lower lip": [
+      "Lower lip - slider pin",
+      "Lower lip - guided stem and offset tip",
+      "Lower lip - guide tail",
+      "Lower lip bond land"
+    ],
+    "Jaw coupler": [
+      "Jaw coupler 25 mm"
+    ],
+    "Pitch carrier": [
+      "Roll 688 bearing front",
+      "Roll 688 bearing rear",
+      "Hiwonder HPS-4527SG roll case",
+      "V5 pitch carrier and roll servo mount",
+      "V5 B_link_pin_head_pitch_output",
+      "V5 B_pitch_axle_L",
+      "V5 B_pitch_axle_R",
+      "V5 P35_head_pitch_lever"
+    ],
+    "Neck base": [
+      "V5 B_head_yaw_bearing_0",
+      "V5 B_head_yaw_bearing_1",
+      "V5 P12_bench_pedestal",
+      "V5 P30_yaw_bearing_cap",
+      "V5 P34_yaw_motor_pedestal",
+      "V5 P_motor_clamp_head_yaw",
+      "V5 P_motor_tray_head_yaw",
+      "V5 R_motor_head_yaw"
+    ],
+    "Pitch motor crank": [
+      "V5 B_link_pin_head_pitch_motor",
+      "V5 R_crank_head_pitch",
+      "V5 R_motor_shaft_head_pitch"
+    ],
+    "Yaw motor crank": [
+      "V5 B_link_pin_head_yaw_motor",
+      "V5 R_crank_head_yaw",
+      "V5 R_motor_shaft_head_yaw"
+    ],
+    "Yaw table": [
+      "V5 B_link_pin_head_yaw_output",
+      "V5 P11_neck_pitch_yoke",
+      "V5 P31_hollow_yaw_shaft",
+      "V5 P32_yaw_turntable",
+      "V5 P33_head_yaw_lever",
+      "V5 P_motor_clamp_head_pitch",
+      "V5 P_motor_tray_head_pitch",
+      "V5 R_motor_head_pitch"
+    ],
+    "Pitch pushrod": [
+      "V5 B_rod_head_pitch",
+      "V5 R_link_eye_head_pitch_motor",
+      "V5 R_link_eye_head_pitch_output"
+    ],
+    "Yaw pushrod": [
+      "V5 B_rod_head_yaw",
+      "V5 R_link_eye_head_yaw_motor",
+      "V5 R_link_eye_head_yaw_output"
+    ]
+  },
+  "joints": [
+    {
+      "name": "Blink L motor",
+      "parent": "Head chassis",
+      "child": "Blink L servo horn",
+      "center": [
+        36.98358991348244,
+        11.21866691479427,
+        7.200951784190288
+      ],
+      "axis": [
+        0.9551573261744535,
+        0.29609877111408056,
+        0.0
+      ],
+      "limits": null,
+      "drive": "Blink L",
+      "linear": false
+    },
+    {
+      "name": "Blink L crank pin",
+      "parent": "Blink L servo horn",
+      "child": "Blink L connecting rod",
+      "center": [
+        36.98358991348244,
+        11.21866691479427,
+        13.930951784190288
+      ],
+      "axis": [
+        0.9551573261744535,
+        0.29609877111408056,
+        0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Blink L rocker pin",
+      "parent": "Blink L",
+      "child": "Blink L connecting rod",
+      "center": [
+        46.45875058913302,
+        -19.346367522788242,
+        9.930951784190288
+      ],
+      "axis": [
+        0.9551573261744535,
+        0.29609877111408056,
+        0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Gaze pitch L",
+      "parent": "Gaze yaw L",
+      "child": "Gaze pitch L",
+      "center": [
+        32.322422161751106,
+        -23.728629335276633,
+        3.2009517841902877
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -11,
+        11
+      ],
+      "drive": "Gaze pitch L",
+      "linear": false
+    },
+    {
+      "name": "Gaze yaw L",
+      "parent": "Head chassis",
+      "child": "Gaze yaw L",
+      "center": [
+        32.322422161751106,
+        -23.728629335276633,
+        3.2009517841902877
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -15,
+        15
+      ],
+      "drive": "Gaze yaw L",
+      "linear": false
+    },
+    {
+      "name": "Blink L",
+      "parent": "Head chassis",
+      "child": "Blink L",
+      "center": [
+        32.322422161751106,
+        -23.728629335276633,
+        3.2009517841902877
+      ],
+      "axis": [
+        0.9551573261744535,
+        0.29609877111408056,
+        0.0
+      ],
+      "limits": [
+        0,
+        52
+      ],
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Brow L",
+      "parent": "Head chassis",
+      "child": "Brow L",
+      "center": [
+        19.47410600619973,
+        -62.13457477569038,
+        24.42023459154292
+      ],
+      "axis": [
+        0.3638558727983393,
+        -0.9023786808537655,
+        -0.23091474654247823
+      ],
+      "limits": [
+        -4,
+        4
+      ],
+      "drive": "Brow L",
+      "linear": false
+    },
+    {
+      "name": "Blink R motor",
+      "parent": "Head chassis",
+      "child": "Blink R servo horn",
+      "center": [
+        -36.98358991348244,
+        11.21866691479427,
+        7.200951784190288
+      ],
+      "axis": [
+        -0.9551573261744535,
+        0.29609877111408056,
+        -0.0
+      ],
+      "limits": null,
+      "drive": "Blink R",
+      "linear": false
+    },
+    {
+      "name": "Blink R crank pin",
+      "parent": "Blink R servo horn",
+      "child": "Blink R connecting rod",
+      "center": [
+        -36.98358991348244,
+        11.21866691479427,
+        13.930951784190288
+      ],
+      "axis": [
+        -0.9551573261744535,
+        0.29609877111408056,
+        -0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Blink R rocker pin",
+      "parent": "Blink R",
+      "child": "Blink R connecting rod",
+      "center": [
+        -46.45875058913302,
+        -19.346367522788242,
+        9.930951784190288
+      ],
+      "axis": [
+        -0.9551573261744535,
+        0.29609877111408056,
+        -0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Gaze pitch R",
+      "parent": "Gaze yaw R",
+      "child": "Gaze pitch R",
+      "center": [
+        -32.322422161751106,
+        -23.728629335276633,
+        3.2009517841902877
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        -11,
+        11
+      ],
+      "drive": "Gaze pitch R",
+      "linear": false
+    },
+    {
+      "name": "Gaze yaw R",
+      "parent": "Head chassis",
+      "child": "Gaze yaw R",
+      "center": [
+        -32.322422161751106,
+        -23.728629335276633,
+        3.2009517841902877
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -15,
+        15
+      ],
+      "drive": "Gaze yaw R",
+      "linear": false
+    },
+    {
+      "name": "Blink R",
+      "parent": "Head chassis",
+      "child": "Blink R",
+      "center": [
+        -32.322422161751106,
+        -23.728629335276633,
+        3.2009517841902877
+      ],
+      "axis": [
+        0.9551573261744535,
+        -0.29609877111408056,
+        0.0
+      ],
+      "limits": [
+        0,
+        52
+      ],
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Brow R",
+      "parent": "Head chassis",
+      "child": "Brow R",
+      "center": [
+        -19.47410600619973,
+        -62.13457477569038,
+        24.42023459154292
+      ],
+      "axis": [
+        0.3638558727983393,
+        0.9023786808537655,
+        0.23091474654247823
+      ],
+      "limits": [
+        -4,
+        4
+      ],
+      "drive": "Brow R",
+      "linear": false
+    },
+    {
+      "name": "Jaw motor",
+      "parent": "Head chassis",
+      "child": "Jaw motor horn",
+      "center": [
+        20.65,
+        47.0,
+        -45.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": "Jaw",
+      "linear": false
+    },
+    {
+      "name": "Jaw motor rod pin",
+      "parent": "Jaw motor horn",
+      "child": "Jaw motor link",
+      "center": [
+        20.65,
+        47.0,
+        -37.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Jaw rocker rod pin",
+      "parent": "Jaw crank",
+      "child": "Jaw motor link",
+      "center": [
+        20.65,
+        15.0,
+        -45.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Jaw input",
+      "parent": "Head chassis",
+      "child": "Jaw crank",
+      "center": [
+        0,
+        15,
+        -53
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Jaw",
+      "parent": "Head chassis",
+      "child": "Jaw",
+      "center": [
+        0,
+        -10,
+        -53
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        0,
+        18
+      ],
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Jaw crank pin",
+      "parent": "Jaw crank",
+      "child": "Jaw coupler",
+      "center": [
+        0,
+        15,
+        -41
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Jaw output pin",
+      "parent": "Jaw",
+      "child": "Jaw coupler",
+      "center": [
+        0,
+        -10,
+        -41
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Corner L motor",
+      "parent": "Head chassis",
+      "child": "Corner L servo horn",
+      "center": [
+        33.0,
+        20.27,
+        -29.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": "Corner L",
+      "linear": false
+    },
+    {
+      "name": "Corner L crank pin",
+      "parent": "Corner L servo horn",
+      "child": "Corner L coupler",
+      "center": [
+        33.0,
+        27.0,
+        -29.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Corner L output pin",
+      "parent": "Corner L",
+      "child": "Corner L coupler",
+      "center": [
+        33.0,
+        27.0,
+        -14.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Corner L",
+      "parent": "Head chassis",
+      "child": "Corner L",
+      "center": [
+        28,
+        -45.5,
+        -53
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        0,
+        3
+      ],
+      "drive": null,
+      "linear": true
+    },
+    {
+      "name": "Corner R motor",
+      "parent": "Head chassis",
+      "child": "Corner R servo horn",
+      "center": [
+        -31.0,
+        31.73,
+        -27.0
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "limits": null,
+      "drive": "Corner R",
+      "linear": false
+    },
+    {
+      "name": "Corner R crank pin",
+      "parent": "Corner R servo horn",
+      "child": "Corner R coupler",
+      "center": [
+        -31.0,
+        25.0,
+        -27.0
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Corner R output pin",
+      "parent": "Corner R",
+      "child": "Corner R coupler",
+      "center": [
+        -31.0,
+        25.0,
+        -12.0
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Corner R",
+      "parent": "Head chassis",
+      "child": "Corner R",
+      "center": [
+        -28,
+        -45.5,
+        -53
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        0,
+        3
+      ],
+      "drive": null,
+      "linear": true
+    },
+    {
+      "name": "Upper lip motor",
+      "parent": "Head chassis",
+      "child": "Upper lip servo horn",
+      "center": [
+        -11.0,
+        6.0,
+        -36.730000000000004
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": "Upper lip",
+      "linear": false
+    },
+    {
+      "name": "Upper lip crank pin",
+      "parent": "Upper lip servo horn",
+      "child": "Upper lip coupler",
+      "center": [
+        -11.0,
+        6.0,
+        -30.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Upper lip output pin",
+      "parent": "Upper lip",
+      "child": "Upper lip coupler",
+      "center": [
+        -11.0,
+        -13.0,
+        -30.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Upper lip",
+      "parent": "Head chassis",
+      "child": "Upper lip",
+      "center": [
+        0,
+        -59,
+        -54
+      ],
+      "axis": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "limits": [
+        0,
+        2.4
+      ],
+      "drive": null,
+      "linear": true
+    },
+    {
+      "name": "Lower lip motor",
+      "parent": "Jaw",
+      "child": "Lower lip servo horn",
+      "center": [
+        -4.0,
+        -8.0,
+        -30.27
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "limits": null,
+      "drive": "Lower lip",
+      "linear": false
+    },
+    {
+      "name": "Lower lip crank pin",
+      "parent": "Lower lip servo horn",
+      "child": "Lower lip coupler",
+      "center": [
+        -4.0,
+        -8.0,
+        -37.0
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Lower lip output pin",
+      "parent": "Lower lip",
+      "child": "Lower lip coupler",
+      "center": [
+        -4.0,
+        -26.0,
+        -37.0
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Lower lip",
+      "parent": "Jaw",
+      "child": "Lower lip",
+      "center": [
+        0,
+        -60,
+        -62
+      ],
+      "axis": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "limits": [
+        0,
+        2.2
+      ],
+      "drive": null,
+      "linear": true
+    },
+    {
+      "name": "Neck roll servo",
+      "parent": "Pitch carrier",
+      "child": "Head chassis",
+      "center": [
+        0,
+        14.5,
+        -110
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": [
+        -12,
+        12
+      ],
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Yaw table pivot",
+      "parent": "Neck base",
+      "child": "Yaw table",
+      "center": [
+        0,
+        14.5,
+        -172
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Yaw servo",
+      "parent": "Neck base",
+      "child": "Yaw motor crank",
+      "center": [
+        55,
+        14.5,
+        -168.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Yaw horn pin",
+      "parent": "Yaw motor crank",
+      "child": "Yaw pushrod",
+      "center": [
+        55,
+        34.5,
+        -168.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Yaw output pin",
+      "parent": "Yaw table",
+      "child": "Yaw pushrod",
+      "center": [
+        0,
+        44.5,
+        -168.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Pitch hinge",
+      "parent": "Yaw table",
+      "child": "Pitch carrier",
+      "center": [
+        79,
+        14.5,
+        -115
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Pitch servo",
+      "parent": "Yaw table",
+      "child": "Pitch motor crank",
+      "center": [
+        82.5,
+        -35.5,
+        -118
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Pitch horn pin",
+      "parent": "Pitch motor crank",
+      "child": "Pitch pushrod",
+      "center": [
+        82.5,
+        -35.5,
+        -106
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    },
+    {
+      "name": "Pitch output pin",
+      "parent": "Pitch carrier",
+      "child": "Pitch pushrod",
+      "center": [
+        82.5,
+        14.5,
+        -137
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": null,
+      "drive": null,
+      "linear": false
+    }
+  ],
+  "motors": {
+    "Gaze pitch L": {
+      "model": "HS-40",
+      "center": [
+        38.1224221617511,
+        -23.728629335276633,
+        3.2009517841902877
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mount": "Gaze yaw L",
+      "output": "Gaze pitch L"
+    },
+    "Gaze yaw L": {
+      "model": "HS-40",
+      "center": [
+        32.322422161751106,
+        -23.728629335276633,
+        -26.799048215809712
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mount": "Head chassis",
+      "output": "Gaze yaw L"
+    },
+    "Blink L": {
+      "model": "HS-40",
+      "center": [
+        36.98358991348244,
+        11.21866691479427,
+        7.200951784190288
+      ],
+      "axis": [
+        0.9551573261744535,
+        0.29609877111408056,
+        0.0
+      ],
+      "mount": "Head chassis",
+      "output": "Blink L servo horn"
+    },
+    "Brow L": {
+      "model": "HS-40",
+      "center": [
+        15.799161690936502,
+        -53.02055009906735,
+        26.75247353162195
+      ],
+      "axis": [
+        0.3638558727983393,
+        -0.9023786808537655,
+        -0.23091474654247823
+      ],
+      "mount": "Head chassis",
+      "output": "Brow L"
+    },
+    "Gaze pitch R": {
+      "model": "HS-40",
+      "center": [
+        -38.1224221617511,
+        -23.728629335276633,
+        3.2009517841902877
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "mount": "Gaze yaw R",
+      "output": "Gaze pitch R"
+    },
+    "Gaze yaw R": {
+      "model": "HS-40",
+      "center": [
+        -32.322422161751106,
+        -23.728629335276633,
+        -26.799048215809712
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mount": "Head chassis",
+      "output": "Gaze yaw R"
+    },
+    "Blink R": {
+      "model": "HS-40",
+      "center": [
+        -36.98358991348244,
+        11.21866691479427,
+        7.200951784190288
+      ],
+      "axis": [
+        -0.9551573261744535,
+        0.29609877111408056,
+        -0.0
+      ],
+      "mount": "Head chassis",
+      "output": "Blink R servo horn"
+    },
+    "Brow R": {
+      "model": "HS-40",
+      "center": [
+        -15.799161690936502,
+        -53.02055009906735,
+        26.75247353162195
+      ],
+      "axis": [
+        -0.3638558727983393,
+        -0.9023786808537655,
+        -0.23091474654247823
+      ],
+      "mount": "Head chassis",
+      "output": "Brow R"
+    },
+    "Jaw": {
+      "model": "HS-65HB",
+      "center": [
+        19.4,
+        47.0,
+        -45.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mount": "Head chassis",
+      "output": "Jaw motor horn"
+    },
+    "Corner L": {
+      "model": "HS-40",
+      "center": [
+        31.0,
+        20.27,
+        -29.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mount": "Head chassis",
+      "output": "Corner L servo horn",
+      "crank_radius": 6.73,
+      "rod_length": 15.0,
+      "full_input_deg": 26.634195253410574,
+      "stroke_mm": 3
+    },
+    "Corner R": {
+      "model": "HS-40",
+      "center": [
+        -29.0,
+        31.73,
+        -27.0
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "mount": "Head chassis",
+      "output": "Corner R servo horn",
+      "crank_radius": 6.73,
+      "rod_length": 15.0,
+      "full_input_deg": 26.634195253410574,
+      "stroke_mm": 3
+    },
+    "Upper lip": {
+      "model": "HS-40",
+      "center": [
+        -13.0,
+        6.0,
+        -36.730000000000004
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mount": "Head chassis",
+      "output": "Upper lip servo horn",
+      "crank_radius": 6.73,
+      "rod_length": 19.0,
+      "full_input_deg": 20.9396718080824,
+      "stroke_mm": 2.4
+    },
+    "Lower lip": {
+      "model": "HS-40",
+      "center": [
+        -2.0,
+        -8.0,
+        -30.27
+      ],
+      "axis": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "mount": "Jaw",
+      "output": "Lower lip servo horn",
+      "crank_radius": 6.73,
+      "rod_length": 18.0,
+      "full_input_deg": 19.11485409644168,
+      "stroke_mm": 2.2
+    }
+  }
+}

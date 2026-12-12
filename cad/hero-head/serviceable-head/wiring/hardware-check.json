@@ -1,0 +1,198 @@
+{
+  "contacts": {
+    "Blink L - flexible three core lead": [
+      "Blink L - three pin plug and boot"
+    ],
+    "Blink L - three pin plug and boot": [
+      "Blink L - flexible three core lead",
+      "Blink L - three pin socket"
+    ],
+    "Blink L - three pin socket": [
+      "Blink L - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Blink R - flexible three core lead": [
+      "Blink R - three pin plug and boot"
+    ],
+    "Blink R - three pin plug and boot": [
+      "Blink R - flexible three core lead",
+      "Blink R - three pin socket"
+    ],
+    "Blink R - three pin socket": [
+      "Blink R - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Brow L - flexible three core lead": [
+      "Brow L - three pin plug and boot"
+    ],
+    "Brow L - three pin plug and boot": [
+      "Brow L - flexible three core lead",
+      "Brow L - three pin socket"
+    ],
+    "Brow L - three pin socket": [
+      "Brow L - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Brow R - flexible three core lead": [
+      "Brow R - three pin plug and boot"
+    ],
+    "Brow R - three pin plug and boot": [
+      "Brow R - flexible three core lead",
+      "Brow R - three pin socket"
+    ],
+    "Brow R - three pin socket": [
+      "Brow R - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Brow feedthrough L": [],
+    "Brow feedthrough R": [],
+    "Corner L - flexible three core lead": [
+      "Corner L - three pin plug and boot"
+    ],
+    "Corner L - three pin plug and boot": [
+      "Corner L - flexible three core lead",
+      "Corner L - three pin socket"
+    ],
+    "Corner L - three pin socket": [
+      "Corner L - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Corner R - flexible three core lead": [
+      "Corner R - three pin plug and boot"
+    ],
+    "Corner R - three pin plug and boot": [
+      "Corner R - flexible three core lead",
+      "Corner R - three pin socket"
+    ],
+    "Corner R - three pin socket": [
+      "Corner R - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Gaze pitch L - flexible three core lead": [
+      "Gaze pitch L - three pin plug and boot"
+    ],
+    "Gaze pitch L - three pin plug and boot": [
+      "Gaze pitch L - flexible three core lead",
+      "Gaze pitch L - three pin socket"
+    ],
+    "Gaze pitch L - three pin socket": [
+      "Gaze pitch L - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Gaze pitch R - flexible three core lead": [
+      "Gaze pitch R - three pin plug and boot"
+    ],
+    "Gaze pitch R - three pin plug and boot": [
+      "Gaze pitch R - flexible three core lead",
+      "Gaze pitch R - three pin socket"
+    ],
+    "Gaze pitch R - three pin socket": [
+      "Gaze pitch R - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Gaze yaw L - flexible three core lead": [
+      "Gaze yaw L - three pin plug and boot"
+    ],
+    "Gaze yaw L - three pin plug and boot": [
+      "Gaze yaw L - flexible three core lead",
+      "Gaze yaw L - three pin socket"
+    ],
+    "Gaze yaw L - three pin socket": [
+      "Gaze yaw L - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Gaze yaw R - flexible three core lead": [
+      "Gaze yaw R - three pin plug and boot"
+    ],
+    "Gaze yaw R - three pin plug and boot": [
+      "Gaze yaw R - flexible three core lead",
+      "Gaze yaw R - three pin socket"
+    ],
+    "Gaze yaw R - three pin socket": [
+      "Gaze yaw R - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Jaw - flexible three core lead": [
+      "Jaw - three pin plug and boot"
+    ],
+    "Jaw - three pin plug and boot": [
+      "Jaw - flexible three core lead",
+      "Jaw - three pin socket"
+    ],
+    "Jaw - three pin socket": [
+      "Jaw - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Lower lip - flexible three core lead": [
+      "Lower lip - three pin plug and boot"
+    ],
+    "Lower lip - three pin plug and boot": [
+      "Lower lip - flexible three core lead",
+      "Lower lip - three pin socket"
+    ],
+    "Lower lip - three pin socket": [
+      "Lower lip - three pin plug and boot",
+      "Servo terminal card"
+    ],
+    "Servo terminal card": [
+      "Blink L - three pin socket",
+      "Blink R - three pin socket",
+      "Brow L - three pin socket",
+      "Brow R - three pin socket",
+      "Corner L - three pin socket",
+      "Corner R - three pin socket",
+      "Gaze pitch L - three pin socket",
+      "Gaze pitch R - three pin socket",
+      "Gaze yaw L - three pin socket",
+      "Gaze yaw R - three pin socket",
+      "Jaw - three pin socket",
+      "Lower lip - three pin socket",
+      "Terminal card M2 screw L",
+      "Terminal card M2 screw R",
+      "Terminal card conformal saddle",
+      "Upper lip - three pin socket"
+    ],
+    "Terminal card M2 screw L": [
+      "Servo terminal card",
+      "Terminal card conformal saddle"
+    ],
+    "Terminal card M2 screw R": [
+      "Servo terminal card",
+      "Terminal card conformal saddle"
+    ],
+    "Terminal card conformal saddle": [
+      "Servo terminal card",
+      "Terminal card M2 screw L",
+      "Terminal card M2 screw R"
+    ],
+    "Upper lip - flexible three core lead": [
+      "Upper lip - three pin plug and boot"
+    ],
+    "Upper lip - three pin plug and boot": [
+      "Upper lip - flexible three core lead",
+      "Upper lip - three pin socket"
+    ],
+    "Upper lip - three pin socket": [
+      "Servo terminal card",
+      "Upper lip - three pin plug and boot"
+    ]
+  },
+  "card_withdrawal": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {}
+  },
+  "driver_obstructions": {
+    "-1": [
+      "Chassis_liner_L2",
+      "Rear_upper_guard_L"
+    ],
+    "1": [
+      "Chassis_liner_R2",
+      "Rear_upper_guard_R"
+    ]
+  }
+}

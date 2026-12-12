@@ -1,0 +1,23 @@
+# Facial servo harness
+
+The neutral assembly carries thirteen servo pigtails to a removable terminal card at the rear of the head. The card, connector shells and three contacts per connection define packaging envelopes. Controller circuitry and the upstream supply and signal harness are outside this study.
+
+## Install and service
+
+1. Bond the curved saddle to the central 6.4 mm diameter backbone at z = 17–23 mm. Its 3.24 mm inside radius leaves 0.04 mm nominal radial bond space. Tap the two 1.65 mm pilot bores M2 × 0.4. The simplified screw solids show the 2 mm major diameter, so overlap at the thread is intentional.
+2. Bond the two soft sleeves into the 4.08 mm holes in the front pocketed liners. Each has a 3.98 mm outside diameter and a 2.64 mm bore. Thread the brow leads through the sleeves **before** fitting the connector housings. For removal, release the three contacts from each brow plug and withdraw them one at a time. The boot on each connector represents a releasable strain relief. Retain the contact order.
+3. Route each pigtail from the molded end of the case following the neutral STEP. The head-local centerlines, measured lengths to the boot and terminal locations are in `lead-schedule.json`. The two pitch leads use about 98 mm each and the lower-lip lead uses 94 mm. Preserve their loops so jaw and gaze motion can take up slack. Confirm cable lengths before cutting and add the actual contact termination allowance.
+4. Insert the three-pin plugs into the card sockets and secure the card with two M2 × 6 screws. The 1.5 mm pitch connectors and 1.8 mm cable bundles (2.2 mm for the jaw) are dimensional assumptions. Check the actual insulation, current capacity, exit direction and bend requirements with parts in hand. The tightest modeled turn has a 1.84 mm centerline radius at each fixed brow. Use loose fine-stranded wires there and verify the bend on a sample before building the head.
+5. To disconnect the harness, isolate power and remove the rear upper guards and rear liners L2 and R2. A straight 3 mm diameter driver then reaches both card screws along the head-local Y axis. Remove the screws. Support the plug housings and withdraw the card 6 mm toward the rear (+Y). The male contacts are clear after 2 mm. Free the leads before extracting the servo carriers. Reassemble in reverse and check full travel for pinching.
+
+## What the checks establish
+
+- `checks.json` contains nine coupled samples from minimum to maximum across all 13 inputs, followed by neutral and four combinations of gaze, jaw and mouth commands. The smallest sampled gap to an existing component was 0.96 mm and the smallest between wires was 0.57 mm. The first 2 mm at each motor outlet are excluded only from comparison with that motor's own case. These are sampled distances from the round bundle envelopes to triangulated parts. The table records the centerline sample spacing and the nearest part for each check.
+- The STEP and Fusion leads show the neutral shape. Hide the leads when driving rigid joints. `flex.json` supplies five cubic spline configurations for each of the three moving leads. Interpolation preserves the modeled length to within 0.01 mm across the sampled poses. These are feasible geometric paths. Bench testing still needs to establish the real cable shape, abrasion and fatigue under cycling.
+- `hardware-check.json` lists mating contacts, card withdrawal results and tool obstructions before removing the guards. The verification uses the reimported solid meshes. No non-harness part crossed the neutral harness meshes. Card and socket withdrawal cleared at every millimeter from 1 to 6. Test release force, retention and access on real plugs.
+
+## Repeat the checks
+
+From the serviceable-head directory, run `python3 wiring/validate.py` with NumPy, SciPy and a C++17 compiler on macOS or Linux. Run `python3 wiring/hardware_check.py` with NumPy and VTK. Both read `review/assembly.npz` from this revision. Keep `mechanisms.json`, `source/poses.py`, and the wiring directory including `grid.cpp`, `manifest.json`, `routes.json` and `flex.json` together. The motion check removes the neutral harness parts listed in the manifest before placing the moving cables.
+
+To rebuild the cable solids from the stored splines, run `python3 wiring/build.py` with the same numerical environment plus build123d and OCP. It writes the new STEP parts in `wiring/parts/`. For a reroute, run `paths.py` and then `articulation.py` first. Only `grommets.py` needs the original unbored liner STEP files in the adjacent `vera-full-servo-face/parts/` directory. The supplied assembly already contains the two bored liners.

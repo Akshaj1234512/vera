@@ -1,0 +1,797 @@
+{
+  "samples": 46,
+  "parts": [
+    {
+      "probe": "Blink L - fixed shutter journal",
+      "target": "Blink L - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink L - mounting rib 1",
+      "target": "Blink L - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink L - mounting rib 1",
+      "target": "Blink L - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink L - mounting rib 1",
+      "target": "Blink L - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink L - mounting rib 1",
+      "target": "Blink R - mounting rib 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink L - mounting rib 1",
+      "target": "Blink R - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink L - mounting rib 1",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink L - mounting rib 2",
+      "target": "Blink L - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink L - mounting rib 2",
+      "target": "Blink L - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink L - mounting rib 2",
+      "target": "Blink R - mounting rib 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink L - mounting rib 2",
+      "target": "Blink R - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink L - mounting rib 2",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink R - fixed shutter journal",
+      "target": "Blink R - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink R - mounting rib 1",
+      "target": "Blink R - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink R - mounting rib 1",
+      "target": "Blink R - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink R - mounting rib 1",
+      "target": "Blink R - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink R - mounting rib 1",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink R - mounting rib 2",
+      "target": "Blink R - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink R - mounting rib 2",
+      "target": "Blink R - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Blink R - mounting rib 2",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow L - mounting rib 1",
+      "target": "Brow L - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow L - mounting rib 1",
+      "target": "Brow L - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow L - mounting rib 1",
+      "target": "Brow L - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow L - mounting rib 1",
+      "target": "Brow R - mounting rib 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow L - mounting rib 1",
+      "target": "Brow R - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow L - mounting rib 1",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow L - mounting rib 2",
+      "target": "Brow L - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow L - mounting rib 2",
+      "target": "Brow L - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow L - mounting rib 2",
+      "target": "Brow R - mounting rib 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow L - mounting rib 2",
+      "target": "Brow R - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow L - mounting rib 2",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow R - mounting rib 1",
+      "target": "Brow R - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow R - mounting rib 1",
+      "target": "Brow R - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow R - mounting rib 1",
+      "target": "Brow R - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow R - mounting rib 1",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow R - mounting rib 2",
+      "target": "Brow R - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow R - mounting rib 2",
+      "target": "Brow R - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Brow R - mounting rib 2",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 1",
+      "target": "Corner L - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 1",
+      "target": "Corner L - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 1",
+      "target": "Corner L - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 1",
+      "target": "Corner R - mounting rib 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 1",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 1",
+      "target": "Upper lip - guide bushing and stay",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 2",
+      "target": "Corner L - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 2",
+      "target": "Corner L - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 2",
+      "target": "Corner R - mounting rib 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 2",
+      "target": "Corner R - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 2",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 2",
+      "target": "Upper lip - guide bushing and stay",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner L - mounting rib 2",
+      "target": "Upper skin reaction support 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner R - mounting rib 1",
+      "target": "Corner R - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner R - mounting rib 1",
+      "target": "Corner R - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner R - mounting rib 1",
+      "target": "Corner R - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner R - mounting rib 1",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner R - mounting rib 2",
+      "target": "Corner R - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner R - mounting rib 2",
+      "target": "Corner R - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Corner R - mounting rib 2",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze pitch L - yaw cradle rib 1",
+      "target": "Gaze pitch L - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze pitch L - yaw cradle rib 1",
+      "target": "Gaze pitch L - yaw cradle rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze pitch L - yaw cradle rib 1",
+      "target": "Gaze yaw L - pinned horn adapter",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze pitch L - yaw cradle rib 2",
+      "target": "Gaze pitch L - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze pitch L - yaw cradle rib 2",
+      "target": "Gaze yaw L - pinned horn adapter",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze pitch R - yaw cradle rib 1",
+      "target": "Gaze pitch R - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze pitch R - yaw cradle rib 1",
+      "target": "Gaze pitch R - yaw cradle rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze pitch R - yaw cradle rib 1",
+      "target": "Gaze yaw R - pinned horn adapter",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze pitch R - yaw cradle rib 2",
+      "target": "Gaze pitch R - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze pitch R - yaw cradle rib 2",
+      "target": "Gaze yaw R - pinned horn adapter",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw L - mounting rib 1",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw L - mounting rib 1",
+      "target": "Gaze yaw L - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw L - mounting rib 1",
+      "target": "Gaze yaw R - mounting rib 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw L - mounting rib 2",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw L - mounting rib 2",
+      "target": "Gaze yaw L - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw L - mounting rib 2",
+      "target": "Gaze yaw R - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw L - mounting rib 2",
+      "target": "Jaw journal support 21",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw R - mounting rib 1",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw R - mounting rib 1",
+      "target": "Gaze yaw R - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw R - mounting rib 1",
+      "target": "Upper lip - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw R - mounting rib 2",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Gaze yaw R - mounting rib 2",
+      "target": "Gaze yaw R - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Jaw - mounting rib 1",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Jaw - mounting rib 1",
+      "target": "Jaw - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Jaw - mounting rib 1",
+      "target": "Jaw - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Jaw - mounting rib 2",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Jaw - mounting rib 2",
+      "target": "Jaw - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Lower lip - mounting rib 1",
+      "target": "Jaw cradle and driven lever",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Lower lip - mounting rib 1",
+      "target": "Lower lip - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Lower lip - mounting rib 1",
+      "target": "Lower lip - guide bushing and stay",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Lower lip - mounting rib 1",
+      "target": "Lower lip - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Lower lip - mounting rib 1",
+      "target": "Lower lip - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Lower lip - mounting rib 2",
+      "target": "Jaw cradle and driven lever",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Lower lip - mounting rib 2",
+      "target": "Lower lip - Hitec HS-40 stator",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Lower lip - mounting rib 2",
+      "target": "Lower lip - guide bushing and stay",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Lower lip - mounting rib 2",
+      "target": "Lower lip - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Upper lip - mounting rib 1",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Upper lip - mounting rib 1",
+      "target": "Upper lip - mounting rib 2",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Upper lip - mounting rib 1",
+      "target": "Upper lip - tab screw -1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Upper lip - mounting rib 2",
+      "target": "Facial drive backbone and neck flange",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    },
+    {
+      "probe": "Upper lip - mounting rib 2",
+      "target": "Upper lip - tab screw 1",
+      "samples": [
+        0
+      ],
+      "rigid_together": true
+    }
+  ]
+}
