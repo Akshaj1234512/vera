@@ -44,11 +44,11 @@ faceplex/.venv/bin/python -m faceplex.simulator.playback "$phase_dir/jaw-timing.
 
 `--fps` sets the video frame rate. Each input trajectory retains its own source frame rate. Comparison panels follow argument order and share a fixed camera, lighting, and playback clock. Shorter trajectories hold their final target. Audio starts at video time zero and is trimmed or padded to the rendered duration. Play the MP4 to hear it in sync. The example WAV is an existing server sample used to check audio timing. Its scripted jaw controls are independent of the speech.
 
-From the Mac, download and open the resulting comparison:
+From the Mac checkout of `rishabh-faceplex`, pull and open the [recorded comparison](../outputs/phase1/comparison.mp4):
 
 ```bash
-scp 'jiachen:~/vera/faceplex/outputs/phase1/*.mp4' .
-open comparison.mp4
+git pull --ff-only
+open faceplex/outputs/phase1/comparison.mp4
 ```
 
 ## Motion covered by the demos
