@@ -17,3 +17,4 @@
 
 - Adopt Kian’s existing 27-actuator full-face rig. Its mesh makes jaw articulation visible and provides the independent face controls the project needs. Keep the retargeting adaptor separate from the model.
 - Use the existing rig and builder from `6f5b1ef` with only the required source assets under `faceplex/simulator/`. Use MuJoCo 3.17.0 for the generated rig’s neutral keyframe and generate the full-face XML and skins locally.
+- Publish the recorded Kian demo on `rishabh-faceplex` so Rishabh can access it from GitHub.

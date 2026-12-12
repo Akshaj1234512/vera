@@ -34,6 +34,8 @@ faceplex/.venv/bin/mjpython faceplex/simulator/demo.py --demo
 
 On Linux with an active graphical display, use `faceplex/.venv/bin/python` in place of `mjpython`. Omit `--demo` to move the actuators individually in the viewer’s Control panel.
 
+[Watch Kian’s recorded full-face demo](../outputs/kian-full-face-demo.mp4).
+
 Use the Kian model’s native actuator conventions for retargeting. For example, positive lower-lip slide commands move downward in Kian’s head.
 
 ## Earlier simulator reference

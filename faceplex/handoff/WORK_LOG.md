@@ -32,4 +32,8 @@
 - Imported the existing base XML, full-face builder, demo, and 21 referenced assets from `6f5b1ef` under `faceplex/simulator/`. The base XML, builder, and assets match upstream. Adapted the demo to load the generated model by default and exercise all 27 actuators, including smile, frown, lip shaping, cheek and nose movement, and neck roll. The active simulator does not depend on `samhita_sim/`, which holds the earlier reference.
 - Updated `faceplex/requirements.txt` and the server’s `faceplex/.venv` to MuJoCo 3.17.0. The build creates `head_full.xml` and the two full-face skins locally, with ignore rules in `faceplex/.gitignore`. See [README.md](README.md) for the build and viewer commands.
 - Ran `faceplex/.venv/bin/python faceplex/simulator/demo.py --headless`. All 27 joints moved and settled back to neutral. Both eyes were covered during the closed portion of each blink. There were no self-contacts in the scripted sequence or 162 joint-limit configurations. The validation log is `faceplex/outputs/kian-full-face-validation.log`. The demo recording is `faceplex/outputs/kian-full-face-demo.mp4` and shows actuator motion without speech audio.
-- Published the simulator source and setup changes to `rishabh-faceplex` at Rishabh’s request. The generated model and demo recording stay in the server checkout.
+- Published the simulator source and setup changes to `rishabh-faceplex` at Rishabh’s request, with the generated model and demo recording initially on the server only.
+
+## 2026-12-11 · Codex · Publish Kian’s full-face demo
+
+- Added the existing 45.5-second `faceplex/outputs/kian-full-face-demo.mp4` to `rishabh-faceplex` and linked it in the handoff. The source recording was verified with `ffprobe`.
