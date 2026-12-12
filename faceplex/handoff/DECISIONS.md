@@ -13,3 +13,10 @@
 
 - Store uniformly sampled visualization trajectories in NPZ files with named actuator columns, native rig units, and a source frame rate. Use one fixed camera and physics timeline for side-by-side comparisons.
 - Use FFmpeg to attach one prerecorded audio track to the rendered timeline. Interactive MuJoCo trajectory playback runs silently, and synchronized audio is available when playing the MP4.
+- Rishabh approved speech-specific mouth articulation as a requirement for FacePlex on Kian’s head. Evaluate lip closure for sounds like /m/, /b/, and /p/, rounding and spreading within the rig’s range, and transitions timed to the speech. The hand-timed one-phrase probe serves as a visual reference for evaluating later motion.
+
+## 2026-12-11 · Phase 2
+
+- Use the paired UniLS-Talk release for real motion. Fetch only the indexed participant records needed for the pilot, and keep the source data and prepared arrays under `data/faceplex/phase2/` on the data disk.
+- Use UniLS’s verified 108-column layout at 25 Hz, preserving native FLAME axes and uncentered head motion. Keep two mono audio tracks and both released speaking masks on the same timeline. The paper leaves the exact FacePlex preprocessing for real recordings unspecified.
+- Freeze the validation pair and two test pairs in `faceplex/real_motion/pilot.json`. Preserve upstream split labels while reserving published evaluation participants from training and validating the selected manifest for ID overlap.

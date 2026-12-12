@@ -2,6 +2,8 @@
 
 Rishabh leads an independent replication of FacePlex v2 on Kian’s existing 27-actuator full-face MuJoCo rig. The target is the complete architecture with frozen PersonaPlex, run-ahead speech prediction, semantic behavior routing, and flow-matching motion generation in FLAME space. Keep the FLAME-to-actuator adaptor separate so another head can reuse the trained model. Offline replay and real-time streaming both use prerecorded speech. Streaming may only consume user audio as it becomes due.
 
+Speech motion must show mouth shapes timed to what is being said. Evaluate visible lip closure, changes in lip shape, and transitions between sounds alongside jaw movement. Use the hand-timed [“Oh my gosh” comparison](../outputs/phase1/articulation/oh-my-gosh.mp4) as the first reference for Kian’s rig.
+
 ## Working together
 
 - Claude Code and Codex follow the same instructions and use this folder as their shared record. Read this brief, [DECISIONS.md](DECISIONS.md), and the latest [WORK_LOG.md](WORK_LOG.md) entries before each task. Use the `rishabh-faceplex` branch and keep changes within the approved scope.
@@ -37,5 +39,7 @@ On Linux with an active graphical display, use `faceplex/.venv/bin/python` in pl
 [Watch Kian’s recorded full-face demo](../outputs/kian-full-face-demo.mp4).
 
 For Phase 1 controls, trajectories, and recordings, see the [visualization commands](../simulator/README.md).
+
+For the Phase 2 UniLS-Talk pilot, see the [real motion format, frozen splits, and preparation commands](../real_motion/README.md).
 
 Use the Kian model’s native actuator conventions for retargeting. For example, positive lower-lip slide commands move downward in Kian’s head.
