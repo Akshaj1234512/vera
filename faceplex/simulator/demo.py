@@ -48,19 +48,21 @@ class HeadController:
         return float(lo), float(hi)
 
     def set(self, name: str, value: float) -> None:
-        lo, hi = self.ctrl_range(name)
-        self.data.ctrl[self.act_id[name]] = float(np.clip(value, lo, hi))
+        self.set_many({name: value})
 
     def position(self, name: str) -> float:
         return float(self.data.qpos[self.jnt_qadr[name]])
 
     def set_many(self, targets: dict[str, float]) -> None:
-        for k, v in targets.items():
-            self.set(k, v)
+        actuator_ids = [self.act_id[name] for name in targets]
+        values = np.asarray(list(targets.values()), dtype=float)
+        if values.shape != (len(actuator_ids),) or not np.isfinite(values).all():
+            raise ValueError("Each actuator target must be a finite number")
+        low, high = self.model.actuator_ctrlrange[actuator_ids].T
+        self.data.ctrl[actuator_ids] = np.clip(values, low, high)
 
     def neutral(self) -> None:
-        for name in self.names:
-            self.set(name, 0.0)
+        self.data.ctrl[:] = self.model.key_ctrl[0]
 
 
 # --------------------------------------------------------------------------- #
@@ -145,7 +147,7 @@ def build_demo(joints: list[str]) -> Choreography:
     c = Choreography(joints)
     c.label("neutral").hold(1.0)
 
-    c.label("head rotation (yaw)")
+    c.label("head shake (yaw)")
     c.move(1.2, neck_yaw=0.9).hold(0.4)
     c.move(2.0, neck_yaw=-0.9).hold(0.4)
     c.move(1.2, neck_yaw=0.0).hold(0.3)
@@ -157,7 +159,7 @@ def build_demo(joints: list[str]) -> Choreography:
 
     c.label("jaw open / close")
     c.move(0.7, jaw=0.42).hold(0.5).move(0.6, jaw=0.0).hold(0.3)
-    c.label("talking")
+    c.label("rhythmic jaw motion")
     for a in (0.18, 0.08, 0.25, 0.05, 0.2, 0.12, 0.22):
         c.move(0.18, jaw=a)
     c.move(0.2, jaw=0.0).hold(0.4)
@@ -202,7 +204,7 @@ def build_demo(joints: list[str]) -> Choreography:
         c.move(0.5, left_nostril_flare=0.005, right_nostril_flare=0.005,
                left_nose_wrinkle=0.004, right_nose_wrinkle=0.004).hold(0.7).to_neutral(0.5)
 
-    c.label("combined: look around while talking and blinking")
+    c.label("combined gaze, head turn, jaw motion, and blinking")
     t = c.cursor
     c.move(1.5, at=t, neck_yaw=0.6, neck_pitch=-0.2)
     c.move(0.25, at=t - 0.1, eye_yaw_l=0.3, eye_yaw_r=0.3)           # eyes lead the head

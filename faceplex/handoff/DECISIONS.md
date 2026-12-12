@@ -8,3 +8,8 @@
 - Use Kian’s existing 27-actuator full-face rig as the sole simulator for Phase 0. Its mesh makes jaw articulation visible and provides the independent face controls the project needs. Keep the retargeting adaptor separate from the model.
 - Use the existing rig and builder from `6f5b1ef` with only the required source assets under `faceplex/simulator/`. Use MuJoCo 3.17.0 for the generated rig’s neutral keyframe and generate the full-face XML and skins locally.
 - Use a close frontal camera angle for the Phase 0 recording so the mouth, cheeks, brows, and eyelids are visible. Publish the recording on `rishabh-faceplex` so Rishabh can access it from GitHub.
+
+## 2026-12-11 · Phase 1
+
+- Store uniformly sampled visualization trajectories in NPZ files with named actuator columns, native rig units, and a source frame rate. Use one fixed camera and physics timeline for side-by-side comparisons.
+- Use FFmpeg to attach one prerecorded audio track to the rendered timeline. Interactive MuJoCo trajectory playback runs silently, and synchronized audio is available when playing the MP4.

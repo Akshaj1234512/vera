@@ -36,4 +36,6 @@ On Linux with an active graphical display, use `faceplex/.venv/bin/python` in pl
 
 [Watch Kian’s recorded full-face demo](../outputs/kian-full-face-demo.mp4).
 
+For Phase 1 controls, trajectories, and recordings, see the [visualization commands](../simulator/README.md).
+
 Use the Kian model’s native actuator conventions for retargeting. For example, positive lower-lip slide commands move downward in Kian’s head.
