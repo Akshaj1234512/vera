@@ -12,3 +12,8 @@
 - Rishabh also requested that the small Phase 0 MP4 be committed to `rishabh-faceplex` so he can access it from GitHub or a local checkout.
 - Rishabh asked to use Samhita’s own head demos and tests as the reference. The recovered manual slider walkthrough is the Phase 0 reference for individual actuator motion.
 - Rishabh requested that the recovered walkthrough be committed and pushed to `rishabh-faceplex`.
+
+## 2026-12-11 · Simulator switch · Approved by Rishabh in chat
+
+- Adopt Kian’s existing 27-actuator full-face rig. Its mesh makes jaw articulation visible and provides the independent face controls the project needs. Keep the retargeting adaptor separate from the model.
+- Use the existing rig and builder from `6f5b1ef` with only the required source assets under `faceplex/simulator/`. Use MuJoCo 3.17.0 for the generated rig’s neutral keyframe and generate the full-face XML and skins locally.

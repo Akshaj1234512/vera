@@ -1,3 +1,6 @@
 /.venv/
 /outputs/
+/simulator/head_full.xml
+/simulator/assets/scan_face_full.skn
+/simulator/assets/scan_mouth_full.skn
 __pycache__/

@@ -1,6 +1,6 @@
 # FacePlex agent handoff
 
-Rishabh leads an independent replication of FacePlex v2 on Samhita’s existing 27-actuator MuJoCo head. The target is the complete architecture with frozen PersonaPlex, run-ahead speech prediction, semantic behavior routing, and flow-matching motion generation in FLAME space. Keep the FLAME-to-actuator adaptor separate so another head can reuse the trained model. Offline replay and real-time streaming both use prerecorded speech. Streaming may only consume user audio as it becomes due.
+Rishabh leads an independent replication of FacePlex v2 on Kian’s existing 27-actuator full-face MuJoCo rig. The target is the complete architecture with frozen PersonaPlex, run-ahead speech prediction, semantic behavior routing, and flow-matching motion generation in FLAME space. Keep the FLAME-to-actuator adaptor separate so another head can reuse the trained model. Offline replay and real-time streaming both use prerecorded speech. Streaming may only consume user audio as it becomes due.
 
 ## Working together
 
@@ -8,31 +8,34 @@ Rishabh leads an independent replication of FacePlex v2 on Samhita’s existing 
 - Rishabh approves each task and decides implementation and workflow questions. Ask him when a decision needs his input, even with full workspace access. Run the commands needed for the approved work without asking about each one. At the end of the assigned task, stop and wait for the next instruction.
 - Add each approved project decision to [DECISIONS.md](DECISIONS.md) with its date, rationale, and source of approval. Record standing instructions and anything Rishabh asks you to pass to the other agent here or in the decision log. Keep proposals clearly marked as awaiting approval.
 - Append a dated [WORK_LOG.md](WORK_LOG.md) entry under your agent name after each task. Include what changed and how it works, touched files, a manual run command, verification, artifact paths, limitations or paper deviations, and anything the next agent needs to know. Refer back to existing decisions instead of duplicating them. Keep entries concise and preserve earlier entries.
-- Reuse existing implementations and verify the assigned change with the minimum meaningful check. Record deviations from the paper. Seek approval before expensive GPU jobs or large downloads. Put large datasets, checkpoints, environments, and outputs in their appropriate locations on the server’s data disk. Small files can stay in their normal locations. When a task changes facial motion, save a visualization using Samhita’s simulator.
+- Reuse existing implementations and verify the assigned change with the minimum meaningful check. Record deviations from the paper. Seek approval before expensive GPU jobs or large downloads. Put large datasets, checkpoints, environments, and outputs in their appropriate locations on the server’s data disk. Small files can stay in their normal locations. When a task changes facial motion, save a visualization using Kian’s full-face simulator.
 
-## Phase 0 simulator references
+## Simulator setup
 
-Pull `rishabh-faceplex` to get [Samhita’s original manual slider walkthrough](../../samhita_sim/demo_video.mov). The file was recovered from her commit `ee32c78`. The VERA demo site credits her simulator clip as “27 joints, one at a time.”
-
-The server checkout is `~/vera` (`/media/Data/vera/rthakur`). The Mac checkout is expected at `~/Github/VERA`. The demo runs with Python and MuJoCo from the repository root. On a machine with Python's `venv` and `pip` available, create the environment with:
+The server checkout is `~/vera` (`/media/Data/vera/rthakur`). The Mac checkout is expected at `~/Github/VERA`. From the repository root, set up the environment on a machine with Python’s `venv` and `pip` available:
 
 ```bash
 python3 -m venv faceplex/.venv
 faceplex/.venv/bin/python -m pip install -r faceplex/requirements.txt
 ```
 
-On macOS, launch the original viewer with:
+The server environment is already installed. Build and validate the model with:
 
 ```bash
-faceplex/.venv/bin/mjpython samhita_sim/demo_expressions.py --demo --loop
+faceplex/.venv/bin/python faceplex/simulator/tools/add_face_bones.py
+faceplex/.venv/bin/python faceplex/simulator/demo.py --headless
 ```
 
-On Linux with an active graphical display, use:
+The builder creates `faceplex/simulator/head_full.xml` and the two full-face skins. The demo uses that model by default and exercises all 27 controls. On macOS, launch it with:
 
 ```bash
-faceplex/.venv/bin/python samhita_sim/demo_expressions.py --demo --loop
+faceplex/.venv/bin/mjpython faceplex/simulator/demo.py --demo
 ```
 
-Run the same command without `--demo --loop` to move all 27 actuators individually in the viewer’s Control panel. The built-in sequence covers neutral, smile, frown, surprise, squint, and disgust.
+On Linux with an active graphical display, use `faceplex/.venv/bin/python` in place of `mjpython`. Omit `--demo` to move the actuators individually in the viewer’s Control panel.
 
-Pull `rishabh-faceplex` to get the [short preset recording](../outputs/samhita-original-demo.mp4) in your checkout. Those presets command 12 of the 27 actuators. Use Samhita’s manual walkthrough as the reference for the individual controls.
+Use the Kian model’s native actuator conventions for retargeting. For example, positive lower-lip slide commands move downward in Kian’s head.
+
+## Earlier simulator reference
+
+[Samhita’s original manual walkthrough](../../samhita_sim/demo_video.mov) came from her commit `ee32c78`. The [short preset recording](../outputs/samhita-original-demo.mp4) commands 12 of the 27 actuators.
