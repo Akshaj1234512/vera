@@ -1,0 +1,233 @@
+{
+  "overfit-comparison": {
+    "pairs": [
+      {
+        "id": "V00_S0030_I00000128_P####_start_0224",
+        "split": "train",
+        "valid_values": 5600,
+        "mse": 0.0026660466101020575,
+        "neutral_mse": 0.013022884726524353,
+        "train_mean_mse": 0.011760187335312366,
+        "head_component_mae_deg": 1.8067493438720703,
+        "head_mean_track_correlation": 0.7839883769412674,
+        "gaze_component_mae_deg": 2.052302837371826,
+        "gaze_mean_track_correlation": 0.7976610480702682
+      }
+    ],
+    "media": {
+      "frames": 400,
+      "fps": 25,
+      "duration_s": 16.0,
+      "audio_channels": 2,
+      "clock_error_s": 0.0,
+      "audio_anchors": [
+        {
+          "speaker": 0,
+          "sample": 44000,
+          "offset_samples": 0,
+          "correlation": 0.9997522236520144
+        },
+        {
+          "speaker": 0,
+          "sample": 112000,
+          "offset_samples": 0,
+          "correlation": 0.9950471471927698
+        },
+        {
+          "speaker": 0,
+          "sample": 200000,
+          "offset_samples": 0,
+          "correlation": 0.9999453693848834
+        },
+        {
+          "speaker": 1,
+          "sample": 44000,
+          "offset_samples": 0,
+          "correlation": 0.9998136449593985
+        },
+        {
+          "speaker": 1,
+          "sample": 112000,
+          "offset_samples": 0,
+          "correlation": 0.9984772118469253
+        },
+        {
+          "speaker": 1,
+          "sample": 176000,
+          "offset_samples": 0,
+          "correlation": 0.999646218674868
+        }
+      ]
+    }
+  },
+  "reference-vs-mlp": {
+    "pairs": [
+      {
+        "id": "V00_S1304_I00001187_P####_start_0032",
+        "split": "val",
+        "valid_values": 5594,
+        "mse": 0.021722611039876938,
+        "neutral_mse": 0.014382903464138508,
+        "train_mean_mse": 0.014214951545000076,
+        "head_component_mae_deg": 7.0385661125183105,
+        "head_mean_track_correlation": -0.2296772804556163,
+        "gaze_component_mae_deg": 6.207451343536377,
+        "gaze_mean_track_correlation": -0.06430601327705592
+      }
+    ],
+    "media": {
+      "frames": 400,
+      "fps": 25,
+      "duration_s": 16.0,
+      "audio_channels": 2,
+      "clock_error_s": 0.0,
+      "audio_anchors": [
+        {
+          "speaker": 0,
+          "sample": 48000,
+          "offset_samples": 0,
+          "correlation": 0.9997661087311788
+        },
+        {
+          "speaker": 0,
+          "sample": 136000,
+          "offset_samples": 0,
+          "correlation": 0.9999559002144026
+        },
+        {
+          "speaker": 0,
+          "sample": 176000,
+          "offset_samples": 0,
+          "correlation": 0.9998947200277954
+        },
+        {
+          "speaker": 1,
+          "sample": 52000,
+          "offset_samples": 0,
+          "correlation": 0.9996099851661165
+        },
+        {
+          "speaker": 1,
+          "sample": 96000,
+          "offset_samples": 0,
+          "correlation": 0.9991691021288838
+        },
+        {
+          "speaker": 1,
+          "sample": 208000,
+          "offset_samples": 0,
+          "correlation": 0.9992877379888461
+        }
+      ]
+    }
+  },
+  "held-out-mlp-prediction": {
+    "pairs": [
+      {
+        "id": "V00_S1320_I00000211_P####_start_0080",
+        "split": "test",
+        "valid_values": 5568,
+        "mse": 0.029221707955002785,
+        "neutral_mse": 0.023686222732067108,
+        "train_mean_mse": 0.023774974048137665,
+        "head_component_mae_deg": 7.647627353668213,
+        "head_mean_track_correlation": 0.022291566964799798,
+        "gaze_component_mae_deg": 6.996805667877197,
+        "gaze_mean_track_correlation": -0.11916511205779869
+      },
+      {
+        "id": "V00_S1321_I00000211_P####_start_0000",
+        "split": "test",
+        "valid_values": 5600,
+        "mse": 0.03160405158996582,
+        "neutral_mse": 0.025084665045142174,
+        "train_mean_mse": 0.023806113749742508,
+        "head_component_mae_deg": 8.12520980834961,
+        "head_mean_track_correlation": -0.19159092918547682,
+        "gaze_component_mae_deg": 8.35226058959961,
+        "gaze_mean_track_correlation": -0.038921454266643195
+      }
+    ],
+    "media": {
+      "frames": 800,
+      "fps": 25,
+      "duration_s": 32.0,
+      "audio_channels": 2,
+      "clock_error_s": 0.0,
+      "audio_anchors": [
+        {
+          "speaker": 0,
+          "sample": 44000,
+          "offset_samples": 0,
+          "correlation": 0.9993059983154415
+        },
+        {
+          "speaker": 0,
+          "sample": 96000,
+          "offset_samples": 0,
+          "correlation": 0.9989897932012884
+        },
+        {
+          "speaker": 0,
+          "sample": 212000,
+          "offset_samples": 0,
+          "correlation": 0.9996947582483261
+        },
+        {
+          "speaker": 1,
+          "sample": 56000,
+          "offset_samples": 0,
+          "correlation": 0.9988638737117365
+        },
+        {
+          "speaker": 1,
+          "sample": 96000,
+          "offset_samples": 0,
+          "correlation": 0.9997978677839651
+        },
+        {
+          "speaker": 1,
+          "sample": 196000,
+          "offset_samples": 0,
+          "correlation": 0.9995985089589184
+        },
+        {
+          "speaker": 0,
+          "sample": 296000,
+          "offset_samples": 0,
+          "correlation": 0.9997503632508574
+        },
+        {
+          "speaker": 0,
+          "sample": 360000,
+          "offset_samples": 0,
+          "correlation": 0.9916409638088463
+        },
+        {
+          "speaker": 0,
+          "sample": 456000,
+          "offset_samples": 0,
+          "correlation": 0.9980789850516515
+        },
+        {
+          "speaker": 1,
+          "sample": 296000,
+          "offset_samples": 0,
+          "correlation": 0.9992772445807261
+        },
+        {
+          "speaker": 1,
+          "sample": 360000,
+          "offset_samples": 0,
+          "correlation": 0.9998524788754412
+        },
+        {
+          "speaker": 1,
+          "sample": 456000,
+          "offset_samples": 0,
+          "correlation": 0.9998721955450196
+        }
+      ]
+    }
+  }
+}

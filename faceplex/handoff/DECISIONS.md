@@ -24,3 +24,7 @@
 ## 2026-12-12 · Phase 4.5 · Approved by Rishabh in chat
 
 - Test the full pretrained UniLS generator and its XLS-R encoder on two existing recorded conversations for the Phase 4.5 evaluation. Rishabh approved downloading up to 1.59 GB of pretrained weights to the data disk. The run uses existing samples and inference only.
+
+## 2026-12-12 · Phase 5 · Approved by Rishabh in chat
+
+- Train the V0 MLP on S0030 and S0033 only, starting with a single approved training conversation. Preserve the frozen splits and Phase 4.5 masks. Hold unsupervised jaw and expression neutral in simulator reviews. Lip-sync supervision remains blocked.

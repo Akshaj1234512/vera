@@ -1,0 +1,178 @@
+{
+  "name": "VERA-FacePlex V0 masked motion baseline",
+  "checkpoint": "VERA-FacePlex-V0-masked-motion.pt",
+  "train_ids": [
+    "V00_S0030_I00000128_P####_start_0224",
+    "V00_S0033_I00000135_P####_start_0160"
+  ],
+  "parameters": 526222,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "seed": 0,
+  "steps": 300,
+  "history": [
+    {
+      "step": 0,
+      "train_mse": 0.0821031704545021,
+      "validation_mse": 0.0730360671877861
+    },
+    {
+      "step": 10,
+      "train_mse": 0.07128788530826569,
+      "validation_mse": 0.07225576788187027
+    },
+    {
+      "step": 20,
+      "train_mse": 0.0207553431391716,
+      "validation_mse": 0.023043690249323845
+    },
+    {
+      "step": 30,
+      "train_mse": 0.013082961551845074,
+      "validation_mse": 0.02033052034676075
+    },
+    {
+      "step": 40,
+      "train_mse": 0.011652391403913498,
+      "validation_mse": 0.0191574078053236
+    },
+    {
+      "step": 50,
+      "train_mse": 0.01212497428059578,
+      "validation_mse": 0.018453923985362053
+    },
+    {
+      "step": 60,
+      "train_mse": 0.009440292604267597,
+      "validation_mse": 0.016691451892256737
+    },
+    {
+      "step": 70,
+      "train_mse": 0.01071514468640089,
+      "validation_mse": 0.01946856640279293
+    },
+    {
+      "step": 80,
+      "train_mse": 0.009123064577579498,
+      "validation_mse": 0.018306469544768333
+    },
+    {
+      "step": 90,
+      "train_mse": 0.009827693924307823,
+      "validation_mse": 0.020170649513602257
+    },
+    {
+      "step": 100,
+      "train_mse": 0.007749904878437519,
+      "validation_mse": 0.018232334405183792
+    },
+    {
+      "step": 110,
+      "train_mse": 0.00752259511500597,
+      "validation_mse": 0.018215272575616837
+    },
+    {
+      "step": 120,
+      "train_mse": 0.0067279161885380745,
+      "validation_mse": 0.018587937578558922
+    },
+    {
+      "step": 130,
+      "train_mse": 0.0062912083230912685,
+      "validation_mse": 0.018010752275586128
+    },
+    {
+      "step": 140,
+      "train_mse": 0.0062467921525239944,
+      "validation_mse": 0.018114697188138962
+    },
+    {
+      "step": 150,
+      "train_mse": 0.006152617745101452,
+      "validation_mse": 0.017871180549263954
+    },
+    {
+      "step": 160,
+      "train_mse": 0.00590109545737505,
+      "validation_mse": 0.01886640302836895
+    },
+    {
+      "step": 170,
+      "train_mse": 0.0053115240298211575,
+      "validation_mse": 0.018614303320646286
+    },
+    {
+      "step": 180,
+      "train_mse": 0.005288322456181049,
+      "validation_mse": 0.01862996444106102
+    },
+    {
+      "step": 190,
+      "train_mse": 0.005029495805501938,
+      "validation_mse": 0.019151030108332634
+    },
+    {
+      "step": 200,
+      "train_mse": 0.0049951341934502125,
+      "validation_mse": 0.019234761595726013
+    },
+    {
+      "step": 210,
+      "train_mse": 0.004813929088413715,
+      "validation_mse": 0.01965373009443283
+    },
+    {
+      "step": 220,
+      "train_mse": 0.00474393367767334,
+      "validation_mse": 0.01973499357700348
+    },
+    {
+      "step": 230,
+      "train_mse": 0.00454149441793561,
+      "validation_mse": 0.019567469134926796
+    },
+    {
+      "step": 240,
+      "train_mse": 0.005261431913822889,
+      "validation_mse": 0.020583823323249817
+    },
+    {
+      "step": 250,
+      "train_mse": 0.004197188187390566,
+      "validation_mse": 0.019949810579419136
+    },
+    {
+      "step": 260,
+      "train_mse": 0.004120488651096821,
+      "validation_mse": 0.020040662959218025
+    },
+    {
+      "step": 270,
+      "train_mse": 0.004368070978671312,
+      "validation_mse": 0.020720554515719414
+    },
+    {
+      "step": 280,
+      "train_mse": 0.004122073296457529,
+      "validation_mse": 0.01997685432434082
+    },
+    {
+      "step": 290,
+      "train_mse": 0.004473137203603983,
+      "validation_mse": 0.020805243402719498
+    },
+    {
+      "step": 300,
+      "train_mse": 0.004359738901257515,
+      "validation_mse": 0.021722611039876938
+    }
+  ],
+  "train_feature_rows": 800,
+  "train_values": 11200,
+  "validation_values": 5594,
+  "first_batch_gradient_norm": 2.8829824924468994,
+  "optimization_seconds": 2.0154823632910848,
+  "device": "NVIDIA GeForce RTX 3090 Ti",
+  "peak_allocated_bytes": 56356864,
+  "peak_reserved_bytes": 75497472
+}

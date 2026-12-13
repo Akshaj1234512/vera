@@ -1,0 +1,106 @@
+{
+  "name": "VERA-FacePlex V0 masked motion baseline",
+  "checkpoint": "overfit.pt",
+  "train_ids": [
+    "V00_S0030_I00000128_P####_start_0224"
+  ],
+  "parameters": 526222,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "seed": 0,
+  "steps": 200,
+  "history": [
+    {
+      "step": 0,
+      "train_mse": 0.07761107385158539
+    },
+    {
+      "step": 10,
+      "train_mse": 0.06803829967975616
+    },
+    {
+      "step": 20,
+      "train_mse": 0.02225210703909397
+    },
+    {
+      "step": 30,
+      "train_mse": 0.012701473198831081
+    },
+    {
+      "step": 40,
+      "train_mse": 0.008470971137285233
+    },
+    {
+      "step": 50,
+      "train_mse": 0.007854714058339596
+    },
+    {
+      "step": 60,
+      "train_mse": 0.006677213124930859
+    },
+    {
+      "step": 70,
+      "train_mse": 0.01704765483736992
+    },
+    {
+      "step": 80,
+      "train_mse": 0.006517055444419384
+    },
+    {
+      "step": 90,
+      "train_mse": 0.0051105814054608345
+    },
+    {
+      "step": 100,
+      "train_mse": 0.004565334413200617
+    },
+    {
+      "step": 110,
+      "train_mse": 0.004267336800694466
+    },
+    {
+      "step": 120,
+      "train_mse": 0.0042664287611842155
+    },
+    {
+      "step": 130,
+      "train_mse": 0.0037648254074156284
+    },
+    {
+      "step": 140,
+      "train_mse": 0.004131046123802662
+    },
+    {
+      "step": 150,
+      "train_mse": 0.007190270349383354
+    },
+    {
+      "step": 160,
+      "train_mse": 0.004059013444930315
+    },
+    {
+      "step": 170,
+      "train_mse": 0.004257020074874163
+    },
+    {
+      "step": 180,
+      "train_mse": 0.003241856349632144
+    },
+    {
+      "step": 190,
+      "train_mse": 0.00300045870244503
+    },
+    {
+      "step": 200,
+      "train_mse": 0.002666046377271414
+    }
+  ],
+  "train_feature_rows": 400,
+  "train_values": 5600,
+  "validation_values": 0,
+  "first_batch_gradient_norm": 2.940082550048828,
+  "optimization_seconds": 1.5375356962904334,
+  "device": "NVIDIA GeForce RTX 3090 Ti",
+  "peak_allocated_bytes": 43044864,
+  "peak_reserved_bytes": 67108864
+}
