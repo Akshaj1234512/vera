@@ -8,6 +8,7 @@ from scipy.optimize import lsq_linear
 from scipy.spatial import cKDTree
 
 from .flame import DEFAULT_MODELS, Flame
+from .lip_geometry import LipContact, flame_lip_gap
 from .pose_preview import FPS, UNILS_TO_KIAN, pose_targets, read_pair, save_pair, validate_pose_rig
 from .rig_geometry import RigSurface, sample_geometry
 from ..simulator.motion import load_head
@@ -62,9 +63,10 @@ def pick_correspondence(flame_neutral, geometry):
 
 
 class PhysicalAdaptor:
-    def __init__(self, flame, head):
+    def __init__(self, flame, head, *, preserve_lip_contact=True):
         validate_pose_rig(head)
         self.flame, self.head = flame, head
+        self.lip_contact = LipContact(head) if preserve_lip_contact else None
         neutral = flame.decode(np.zeros((1, 108)), global_pose=False)[0] @ UNILS_TO_KIAN.T
         eye_centers = (flame.model.J_regressor.numpy() @ neutral)[3:5]
         robot_eyes = [head.data.body(f"eyeball_{side}").xpos for side in "lr"]
@@ -121,11 +123,12 @@ class PhysicalAdaptor:
         targets[:, self.jaw_id] = jaw
 
         full = local[len(deform) + 1:]
-        delta = (self.flame.landmarks(full) - self.flame.landmarks(neutral)) @ UNILS_TO_KIAN.T
+        full_lmk = self.flame.landmarks(full)
+        delta = full_lmk @ UNILS_TO_KIAN.T - neutral_lmk
         extra = (full[:, self.extra_flame_ids] - neutral[self.extra_flame_ids]) @ UNILS_TO_KIAN.T
         goal = np.concatenate((delta[:, self.flame_ids], extra), axis=1) * self.scale
         # Transfer relative upper/lower lid gap, using actual Kian closed-lid travel.
-        landmarks_kian = self.flame.landmarks(full) @ UNILS_TO_KIAN.T
+        landmarks_kian = full_lmk @ UNILS_TO_KIAN.T
         gap = landmarks_kian[:, LID, 2] - landmarks_kian[:, LID_LOWER, 2]
         rest_gap = neutral_lmk[list(LID), 2] - neutral_lmk[list(LID_LOWER), 2]
         lid_response = np.array([self.response[self.expression_names.index(name), 14 + i, 2]
@@ -151,6 +154,8 @@ class PhysicalAdaptor:
             if not fit.success:
                 raise RuntimeError(f"Expression fit failed on frame {i}: {fit.message}")
             targets[i, self.expression_ids] = fit.x * self.travel
+        if self.lip_contact is not None:
+            targets = self.lip_contact.apply(targets, flame_lip_gap(full_lmk), self.scale)
         return targets
 
 
@@ -168,10 +173,11 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--models", type=Path, default=DEFAULT_MODELS)
     parser.add_argument("--raw", type=Path, default=Path("data/faceplex/phase2/raw/records"))
+    parser.add_argument("--baseline", action="store_true", help="use the Phase 3 landmark-only fit")
     args = parser.parse_args()
     motion, audio, keys = read_pair(args.source)
     flame, head = Flame(args.models), load_head()
-    adaptor = PhysicalAdaptor(flame, head)
+    adaptor = PhysicalAdaptor(flame, head, preserve_lip_contact=not args.baseline)
     shapes = read_shapes(keys, args.raw)
     targets = [adaptor.adapt(track, shape) for track, shape in zip(motion, shapes)]
     save_pair(args.output, head, targets, audio)

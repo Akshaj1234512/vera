@@ -151,3 +151,81 @@ open "$dest/fresh-flame-vs-kian.mp4" "$dest/negative-aperture-comparison.mp4"
 - **Phase 4 feature extraction:** Ready for interface and timeline development when approved. Preserve paired audio, alignment provenance, and the flagged reference intervals. Cached features alone cannot fix real fit quality.
 - **Pilot motion training:** Suitable for bounded motion-only pipeline and overfit checks on vetted motion, subject to approval. Six pilot pairs and heterogeneous tracking quality are insufficient to approve a generalizable or audio-conditioned training run.
 - **Lip-sync training:** Blocked. Highest priority is a trustworthy independently synchronized face reference and corrected or replaced targets where needed. Next are Kian's 40–80 ms pilot jaw lag and its rapid-motion limits, then the unreachable-rotation branch behavior and facial-shape saturation. A future model should use an explicit native UniLS convention, retain raw identity/shape and phase-validity metadata when available, and validate reachable head/gaze inputs. No Phase 4 or training ran.
+
+## Lip-closure follow-up
+
+**PASS WITH LIMITATIONS for geometric reference playback. Lip-sync supervision remains blocked.** The revised adaptor preserves considerably more central lip closure and reduces sampled overlap. It still misses short bilabial closures and trades some outer-lip shape accuracy for better aperture.
+
+### Where closure fails
+
+- **Original video and audio.** Inspected 30 FPS frames in native crops around the Meta word timestamps. “Put” showed no resolved inner-lip opening at 6.633 and 6.667 s, and “booked” at 9.433 and 9.467 s (S1322/P0071). The aperture reopened through the vowels. “Month” (P0120A) and the “Mm” listening response (P0045) provided separate /m/ observations. P0320A had slight openings or releases in the sampled “my membership” frames and was useful as a near-closure comparison. The manual labels are visual and have one video frame of timing and pixel-resolution uncertainty. They do not give metric 3D separation. Five 0.6-second original embedded-audio windows matched the prepared WAV at **0 of 16,000 samples** shift with correlation ≥0.99997. This verifies audio-to-audio alignment. [Meta dataset and transcripts](https://huggingface.co/datasets/facebook/seamless-interaction/blob/main/README.md) · [Bilabial closure measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC7509306/).
+- **Raw UniLS and FLAME.** Native jaw rotation and all 100 expression coefficients were decoded together using the original identity and independent timestamps. The raw jaw scalar alone cannot measure lip contact. Head-local DECA inner-lip landmarks agreed with the approach to closure in the /p/ and /b/ intervals. Synthetic sagittal mesh slices confirmed that the marked inner surfaces come together and overlap slightly in generic neutral FLAME. Some human closures were only near-closures or appeared on an earlier or later 25 FPS frame in FLAME, including “Mm.” The source geometry therefore carries some closure, with fit and timing discrepancies that precede retargeting. Negative FLAME aperture means projected overlap, which is capped at zero when computing the physical target.
+- **Commanded Kian pose.** The landmark-only fit used the outer vermilion and mouth corners. It minimized average point displacement without measuring contact at the seam. This left gaps even on frames with closure in the source fit. The rig uses an already sealed neutral scan. The fit needed to preserve that geometry on near-closed source frames.
+- **Simulated Kian pose.** The jaw can settle into a seal from the existing neutral target. At joint minimum, the skin actually crosses by about **1.8 mm** at the central rim, so driving to the limit is unsuitable. Neutral measured −0.17 to −0.14 mm vertically with less than 0.39 mm depth separation. A small lip-only adjustment stayed closed, and a coordinated jaw/lip static test settled at a maximum gap of **0.462 mm**. By contrast, when starting at 0.15 rad jaw opening, commanded holds of 40, 80, 120 and 200 ms missed complete closure. On the 400 ms jaw-to-neutral hold it first closed **172 ms** after the target frame and remained closed for 214 ms. The alternative coordinated target in that test reached 0.526 mm, just outside tolerance. Pilot jaw lag remained **40–80 ms**. Exact force/contact at the scan does not exist in the simulator. These are geometric closure tests of the deformed visual lips.
+- **Rendered image.** The closed neutral pose is visible in the actuator video. A residual side slit can remain when the centre qualifies as closed, especially from a turned head. Lip separation is measurable before rendering. Final media timings and output audio match the input frames and waveform, so encoding does not explain the missing closures.
+
+| Audited human frame | FLAME central gap, mm | Kian before command / actual, mm | Kian corrected command / actual, mm |
+|---|---:|---:|---:|
+| P0120A 43.033 s, near /m/ in “month” | 0.48 | 6.59 / 8.80 | 2.10 / 7.14 |
+| P0045 236.500 s, “Mm” | 0.80 | 3.58 / 4.77 | 1.07 / 2.99 |
+| P0071 6.633 s, /p/ in “put” | −2.09 | 1.31 / 5.48 | 0.38 / 4.06 |
+| P0071 9.467 s, /b/ in “booked” | −0.94 | 3.14 / 4.64 | 1.23 / 2.91 |
+| P0320A 45.967 s, “membership” | −0.65 | 4.32 / 4.47 | 2.13 / 2.34 |
+| P0071 9.800 s, smile while speaking | 8.91 | 9.17 / 8.71 | 9.17 / 8.70 |
+
+The nearest prepared timestamp differs from the cited human frame by up to 20 ms on the 25 FPS grid. The table uses the widest signed central gap. It does not classify closure at the mouth corners. Full per-frame measurements, source timestamps and nearby geometry are in `source-lip-audit.json`.
+
+### Correction and verification
+
+The original bounded outer-landmark fit runs first. For FLAME central gaps up to 0.5 mm the correction gives full weight to preserving contact, and its influence drops smoothly to zero at 2 mm. It measures three FLAME inner-lip gaps and Kian's corresponding skinned seam. The Kian points come from the shared outer/oral scan boundary, with the opposed rims distinguished by jaw skinning influence. Sparse kinematics agreed with the full MuJoCo deformed surface within **0.051 μm** on twelve combined poses.
+
+The secondary bounded solve adjusts the six lip slides by at most 2 mm each and allows the jaw to approach neutral by at most 0.04 rad. It penalizes departures from the old pose and depth displacement. Seven rim stations keep corrected targets above clearance derived from the sealed neutral scan where feasible and guard against deepening existing overlap. The phase keeps source times, joint limits, simulator geometry and servo settings. The correction uses no sound or phoneme labels. Calibration uses isolated geometry probes and neutral geometry. The six pilot pairs and the fresh S1322 pair are evaluation only. The landmark-only path is retained as `--baseline` and reproduced archived commands to **4.8e−18** native units.
+
+**Closure tolerance.** All three stations spanning ±10 mm must have a vertical separation within ±0.5 mm and depth mismatch at most 2 mm. This is a visual contact tolerance above the neutral scan seam variation. The wider diagnostic applies the same tolerance at seven stations spanning ±17 mm. Signed gaps below −0.5 mm are overlap proxies. The wider check and cross-section plots sample the actual deformed surface. They do not establish freedom from triangle intersections over the entire lip surface.
+
+| Metric across 5,600 frames, 14 tracks | Before | Corrected |
+|---|---:|---:|
+| Mean central aperture error against scaled FLAME, commanded / actual | 2.16 / 2.32 mm | 1.63 / 1.80 mm |
+| Mean widest actual gap on 1,938 FLAME near-closure frames | 2.28 mm | 1.08 mm |
+| Minimum widest actual signed central gap | −0.83 mm | −0.39 mm |
+| Actual central closure on FLAME near-closure frames | 62 / 1,938 | 753 / 1,938 |
+| Actual wider-rim closure on source near-closure frames | 0 / 1,938 | 70 / 1,938 |
+| Actual central closure on 236 source-near-closure frames marked speaking | 0 / 236 | 21 / 236 |
+| Actual central closure events / total duration, all frames | 8 / 2.56 s | 38 / 30.52 s |
+| Median absolute onset error against overlapping FLAME closure events | 280 ms, 5 events | 200 ms, 22 events |
+| Actual central / wider station overlap frames | 91 / 362 | 0 / 277 |
+| Outer lip landmark RMS, mean of per-track RMS | 3.16 mm | 3.39 mm |
+| Mouth width delta RMS | 2.03 mm | 2.03 mm |
+| Frames with a lip slide at a limit | 588 | 811 |
+| Actual jaw tracking MAE, mean of per-track MAE | 0.0097 rad | 0.0103 rad |
+
+The aggregate includes the flagged S0032 quiet pair for geometry. Outside that pair, matched central closure improved from **5 to 203** of 1,269 frames. Test-split mean actual aperture error dropped from 2.32 to 1.79 mm and the fresh S1322 pair from 2.04 to 1.54 mm. S1322 gained nine central closure frames and no wider-rim simulated closures. The two S1304 validation tracks remained above the 0.5 mm tolerance even as mean actual error improved from 3.56 to 3.16 mm. One P1125 central closure frame was lost. The 200 ms timing statistic compares different sets of matched events and includes slow and quiet closures. It does not establish bilabial timing accuracy.
+
+Brows, lids, cheeks, nose and mouth-corner width retained their measured kinematic results. Outer-lip RMS, chin RMS (3.19 to 3.39 mm) and slide saturation quantify the trade-off. Kian reported zero collision-proxy contacts and zero simulation warnings. Several trajectories still exhibit lateral overlap in the sampled surfaces. Worst lateral depth of signed vertical overlap was about 1.87 mm both before and after. That residual and the increased saturation keep this a geometry improvement with limitations.
+
+The 19 Phase 3 regressions passed, including sparse versus full skin geometry, reachable static closure, isolated head/eye behavior, exact neutral, frame/window reproducibility, and checked bounds. The original timing regression passed with synthetic stereo chirps at 25 and 30 FPS. Early tests exposed both a jaw-minimum regression and lateral overclosure in the first jaw/lip correction. Constraining jaw travel toward neutral and adding the wider clearance guard addressed those failures. A later check exposed one-frame lip-slide reversals up to 8.63 mm in the uncapped correction. Capping the local slide correction at 2 mm restored the original 5.11 mm maximum. The 95th percentile rose from 0.58 to 0.89 mm. The constrained solver logged trial steps at the bounds in the earlier uncapped runs. When that solver cannot certify a candidate, the update is shortened to the first feasible clearance plane. The sparse source reader also reports decode errors when probing unfetched video packets. The selected source excerpt and all finished MP4 frames decoded successfully.
+
+### Reproduce and inspect
+
+Run from `~/vera` on Jiachen. The inputs are the frozen Phase 2 pilot, S1322 from the Phase 3 fresh integration check, and bounded Meta source extracts. No new motion fits or dataset changes are needed.
+
+~~~bash
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+.venv-gpu/bin/python -m unittest -v faceplex.adaptor.test_verify
+.venv-gpu/bin/python -m faceplex.adaptor.verify_lip_closure
+MUJOCO_GL=egl PYOPENGL_PLATFORM=egl .venv-gpu/bin/python -m faceplex.adaptor.render_lip_review
+~~~
+
+Generated traces, waveform/landmark audits, cross-section images and logs are under `/media/Data/vera/rthakur/data/faceplex/phase3/lip-closure/`. The `videos/` directory contains these five reviews.
+
+| Video | Contents |
+|---|---|
+| `lip-closure-before-vs-after.mp4` | P0045 listening, “Mm” and closed-mouth smile |
+| `human-vs-flame-vs-kian-corrected.mp4` | P0320A original video, reconstruction and corrected simulator on a shared timeline |
+| `lip-closure-actuator-test.mp4` | Neutral seal and timed closure holds with silence |
+| `rapid-speech-before-vs-after.mp4` | P0071 /p/ and /b/ with rapid opening and closing |
+| `lip-closure-held-out-conversation.mp4` | Full S1322 excerpt with both original audio channels and P0071 shown |
+
+All are 25 FPS with consecutive timestamps and live aperture plots. Strict FFmpeg decode passed for all five videos. The final waveform checks found a zero-sample mux offset in every speech track, including both channels of the held-out video. Start with the actuator test for the rig's actual closure and the rapid-speech comparison for the remaining timing failure. The correction resolves part of the retargeting error. Source timing and tracking issues and actuator lag still block lip-sync training.
+
+The [lip-closure bottleneck audit](LIP_BOTTLENECK.md) separately measures source fit, kinematic retargeting and jaw dynamics. Its bounded objective and controller experiments are isolated from the current adaptor and simulator. The training blocker remains.

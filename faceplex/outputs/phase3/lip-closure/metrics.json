@@ -1,0 +1,2423 @@
+{
+  "surface_comparison_max_error_um": 0.050759171518754975,
+  "actuators": {
+    "neutral": {
+      "held": [
+        [
+          [
+            -0.12025468191022293,
+            0.0031412702528391123,
+            -0.17152072455734607
+          ],
+          [
+            0.38835076377878586,
+            0.035157971088617714,
+            -0.14245229467314824
+          ],
+          [
+            -0.3272527105139117,
+            -0.0016938721493133663,
+            -0.17215889077977498
+          ]
+        ],
+        [
+          [
+            -0.12025468191022293,
+            0.0031412702528391123,
+            -0.17152072455734607
+          ],
+          [
+            0.38835076377878586,
+            0.035157971088617714,
+            -0.14245229467314824
+          ],
+          [
+            -0.3272527105139117,
+            -0.0016938721493133663,
+            -0.17215889077977498
+          ]
+        ]
+      ],
+      "closed": [
+        true,
+        true
+      ]
+    },
+    "jaw_min": {
+      "held": [
+        [
+          [
+            -0.8252712003098406,
+            0.0031412702528391123,
+            -1.8219458860244466
+          ],
+          [
+            -0.33278132878687694,
+            0.035157971088617714,
+            -1.8334794219037054
+          ],
+          [
+            -1.0334243328243842,
+            -0.0016938721493133663,
+            -1.824218698238643
+          ]
+        ],
+        [
+          [
+            -0.8204450519408019,
+            0.0031412702528182956,
+            -1.8103303008095637
+          ],
+          [
+            -0.3278450224679236,
+            0.035157971088617714,
+            -1.8215783497796123
+          ],
+          [
+            -1.0285902048221414,
+            -0.0016938721476861957,
+            -1.8125915681682925
+          ]
+        ]
+      ],
+      "closed": [
+        false,
+        false
+      ]
+    },
+    "lips_only": {
+      "held": [
+        [
+          [
+            -0.11555017318441718,
+            0.0031412702528391123,
+            -0.27176494363110454
+          ],
+          [
+            0.3891396464929531,
+            0.035157971088617714,
+            -0.39552519198545605
+          ],
+          [
+            -0.3226120256452497,
+            -0.0016938721493133663,
+            -0.265405563439354
+          ]
+        ],
+        [
+          [
+            -0.11555009467201227,
+            0.0031412702528373776,
+            -0.2717647644251142
+          ],
+          [
+            0.3891397266344021,
+            0.0351579710886176,
+            -0.3955250084042433
+          ],
+          [
+            -0.32261194699735596,
+            -0.0016938721493116315,
+            -0.26540538405461084
+          ]
+        ]
+      ],
+      "closed": [
+        true,
+        true
+      ]
+    },
+    "coordinated": {
+      "held": [
+        [
+          [
+            0.41274860722381734,
+            0.0031412702528391123,
+            0.4727106165923617
+          ],
+          [
+            0.9448171183539938,
+            0.035157971088617686,
+            0.33315649141801157
+          ],
+          [
+            0.20828585118638776,
+            -0.0016938721493133663,
+            0.46869203893660366
+          ]
+        ],
+        [
+          [
+            0.40778098218650916,
+            0.00314127025285299,
+            0.46167394153687896
+          ],
+          [
+            0.9397488404213616,
+            0.03515797108861766,
+            0.321852911800119
+          ],
+          [
+            0.20331203517925944,
+            -0.0016938721500402154,
+            0.4576444724207693
+          ]
+        ]
+      ],
+      "closed": [
+        true,
+        true
+      ]
+    },
+    "pulses": {
+      "hold_ms": [
+        40,
+        80,
+        120,
+        200,
+        400
+      ],
+      "achieved_closure_duration_ms": [
+        [
+          0,
+          0,
+          0,
+          0,
+          214
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "min_widest_gap_mm": [
+        [
+          7.399342024166013,
+          4.197132167241977,
+          2.255412659627816,
+          0.5528924959167791,
+          -0.08579100126306083
+        ],
+        [
+          7.495987244180463,
+          4.450663711304689,
+          2.65803493863518,
+          1.1018546603493231,
+          0.5256658948207121
+        ]
+      ],
+      "onset_after_target_frame_ms": [
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          172
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "record": "V00_S1320_I00000211_P0252_0080_0096",
+      "split": "test",
+      "frames": 400,
+      "source_closed": 92,
+      "source_closed_active": 4,
+      "baseline_delta": 4.7704895589362195e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 0.379295740418617,
+          "worst_station_gap_mm": 0.2812569785031055,
+          "aperture_absolute_error_sum_mm": 379.3175866652741,
+          "at_source_closed_max_gap_sum_mm": 112.08568050426497,
+          "events": 1,
+          "closed_frames": 2,
+          "source_closed_hits": 2,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            80
+          ],
+          "matched_onset_errors_ms": [
+            360
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.5183498521653535,
+          "worst_station_gap_mm": 0.4245568195414967,
+          "aperture_absolute_error_sum_mm": 475.00520713140844,
+          "at_source_closed_max_gap_sum_mm": 134.6624522253248,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9901585859424684
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 0,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          0.2812569785031055,
+          0.4245568195414967
+        ],
+        "jaw_tracking_mae_rad": 0.008802854629003043,
+        "outer_landmark_error_mm": {
+          "lip": 5.26929604752484,
+          "brow": 1.5830300348416195,
+          "lid": 0.4853731230790787,
+          "cheek": 2.836070934076736,
+          "nose": 0.5349786127677153,
+          "chin": 2.509000414430959,
+          "outer_aperture_delta_mm": 0.3106728099174367,
+          "mouth_width_delta_mm": 3.389205905367684,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.3130683712275553,
+          "worst_station_gap_mm": 0.27845392233993155,
+          "aperture_absolute_error_sum_mm": 292.69577501218174,
+          "at_source_closed_max_gap_sum_mm": 36.87147650170773,
+          "events": 5,
+          "closed_frames": 94,
+          "source_closed_hits": 92,
+          "active_source_closed_hits": 4,
+          "closed_with_source_open": 2,
+          "closure_durations_ms": [
+            320,
+            960,
+            360,
+            80,
+            2040
+          ],
+          "matched_onset_errors_ms": [
+            -40,
+            0,
+            0,
+            0,
+            0
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.1670666255004158,
+          "worst_station_gap_mm": 0.027952706318681853,
+          "aperture_absolute_error_sum_mm": 399.74208158031786,
+          "at_source_closed_max_gap_sum_mm": 63.6849039593722,
+          "events": 4,
+          "closed_frames": 68,
+          "source_closed_hits": 67,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 1,
+          "closure_durations_ms": [
+            40,
+            720,
+            120,
+            1840
+          ],
+          "matched_onset_errors_ms": [
+            240,
+            240,
+            200
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9898036431035561
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 0,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          0.27109864582464116,
+          0.027952706318681853
+        ],
+        "jaw_tracking_mae_rad": 0.009096640689722957,
+        "outer_landmark_error_mm": {
+          "lip": 5.293390088378725,
+          "brow": 1.5830300348416195,
+          "lid": 0.4853731230790787,
+          "cheek": 2.836070934076736,
+          "nose": 0.5349786127677153,
+          "chin": 2.638636017506218,
+          "outer_aperture_delta_mm": 0.8548200340451256,
+          "mouth_width_delta_mm": 3.389205905367684,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S1320_I00000211_P1125_0080_0096",
+      "split": "test",
+      "frames": 400,
+      "source_closed": 52,
+      "source_closed_active": 4,
+      "baseline_delta": 3.469446951953614e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": -0.5707369602395638,
+          "worst_station_gap_mm": -0.6462203814664169,
+          "aperture_absolute_error_sum_mm": 1458.1298507723031,
+          "at_source_closed_max_gap_sum_mm": 214.5961074885007,
+          "events": 2,
+          "closed_frames": 6,
+          "source_closed_hits": 6,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            80,
+            160
+          ],
+          "matched_onset_errors_ms": [
+            0
+          ],
+          "seam_overlap_proxy_frames": 2,
+          "seam_overlap_proxy_at_source_closure": 2
+        },
+        "actual": {
+          "min_max_gap_mm": -0.1798156739912446,
+          "worst_station_gap_mm": -0.197346812408232,
+          "aperture_absolute_error_sum_mm": 1633.257437432611,
+          "at_source_closed_max_gap_sum_mm": 247.61587108434676,
+          "events": 1,
+          "closed_frames": 5,
+          "source_closed_hits": 5,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            200
+          ],
+          "matched_onset_errors_ms": [
+            120
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9603687176889353
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 16,
+        "side_overlap_frames": [
+          2,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.6462203814664169,
+          -0.197346812408232
+        ],
+        "jaw_tracking_mae_rad": 0.023956792337950325,
+        "outer_landmark_error_mm": {
+          "lip": 2.596625073181582,
+          "brow": 0.6505397411285732,
+          "lid": 0.6765436070351174,
+          "cheek": 1.536359542889742,
+          "nose": 0.5888109144527672,
+          "chin": 3.0820335916719315,
+          "outer_aperture_delta_mm": 0.24125572879024165,
+          "mouth_width_delta_mm": 1.1473472013280563,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": -0.22455614428369686,
+          "worst_station_gap_mm": -0.30226796495847613,
+          "aperture_absolute_error_sum_mm": 1207.328970313743,
+          "at_source_closed_max_gap_sum_mm": 45.68197880108672,
+          "events": 1,
+          "closed_frames": 8,
+          "source_closed_hits": 8,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            320
+          ],
+          "matched_onset_errors_ms": [
+            0
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": -0.1309801161223853,
+          "worst_station_gap_mm": -0.1506559477964381,
+          "aperture_absolute_error_sum_mm": 1399.106718389321,
+          "at_source_closed_max_gap_sum_mm": 95.64027429275329,
+          "events": 1,
+          "closed_frames": 4,
+          "source_closed_hits": 4,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            160
+          ],
+          "matched_onset_errors_ms": [
+            160
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9638976843868872
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 17,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.30226796495847613,
+          -0.1506559477964381
+        ],
+        "jaw_tracking_mae_rad": 0.026159671033357944,
+        "outer_landmark_error_mm": {
+          "lip": 2.785461517575186,
+          "brow": 0.6505397411285732,
+          "lid": 0.6765436070351174,
+          "cheek": 1.536359542889742,
+          "nose": 0.5888109144527672,
+          "chin": 3.3950454881087273,
+          "outer_aperture_delta_mm": 1.984714919525169,
+          "mouth_width_delta_mm": 1.1473472013280563,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S1321_I00000211_P0625_0000_0016",
+      "split": "test",
+      "frames": 400,
+      "source_closed": 189,
+      "source_closed_active": 17,
+      "baseline_delta": 1.734723475976807e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 1.5525906115454944,
+          "worst_station_gap_mm": 1.1574991096504479,
+          "aperture_absolute_error_sum_mm": 1008.7928063903594,
+          "at_source_closed_max_gap_sum_mm": 536.1093724194793,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 1.5969100241707348,
+          "worst_station_gap_mm": 1.251080113691759,
+          "aperture_absolute_error_sum_mm": 1050.942520595974,
+          "at_source_closed_max_gap_sum_mm": 595.0502081387647,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9892766987047166
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 90,
+        "side_overlap_frames": [
+          42,
+          44
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -1.8038275839958386,
+          -1.7289729478330713
+        ],
+        "jaw_tracking_mae_rad": 0.009522319533401644,
+        "outer_landmark_error_mm": {
+          "lip": 2.3675834777912628,
+          "brow": 1.2788709269064393,
+          "lid": 0.8216475995605313,
+          "cheek": 1.8672539956720056,
+          "nose": 0.6484205225157122,
+          "chin": 5.272850413564267,
+          "outer_aperture_delta_mm": 0.29548132263199717,
+          "mouth_width_delta_mm": 1.1279927378166388,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.550687394572924,
+          "worst_station_gap_mm": 0.3404932880685524,
+          "aperture_absolute_error_sum_mm": 818.6174428921647,
+          "at_source_closed_max_gap_sum_mm": 363.9333093049114,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.8336687373008758,
+          "worst_station_gap_mm": 0.5472816680537479,
+          "aperture_absolute_error_sum_mm": 867.7196319127731,
+          "at_source_closed_max_gap_sum_mm": 426.2064520980182,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9877557715934706
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 200,
+        "side_overlap_frames": [
+          42,
+          44
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -1.8038275839958386,
+          -1.7289717732575927
+        ],
+        "jaw_tracking_mae_rad": 0.009917116361714207,
+        "outer_landmark_error_mm": {
+          "lip": 2.584737866790475,
+          "brow": 1.2788709269064393,
+          "lid": 0.8216475995605313,
+          "cheek": 1.8672539956720056,
+          "nose": 0.6484205225157122,
+          "chin": 5.395120951865829,
+          "outer_aperture_delta_mm": 1.9605723717049297,
+          "mouth_width_delta_mm": 1.1279927378166388,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S1321_I00000211_P1126_0000_0016",
+      "split": "test",
+      "frames": 400,
+      "source_closed": 245,
+      "source_closed_active": 31,
+      "baseline_delta": 3.903127820947816e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 1.219120188131244,
+          "worst_station_gap_mm": 0.6320361720816501,
+          "aperture_absolute_error_sum_mm": 757.4144177047264,
+          "at_source_closed_max_gap_sum_mm": 534.296764537911,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 1.5213176311703185,
+          "worst_station_gap_mm": 0.8622934128881266,
+          "aperture_absolute_error_sum_mm": 778.3347783920626,
+          "at_source_closed_max_gap_sum_mm": 559.2745487387201,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9881520427570997
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 0,
+        "side_overlap_frames": [
+          216,
+          209
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -2.0301870149124697,
+          -1.868330308187116
+        ],
+        "jaw_tracking_mae_rad": 0.003788987584725379,
+        "outer_landmark_error_mm": {
+          "lip": 1.5015543797080264,
+          "brow": 0.5004881272720839,
+          "lid": 0.8379591419797382,
+          "cheek": 1.239842327784902,
+          "nose": 0.5772163503605351,
+          "chin": 3.052282674050895,
+          "outer_aperture_delta_mm": 0.1232247540303378,
+          "mouth_width_delta_mm": 1.8785060320827758,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.4691541864027954,
+          "worst_station_gap_mm": 0.3467079086822075,
+          "aperture_absolute_error_sum_mm": 362.1949430532096,
+          "at_source_closed_max_gap_sum_mm": 278.04615434284415,
+          "events": 3,
+          "closed_frames": 12,
+          "source_closed_hits": 12,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            200,
+            120,
+            160
+          ],
+          "matched_onset_errors_ms": [
+            0
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.5052963461398343,
+          "worst_station_gap_mm": 0.3032261301061795,
+          "aperture_absolute_error_sum_mm": 384.65447705115065,
+          "at_source_closed_max_gap_sum_mm": 303.1838258663473,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9881847565142026
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 1,
+        "side_overlap_frames": [
+          216,
+          212
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -2.0301870149124697,
+          -1.8691999832457507
+        ],
+        "jaw_tracking_mae_rad": 0.003864608297284025,
+        "outer_landmark_error_mm": {
+          "lip": 2.1493335204878408,
+          "brow": 0.5004881272720839,
+          "lid": 0.8379591419797382,
+          "cheek": 1.239842327784902,
+          "nose": 0.5772163503605351,
+          "chin": 3.25940134161834,
+          "outer_aperture_delta_mm": 2.9440187685660697,
+          "mouth_width_delta_mm": 1.8785060320827758,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S0030_I00000128_P0045_0224_0240",
+      "split": "train",
+      "frames": 400,
+      "source_closed": 21,
+      "source_closed_active": 1,
+      "baseline_delta": 2.168404344971009e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 0.6603615631281048,
+          "worst_station_gap_mm": 0.5870543146023546,
+          "aperture_absolute_error_sum_mm": 935.1925502366505,
+          "at_source_closed_max_gap_sum_mm": 26.421098657995568,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.6741508984566478,
+          "worst_station_gap_mm": 0.6019024915325244,
+          "aperture_absolute_error_sum_mm": 980.1467376656715,
+          "at_source_closed_max_gap_sum_mm": 31.76624127128817,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9893409690886211
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 0,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          0.5870543146023546,
+          0.6019024915325244
+        ],
+        "jaw_tracking_mae_rad": 0.0039002139580416838,
+        "outer_landmark_error_mm": {
+          "lip": 2.181261376279656,
+          "brow": 0.7628309104287797,
+          "lid": 0.5392047704027036,
+          "cheek": 1.030022950189288,
+          "nose": 0.31862393877985873,
+          "chin": 3.557215175409234,
+          "outer_aperture_delta_mm": 0.11813042579019695,
+          "mouth_width_delta_mm": 0.9716260786727261,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.33363669912457594,
+          "worst_station_gap_mm": 0.3002434295612741,
+          "aperture_absolute_error_sum_mm": 911.6469313920111,
+          "at_source_closed_max_gap_sum_mm": 8.890903811373642,
+          "events": 1,
+          "closed_frames": 20,
+          "source_closed_hits": 20,
+          "active_source_closed_hits": 1,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            800
+          ],
+          "matched_onset_errors_ms": [
+            0
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.2711108656045999,
+          "worst_station_gap_mm": 0.23838916922273856,
+          "aperture_absolute_error_sum_mm": 958.6171060687018,
+          "at_source_closed_max_gap_sum_mm": 15.050752631874985,
+          "events": 1,
+          "closed_frames": 13,
+          "source_closed_hits": 13,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            520
+          ],
+          "matched_onset_errors_ms": [
+            160
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9892738678224816
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 0,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.16467626262063606,
+          0.23838916922273856
+        ],
+        "jaw_tracking_mae_rad": 0.004042188653697835,
+        "outer_landmark_error_mm": {
+          "lip": 2.222310716148567,
+          "brow": 0.7628309104287797,
+          "lid": 0.5392047704027036,
+          "cheek": 1.030022950189288,
+          "nose": 0.31862393877985873,
+          "chin": 3.5690559908263855,
+          "outer_aperture_delta_mm": 0.7731369223069342,
+          "mouth_width_delta_mm": 0.9716260786727261,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S0030_I00000128_P0046_0224_0240",
+      "split": "train",
+      "frames": 400,
+      "source_closed": 205,
+      "source_closed_active": 100,
+      "baseline_delta": 2.6020852139652106e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 1.4566103573592573,
+          "worst_station_gap_mm": 1.1475299091145696,
+          "aperture_absolute_error_sum_mm": 760.4198238297404,
+          "at_source_closed_max_gap_sum_mm": 447.7636536108005,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 1.6165867253576036,
+          "worst_station_gap_mm": 1.3170689547982728,
+          "aperture_absolute_error_sum_mm": 759.8977941550828,
+          "at_source_closed_max_gap_sum_mm": 479.3184943205507,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9718272442905097
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 47,
+        "side_overlap_frames": [
+          17,
+          17
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -1.266203338299507,
+          -1.1488330172258894
+        ],
+        "jaw_tracking_mae_rad": 0.004233231071909347,
+        "outer_landmark_error_mm": {
+          "lip": 1.2701336990880645,
+          "brow": 0.7745274023926557,
+          "lid": 0.6695703121277654,
+          "cheek": 0.7445726620342076,
+          "nose": 0.5075494131787409,
+          "chin": 3.1700949507917637,
+          "outer_aperture_delta_mm": 0.23362982625997814,
+          "mouth_width_delta_mm": 0.7427436672753718,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.39115777735404533,
+          "worst_station_gap_mm": 0.31976469776214683,
+          "aperture_absolute_error_sum_mm": 384.9362861384068,
+          "at_source_closed_max_gap_sum_mm": 146.42211970677369,
+          "events": 16,
+          "closed_frames": 111,
+          "source_closed_hits": 108,
+          "active_source_closed_hits": 55,
+          "closed_with_source_open": 3,
+          "closure_durations_ms": [
+            120,
+            640,
+            40,
+            80,
+            240,
+            40,
+            280,
+            440,
+            320,
+            40,
+            80,
+            280,
+            120,
+            80,
+            1400,
+            240
+          ],
+          "matched_onset_errors_ms": [
+            0,
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            40,
+            40,
+            80,
+            40,
+            200,
+            -80,
+            0,
+            120,
+            -40,
+            0
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.25474071985551183,
+          "worst_station_gap_mm": 0.1236865365522033,
+          "aperture_absolute_error_sum_mm": 392.0523323092673,
+          "at_source_closed_max_gap_sum_mm": 184.1442859321993,
+          "events": 6,
+          "closed_frames": 64,
+          "source_closed_hits": 61,
+          "active_source_closed_hits": 20,
+          "closed_with_source_open": 3,
+          "closure_durations_ms": [
+            400,
+            80,
+            400,
+            240,
+            40,
+            1400
+          ],
+          "matched_onset_errors_ms": [
+            200,
+            240,
+            160,
+            120,
+            160,
+            40
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9666330722528581
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 41,
+        "side_overlap_frames": [
+          17,
+          19
+        ],
+        "full_rim_source_closed_hits": [
+          57,
+          26
+        ],
+        "worst_full_rim_gap_mm": [
+          -1.266203338299507,
+          -1.1764355943436264
+        ],
+        "jaw_tracking_mae_rad": 0.005271076566970587,
+        "outer_landmark_error_mm": {
+          "lip": 1.9327069961890444,
+          "brow": 0.7745274023926557,
+          "lid": 0.6695703121277654,
+          "cheek": 0.7445726620342076,
+          "nose": 0.5075494131787409,
+          "chin": 3.473167797913276,
+          "outer_aperture_delta_mm": 2.695847881120003,
+          "mouth_width_delta_mm": 0.7427436672753718,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S0032_I00000481_P0049_0016_0032",
+      "split": "train",
+      "frames": 400,
+      "source_closed": 400,
+      "source_closed_active": 0,
+      "baseline_delta": 3.469446951953614e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 0.9512837529844914,
+          "worst_station_gap_mm": 0.5626098396094501,
+          "aperture_absolute_error_sum_mm": 619.5691052113485,
+          "at_source_closed_max_gap_sum_mm": 660.8765599724788,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.9584177519748049,
+          "worst_station_gap_mm": 0.5658273862107557,
+          "aperture_absolute_error_sum_mm": 618.3483329413907,
+          "at_source_closed_max_gap_sum_mm": 659.6549893786564,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9917441866627438
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 43,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.1900000827553261,
+          -0.1835285259526448
+        ],
+        "jaw_tracking_mae_rad": 0.0006514797434115905,
+        "outer_landmark_error_mm": {
+          "lip": 3.0892302507810667,
+          "brow": 0.5979626749140138,
+          "lid": 0.5491157206076314,
+          "cheek": 1.0666018187588266,
+          "nose": 0.5777324965203721,
+          "chin": 3.389055965470872,
+          "outer_aperture_delta_mm": 0.21615327050212926,
+          "mouth_width_delta_mm": 0.8211625072246679,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.37971454342910355,
+          "worst_station_gap_mm": 0.2880017000920221,
+          "aperture_absolute_error_sum_mm": 181.14968686598127,
+          "at_source_closed_max_gap_sum_mm": 202.68838384791732,
+          "events": 2,
+          "closed_frames": 343,
+          "source_closed_hits": 343,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            13240,
+            480
+          ],
+          "matched_onset_errors_ms": [
+            1960
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.30179568877469753,
+          "worst_station_gap_mm": 0.16945044216955252,
+          "aperture_absolute_error_sum_mm": 181.59615784267328,
+          "at_source_closed_max_gap_sum_mm": 203.15884632754052,
+          "events": 14,
+          "closed_frames": 307,
+          "source_closed_hits": 307,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            1560,
+            160,
+            240,
+            1000,
+            80,
+            80,
+            7200,
+            80,
+            200,
+            80,
+            40,
+            200,
+            1120,
+            240
+          ],
+          "matched_onset_errors_ms": [
+            2280
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9938244027923829
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 139,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          59,
+          41
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.1900000827553261,
+          -0.19696694640879836
+        ],
+        "jaw_tracking_mae_rad": 0.00047214972159515217,
+        "outer_landmark_error_mm": {
+          "lip": 3.470926554656196,
+          "brow": 0.5979626749140138,
+          "lid": 0.5491157206076314,
+          "cheek": 1.0666018187588266,
+          "nose": 0.5777324965203721,
+          "chin": 3.7991420781808056,
+          "outer_aperture_delta_mm": 2.297892546349462,
+          "mouth_width_delta_mm": 0.8211625072246679,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S0032_I00000481_P0050_0016_0032",
+      "split": "train",
+      "frames": 400,
+      "source_closed": 269,
+      "source_closed_active": 0,
+      "baseline_delta": 3.903127820947816e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": -0.9949466222208547,
+          "worst_station_gap_mm": -1.3859010718434983,
+          "aperture_absolute_error_sum_mm": 404.1470572644325,
+          "at_source_closed_max_gap_sum_mm": 120.22756290386309,
+          "events": 9,
+          "closed_frames": 59,
+          "source_closed_hits": 58,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 1,
+          "closure_durations_ms": [
+            1040,
+            80,
+            40,
+            40,
+            80,
+            120,
+            120,
+            800,
+            40
+          ],
+          "matched_onset_errors_ms": [
+            2160,
+            200,
+            1680,
+            1640,
+            240
+          ],
+          "seam_overlap_proxy_frames": 91,
+          "seam_overlap_proxy_at_source_closure": 91
+        },
+        "actual": {
+          "min_max_gap_mm": -0.8337556907495741,
+          "worst_station_gap_mm": -1.242715647031524,
+          "aperture_absolute_error_sum_mm": 469.38566159576783,
+          "at_source_closed_max_gap_sum_mm": 138.92286550027382,
+          "events": 7,
+          "closed_frames": 59,
+          "source_closed_hits": 57,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 2,
+          "closure_durations_ms": [
+            1160,
+            40,
+            80,
+            120,
+            160,
+            760,
+            40
+          ],
+          "matched_onset_errors_ms": [
+            2080,
+            40,
+            1680,
+            280
+          ],
+          "seam_overlap_proxy_frames": 91,
+          "seam_overlap_proxy_at_source_closure": 91
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9975236925342575
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 92,
+        "side_overlap_frames": [
+          91,
+          91
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -1.3859010718434983,
+          -1.242715647031524
+        ],
+        "jaw_tracking_mae_rad": 0.005638906571687523,
+        "outer_landmark_error_mm": {
+          "lip": 5.35692311750969,
+          "brow": 0.763985701915344,
+          "lid": 0.47578909533828795,
+          "cheek": 2.676810035710697,
+          "nose": 0.6927084366835474,
+          "chin": 2.7849403226244775,
+          "outer_aperture_delta_mm": 0.677797968928924,
+          "mouth_width_delta_mm": 3.3358995558681874,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": -0.275472561941964,
+          "worst_station_gap_mm": -0.4747514192611907,
+          "aperture_absolute_error_sum_mm": 294.25428464375926,
+          "at_source_closed_max_gap_sum_mm": 37.01264801171638,
+          "events": 7,
+          "closed_frames": 265,
+          "source_closed_hits": 263,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 2,
+          "closure_durations_ms": [
+            3280,
+            40,
+            280,
+            1960,
+            440,
+            3560,
+            1040
+          ],
+          "matched_onset_errors_ms": [
+            0,
+            40,
+            0,
+            0,
+            0,
+            40
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": -0.3877711920225735,
+          "worst_station_gap_mm": -0.41691844802330125,
+          "aperture_absolute_error_sum_mm": 362.19803725106993,
+          "at_source_closed_max_gap_sum_mm": 54.680171141747465,
+          "events": 6,
+          "closed_frames": 247,
+          "source_closed_hits": 243,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 4,
+          "closure_durations_ms": [
+            3320,
+            200,
+            1920,
+            40,
+            3520,
+            880
+          ],
+          "matched_onset_errors_ms": [
+            0,
+            80,
+            80,
+            440,
+            200
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9974719835818696
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 92,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          2,
+          1
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.4747514192611907,
+          -0.41691844802330125
+        ],
+        "jaw_tracking_mae_rad": 0.005584549470024145,
+        "outer_landmark_error_mm": {
+          "lip": 5.404368480067146,
+          "brow": 0.763985701915344,
+          "lid": 0.47578909533828795,
+          "cheek": 2.676810035710697,
+          "nose": 0.6927084366835474,
+          "chin": 2.8809887735076916,
+          "outer_aperture_delta_mm": 1.1865636026734283,
+          "mouth_width_delta_mm": 3.3358995558681874,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S0033_I00000135_P0051_0160_0176",
+      "split": "train",
+      "frames": 400,
+      "source_closed": 193,
+      "source_closed_active": 10,
+      "baseline_delta": 3.0357660829594124e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 0.8280137182526681,
+          "worst_station_gap_mm": 0.1743743795210445,
+          "aperture_absolute_error_sum_mm": 908.631826856682,
+          "at_source_closed_max_gap_sum_mm": 441.7651905991633,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.8620004298257669,
+          "worst_station_gap_mm": 0.2622444256269313,
+          "aperture_absolute_error_sum_mm": 933.2811715677017,
+          "at_source_closed_max_gap_sum_mm": 461.94318370512804,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9941821146578104
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 55,
+        "side_overlap_frames": [
+          5,
+          1
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.6529655054067149,
+          -0.5292652367312606
+        ],
+        "jaw_tracking_mae_rad": 0.007625348891350918,
+        "outer_landmark_error_mm": {
+          "lip": 3.5150689185343587,
+          "brow": 0.7506088039191718,
+          "lid": 0.5793041227016282,
+          "cheek": 1.7373136408006367,
+          "nose": 0.5065776550135392,
+          "chin": 2.112699811263237,
+          "outer_aperture_delta_mm": 0.25486806635170633,
+          "mouth_width_delta_mm": 2.5675627277332955,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.4005469195008035,
+          "worst_station_gap_mm": 0.1687876026345847,
+          "aperture_absolute_error_sum_mm": 641.7161216687132,
+          "at_source_closed_max_gap_sum_mm": 176.47058732475097,
+          "events": 4,
+          "closed_frames": 31,
+          "source_closed_hits": 31,
+          "active_source_closed_hits": 6,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            160,
+            640,
+            400,
+            40
+          ],
+          "matched_onset_errors_ms": [
+            920,
+            0,
+            40
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.3270477363416305,
+          "worst_station_gap_mm": 0.0450519478775932,
+          "aperture_absolute_error_sum_mm": 672.3532433346791,
+          "at_source_closed_max_gap_sum_mm": 199.98057090866826,
+          "events": 3,
+          "closed_frames": 44,
+          "source_closed_hits": 44,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            360,
+            1200,
+            200
+          ],
+          "matched_onset_errors_ms": [
+            1040,
+            240
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9938612892169613
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 72,
+        "side_overlap_frames": [
+          5,
+          2
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          2
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.6529655054067149,
+          -0.5465414842709613
+        ],
+        "jaw_tracking_mae_rad": 0.007885773445236704,
+        "outer_landmark_error_mm": {
+          "lip": 3.7173707160389715,
+          "brow": 0.7506088039191718,
+          "lid": 0.5793041227016282,
+          "cheek": 1.7373136408006367,
+          "nose": 0.5065776550135392,
+          "chin": 2.229065835290563,
+          "outer_aperture_delta_mm": 2.417323587784766,
+          "mouth_width_delta_mm": 2.5675627277332955,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S0033_I00000135_P0052_0160_0176",
+      "split": "train",
+      "frames": 400,
+      "source_closed": 29,
+      "source_closed_active": 13,
+      "baseline_delta": 3.469446951953614e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 1.8831024192839385,
+          "worst_station_gap_mm": 1.756952637443153,
+          "aperture_absolute_error_sum_mm": 773.2696563630534,
+          "at_source_closed_max_gap_sum_mm": 93.36508493969066,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 1.9195905659297672,
+          "worst_station_gap_mm": 1.8031824615805936,
+          "aperture_absolute_error_sum_mm": 791.5581240311554,
+          "at_source_closed_max_gap_sum_mm": 116.31146023725422,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.993168102144971
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 204,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          0.2547672105384993,
+          0.44662088352057094
+        ],
+        "jaw_tracking_mae_rad": 0.007558796179116776,
+        "outer_landmark_error_mm": {
+          "lip": 5.744205894230779,
+          "brow": 1.3541714846821011,
+          "lid": 0.8888943376017063,
+          "cheek": 2.9352210107901597,
+          "nose": 0.8508238917791887,
+          "chin": 2.3088936773386135,
+          "outer_aperture_delta_mm": 0.3847022257446809,
+          "mouth_width_delta_mm": 5.083512582035689,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.4588267407140828,
+          "worst_station_gap_mm": 0.3337361131316857,
+          "aperture_absolute_error_sum_mm": 689.6566273493161,
+          "at_source_closed_max_gap_sum_mm": 32.85397113657746,
+          "events": 1,
+          "closed_frames": 12,
+          "source_closed_hits": 11,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 1,
+          "closure_durations_ms": [
+            480
+          ],
+          "matched_onset_errors_ms": [
+            120
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.45249696296618264,
+          "worst_station_gap_mm": 0.31506356366391153,
+          "aperture_absolute_error_sum_mm": 710.6922290107209,
+          "at_source_closed_max_gap_sum_mm": 63.883814251826486,
+          "events": 1,
+          "closed_frames": 7,
+          "source_closed_hits": 5,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 2,
+          "closure_durations_ms": [
+            280
+          ],
+          "matched_onset_errors_ms": [
+            360
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9916130452347414
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 200,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.1828357650039414,
+          -0.42685061711175004
+        ],
+        "jaw_tracking_mae_rad": 0.008407592214901522,
+        "outer_landmark_error_mm": {
+          "lip": 5.799566796397763,
+          "brow": 1.3541714846821011,
+          "lid": 0.8888943376017063,
+          "cheek": 2.9352210107901597,
+          "nose": 0.8508238917791887,
+          "chin": 2.4394227993662367,
+          "outer_aperture_delta_mm": 1.5896987210765632,
+          "mouth_width_delta_mm": 5.083512582035689,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S1304_I00001187_P0120A_0032_0048",
+      "split": "val",
+      "frames": 400,
+      "source_closed": 17,
+      "source_closed_active": 7,
+      "baseline_delta": 3.0357660829594124e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 3.497263342851442,
+          "worst_station_gap_mm": 3.1998534205058617,
+          "aperture_absolute_error_sum_mm": 1429.1267158537971,
+          "at_source_closed_max_gap_sum_mm": 88.20049993198167,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 5.093320606551183,
+          "worst_station_gap_mm": 4.3322467467762085,
+          "aperture_absolute_error_sum_mm": 1573.0916270691946,
+          "at_source_closed_max_gap_sum_mm": 135.0287142300826,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9758471328536829
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 4,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          2.2732105263242874,
+          2.9032340129156244
+        ],
+        "jaw_tracking_mae_rad": 0.026715629428252775,
+        "outer_landmark_error_mm": {
+          "lip": 2.5361875937504665,
+          "brow": 0.9135821635635968,
+          "lid": 0.6963604430353546,
+          "cheek": 1.2118274834780414,
+          "nose": 0.4842389912246213,
+          "chin": 4.98336932833716,
+          "outer_aperture_delta_mm": 0.2120627691682553,
+          "mouth_width_delta_mm": 1.7661761837107048,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.6766910873713603,
+          "worst_station_gap_mm": 0.34659521379799135,
+          "aperture_absolute_error_sum_mm": 1261.727731033477,
+          "at_source_closed_max_gap_sum_mm": 16.412425120482965,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 1.1502792840274307,
+          "worst_station_gap_mm": 0.8142630467854323,
+          "aperture_absolute_error_sum_mm": 1426.0407662543944,
+          "at_source_closed_max_gap_sum_mm": 87.60597692354621,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9747532669245053
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 4,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.1894767507725978,
+          0.7463102848127776
+        ],
+        "jaw_tracking_mae_rad": 0.029433571897805107,
+        "outer_landmark_error_mm": {
+          "lip": 2.696712799066471,
+          "brow": 0.9135821635635968,
+          "lid": 0.6963604430353546,
+          "cheek": 1.2118274834780414,
+          "nose": 0.4842389912246213,
+          "chin": 5.286761776894986,
+          "outer_aperture_delta_mm": 1.8524192208138262,
+          "mouth_width_delta_mm": 1.7661761837107048,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S1304_I00001187_P0320A_0032_0048",
+      "split": "val",
+      "frames": 400,
+      "source_closed": 80,
+      "source_closed_active": 21,
+      "baseline_delta": 2.6020852139652106e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 2.8314604414708886,
+          "worst_station_gap_mm": 2.5259097172538185,
+          "aperture_absolute_error_sum_mm": 1253.0322127805762,
+          "at_source_closed_max_gap_sum_mm": 312.72928464635993,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 3.3906776043823723,
+          "worst_station_gap_mm": 2.904834941107874,
+          "aperture_absolute_error_sum_mm": 1271.4016356368707,
+          "at_source_closed_max_gap_sum_mm": 384.06668899472834,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9795004040982384
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 6,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.06813375041508918,
+          0.05483446569241879
+        ],
+        "jaw_tracking_mae_rad": 0.012038598917104024,
+        "outer_landmark_error_mm": {
+          "lip": 2.077795203748295,
+          "brow": 0.6466313736108354,
+          "lid": 0.787755185716557,
+          "cheek": 0.7088587164645124,
+          "nose": 0.4708045797786552,
+          "chin": 3.6214123821295923,
+          "outer_aperture_delta_mm": 0.10575427205261027,
+          "mouth_width_delta_mm": 1.4553942278092629,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.890231622087595,
+          "worst_station_gap_mm": 0.38266396090082255,
+          "aperture_absolute_error_sum_mm": 1076.3242539801468,
+          "at_source_closed_max_gap_sum_mm": 147.3727744612258,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 1.0331103483369255,
+          "worst_station_gap_mm": 0.5250968454249549,
+          "aperture_absolute_error_sum_mm": 1104.6827303377277,
+          "at_source_closed_max_gap_sum_mm": 231.1437241641737,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9781749202468899
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 15,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.1751947541031168,
+          -0.3084854598761483
+        ],
+        "jaw_tracking_mae_rad": 0.013160968242702466,
+        "outer_landmark_error_mm": {
+          "lip": 2.2820278564676904,
+          "brow": 0.6466313736108354,
+          "lid": 0.787755185716557,
+          "cheek": 0.7088587164645124,
+          "nose": 0.4708045797786552,
+          "chin": 3.7134434358752766,
+          "outer_aperture_delta_mm": 1.9899412782075936,
+          "mouth_width_delta_mm": 1.4553942278092629,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S1322_I00000006_P0071_0000_0016",
+      "split": "test",
+      "frames": 400,
+      "source_closed": 36,
+      "source_closed_active": 28,
+      "baseline_delta": 4.336808689942018e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 0.605410107957588,
+          "worst_station_gap_mm": 0.5204571044907444,
+          "aperture_absolute_error_sum_mm": 601.5086397832483,
+          "at_source_closed_max_gap_sum_mm": 67.21540284293636,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.9028625639963261,
+          "worst_station_gap_mm": 0.6944663060560463,
+          "aperture_absolute_error_sum_mm": 807.5597802988755,
+          "at_source_closed_max_gap_sum_mm": 135.72780544860382,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9723977939808862
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 17,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.1735221403195708,
+          0.6944663060560463
+        ],
+        "jaw_tracking_mae_rad": 0.018866728144328965,
+        "outer_landmark_error_mm": {
+          "lip": 4.0284275260965074,
+          "brow": 1.0013216736699726,
+          "lid": 0.6717148577908858,
+          "cheek": 1.894620821728757,
+          "nose": 0.5838343382406872,
+          "chin": 3.2004276768039226,
+          "outer_aperture_delta_mm": 0.3128656401370776,
+          "mouth_width_delta_mm": 2.555978785085365,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.328174264352242,
+          "worst_station_gap_mm": 0.3087774764094983,
+          "aperture_absolute_error_sum_mm": 546.7283325580427,
+          "at_source_closed_max_gap_sum_mm": 20.638332612464122,
+          "events": 8,
+          "closed_frames": 26,
+          "source_closed_hits": 26,
+          "active_source_closed_hits": 18,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            320,
+            40,
+            80,
+            80,
+            40,
+            280,
+            120,
+            80
+          ],
+          "matched_onset_errors_ms": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            40,
+            0
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.2104563681486829,
+          "worst_station_gap_mm": 0.14555216600099785,
+          "aperture_absolute_error_sum_mm": 773.2973519922573,
+          "at_source_closed_max_gap_sum_mm": 95.66486793195807,
+          "events": 2,
+          "closed_frames": 9,
+          "source_closed_hits": 9,
+          "active_source_closed_hits": 1,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [
+            320,
+            40
+          ],
+          "matched_onset_errors_ms": [
+            0,
+            240
+          ],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 40.0,
+            "correlation": 0.9711183593395383
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 16,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          1,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          -0.1791075857528121,
+          0.14555216600099785
+        ],
+        "jaw_tracking_mae_rad": 0.019448156348881376,
+        "outer_landmark_error_mm": {
+          "lip": 4.04549351008385,
+          "brow": 1.0013216736699726,
+          "lid": 0.6717148577908858,
+          "cheek": 1.894620821728757,
+          "nose": 0.5838343382406872,
+          "chin": 3.2231651782629838,
+          "outer_aperture_delta_mm": 0.7457746951321456,
+          "mouth_width_delta_mm": 2.555978785085365,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    },
+    {
+      "record": "V00_S1322_I00000006_P1127_0000_0016",
+      "split": "test",
+      "frames": 400,
+      "source_closed": 110,
+      "source_closed_active": 0,
+      "baseline_delta": 3.0357660829594124e-18,
+      "before": {
+        "command": {
+          "min_max_gap_mm": 2.70078258089948,
+          "worst_station_gap_mm": 2.254803400660643,
+          "aperture_absolute_error_sum_mm": 833.2142503024854,
+          "at_source_closed_max_gap_sum_mm": 339.1165812498333,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 2.7174956669736297,
+          "worst_station_gap_mm": 2.2881527661595054,
+          "aperture_absolute_error_sum_mm": 827.544369248221,
+          "at_source_closed_max_gap_sum_mm": 337.1947625916468,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9978317161126091
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 14,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          2.254803400660643,
+          2.2881527661595054
+        ],
+        "jaw_tracking_mae_rad": 0.002528378570918531,
+        "outer_landmark_error_mm": {
+          "lip": 2.72736592698561,
+          "brow": 0.7685483207802413,
+          "lid": 0.8565699448256516,
+          "cheek": 1.4753275207136032,
+          "nose": 0.6198153980088601,
+          "chin": 1.5912141048761188,
+          "outer_aperture_delta_mm": 0.20177969129311324,
+          "mouth_width_delta_mm": 1.6321685325854967,
+          "negative_outer_aperture_frames": 0
+        }
+      },
+      "after": {
+        "command": {
+          "min_max_gap_mm": 0.5262102480057956,
+          "worst_station_gap_mm": 0.35919786143089744,
+          "aperture_absolute_error_sum_mm": 469.4593384671723,
+          "at_source_closed_max_gap_sum_mm": 64.23801071361518,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "actual": {
+          "min_max_gap_mm": 0.5012529060694493,
+          "worst_station_gap_mm": 0.300649959074438,
+          "aperture_absolute_error_sum_mm": 461.5771252708362,
+          "at_source_closed_max_gap_sum_mm": 63.169828325450425,
+          "events": 0,
+          "closed_frames": 0,
+          "source_closed_hits": 0,
+          "active_source_closed_hits": 0,
+          "closed_with_source_open": 0,
+          "closure_durations_ms": [],
+          "matched_onset_errors_ms": [],
+          "seam_overlap_proxy_frames": 0,
+          "seam_overlap_proxy_at_source_closure": 0
+        },
+        "dynamics": {
+          "contact_frames": 0,
+          "warnings": {},
+          "jaw_lag": {
+            "delay_ms": 80.0,
+            "correlation": 0.9983356282389674
+          },
+          "clock_error_ms": 1.9984014443252818e-09
+        },
+        "lip_saturated_frames": 14,
+        "side_overlap_frames": [
+          0,
+          0
+        ],
+        "full_rim_source_closed_hits": [
+          0,
+          0
+        ],
+        "worst_full_rim_gap_mm": [
+          0.35919786143089744,
+          0.300649959074438
+        ],
+        "jaw_tracking_mae_rad": 0.002783819519184258,
+        "outer_landmark_error_mm": {
+          "lip": 3.09139869668685,
+          "brow": 0.7685483207802413,
+          "lid": 0.8565699448256516,
+          "cheek": 1.4753275207136032,
+          "nose": 0.6198153980088601,
+          "chin": 2.0919921681137184,
+          "outer_aperture_delta_mm": 2.6128496659416554,
+          "mouth_width_delta_mm": 1.6321685325854967,
+          "negative_outer_aperture_frames": 0
+        }
+      }
+    }
+  ]
+}

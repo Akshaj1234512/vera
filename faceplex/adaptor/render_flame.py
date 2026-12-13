@@ -24,7 +24,7 @@ def render(vertices, faces, base, size):
                          np.uint8).reshape(size, size, 3)[::-1]
 
 
-def record(paths, output, size):
+def record(paths, output, size, *, mouth_closeup=False):
     data = []
     for path in paths:
         with np.load(path, allow_pickle=False) as mesh:
@@ -53,7 +53,10 @@ def record(paths, output, size):
         GL.glViewport(0, 0, size, size)
         GL.glMatrixMode(GL.GL_PROJECTION)
         GL.glLoadIdentity()
-        GL.glOrtho(-.169, .169, -.210, .128, -1, 1)
+        if mouth_closeup:
+            GL.glOrtho(-.072, .072, -.120, .024, -1, 1)
+        else:
+            GL.glOrtho(-.169, .169, -.210, .128, -1, 1)
         GL.glMatrixMode(GL.GL_MODELVIEW)
         GL.glLoadIdentity()
         GL.glEnable(GL.GL_DEPTH_TEST)

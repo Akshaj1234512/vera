@@ -1,0 +1,54 @@
+{
+  "human-vs-flame-bilabials": {
+    "frames": 97,
+    "fps": 25,
+    "duration_s": 3.88,
+    "audio_channels": 1,
+    "clock_error_s": 0.0,
+    "audio_matches": [
+      {
+        "offset_samples": 0,
+        "correlation": 0.9999703921971865
+      }
+    ]
+  },
+  "kinematic-vs-physics-bilabials": {
+    "frames": 97,
+    "fps": 25,
+    "duration_s": 3.88,
+    "audio_channels": 1,
+    "clock_error_s": 0.0,
+    "audio_matches": [
+      {
+        "offset_samples": 0,
+        "correlation": 0.9999703921971865
+      }
+    ]
+  },
+  "original-current-bounded-adaptor": {
+    "frames": 97,
+    "fps": 25,
+    "duration_s": 3.88,
+    "audio_channels": 1,
+    "clock_error_s": 0.0,
+    "audio_matches": [
+      {
+        "offset_samples": 0,
+        "correlation": 0.9999703921971865
+      }
+    ]
+  },
+  "jaw-control-experiments-rapid-speech": {
+    "frames": 97,
+    "fps": 25,
+    "duration_s": 3.88,
+    "audio_channels": 1,
+    "clock_error_s": 0.0,
+    "audio_matches": [
+      {
+        "offset_samples": 0,
+        "correlation": 0.9999703921971865
+      }
+    ]
+  }
+}

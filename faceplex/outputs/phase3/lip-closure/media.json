@@ -1,0 +1,66 @@
+{
+  "lip-closure-before-vs-after": {
+    "frames": 86,
+    "fps": 25,
+    "duration_s": 3.44,
+    "audio_channels": 1,
+    "clock_error_s": 0.0,
+    "audio_matches": [
+      {
+        "offset_samples": 0,
+        "correlation": 0.9999932351790745
+      }
+    ]
+  },
+  "human-vs-flame-vs-kian-corrected": {
+    "frames": 40,
+    "fps": 25,
+    "duration_s": 1.6,
+    "audio_channels": 1,
+    "clock_error_s": 0.0,
+    "audio_matches": [
+      {
+        "offset_samples": 0,
+        "correlation": 0.9999604800507105
+      }
+    ]
+  },
+  "lip-closure-actuator-test": {
+    "frames": 184,
+    "fps": 25,
+    "duration_s": 7.36,
+    "audio_channels": 1,
+    "clock_error_s": 0.0,
+    "audio_matches": []
+  },
+  "rapid-speech-before-vs-after": {
+    "frames": 97,
+    "fps": 25,
+    "duration_s": 3.88,
+    "audio_channels": 1,
+    "clock_error_s": 0.0,
+    "audio_matches": [
+      {
+        "offset_samples": 0,
+        "correlation": 0.9999703921971865
+      }
+    ]
+  },
+  "lip-closure-held-out-conversation": {
+    "frames": 400,
+    "fps": 25,
+    "duration_s": 16.0,
+    "audio_channels": 2,
+    "clock_error_s": 0.0,
+    "audio_matches": [
+      {
+        "offset_samples": 0,
+        "correlation": 0.9997425147675182
+      },
+      {
+        "offset_samples": 0,
+        "correlation": 0.9990905433799863
+      }
+    ]
+  }
+}

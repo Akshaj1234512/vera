@@ -61,7 +61,7 @@ def view(head, motion):
             time.sleep(1 / 120)
 
 
-def record(head, motions, output, fps, size, audio):
+def record(head, motions, output, fps, size, audio, *, camera_setup=set_camera, advance_pose=advance):
     import mujoco
     import numpy as np
 
@@ -69,7 +69,7 @@ def record(head, motions, output, fps, size, audio):
 
     heads = [head] + [HeadController(head.model, mujoco.MjData(head.model)) for _ in motions[1:]]
     camera = mujoco.MjvCamera()
-    set_camera(camera, head.data)
+    camera_setup(camera, head.data)
     option = mujoco.MjvOption()
     option.geomgroup[3] = 0
     for instance, motion in zip(heads, motions):
@@ -93,7 +93,7 @@ def record(head, motions, output, fps, size, audio):
                     for frame in range(frame_count):
                         images = []
                         for instance, motion in zip(heads, motions):
-                            advance(instance.model, instance.data, motion, frame / fps)
+                            advance_pose(instance.model, instance.data, motion, frame / fps)
                             renderer.update_scene(instance.data, camera=camera, scene_option=option)
                             renderer.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = False
                             renderer.scene.flags[mujoco.mjtRndFlag.mjRND_REFLECTION] = False

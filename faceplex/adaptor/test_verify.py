@@ -11,6 +11,7 @@ from scipy.spatial.transform import Rotation
 import torch
 
 from .flame import DEFAULT_MODELS, Flame
+from .lip_geometry import CLOSED_GAP_M, LipRim
 from .physical import PhysicalAdaptor
 from .pose_preview import EYES, NECK, read_pair, pose_targets
 from .rig_geometry import RigSurface, sample_geometry
@@ -215,6 +216,24 @@ class Verification(unittest.TestCase):
         np.testing.assert_array_equal(q[:, separate], 0)
         self.assertGreater(np.linalg.norm(q[1] - q[0]), .1)
         self.assertGreater(np.linalg.norm(q[2] - q[0]), .1)
+
+    def test_lip_contact_response_uses_deformed_seam(self):
+        head = self.head
+        rig = RigSurface(head)
+        rim = LipRim(head.model)
+        controls = np.tile(head.model.key_ctrl[0], (3, 1))
+        controls[1:, head.act_id["jaw"]] = .025
+        source_gap = np.array([[0., 0., 0.], [0., 0., 0.], [.0021, .0021, .0021]])
+        corrected = self.adaptor.lip_contact.apply(controls, source_gap, self.adaptor.scale)
+        np.testing.assert_array_equal(corrected[[0, 2]], controls[[0, 2]])
+        gaps = []
+        for command in (controls[1], corrected[1]):
+            rig.data.qpos[[head.jnt_qadr[name] for name in head.names]] = command
+            full = rig.points()[0]
+            np.testing.assert_allclose(rim.points(rig.data), rim.interpolate(full[rim.ids]), atol=1e-7, rtol=0)
+            gaps.append(rim.separation(rig.data)[:, 2])
+        self.assertGreater(gaps[0].max(), .001)
+        self.assertLessEqual(np.abs(gaps[1]).max(), CLOSED_GAP_M)
 
     def test_rolling_windows_determinism_and_no_identity_leakage(self):
         x = self.rng.normal(0, .11, (12, 108))

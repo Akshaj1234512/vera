@@ -55,6 +55,8 @@ export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 
 `PhysicalAdaptor.adapt(motion, shape=None)` takes `(F,108)` at 25 FPS. It returns `(F,27)` in the loaded MuJoCo model's actuator order. Supply native UniLS values and 300 identity coefficients when known. The default uses FLAME's generic neutral identity. The CLI uses the matching raw shape for both prepared participants and writes Phase 1-compatible trajectory NPZs.
 
+The adaptor now transfers near-closed FLAME aperture through Kian's jaw and six lip slides. Use `--baseline` on the CLI or `PhysicalAdaptor(flame, head, preserve_lip_contact=False)` to reproduce the landmark-only fit. The [lip-closure verification](VERIFICATION.md#lip-closure-follow-up) has the method, before-and-after results, and exact commands for the five comparison videos.
+
 ## Watch
 
 | Path under `~/vera/data/faceplex/phase3/` | Contents |
@@ -79,3 +81,5 @@ open ~/Downloads/vera-phase3/flame-vs-kian.mp4
 ```
 
 The clips contain cropped and retimed-to-25-FPS source imagery where shown, and edited mono or stereo packaging of original Meta speech as distributed by UniLS-Talk. The timeline was preserved. Source media and FLAME derivatives are kept on Jiachen. [Seamless Interaction dataset](https://huggingface.co/datasets/facebook/seamless-interaction) · [Meta CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) · [UniLS-Talk](https://huggingface.co/datasets/xg-chu/UniLSTalkDataset).
+
+The [lip-closure videos](../outputs/phase3/lip-closure/) and [jaw bottleneck videos](../outputs/phase3/lip-bottleneck/) include short comparative clips and numerical results. The original speech and any human imagery in those clips come from Meta's Seamless Interaction dataset by Agrawal et al. The comparisons excerpt and crop the original footage, resample its video to 25 FPS, and edit the audio for playback alongside reconstructions. [Seamless Interaction dataset](https://huggingface.co/datasets/facebook/seamless-interaction) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) · [FLAME paper](https://doi.org/10.1145/3130800.3130813).
