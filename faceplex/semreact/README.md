@@ -83,3 +83,31 @@ The pilot, style bank and media live under /media/Data/vera/rthakur/data/faceple
 | gesture-profiles.png | Continuous pitch, yaw and roll offsets for the illustrated intensities |
 
 The plot and compact numerical summaries are [published in Git](../outputs/phase7/). Dataset files, weights, speech features, and rendered videos stay on Jiachen.
+
+### Review the saved pilot on macOS
+
+Connect to the Berkeley VPN. Set `VERA_SSH` to your existing Jiachen SSH alias or `user@host` and use the Mac checkout at `~/Github/VERA`.
+
+```bash
+(
+  set -e
+  : "${VERA_SSH:?Set VERA_SSH to the existing Jiachen SSH destination}"
+  cd "$HOME/Github/VERA"
+  git fetch origin
+  git switch rishabh-faceplex
+  git pull --ff-only origin rishabh-faceplex
+  review="$HOME/Downloads/vera-phase7-review"
+  mkdir -p "$review"
+  for video in gesture-primitives base-vs-augmented semreact-conversations; do
+    scp "$VERA_SSH:/media/Data/vera/rthakur/data/faceplex/phase7/review/$video.mp4" "$review/"
+  done
+  cp faceplex/outputs/phase7/gesture-profiles.png "$review/"
+  open -a 'QuickTime Player' "$review/gesture-primitives.mp4" "$review/base-vs-augmented.mp4" "$review/semreact-conversations.mp4"
+  open -a Preview "$review/gesture-profiles.png"
+)
+```
+
+In the full-conversation video, the avatar is on the left and only it gets added reactions. Listen for the sentence named by the
+caption and check when the motion begins. Some listening gestures continue across a turn boundary. The exported masks record
+which frames match the intended role. Compare the central and right panels to the original UniLS panel in the separate comparison
+video to see how the realizations differ over the same speech.
