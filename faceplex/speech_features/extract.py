@@ -219,7 +219,8 @@ def cached(path, expected_identity=None):
     if (hidden.dtype != torch.bfloat16 or hidden.shape != (2, count, WIDTH)
             or not torch.isfinite(hidden).all() or codes.dtype != torch.int16 or codes.shape != (2, count, 8)
             or not ((0 <= codes) & (codes < 2048)).all()
-            or any(not torch.equal(tensors[key], value) for key, value in clock.items())):
+            or any(tensors[key].dtype != value.dtype or not torch.equal(tensors[key], value)
+                   for key, value in clock.items())):
         raise ValueError(f"{path}: invalid hidden states, Mimi codes, or clock")
     return identity, tensors, report
 

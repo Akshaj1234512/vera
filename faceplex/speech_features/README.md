@@ -1,6 +1,6 @@
 # Phase 4 PersonaPlex features
 
-This stage converts both recorded speakers into role-ordered temporal states using frozen NVIDIA PersonaPlex-7B. It leaves the source audio, 108D motion, splits, and existing Kian playback assets in place. Every cache retains the warning that this pilot is unsuitable for lip-sync supervision.
+This stage converts both recorded speakers into role-ordered temporal states using frozen NVIDIA PersonaPlex-7B. It leaves the source audio, 108D motion, splits, and existing Kian playback assets in place. Every cache retains the warning that this pilot is unsuitable for lip-sync supervision. The [Phase 4 verification report](VERIFICATION.md) records the fresh reproducibility check and remaining limitations.
 
 ## Model and alignment
 
