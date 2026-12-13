@@ -1,0 +1,22 @@
+[
+  {
+    "role": 0,
+    "frames": 600,
+    "kinematic_closed_while_active": 0,
+    "simulated_closed_while_active": 0,
+    "contact_frames": 0,
+    "warnings": {},
+    "timeline_max_error_ms": 2.4016344468691386e-09,
+    "mean_active_aperture_mm": 3.914529846116607
+  },
+  {
+    "role": 1,
+    "frames": 600,
+    "kinematic_closed_while_active": 6,
+    "simulated_closed_while_active": 1,
+    "contact_frames": 0,
+    "warnings": {},
+    "timeline_max_error_ms": 2.4016344468691386e-09,
+    "mean_active_aperture_mm": 5.02369465595384
+  }
+]

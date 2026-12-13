@@ -1,0 +1,34 @@
+{
+  "synthetic-001 selected": [
+    {
+      "role": 0,
+      "published_aligned": -0.021282101050019264,
+      "native_16khz_aligned": -0.021431853994727135,
+      "published_partner_audio": 0.030460063368082047,
+      "published_audio_delayed_400ms": 0.016716450452804565
+    },
+    {
+      "role": 1,
+      "published_aligned": 0.0064081489108502865,
+      "native_16khz_aligned": -0.03425545617938042,
+      "published_partner_audio": -0.006650715600699186,
+      "published_audio_delayed_400ms": 0.03628378361463547
+    }
+  ],
+  "S1304 fit (gated peak 0.5)": [
+    {
+      "role": 0,
+      "published_aligned": 0.024949707090854645,
+      "native_16khz_aligned": 0.030528396368026733,
+      "published_partner_audio": -0.04496254771947861,
+      "published_audio_delayed_400ms": -0.010809122584760189
+    },
+    {
+      "role": 1,
+      "published_aligned": -0.04740283265709877,
+      "native_16khz_aligned": -0.09005039930343628,
+      "published_partner_audio": 0.001339022652246058,
+      "published_audio_delayed_400ms": -0.06512082368135452
+    }
+  ]
+}

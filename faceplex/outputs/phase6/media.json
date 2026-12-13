@@ -1,0 +1,89 @@
+{
+  "selected-conversation": {
+    "frames": 600,
+    "fps": 25,
+    "duration_s": 24.0,
+    "audio_channels": 2,
+    "clock_error_s": 0.0,
+    "audio_anchors": [
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999781676066237
+      },
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999612786966791
+      },
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999204849033372
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999935895404722
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999835591596132
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999834623082499
+      }
+    ]
+  },
+  "single-vs-selected-flame": {
+    "frames": 132,
+    "fps": 25,
+    "duration_s": 5.28,
+    "audio_channels": 1,
+    "clock_error_s": 0.0,
+    "audio_anchors": [
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.999962886489982
+      },
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999834293924519
+      },
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999816583415043
+      }
+    ]
+  },
+  "synthetic-vs-unils-talk": {
+    "frames": 132,
+    "fps": 25,
+    "duration_s": 5.28,
+    "audio_channels": 1,
+    "clock_error_s": 0.0,
+    "audio_anchors": [
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.999962886489982
+      },
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999915297238221
+      },
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999270783810449
+      }
+    ]
+  }
+}

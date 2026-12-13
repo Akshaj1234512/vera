@@ -1,0 +1,53 @@
+{
+  "conversations": 5,
+  "seconds": 120.0,
+  "candidates": 120,
+  "mean_single_plrs": -0.0006822111550718546,
+  "mean_best_plrs": 0.045141946291550994,
+  "passes": 0,
+  "bilabial_onsets": 62,
+  "clean_onsets": [
+    21,
+    7
+  ],
+  "median_onset_gap_mm": [
+    -0.2993345260620117,
+    1.6464553475379944
+  ],
+  "speaking_clean_frames": [
+    270,
+    101
+  ],
+  "concurrent_audio_frames": [
+    19,
+    0,
+    5,
+    18,
+    29
+  ],
+  "source_audio_seconds": 88.51377745717764,
+  "measured_compute_seconds": 220.24027318973094,
+  "peak_selfplay_bytes": 20338991104,
+  "full_bytes": 114477748,
+  "packed_bytes": 85520896,
+  "estimates": [
+    {
+      "conversations": 100,
+      "gpu_hours": 1.223557073276283,
+      "packed_gib": 1.5929508209228516,
+      "all_candidates_gib": 2.132314220070839
+    },
+    {
+      "conversations": 1000,
+      "gpu_hours": 12.235570732762831,
+      "packed_gib": 15.929508209228516,
+      "all_candidates_gib": 21.32314220070839
+    },
+    {
+      "conversations": 5000,
+      "gpu_hours": 61.17785366381415,
+      "packed_gib": 79.64754104614258,
+      "all_candidates_gib": 106.61571100354195
+    }
+  ]
+}

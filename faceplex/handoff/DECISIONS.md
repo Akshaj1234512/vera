@@ -28,3 +28,7 @@
 ## 2026-12-12 · Phase 5 · Approved by Rishabh in chat
 
 - Train the V0 MLP on S0030 and S0033 only, starting with a single approved training conversation. Preserve the frozen splits and Phase 4.5 masks. Hold unsupervised jaw and expression neutral in simulator reviews. Lip-sync supervision remains blocked.
+
+## 2026-12-12 · Phase 6 · Approved by Rishabh in chat
+
+- Reproduce the pretrained synthetic speaking-data pipeline as a five-conversation pilot after one short test. Rishabh approved the 849,504,286-byte official PLRS evaluation checkpoint on Jiachen's data disk. Larger runs require a successful quality gate.
