@@ -1,5 +1,7 @@
 # Phase 2 verification
 
+Phase 4.5 preserved this pilot and added separate masks for weak head, gaze and turn supervision. Jaw and expression targets remain blocked, including for the two same-audio UniLS trials. See the [data-quality report](../data_quality/VERIFICATION.md).
+
 **PASS WITH LIMITATIONS.** The six-pair UniLS pipeline is reproducible and preserves native motion, audio, masks, and sample clocks. Phase 2 is still open for exact FacePlex compatibility and absolute audio-to-face registration. The current pilot is suitable for inspecting UniLS motion and, after approval and access to a compatible licensed FLAME asset, for a limited geometric calibration in Phase 3. Hold off on treating these clips as validated lip-sync supervision or a reproduction of FacePlex’s real-data benchmark.
 
 The Phase 3 audit reproduced the sample-exact original AAC alignment and found no consistent lip offset. It also found a limitation in the comparison reference: at P0320A 45.000 and 45.133 s, the original video visibly shows an open mouth while Meta's face landmarks report zero inner gap. Thus the low landmark correlations do not independently establish a FLAME frame offset. P1125's fitted mesh still misses the visible blink. Keep the pilot blocked for lip-sync supervision, with the original timeline preserved. See the [Phase 3 verification](../adaptor/VERIFICATION.md#audio-to-face-cause-and-uncertainty).

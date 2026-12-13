@@ -1,0 +1,309 @@
+{
+  "source_order": [
+    "UniLS-Talk fit",
+    "UniLS raw",
+    "UniLS preview"
+  ],
+  "samples": [
+    {
+      "participant": "P0120A",
+      "identity": {
+        "record": "V00_S1304_I00001187_P0120A_0032_0048",
+        "source_sha256": "dfccbc8a6cc0565579d0e5ecb5e111ce739eb5f7d2a272eded2bbcd1c7d35aae",
+        "seed": 0,
+        "tau": 1.0,
+        "cfg": 1.5,
+        "frames": 400,
+        "fps": 25,
+        "source_revision": "9cad5969d6c05570d09222cdd0e7951d958243b1",
+        "checkpoint_sha256": "42a8005db9ea706eea23acb85e3a5062171ac9bda40c958ccc7f4ceeb90b4946",
+        "wav2vec_sha256": "d5e490574712ad0a6736923b9ed11d4cd51c78609c36205f704fc4e87b11d2e0"
+      },
+      "frames": [
+        {
+          "time_s": 43.033333,
+          "frame": 276,
+          "event": "month /m/",
+          "human": "closed",
+          "source_gap_mm": [
+            0.48005208373069763,
+            0.5413181781768799,
+            3.3613779544830322
+          ],
+          "source_all_three_within_tolerance": [
+            true,
+            false,
+            false
+          ],
+          "kian_gap_mm": [
+            7.136003395515067,
+            5.5092537763440985
+          ],
+          "kian_closed": [
+            false,
+            false
+          ]
+        },
+        {
+          "time_s": 43.2,
+          "frame": 280,
+          "event": "month vowel",
+          "human": "open",
+          "source_gap_mm": [
+            19.00187110900879,
+            14.099467277526855,
+            13.604785919189453
+          ],
+          "source_all_three_within_tolerance": [
+            false,
+            false,
+            false
+          ],
+          "kian_gap_mm": [
+            16.961280347853492,
+            13.394084466700734
+          ],
+          "kian_closed": [
+            false,
+            false
+          ]
+        }
+      ],
+      "media": {
+        "frames": 52,
+        "fps": 25,
+        "duration_s": 2.08,
+        "audio_channels": 1,
+        "clock_error_s": 0.0,
+        "audio_matches": [
+          {
+            "offset_samples": 0,
+            "correlation": 0.9999161929735694
+          }
+        ]
+      },
+      "speech_frames": 239,
+      "motion_clock_error_ms": 1.9984014443252818e-09,
+      "small_gap_speech_frames": [
+        7,
+        3,
+        0
+      ],
+      "mean_speech_gap_mm": [
+        12.974797248840332,
+        9.539755821228027,
+        9.554706573486328
+      ]
+    },
+    {
+      "participant": "P0071",
+      "identity": {
+        "record": "V00_S1322_I00000006_P0071_0000_0016",
+        "source_sha256": "9ee0828a66ba785888c57caeff24a76060dbc6133a0f1a29e9d5c380fc17de20",
+        "seed": 0,
+        "tau": 1.0,
+        "cfg": 1.5,
+        "frames": 400,
+        "fps": 25,
+        "source_revision": "9cad5969d6c05570d09222cdd0e7951d958243b1",
+        "checkpoint_sha256": "42a8005db9ea706eea23acb85e3a5062171ac9bda40c958ccc7f4ceeb90b4946",
+        "wav2vec_sha256": "d5e490574712ad0a6736923b9ed11d4cd51c78609c36205f704fc4e87b11d2e0"
+      },
+      "frames": [
+        {
+          "time_s": 6.633333,
+          "frame": 166,
+          "event": "put /p/",
+          "human": "closed",
+          "source_gap_mm": [
+            -2.09318470954895,
+            -1.7738118171691895,
+            1.7206780910491943
+          ],
+          "source_all_three_within_tolerance": [
+            false,
+            false,
+            false
+          ],
+          "kian_gap_mm": [
+            4.0641419279760225,
+            7.729907822559244
+          ],
+          "kian_closed": [
+            false,
+            false
+          ]
+        },
+        {
+          "time_s": 6.666667,
+          "frame": 167,
+          "event": "put /p/",
+          "human": "closed",
+          "source_gap_mm": [
+            0.1622624695301056,
+            0.33945590257644653,
+            1.9410066604614258
+          ],
+          "source_all_three_within_tolerance": [
+            true,
+            true,
+            false
+          ],
+          "kian_gap_mm": [
+            2.3007629303731516,
+            6.519499399738442
+          ],
+          "kian_closed": [
+            false,
+            false
+          ]
+        },
+        {
+          "time_s": 6.733333,
+          "frame": 168,
+          "event": "put vowel",
+          "human": "open",
+          "source_gap_mm": [
+            3.9086194038391113,
+            5.620267391204834,
+            4.080698013305664
+          ],
+          "source_all_three_within_tolerance": [
+            false,
+            false,
+            false
+          ],
+          "kian_gap_mm": [
+            2.885786613479539,
+            6.181573142369938
+          ],
+          "kian_closed": [
+            false,
+            false
+          ]
+        },
+        {
+          "time_s": 9.433333,
+          "frame": 236,
+          "event": "booked /b/",
+          "human": "closed",
+          "source_gap_mm": [
+            -1.7504132986068726,
+            -2.257633924484253,
+            0.2549588680267334
+          ],
+          "source_all_three_within_tolerance": [
+            false,
+            false,
+            true
+          ],
+          "kian_gap_mm": [
+            4.583471112274474,
+            7.68051842697242
+          ],
+          "kian_closed": [
+            false,
+            false
+          ]
+        },
+        {
+          "time_s": 9.466667,
+          "frame": 237,
+          "event": "booked /b/",
+          "human": "closed",
+          "source_gap_mm": [
+            -0.9436309337615967,
+            -1.511115550994873,
+            -0.3143511712551117
+          ],
+          "source_all_three_within_tolerance": [
+            false,
+            false,
+            false
+          ],
+          "kian_gap_mm": [
+            2.90555271867618,
+            4.9879539238281
+          ],
+          "kian_closed": [
+            false,
+            false
+          ]
+        },
+        {
+          "time_s": 9.566667,
+          "frame": 239,
+          "event": "booked vowel",
+          "human": "open",
+          "source_gap_mm": [
+            4.375085353851318,
+            5.6327433586120605,
+            5.1169209480285645
+          ],
+          "source_all_three_within_tolerance": [
+            false,
+            false,
+            false
+          ],
+          "kian_gap_mm": [
+            4.410213887661718,
+            5.626172620801804
+          ],
+          "kian_closed": [
+            false,
+            false
+          ]
+        },
+        {
+          "time_s": 9.8,
+          "frame": 245,
+          "event": "smiling while speaking",
+          "human": "open",
+          "source_gap_mm": [
+            8.911580085754395,
+            6.710592746734619,
+            7.054869174957275
+          ],
+          "source_all_three_within_tolerance": [
+            false,
+            false,
+            false
+          ],
+          "kian_gap_mm": [
+            8.701287891214085,
+            10.163588913891997
+          ],
+          "kian_closed": [
+            false,
+            false
+          ]
+        }
+      ],
+      "media": {
+        "frames": 97,
+        "fps": 25,
+        "duration_s": 3.88,
+        "audio_channels": 1,
+        "clock_error_s": 0.0,
+        "audio_matches": [
+          {
+            "offset_samples": 0,
+            "correlation": 0.9999703921971865
+          }
+        ]
+      },
+      "speech_frames": 336,
+      "motion_clock_error_ms": 1.9984014443252818e-09,
+      "small_gap_speech_frames": [
+        28,
+        21,
+        12
+      ],
+      "mean_speech_gap_mm": [
+        9.301928520202637,
+        11.433073997497559,
+        11.436235427856445
+      ]
+    }
+  ]
+}

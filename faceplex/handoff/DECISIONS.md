@@ -20,3 +20,7 @@
 - Use the paired UniLS-Talk release for real motion. Fetch only the indexed participant records needed for the pilot, and keep the source data and prepared arrays under `data/faceplex/phase2/` on the data disk.
 - Use UniLS’s verified 108-column layout at 25 Hz, preserving native FLAME axes and uncentered head motion. Keep two mono audio tracks and both released speaking masks on the same timeline. The paper leaves the exact FacePlex preprocessing for real recordings unspecified.
 - Freeze the validation pair and two test pairs in `faceplex/real_motion/pilot.json`. Preserve upstream split labels while reserving published evaluation participants from training and validating the selected manifest for ID overlap.
+
+## 2026-12-12 · Phase 4.5 · Approved by Rishabh in chat
+
+- Test the full pretrained UniLS generator and its XLS-R encoder on two existing recorded conversations for the Phase 4.5 evaluation. Rishabh approved downloading up to 1.59 GB of pretrained weights to the data disk. The run uses existing samples and inference only.

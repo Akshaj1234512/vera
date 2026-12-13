@@ -1,5 +1,7 @@
 # Phase 4 verification
 
+Phase 4.5 reused all six caches and verified source, speaker, split and mask provenance without new PersonaPlex inference. See the [mask policy and training gate](../data_quality/VERIFICATION.md#frozen-pilot-and-policy).
+
 **PASS WITH LIMITATIONS.** The frozen PersonaPlex pipeline and the six pilot caches are ready for Phase 4.5 work that uses the verified features. Physical audio-to-face alignment remains unverified and lip-sync supervision remains blocked. Phase 4.5 and Phase 5 did not begin.
 
 | Check | Result | Evidence |
