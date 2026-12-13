@@ -1,0 +1,62 @@
+[
+  {
+    "intensity": 1,
+    "tag": "nod",
+    "axis": 0,
+    "amplitude": 0.12150000000000001,
+    "cycles": 3,
+    "frequency": 1.931048272350598,
+    "duration": 1.5535603345369529,
+    "blink_requested": false
+  },
+  {
+    "intensity": 3,
+    "tag": "nod",
+    "axis": 0,
+    "amplitude": 0.20350000000000001,
+    "cycles": 3,
+    "frequency": 2.334234175368855,
+    "duration": 1.2852180949351155,
+    "blink_requested": false
+  },
+  {
+    "intensity": 1,
+    "tag": "shake",
+    "axis": 1,
+    "amplitude": 0.162,
+    "cycles": 4,
+    "frequency": 1.6080101472140913,
+    "duration": 2.4875464915007393,
+    "decay": 0.4
+  },
+  {
+    "intensity": 3,
+    "tag": "shake",
+    "axis": 1,
+    "amplitude": 0.30800000000000005,
+    "cycles": 4,
+    "frequency": 1.6080101472140913,
+    "duration": 2.4875464915007393,
+    "decay": 0.4
+  },
+  {
+    "intensity": 1,
+    "tag": "tilt",
+    "axis": 2,
+    "amplitude": 0.117,
+    "duration": 1.7454918495552245,
+    "rise": 0.6970544757152771,
+    "hold": 0.3410102613584291,
+    "fall": 0.7074271124815183
+  },
+  {
+    "intensity": 3,
+    "tag": "tilt",
+    "axis": 2,
+    "amplitude": 0.25300000000000006,
+    "duration": 1.7454918495552245,
+    "rise": 0.6970544757152771,
+    "hold": 0.3410102613584291,
+    "fall": 0.7074271124815183
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "dialogues": 5,
+  "audio_seconds": 91.75999999999999,
+  "realizations": 10,
+  "frames": 2294,
+  "utterances": 27,
+  "proposed_nonidle": 22,
+  "verified_nonidle": 13,
+  "sentence_labels": {
+    "user.idle": 7,
+    "user.nod": 7,
+    "user.shake": 1,
+    "user.tilt": 2,
+    "agent.idle": 7,
+    "agent.nod": 1,
+    "agent.shake": 2,
+    "agent.tilt": 0
+  },
+  "realized_events": 26,
+  "events_with_valid_state": 24,
+  "scheduled_phase_frames": 857,
+  "event_matching_frames": 713,
+  "delta_valid_frames": 713,
+  "reaction_loss_frames": {
+    "listen idle": 2732,
+    "listen nod": 244,
+    "listen shake": 74,
+    "listen tilt": 192,
+    "speak idle": 1004,
+    "speak nod": 76,
+    "speak shake": 127,
+    "speak tilt": 0
+  },
+  "clipped_head_coordinates": 0,
+  "max_onset_shift_s": 0.3140505264466036,
+  "pending_blinks": 11,
+  "qwen_elapsed_seconds": 54.25900551956147,
+  "qwen_device_peak_mib": 9333,
+  "kokoro_cpu_seconds": 30.473722578026354,
+  "unils_gpu_seconds": 6.940948200412095,
+  "unils_peak_allocated_bytes": 1755765760,
+  "features_gpu_seconds": 6.310274446383119,
+  "features_peak_allocated_bytes": 17265159168,
+  "pilot_bytes": 35648926,
+  "style_cells": 7,
+  "missing_styles": [
+    "speaking-tilt"
+  ],
+  "case_seconds": {
+    "semreact-001": 25.68,
+    "semreact-002": 17.84,
+    "semreact-003": 14.96,
+    "semreact-004": 18.0,
+    "semreact-005": 15.28
+  }
+}

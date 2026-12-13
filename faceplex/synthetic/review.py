@@ -57,15 +57,22 @@ def attach_audio(clips, audio, out, scratch):
     channels = 1 if audio.ndim == 1 else audio.shape[1]
     report = probe(out, len(audio)//640, FPS, channels)
     decoded = decode_audio(out, channels)
-    anchors = []
+    anchors, silent = [], 0
     for ch, track in enumerate(audio.reshape(len(audio), channels).T):
         for section in np.array_split(np.arange(1600, len(track)-4800, 640), 3):
             start = max(section, key=lambda i: np.mean(track[i:i+3200]**2))
-            offset, r = correlate(track[start:start+3200], decoded[start-96:start+3296, ch])
+            anchor = track[start:start+3200]
+            if not np.any(anchor):
+                if np.mean(decoded[start+640:start+2560, ch]**2) > .005**2:
+                    raise ValueError(f"Unexpected decoded audio in silent {out.name}, channel {ch}")
+                silent += 1
+                continue
+            offset, r = correlate(anchor, decoded[start-96:start+3296, ch])
             if abs(offset-96) > 1 or r < .96:
                 raise ValueError(f"Audio mux failed for {out.name}, channel {ch}")
             anchors.append(dict(channel=ch, offset_samples=offset-96, correlation=r))
     report["audio_anchors"] = anchors
+    report["silent_windows_checked"] = silent
     return report
 
 

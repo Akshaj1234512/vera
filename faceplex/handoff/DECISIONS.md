@@ -32,3 +32,7 @@
 ## 2026-12-12 · Phase 6 · Approved by Rishabh in chat
 
 - Reproduce the pretrained synthetic speaking-data pipeline as a five-conversation pilot after one short test. Rishabh approved the 849,504,286-byte official PLRS evaluation checkpoint on Jiachen's data disk. Larger runs require a successful quality gate.
+
+## 2026-12-12 · Phase 7 · Approved by Rishabh in chat
+
+- Generate the small SemReact pilot and preserve the existing lip-sync restriction. Rishabh approved Qwen's official 4-bit 14B GGUF (8.99 GB) and Kokoro-82M (327 MB) on Jiachen's data disk. Keep jaw and expression supervision masked and leave model training for later approval.

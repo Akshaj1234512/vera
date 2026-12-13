@@ -1,0 +1,78 @@
+{
+  "base-vs-augmented": {
+    "id": "semreact-003",
+    "frames": 374,
+    "fps": 25,
+    "duration_s": 14.96,
+    "audio_channels": 2,
+    "clock_error_s": 0.0,
+    "audio_anchors": [
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999735118356083
+      },
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9998284559835015
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999973518101075
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999609891116901
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999786085581536
+      }
+    ],
+    "silent_windows_checked": 1
+  },
+  "semreact-conversations": {
+    "frames": 2294,
+    "fps": 25,
+    "duration_s": 91.76,
+    "audio_channels": 2,
+    "clock_error_s": 0.0,
+    "audio_anchors": [
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999950075961618
+      },
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999797388360189
+      },
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999743315096014
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999189542729324
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9998795973159652
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999789779043984
+      }
+    ],
+    "silent_windows_checked": 0
+  }
+}
