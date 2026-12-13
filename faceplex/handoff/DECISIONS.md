@@ -36,3 +36,8 @@
 ## 2026-12-12 · Phase 7 · Approved by Rishabh in chat
 
 - Generate the small SemReact pilot and preserve the existing lip-sync restriction. Rishabh approved Qwen's official 4-bit 14B GGUF (8.99 GB) and Kokoro-82M (327 MB) on Jiachen's data disk. Keep jaw and expression supervision masked and leave model training for later approval.
+
+## 2026-12-13 · Phase 7.5 supervision policy
+
+- Keep jaw and expression targets masked. PLRS may rank candidates diagnostically. Closure, release and acoustic timing require independent validation against predeclared geometry and holdout criteria before enabling supervision.
+- VOCASET is the preferred independent candidate. Track separate single-speaker articulation and verified dyadic listening supervision. Multiface is a native-geometry reference pending a validated correspondence to FLAME 2020.

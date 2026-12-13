@@ -1,5 +1,7 @@
 # Phase 3 lip-closure bottleneck
 
+The [Phase 7.5 source audit](../lip_sync/VERIFICATION.md) compares independent capture to UniLS with the same speech, and tests whether PLRS can establish timing. This does not change the source and actuator findings below.
+
 The [Phase 4.5 comparison](../data_quality/VERIFICATION.md#matched-comparison) ran the published UniLS checkpoint on the same audio. The preview missed three of five sampled native closed frames in FLAME and achieved no physical Kian closure at those frame labels. The adaptor and simulator are intact.
 
 **The current pilot remains blocked for lip-sync supervision.** Jaw tracking dominates the actuator error in millimetres, but eliminating servo lag alone still closes only 84 of 236 reference speaking frames. The dataset has independent mouth-fit errors, and the current geometric mapping loses some closures even when FLAME carries them.

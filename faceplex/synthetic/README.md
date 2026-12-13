@@ -1,5 +1,7 @@
 # Phase 6 synthetic speaking pilot
 
+The [Phase 7.5 PLRS audit](../lip_sync/VERIFICATION.md#plrs-implementation-and-the-delayed-audio-result) reproduced the official calculation. The higher delayed-audio score persists on fixed mesh windows, and head pose and audio activity affect the ranking. Phase 6 results and masks are retained.
+
 Phase 6 reproduces the self-play, motion candidate generation and PLRS ranking workflow. The dataset is diagnostic. Jaw and expression supervision remain blocked.
 
 ## Pilot results

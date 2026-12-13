@@ -1,5 +1,7 @@
 # Phase 4.5 training data quality
 
+[Phase 7.5](../lip_sync/VERIFICATION.md) checked independent capture access and FLAME transfer, and audited PLRS with fixed-window timing controls. Jaw and expression remain masked.
+
 **PASS WITH LIMITATIONS for a masked motion pilot. Lip-sync supervision remains blocked.** Two existing training dyads can supply weak head, gaze and turn supervision. No evaluated source provided a verified dataset for timed lip articulation or full-expression coefficient supervision.
 
 ## Sources evaluated

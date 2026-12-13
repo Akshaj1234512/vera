@@ -1,0 +1,22 @@
+{
+  "public_template_vertices": 5023,
+  "exact_template_triangle_order": true,
+  "public_neutral_raw_rms_mm": 3.617250442504883,
+  "public_neutral_fitted_rms_mm": 0.6329939961433411,
+  "controlled": {
+    "frames": 72,
+    "fps": 60,
+    "optimizer_converged": false,
+    "iterations": 160,
+    "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "scaled_jacobian_condition": 67.9267807006836,
+    "median_mesh_rms_mm": 8.463796984869987e-05,
+    "max_mesh_rms_mm": 0.001023240271024406,
+    "median_aperture_error_mm": 8.574128150939941e-05,
+    "max_aperture_error_mm": 0.0011324882507324219,
+    "jaw_mae_rad": 3.6454066503210925e-06,
+    "expression_rmse": 0.0013456117594614625,
+    "target_near_zero_gap_frames": 3,
+    "agreement_near_zero_gap_frames": 3
+  }
+}

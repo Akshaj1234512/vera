@@ -1,0 +1,2969 @@
+{
+  "parity": {
+    "shared_blocks": 143,
+    "phase6_blocks": 144,
+    "mel_max_error": 0.0,
+    "cosine_max_error": 9.939074516296387e-06,
+    "phase6_functional_resample_mel_max_error": 0.00020837783813476562,
+    "phase6_masked_score": -0.02128211222589016,
+    "phase6_fold_error": 0.0
+  },
+  "subjects": {
+    "Synthetic A": {
+      "published": {
+        "-400": {
+          "moving_gate": {
+            "n": 53,
+            "score": -0.003372942330315709
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.050545528531074524
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.00025323827867396176
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.08407162874937057
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.08357404917478561
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 52,
+            "score": -0.02738281339406967
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": -0.0025079718325287104
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.020258113741874695
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.07554811984300613
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.07464877516031265
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 53,
+            "score": -0.021282313391566277
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": -0.005359085742384195
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.00014457624638453126
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.08029478788375854
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.015789302065968513
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 51,
+            "score": 0.030973808839917183
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.03693239018321037
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.014917546883225441
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.09996488690376282
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.06153502315282822
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 51,
+            "score": 0.01671607978641987
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.043117742985486984
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.006505961529910564
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.09553983062505722
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.08703907579183578
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.030460001900792122
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.154602512717247
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.2156856507062912
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.09931574016809464
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.022772295400500298
+          }
+        }
+      },
+      "phase6": {
+        "-400": {
+          "moving_gate": {
+            "n": 53,
+            "score": -0.003372850362211466
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.05054556578397751
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.0002534919185563922
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.08407168090343475
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.08357416093349457
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 52,
+            "score": -0.02738286182284355
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": -0.002507859840989113
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.020257774740457535
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.07554811984300613
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.07464838773012161
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 53,
+            "score": -0.02128218300640583
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": -0.005358945578336716
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.0001442625216441229
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.08029484748840332
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.015788575634360313
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 51,
+            "score": 0.030973954126238823
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.036932602524757385
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.014917505905032158
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.09996495395898819
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.06153539940714836
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 51,
+            "score": 0.016716327518224716
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.043117862194776535
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.006506358273327351
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.09553990513086319
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.08703894913196564
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.03045990876853466
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.15460246801376343
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.2156856507062912
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.09931569546461105
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.022772032767534256
+          }
+        }
+      },
+      "literal_16khz": {
+        "-400": {
+          "moving_gate": {
+            "n": 53,
+            "score": -0.0006359987310133874
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.04840945079922676
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.02596994861960411
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.08460507541894913
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.11320535093545914
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 52,
+            "score": -0.027266429737210274
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": -0.005601470358669758
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.035332921892404556
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.07132061570882797
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.0478452630341053
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 53,
+            "score": -0.021431999281048775
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": -0.008776048198342323
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.026919009163975716
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.07770141214132309
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.012232297100126743
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 51,
+            "score": 0.029772963374853134
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.03185808286070824
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.02237965166568756
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.09691201895475388
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.0291648767888546
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 51,
+            "score": 0.01375638972967863
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.03905016928911209
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.0012050238437950611
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.09109435230493546
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.07515740394592285
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.0031374399550259113
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.14509253203868866
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.2041282057762146
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.08483164012432098
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.015395000576972961
+          }
+        }
+      },
+      "local_head": {
+        "-400": {
+          "moving_gate": {
+            "n": 53,
+            "score": 0.021346459165215492
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.05253269150853157
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.010403107851743698
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.17792873084545135
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.08239199221134186
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 52,
+            "score": 0.009111965075135231
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.041484564542770386
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.008580000139772892
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.17977477610111237
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.07913398742675781
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 53,
+            "score": 0.020717980340123177
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.011670614592730999
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.038909509778022766
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.18394243717193604
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.06332921981811523
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 51,
+            "score": 0.02553624100983143
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.057357966899871826
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.01635768450796604
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.18843598663806915
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.059570591896772385
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 51,
+            "score": 0.010304632596671581
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.048997990787029266
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": -0.031173164024949074
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.18206001818180084
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.126474991440773
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.023395581170916557
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.24838796257972717
+          },
+          "common_active_rows": {
+            "n": 23,
+            "score": 0.2923777103424072
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.13675543665885925
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.13875822722911835
+          }
+        }
+      },
+      "half_gain": {
+        "-400": {
+          "moving_gate": {
+            "n": 45,
+            "score": -0.029627179726958275
+          },
+          "fixed_aligned_rows": {
+            "n": 40,
+            "score": 0.0393608994781971
+          },
+          "common_active_rows": {
+            "n": 11,
+            "score": 0.008787867613136768
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.0821431428194046
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": 0.027012770995497704
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 44,
+            "score": -0.044456176459789276
+          },
+          "fixed_aligned_rows": {
+            "n": 40,
+            "score": -0.003912246320396662
+          },
+          "common_active_rows": {
+            "n": 11,
+            "score": -0.07578209787607193
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.07733742892742157
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": 0.10065410286188126
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 43,
+            "score": -0.05294352397322655
+          },
+          "fixed_aligned_rows": {
+            "n": 40,
+            "score": -0.03443867340683937
+          },
+          "common_active_rows": {
+            "n": 11,
+            "score": -0.11662483215332031
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.0817883163690567
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": -0.0985802635550499
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 46,
+            "score": 0.01368632260710001
+          },
+          "fixed_aligned_rows": {
+            "n": 40,
+            "score": 0.06168418377637863
+          },
+          "common_active_rows": {
+            "n": 11,
+            "score": 0.07258187979459763
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.09707531332969666
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": 0.12462665885686874
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 46,
+            "score": 0.011877060867846012
+          },
+          "fixed_aligned_rows": {
+            "n": 40,
+            "score": 0.03504304587841034
+          },
+          "common_active_rows": {
+            "n": 11,
+            "score": -0.01751711405813694
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.09220912307500839
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": 0.07101504504680634
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 58,
+            "score": 0.026639819145202637
+          },
+          "fixed_aligned_rows": {
+            "n": 40,
+            "score": 0.15529987215995789
+          },
+          "common_active_rows": {
+            "n": 11,
+            "score": 0.23011280596256256
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.09790431708097458
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": 0.03210914880037308
+          }
+        }
+      }
+    },
+    "Synthetic B": {
+      "published": {
+        "-400": {
+          "moving_gate": {
+            "n": 62,
+            "score": 0.044715188443660736
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.08814994245767593
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.0756348967552185
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.15073850750923157
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.0431315079331398
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 62,
+            "score": 0.025709567591547966
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.05873943492770195
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": -0.011045712977647781
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14509736001491547
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.0012076646089553833
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.006408386398106813
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.011801838874816895
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": -0.001007384737022221
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14082388579845428
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.08130543678998947
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.020520346239209175
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.06488031893968582
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.05509329214692116
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.1445450484752655
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.009328535757958889
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.03628399223089218
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.07877285778522491
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": -0.00792871043086052
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.1440322995185852
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.06885770708322525
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 53,
+            "score": -0.006650336552411318
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.2599071264266968
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.3096112906932831
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.18672704696655273
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.056195903569459915
+          }
+        }
+      },
+      "phase6": {
+        "-400": {
+          "moving_gate": {
+            "n": 62,
+            "score": 0.04471484199166298
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.08814973384141922
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.07563474029302597
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.1507384032011032
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.043131329119205475
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 62,
+            "score": 0.025709670037031174
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.058739449828863144
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": -0.011045657098293304
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14509736001491547
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.0012081308523193002
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.006408172193914652
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.011801586486399174
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": -0.001007867744192481
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14082378149032593
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.08130469173192978
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.020520249381661415
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.06488024443387985
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.055092938244342804
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14454498887062073
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.009329031221568584
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.03628384321928024
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.07877270132303238
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": -0.007928986102342606
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14403221011161804
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.06885771453380585
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 53,
+            "score": -0.006650450173765421
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.2599071264266968
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.30961132049560547
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.18672700226306915
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.05619596317410469
+          }
+        }
+      },
+      "literal_16khz": {
+        "-400": {
+          "moving_gate": {
+            "n": 62,
+            "score": 0.009880579076707363
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.06331474334001541
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.03682649880647659
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.12984926998615265
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.027228478342294693
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 62,
+            "score": -0.021591050550341606
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.01284334622323513
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": -0.03456251323223114
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.11608181893825531
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.014738787896931171
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.03425543010234833
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": -0.0301425252109766
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": -0.021642860025167465
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.11929791420698166
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.008610733784735203
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.0302124060690403
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.01873999834060669
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.02078833617269993
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.11514362692832947
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.030999869108200073
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.020448386669158936
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.03396805375814438
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": -0.038018498569726944
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.1121281236410141
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.05203127861022949
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 53,
+            "score": -0.040836893022060394
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.2543938457965851
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.29877495765686035
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.16460929811000824
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": -0.00472587626427412
+          }
+        }
+      },
+      "local_head": {
+        "-400": {
+          "moving_gate": {
+            "n": 62,
+            "score": -0.0007239090045914054
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.03704206272959709
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.03556208312511444
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.1363673061132431
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.0549565814435482
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 62,
+            "score": 0.0007740069413557649
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.03513038530945778
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": -0.027749313041567802
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14454737305641174
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.22945724427700043
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.07626291364431381
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.06994309276342392
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.025187937542796135
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.17958232760429382
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.24499717354774475
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.04536587744951248
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.0423724427819252
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.06218840926885605
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.15703172981739044
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.09376667439937592
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.027209782972931862
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.027255995199084282
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": -0.003580331103876233
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14320902526378632
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.12217098474502563
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 53,
+            "score": 0.04736702889204025
+          },
+          "fixed_aligned_rows": {
+            "n": 58,
+            "score": 0.1854611039161682
+          },
+          "common_active_rows": {
+            "n": 29,
+            "score": 0.24976873397827148
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.15395797789096832
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.10026688873767853
+          }
+        }
+      },
+      "half_gain": {
+        "-400": {
+          "moving_gate": {
+            "n": 54,
+            "score": 0.024640997871756554
+          },
+          "fixed_aligned_rows": {
+            "n": 56,
+            "score": 0.09916070848703384
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.0429326556622982
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.1525764763355255
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": -0.01818530634045601
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.02834227681159973
+          },
+          "fixed_aligned_rows": {
+            "n": 56,
+            "score": 0.06891216337680817
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.018175041303038597
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14720098674297333
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": 0.03992816060781479
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 58,
+            "score": 0.016312401741743088
+          },
+          "fixed_aligned_rows": {
+            "n": 56,
+            "score": 0.021778272464871407
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.001742241089232266
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14490923285484314
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": 0.14783254265785217
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 54,
+            "score": 0.016131306067109108
+          },
+          "fixed_aligned_rows": {
+            "n": 56,
+            "score": 0.06905394792556763
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.1181996539235115
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14674316346645355
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": -0.05977747589349747
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 53,
+            "score": 0.015126952901482582
+          },
+          "fixed_aligned_rows": {
+            "n": 56,
+            "score": 0.08252541720867157
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.0909319519996643
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.14460498094558716
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": -0.070662721991539
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 43,
+            "score": -0.03669894486665726
+          },
+          "fixed_aligned_rows": {
+            "n": 56,
+            "score": 0.26327571272850037
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.35203713178634644
+          },
+          "ungated_interior_rows": {
+            "n": 138,
+            "score": 0.18681932985782623
+          },
+          "partner_overlap_rows": {
+            "n": 5,
+            "score": -0.12476585060358047
+          }
+        }
+      }
+    },
+    "S1304 P0120A": {
+      "published": {
+        "-400": {
+          "moving_gate": {
+            "n": 55,
+            "score": -0.011979436501860619
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.009282979182898998
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.027348509058356285
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.04330308362841606
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.10653103142976761
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 52,
+            "score": 0.00663408637046814
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.016266334801912308
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.012501849792897701
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.06387991458177567
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.06622681021690369
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 52,
+            "score": 0.02494962140917778
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.026316707953810692
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.07099485397338867
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.08556664735078812
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.08506712317466736
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 51,
+            "score": -0.012964272871613503
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.02232571318745613
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.032043326646089554
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.07084494829177856
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.05692410469055176
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 51,
+            "score": -0.010809050872921944
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.025201082229614258
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.04170729219913483
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.06569793075323105
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.05001099035143852
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 39,
+            "score": -0.044962480664253235
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.11829353868961334
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.19473528861999512
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.061578892171382904
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.06735940277576447
+          }
+        }
+      },
+      "phase6": {
+        "-400": {
+          "moving_gate": {
+            "n": 55,
+            "score": -0.011979412287473679
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.00928291492164135
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.027348717674613
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.04330310970544815
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.1065310537815094
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 52,
+            "score": 0.006634234916418791
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.01626652665436268
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.012501736171543598
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.06388000398874283
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.06622696667909622
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 52,
+            "score": 0.024949580430984497
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.026316672563552856
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.07099495828151703
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.08556663244962692
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.08506733924150467
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 51,
+            "score": -0.012964261695742607
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.022325754165649414
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.03204311430454254
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.07084499299526215
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.05692398548126221
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 51,
+            "score": -0.010809062980115414
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.025201009586453438
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.04170732572674751
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.06569793075323105
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.05001102387905121
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 39,
+            "score": -0.04496261849999428
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.11829351633787155
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.19473521411418915
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.06157882884144783
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.06735938787460327
+          }
+        }
+      },
+      "literal_16khz": {
+        "-400": {
+          "moving_gate": {
+            "n": 55,
+            "score": -0.01280998345464468
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.03502025455236435
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.0401822030544281
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.050001610070466995
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.14354895055294037
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 52,
+            "score": 0.013749923557043076
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.024761995300650597
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.03191043436527252
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.07100096344947815
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.07472462207078934
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 52,
+            "score": 0.030528290197253227
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.029262177646160126
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.08501329272985458
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.09440501779317856
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.1106141060590744
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 51,
+            "score": -0.007833138108253479
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.03695782274007797
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.03672356158494949
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.07855550944805145
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.07764104753732681
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 51,
+            "score": -0.005349247250705957
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.032340262085199356
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.03902633488178253
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.07133658975362778
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.042023640125989914
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 39,
+            "score": -0.009303568862378597
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.1236393004655838
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.19760698080062866
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.07774768769741058
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.09115386009216309
+          }
+        }
+      },
+      "local_head": {
+        "-400": {
+          "moving_gate": {
+            "n": 55,
+            "score": 0.07519881427288055
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.09311708807945251
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.16174465417861938
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.12241470813751221
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.03745926916599274
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 52,
+            "score": 0.042629044502973557
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.04788947105407715
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.04305491968989372
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.11320909857749939
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.113395556807518
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 52,
+            "score": 0.19995275139808655
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.20281898975372314
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.12168861925601959
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.21247197687625885
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.39649295806884766
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 51,
+            "score": 0.08073693513870239
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.08806006610393524
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.09701858460903168
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.13294342160224915
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.1670069843530655
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 51,
+            "score": -0.005445597227662802
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.0015588460955768824
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": -0.06366756558418274
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.07378975301980972
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.10288026928901672
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 39,
+            "score": 0.08190371841192245
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.14140813052654266
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.15780571103096008
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.12339809536933899
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.2561841607093811
+          }
+        }
+      },
+      "half_gain": {
+        "-400": {
+          "moving_gate": {
+            "n": 50,
+            "score": -0.011754888109862804
+          },
+          "fixed_aligned_rows": {
+            "n": 47,
+            "score": 0.004566766321659088
+          },
+          "common_active_rows": {
+            "n": 14,
+            "score": 0.009324858896434307
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.04315779730677605
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.1197700947523117
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 50,
+            "score": -0.003513816511258483
+          },
+          "fixed_aligned_rows": {
+            "n": 47,
+            "score": 0.02357972413301468
+          },
+          "common_active_rows": {
+            "n": 14,
+            "score": -0.0200079046189785
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.06318433582782745
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.08449973165988922
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 50,
+            "score": 0.019312258809804916
+          },
+          "fixed_aligned_rows": {
+            "n": 47,
+            "score": 0.02106642536818981
+          },
+          "common_active_rows": {
+            "n": 14,
+            "score": 0.03749536722898483
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.08976718038320541
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.07651177793741226
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 50,
+            "score": -0.016315197572112083
+          },
+          "fixed_aligned_rows": {
+            "n": 47,
+            "score": 0.015751631930470467
+          },
+          "common_active_rows": {
+            "n": 14,
+            "score": 0.00939158070832491
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.06979482620954514
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.0541953444480896
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 47,
+            "score": -0.02086167223751545
+          },
+          "fixed_aligned_rows": {
+            "n": 47,
+            "score": 0.01932920515537262
+          },
+          "common_active_rows": {
+            "n": 14,
+            "score": 0.005873538553714752
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.06452585011720657
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.01592295803129673
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 29,
+            "score": -0.031977273523807526
+          },
+          "fixed_aligned_rows": {
+            "n": 47,
+            "score": 0.11152978986501694
+          },
+          "common_active_rows": {
+            "n": 14,
+            "score": 0.18335123360157013
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.05925915390253067
+          },
+          "partner_overlap_rows": {
+            "n": 7,
+            "score": 0.030453680083155632
+          }
+        }
+      },
+      "fitted_identity": {
+        "-400": {
+          "moving_gate": {
+            "n": 55,
+            "score": -0.01691836677491665
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.0074254851788282394
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.018976543098688126
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.03481274098157883
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.10206425935029984
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 52,
+            "score": 0.004683489911258221
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.02169465459883213
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.014704076573252678
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.05732550472021103
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.06541045010089874
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 52,
+            "score": 0.026887165382504463
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.028729809448122978
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.07177140563726425
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.08134325593709946
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.0869646817445755
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 51,
+            "score": -0.01510070264339447
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.01906752400100231
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.027466747909784317
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.06352527439594269
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.05562511831521988
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 51,
+            "score": -0.009006128646433353
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.026169944554567337
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.045452963560819626
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.06113368645310402
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.05476009100675583
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 39,
+            "score": -0.054900456219911575
+          },
+          "fixed_aligned_rows": {
+            "n": 49,
+            "score": 0.10686908662319183
+          },
+          "common_active_rows": {
+            "n": 17,
+            "score": 0.18888325989246368
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.0493362732231617
+          },
+          "partner_overlap_rows": {
+            "n": 8,
+            "score": 0.05383840203285217
+          }
+        }
+      }
+    },
+    "S1322 P0071": {
+      "published": {
+        "-400": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.016990182921290398
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.021865930408239365
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.009791958145797253
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": -0.0038867928087711334
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.06855606287717819
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.013537864200770855
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.0374116525053978
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": -0.032935820519924164
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": -0.0021420526318252087
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.06356357038021088
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 63,
+            "score": 0.002721605822443962
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.005633515305817127
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.006321326829493046
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.02655145339667797
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.12079253792762756
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 58,
+            "score": -0.007220025639981031
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.02622566930949688
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": -0.0038392208516597748
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.025215068832039833
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.2423820197582245
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 57,
+            "score": -0.01575755700469017
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.005089120008051395
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": -0.051981762051582336
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.016819706186652184
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.17396342754364014
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 10,
+            "score": 0.005460283253341913
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.20059196650981903
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.24524706602096558
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.17834684252738953
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.11357246339321136
+          }
+        }
+      },
+      "phase6": {
+        "-400": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.01699032634496689
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.021866049617528915
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.009791730903089046
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": -0.003886887803673744
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.06855562329292297
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.013537969440221786
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.037411756813526154
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": -0.03293583542108536
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": -0.00214214320294559
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.06356368958950043
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 63,
+            "score": 0.0027215348090976477
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.0056334445253014565
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.006321300286799669
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.02655140869319439
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.1207924485206604
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 58,
+            "score": -0.007219993509352207
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.026225747540593147
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": -0.003839036449790001
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.025215111672878265
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.24238182604312897
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 57,
+            "score": -0.015757566317915916
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.005089141428470612
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": -0.051981665194034576
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.016819685697555542
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.17396339774131775
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 10,
+            "score": 0.0054597407579422
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.20059193670749664
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.24524706602096558
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.17834679782390594
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.11357170343399048
+          }
+        }
+      },
+      "literal_16khz": {
+        "-400": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.016520319506525993
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.017460225149989128
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.00847027450799942
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": -0.004104179330170155
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.10465814918279648
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.017714234068989754
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.03856794163584709
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.013247579336166382
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": -0.0075966548174619675
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.030943717807531357
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 63,
+            "score": 0.0062068793922662735
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.008172030560672283
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.032221175730228424
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.030112894251942635
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.11545003205537796
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 58,
+            "score": -0.020686767995357513
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.015874367207288742
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": -0.0072972122579813
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.013046317733824253
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.20378988981246948
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 57,
+            "score": -0.03742755949497223
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.028398072347044945
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": -0.057745471596717834
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": -0.009259025566279888
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.14209502935409546
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 10,
+            "score": 0.010062968358397484
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.19907023012638092
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.24615894258022308
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.17913788557052612
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.09033835679292679
+          }
+        }
+      },
+      "local_head": {
+        "-400": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.0879303514957428
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.06011902168393135
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.10449007153511047
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.08220873028039932
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.048356860876083374
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 60,
+            "score": 0.06618227809667587
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.04299166053533554
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.03411337733268738
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.06467682868242264
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.1332850456237793
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 63,
+            "score": 0.20657484233379364
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.20251794159412384
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.12464798241853714
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.20093733072280884
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.2125397026538849
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 58,
+            "score": 0.15012013912200928
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.12279834598302841
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.10412190109491348
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.13784965872764587
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.20586256682872772
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 57,
+            "score": 0.05960850790143013
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.10233277827501297
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.13186365365982056
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.07783129811286926
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.1114014983177185
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 10,
+            "score": 0.03483390808105469
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.103921078145504
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.11058630049228668
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.10657086968421936
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": -0.005531950853765011
+          }
+        }
+      },
+      "half_gain": {
+        "-400": {
+          "moving_gate": {
+            "n": 37,
+            "score": 0.006153735797852278
+          },
+          "fixed_aligned_rows": {
+            "n": 34,
+            "score": -0.0005341466749086976
+          },
+          "common_active_rows": {
+            "n": 5,
+            "score": 0.07745061814785004
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.0011850345181301236
+          },
+          "partner_overlap_rows": {
+            "n": 2,
+            "score": 0.23171457648277283
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 35,
+            "score": -0.0042606377974152565
+          },
+          "fixed_aligned_rows": {
+            "n": 34,
+            "score": -0.01165185309946537
+          },
+          "common_active_rows": {
+            "n": 5,
+            "score": 0.017519081011414528
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.00723283039405942
+          },
+          "partner_overlap_rows": {
+            "n": 2,
+            "score": 0.1291014701128006
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 37,
+            "score": -0.0016519506461918354
+          },
+          "fixed_aligned_rows": {
+            "n": 34,
+            "score": 0.00386125803925097
+          },
+          "common_active_rows": {
+            "n": 5,
+            "score": -0.07162858545780182
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.037165433168411255
+          },
+          "partner_overlap_rows": {
+            "n": 2,
+            "score": 0.1765003502368927
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 38,
+            "score": 0.02307199314236641
+          },
+          "fixed_aligned_rows": {
+            "n": 34,
+            "score": 0.06637012213468552
+          },
+          "common_active_rows": {
+            "n": 5,
+            "score": 0.029074620455503464
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.034658756107091904
+          },
+          "partner_overlap_rows": {
+            "n": 2,
+            "score": 0.21049341559410095
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 36,
+            "score": -0.0019814064726233482
+          },
+          "fixed_aligned_rows": {
+            "n": 34,
+            "score": 0.030241159722208977
+          },
+          "common_active_rows": {
+            "n": 5,
+            "score": -0.04489901661872864
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.02436179853975773
+          },
+          "partner_overlap_rows": {
+            "n": 2,
+            "score": 0.03169943392276764
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 10,
+            "score": 0.018151143565773964
+          },
+          "fixed_aligned_rows": {
+            "n": 34,
+            "score": 0.19390711188316345
+          },
+          "common_active_rows": {
+            "n": 5,
+            "score": 0.2566492557525635
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.1818399280309677
+          },
+          "partner_overlap_rows": {
+            "n": 2,
+            "score": 0.034238994121551514
+          }
+        }
+      },
+      "fitted_identity": {
+        "-400": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.016441453248262405
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.02034078910946846
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.012097709812223911
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": -0.0017596910474821925
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.07973038405179977
+          }
+        },
+        "-200": {
+          "moving_gate": {
+            "n": 60,
+            "score": -0.014001458883285522
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.036832574754953384
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": -0.03272872790694237
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": -0.0018149933312088251
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.06540476530790329
+          }
+        },
+        "0": {
+          "moving_gate": {
+            "n": 63,
+            "score": 0.0037166625261306763
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.006827921140938997
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.0052353739738464355
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.026838771998882294
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.12321561574935913
+          }
+        },
+        "200": {
+          "moving_gate": {
+            "n": 58,
+            "score": -0.008410695008933544
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.026847630739212036
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.002916621044278145
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.024307532235980034
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.23662833869457245
+          }
+        },
+        "400": {
+          "moving_gate": {
+            "n": 57,
+            "score": -0.01809575967490673
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": -0.005194267723709345
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": -0.04715200513601303
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.015036439523100853
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.1661478877067566
+          }
+        },
+        "other": {
+          "moving_gate": {
+            "n": 10,
+            "score": 0.00601448118686676
+          },
+          "fixed_aligned_rows": {
+            "n": 60,
+            "score": 0.19928883016109467
+          },
+          "common_active_rows": {
+            "n": 16,
+            "score": 0.24434541165828705
+          },
+          "ungated_interior_rows": {
+            "n": 90,
+            "score": 0.17698922753334045
+          },
+          "partner_overlap_rows": {
+            "n": 4,
+            "score": 0.11240395903587341
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "source": {
+    "utterance": "SEN_the_small_boy_put_the_worm_on_the_hook",
+    "first_frame": 53477,
+    "segment_frames": 130,
+    "capture_fps": 30,
+    "downloaded_bytes_this_run": 2484447
+  },
+  "frame_id_step": 3,
+  "obj_binary_rigid_rms_mm": 4.49560427292957e-05,
+  "source_clock_s": 4.333333333333333,
+  "reviewed_s": 4.28,
+  "native_station_pairs": [
+    [
+      3457,
+      3188
+    ],
+    [
+      3468,
+      4961
+    ],
+    [
+      4921,
+      4957
+    ]
+  ],
+  "native_topology_transfer": "No validated Multiface-to-FLAME vertex correspondence",
+  "comparison_window_s": [
+    1.1,
+    3.75
+  ],
+  "approaches": {
+    "native": {
+      "central_gap_min_mm": 0.3949775695800781,
+      "central_gap_max_mm": 12.978118896484375,
+      "spatial_closure_proxy_frames": 0,
+      "band_frames": 66
+    },
+    "UniLS": {
+      "central_gap_min_mm": -3.4884140491485596,
+      "central_gap_max_mm": 9.016256332397461,
+      "spatial_closure_proxy_frames": 1,
+      "band_frames": 66
+    },
+    "Kian": {
+      "central_gap_min_mm": 0.9694629163082904,
+      "central_gap_max_mm": 9.780475650503801,
+      "spatial_closure_proxy_frames": 0,
+      "band_frames": 66
+    }
+  },
+  "native_unils_zero_lag_central_r": 0.769131988748698,
+  "word_diagnostics": [
+    {
+      "word": "small",
+      "approximate_audio_interval_s": [
+        1.24,
+        1.6
+      ],
+      "search_interval_s": [
+        1.12,
+        1.6
+      ],
+      "lowest_gap": {
+        "native": {
+          "time_s": 1.52,
+          "signed_gaps_mm": [
+            1.3380622863769531,
+            1.0596237182617188,
+            0.95880126953125
+          ],
+          "three_station_near_zero": false,
+          "depth_gaps_mm": [
+            0.8619575500488281,
+            3.2644195556640625,
+            1.3666000366210938
+          ],
+          "meets_contact_proxy": false
+        },
+        "UniLS": {
+          "time_s": 1.24,
+          "signed_gaps_mm": [
+            -0.5438811779022217,
+            -0.4910677671432495,
+            -0.9581185579299927
+          ],
+          "three_station_near_zero": false,
+          "depth_gaps_mm": [
+            0.1346990466117859,
+            0.48575177788734436,
+            -0.022143125534057617
+          ],
+          "meets_contact_proxy": false
+        },
+        "Kian": {
+          "time_s": 1.24,
+          "signed_gaps_mm": [
+            2.3041670075882386,
+            2.013469702571498,
+            2.321144237758102
+          ],
+          "three_station_near_zero": false,
+          "depth_gaps_mm": [
+            0.9045685834272593,
+            1.1249198924596775,
+            0.7194104501646176
+          ],
+          "meets_contact_proxy": false
+        }
+      }
+    },
+    {
+      "word": "boy",
+      "approximate_audio_interval_s": [
+        1.6,
+        2.02
+      ],
+      "search_interval_s": [
+        1.48,
+        2.0
+      ],
+      "lowest_gap": {
+        "native": {
+          "time_s": 1.96,
+          "signed_gaps_mm": [
+            0.5237579345703125,
+            0.3949775695800781,
+            0.582000732421875
+          ],
+          "three_station_near_zero": false,
+          "depth_gaps_mm": [
+            0.9287376403808594,
+            2.4702606201171875,
+            1.1742401123046875
+          ],
+          "meets_contact_proxy": false
+        },
+        "UniLS": {
+          "time_s": 1.88,
+          "signed_gaps_mm": [
+            0.28051063418388367,
+            0.26343390345573425,
+            -0.15278533101081848
+          ],
+          "three_station_near_zero": true,
+          "depth_gaps_mm": [
+            0.16324594616889954,
+            0.26621297001838684,
+            0.04324689507484436
+          ],
+          "meets_contact_proxy": true
+        },
+        "Kian": {
+          "time_s": 1.56,
+          "signed_gaps_mm": [
+            2.7997104159401545,
+            2.2730097168264103,
+            2.8197881747007365
+          ],
+          "three_station_near_zero": false,
+          "depth_gaps_mm": [
+            0.9600605437531384,
+            1.1653398721361563,
+            0.7756041375092948
+          ],
+          "meets_contact_proxy": false
+        }
+      }
+    },
+    {
+      "word": "put",
+      "approximate_audio_interval_s": [
+        2.02,
+        2.28
+      ],
+      "search_interval_s": [
+        1.92,
+        2.28
+      ],
+      "lowest_gap": {
+        "native": {
+          "time_s": 1.96,
+          "signed_gaps_mm": [
+            0.5237579345703125,
+            0.3949775695800781,
+            0.582000732421875
+          ],
+          "three_station_near_zero": false,
+          "depth_gaps_mm": [
+            0.9287376403808594,
+            2.4702606201171875,
+            1.1742401123046875
+          ],
+          "meets_contact_proxy": false
+        },
+        "UniLS": {
+          "time_s": 2.08,
+          "signed_gaps_mm": [
+            0.521648645401001,
+            0.6061010360717773,
+            0.06925314664840698
+          ],
+          "three_station_near_zero": false,
+          "depth_gaps_mm": [
+            0.6153322458267212,
+            0.8960217237472534,
+            0.48338621854782104
+          ],
+          "meets_contact_proxy": false
+        },
+        "Kian": {
+          "time_s": 2.04,
+          "signed_gaps_mm": [
+            1.7766397409555297,
+            1.2915850086450686,
+            1.7873581823371483
+          ],
+          "three_station_near_zero": false,
+          "depth_gaps_mm": [
+            0.5142027713557762,
+            0.7212759393414314,
+            0.32922187782839785
+          ],
+          "meets_contact_proxy": false
+        }
+      }
+    },
+    {
+      "word": "worm",
+      "approximate_audio_interval_s": [
+        2.54,
+        2.84
+      ],
+      "search_interval_s": [
+        2.4,
+        2.84
+      ],
+      "lowest_gap": {
+        "native": {
+          "time_s": 2.72,
+          "signed_gaps_mm": [
+            1.3496971130371094,
+            1.158599853515625,
+            1.2284011840820312
+          ],
+          "three_station_near_zero": false,
+          "depth_gaps_mm": [
+            0.5225791931152344,
+            2.603160858154297,
+            1.3396415710449219
+          ],
+          "meets_contact_proxy": false
+        },
+        "UniLS": {
+          "time_s": 2.4,
+          "signed_gaps_mm": [
+            -0.01778826117515564,
+            0.1424252986907959,
+            -0.5627274513244629
+          ],
+          "three_station_near_zero": false,
+          "depth_gaps_mm": [
+            1.4235749244689941,
+            2.49516224861145,
+            1.205913782119751
+          ],
+          "meets_contact_proxy": false
+        },
+        "Kian": {
+          "time_s": 2.8,
+          "signed_gaps_mm": [
+            1.619629236855026,
+            1.0100862907360812,
+            1.6569364954505048
+          ],
+          "three_station_near_zero": false,
+          "depth_gaps_mm": [
+            0.3134905168304114,
+            0.5870441747442973,
+            0.12650909224856677
+          ],
+          "meets_contact_proxy": false
+        }
+      }
+    }
+  ],
+  "kian_contacts": 0,
+  "kian_warnings": {},
+  "media": {
+    "frames": 107,
+    "fps": 25,
+    "duration_s": 4.28,
+    "audio_channels": 1,
+    "clock_error_s": 0.0,
+    "audio_matches": [
+      {
+        "offset_samples": 0,
+        "correlation": 0.9999896873131249
+      }
+    ]
+  }
+}
