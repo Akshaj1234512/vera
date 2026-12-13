@@ -1,0 +1,131 @@
+[
+  {
+    "sample": "V00_S0030_I00000128_P####_start_0224",
+    "rejected_wrong_cache": true,
+    "source_hash_verified": true,
+    "shape": [
+      2,
+      200,
+      4096
+    ],
+    "speaking": [
+      9,
+      223
+    ],
+    "overlap": 0,
+    "resample_overshoot_count": 0,
+    "roles_differ_after_bos": true,
+    "flags": {
+      "absolute_audio_face_sync": "unverified",
+      "lip_sync_supervision": "blocked"
+    }
+  },
+  {
+    "sample": "V00_S0032_I00000481_P####_start_0016",
+    "rejected_wrong_cache": true,
+    "source_hash_verified": true,
+    "shape": [
+      2,
+      200,
+      4096
+    ],
+    "speaking": [
+      0,
+      0
+    ],
+    "overlap": 0,
+    "resample_overshoot_count": 0,
+    "roles_differ_after_bos": true,
+    "flags": {
+      "P0049": "possible partner-audio bleed during silence; exclude from positive speaking supervision",
+      "absolute_audio_face_sync": "unverified",
+      "lip_sync_supervision": "blocked",
+      "quiet_pair": true
+    }
+  },
+  {
+    "sample": "V00_S0033_I00000135_P####_start_0160",
+    "rejected_wrong_cache": true,
+    "source_hash_verified": true,
+    "shape": [
+      2,
+      200,
+      4096
+    ],
+    "speaking": [
+      88,
+      154
+    ],
+    "overlap": 0,
+    "resample_overshoot_count": 0,
+    "roles_differ_after_bos": true,
+    "flags": {
+      "absolute_audio_face_sync": "unverified",
+      "lip_sync_supervision": "blocked"
+    }
+  },
+  {
+    "sample": "V00_S1304_I00001187_P####_start_0032",
+    "rejected_wrong_cache": true,
+    "source_hash_verified": true,
+    "shape": [
+      2,
+      200,
+      4096
+    ],
+    "speaking": [
+      239,
+      179
+    ],
+    "overlap": 40,
+    "resample_overshoot_count": 0,
+    "roles_differ_after_bos": true,
+    "flags": {
+      "absolute_audio_face_sync": "unverified",
+      "lip_sync_supervision": "blocked"
+    }
+  },
+  {
+    "sample": "V00_S1320_I00000211_P####_start_0080",
+    "rejected_wrong_cache": true,
+    "source_hash_verified": true,
+    "shape": [
+      2,
+      200,
+      4096
+    ],
+    "speaking": [
+      63,
+      260
+    ],
+    "overlap": 19,
+    "resample_overshoot_count": 0,
+    "roles_differ_after_bos": true,
+    "flags": {
+      "P1125": "gaze excursion at 14.64\u201314.68 s and unresolved blink fit near 14.83\u201314.90 s; exclude affected gaze supervision",
+      "absolute_audio_face_sync": "unverified",
+      "lip_sync_supervision": "blocked"
+    }
+  },
+  {
+    "sample": "V00_S1321_I00000211_P####_start_0000",
+    "rejected_wrong_cache": true,
+    "source_hash_verified": true,
+    "shape": [
+      2,
+      200,
+      4096
+    ],
+    "speaking": [
+      100,
+      71
+    ],
+    "overlap": 0,
+    "resample_overshoot_count": 0,
+    "roles_differ_after_bos": true,
+    "flags": {
+      "absolute_audio_face_sync": "unverified",
+      "lip_sync_supervision": "blocked"
+    }
+  }
+]

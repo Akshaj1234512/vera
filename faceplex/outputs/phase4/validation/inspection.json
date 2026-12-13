@@ -1,0 +1,109 @@
+{
+  "frames": 400,
+  "tokens": 200,
+  "token_ranges": [
+    [
+      0,
+      2037
+    ],
+    [
+      0,
+      2037
+    ]
+  ],
+  "hidden_rms_ranges": [
+    [
+      1.1171257495880127,
+      1.464127540588379
+    ],
+    [
+      1.1171257495880127,
+      1.4755258560180664
+    ]
+  ],
+  "speaking_frames": [
+    239,
+    179
+  ],
+  "overlap_frames": 40,
+  "replay": {
+    "input": {
+      "frames": 400,
+      "fps": 25,
+      "duration_s": 16.0,
+      "audio_channels": 2,
+      "clock_error_s": 0.0
+    },
+    "output": {
+      "frames": 400,
+      "fps": 25,
+      "duration_s": 16.0,
+      "audio_channels": 2,
+      "clock_error_s": 0.0
+    },
+    "input_audio_matches": [
+      {
+        "speaker_index": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999176957565816
+      },
+      {
+        "speaker_index": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999712124573856
+      },
+      {
+        "speaker_index": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999000954518809
+      },
+      {
+        "speaker_index": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999320810882141
+      },
+      {
+        "speaker_index": 1,
+        "offset_samples": 0,
+        "correlation": 0.9998858995922387
+      },
+      {
+        "speaker_index": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999483344327459
+      }
+    ],
+    "output_audio_matches": [
+      {
+        "speaker_index": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999176957565816
+      },
+      {
+        "speaker_index": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999712124573856
+      },
+      {
+        "speaker_index": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999000954518809
+      },
+      {
+        "speaker_index": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999320810882141
+      },
+      {
+        "speaker_index": 1,
+        "offset_samples": 0,
+        "correlation": 0.9998858995922387
+      },
+      {
+        "speaker_index": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999483344327459
+      }
+    ]
+  }
+}

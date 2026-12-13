@@ -1,0 +1,135 @@
+{
+  "model": {
+    "schema": 1,
+    "model": "nvidia/personaplex-7b-v1",
+    "model_revision": "fdaf4090a61cb315c138a1faee287ffd6c716309",
+    "model_sha256": "db1290db583cdaa6cb4de444ed279e0b586ca2a372b41434b07a7461c8c0e2f4",
+    "mimi_sha256": "09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50",
+    "nvidia_code_revision": "3428dfd95309a7f3c84fd93259ded0f810d1ff91",
+    "torch_version": "2.4.1+cu121",
+    "scipy_version": "1.15.3",
+    "dtype": "bfloat16",
+    "feature": "32-layer causal temporal transformer after final out_norm",
+    "roles": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "delays": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "text_pad": 3,
+    "text_policy": "constant native text padding",
+    "prompt_policy": "fresh BOS, no prompt",
+    "alignment": "output position p maps to motion frames 2p and 2p+1",
+    "speech_fps": 12.5,
+    "motion_fps": 25,
+    "source_audio_rate": 16000,
+    "codec_rate": 24000,
+    "resampler": "causal Kaiser FIR 3/2, 61 taps, 0.625 ms group delay",
+    "mimi_policy": "reset per conversation; one causal 1920-sample input per token row",
+    "odd_tail": "zero-pad PCM, repeat only last motion frame, mark it invalid"
+  },
+  "load": {
+    "gpu": "NVIDIA GeForce RTX 3090 Ti",
+    "model_load_s": 5.093355897814035,
+    "load_peak_allocated_bytes": 17139468800,
+    "load_peak_reserved_bytes": 17425235968,
+    "persona_parameters": 8371408896
+  },
+  "samples": [
+    {
+      "id": "V00_S0030_I00000128_P####_start_0224",
+      "split": "train",
+      "seconds": 16.0,
+      "mimi_s": 0.9532781634479761,
+      "temporal_s": 0.11964493338018656,
+      "peak_allocated_bytes": 17252492288,
+      "peak_reserved_bytes": 19115540480,
+      "bytes": 3295784,
+      "cache": "/media/Data/vera/rthakur/data/faceplex/phase4/features/train/V00_S0030_I00000128_P####_start_0224.safetensors"
+    },
+    {
+      "id": "V00_S0032_I00000481_P####_start_0016",
+      "split": "train",
+      "seconds": 16.0,
+      "mimi_s": 0.8948129918426275,
+      "temporal_s": 0.10911374725401402,
+      "peak_allocated_bytes": 17252492288,
+      "peak_reserved_bytes": 17525899264,
+      "bytes": 3295904,
+      "cache": "/media/Data/vera/rthakur/data/faceplex/phase4/features/train/V00_S0032_I00000481_P####_start_0016.safetensors"
+    },
+    {
+      "id": "V00_S0033_I00000135_P####_start_0160",
+      "split": "train",
+      "seconds": 16.0,
+      "mimi_s": 0.873283158056438,
+      "temporal_s": 0.10911998338997364,
+      "peak_allocated_bytes": 17252492288,
+      "peak_reserved_bytes": 17525899264,
+      "bytes": 3295784,
+      "cache": "/media/Data/vera/rthakur/data/faceplex/phase4/features/train/V00_S0033_I00000135_P####_start_0160.safetensors"
+    },
+    {
+      "id": "V00_S1304_I00001187_P####_start_0032",
+      "split": "val",
+      "seconds": 16.0,
+      "mimi_s": 0.912590442225337,
+      "temporal_s": 0.10912979487329721,
+      "peak_allocated_bytes": 17252492288,
+      "peak_reserved_bytes": 17525899264,
+      "bytes": 3295776,
+      "cache": "/media/Data/vera/rthakur/data/faceplex/phase4/features/val/V00_S1304_I00001187_P####_start_0032.safetensors"
+    },
+    {
+      "id": "V00_S1320_I00000211_P####_start_0080",
+      "split": "test",
+      "seconds": 16.0,
+      "mimi_s": 0.9020521072670817,
+      "temporal_s": 0.10905408300459385,
+      "peak_allocated_bytes": 17252492288,
+      "peak_reserved_bytes": 17525899264,
+      "bytes": 3295920,
+      "cache": "/media/Data/vera/rthakur/data/faceplex/phase4/features/test/V00_S1320_I00000211_P####_start_0080.safetensors"
+    },
+    {
+      "id": "V00_S1321_I00000211_P####_start_0000",
+      "split": "test",
+      "seconds": 16.0,
+      "mimi_s": 0.9020620081573725,
+      "temporal_s": 0.10904625337570906,
+      "peak_allocated_bytes": 17252492288,
+      "peak_reserved_bytes": 17525899264,
+      "bytes": 3295776,
+      "cache": "/media/Data/vera/rthakur/data/faceplex/phase4/features/test/V00_S1321_I00000211_P####_start_0000.safetensors"
+    }
+  ],
+  "conversations": 6,
+  "recorded_seconds": 96.0,
+  "gpu_extraction_s": 6.103187666274607,
+  "conversation_seconds_per_s": 15.729485188614316,
+  "cache_bytes": 19774944,
+  "cache_bytes_per_minute": 12359340.0
+}

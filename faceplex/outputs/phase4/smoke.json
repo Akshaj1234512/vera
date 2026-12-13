@@ -1,0 +1,18 @@
+{
+  "mimi_s": 1.1241664150729775,
+  "temporal_s": 0.11432486213743687,
+  "peak_allocated_bytes": 17249116672,
+  "peak_reserved_bytes": 17504927744,
+  "seconds": 2.0,
+  "shape": [
+    2,
+    25,
+    4096
+  ],
+  "codec_rows": 25,
+  "role_swap_max_abs": 0.0,
+  "future_suffix_prefix_max_abs": 0.0,
+  "official_streaming_input_match": true,
+  "streaming_vs_batch_max_abs": 0.15625,
+  "streaming_vs_batch_mean_abs": 0.014509408734738827
+}
