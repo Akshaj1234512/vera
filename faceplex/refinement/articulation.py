@@ -41,10 +41,10 @@ def context(features,xlsr=None):
 
 
 class SpeechData:
-    def __init__(self, directory, geo, device, frontend="mel"):
+    def __init__(self, directory, geo, device, frontend="mel", partitions=("train","val","test")):
         self.rows=json.loads((directory/"index.json").read_text())
         self.tracks={}
-        for split in ("train","val","test"):
+        for split in partitions:
             tracks=[]
             for row in self.rows:
                 if row["split"]!=split:
@@ -70,10 +70,14 @@ class SpeechData:
         return tuple(torch.stack(batch) for batch in zip(*values))
 
 
-def objective(model, geo, batch):
+def objective(model, geo, batch, *, prediction=None, registered=None):
     x,ref,keep,shape,zero,template=batch
-    motion=model(x)
-    p=1e3*(geo.vertices(shape[:,None].expand(*motion.shape[:-1],300),motion)-zero[:,None])
+    motion=model(x) if prediction is None else prediction
+    if registered is None:
+        displacement=geo.vertices(shape[:,None].expand(*motion.shape[:-1],300),motion)-zero[:,None]
+    else:
+        displacement=registered-template[:,None]
+    p=1e3*displacement
     y=1e3*(ref-template[:,None])
     def loss(a,b,mask,beta=1.):
         diff=F.smooth_l1_loss(a,b,reduction="none",beta=beta)

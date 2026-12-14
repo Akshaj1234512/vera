@@ -62,3 +62,9 @@
 
 - Keep coefficient and exact-contact masks, and test supervised lower-face geometry independently. VOCASET is a single-speaker geometry source, with the original subject partition and disjoint sentence IDs. Preserve the 25 Hz model, the existing physical adaptor and Kian's simulator dynamics.
 - Test validation-only routing thresholds and controlled motion continuation before comparing on held-out samples. Train a short integrated pilot. Full-scale Phase 10B remains outside this approval.
+
+## 2026-12-13 · Phase 10B · Approved by Rishabh in chat
+
+- Run 12,000 optimizer steps at effective batch 64 on the expanded masked corpus and validated VOCASET geometry. Keep PersonaPlex frozen, keep the original asymmetric denoising budgets, and preserve the Kian simulator and physical adaptor. Save validation checkpoints in a persistent tmux run.
+- Continue articulation from acoustic and geometric supervision with separate verified near-close and release targets. Keep unsupported channels and short unresolved contacts masked. Measure the offline 280 ms frontend separately from the 100 ms limited-lookahead frontend.
+- Select reaction thresholds and models on validation alone. Keep the 100,000-step run and Phase 11 outside this approval.
