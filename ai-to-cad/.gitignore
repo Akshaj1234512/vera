@@ -1,0 +1,9 @@
+work/
+outputs/
+*.dylib
+*.so
+*.npz
+*.wav
+*.mp4
+*.csv
+__pycache__/
