@@ -1,0 +1,1201 @@
+{
+  "corpus": {
+    "tracks": 451,
+    "real_pairs": {
+      "train": 22,
+      "val": 5,
+      "test": 7
+    },
+    "tracked_seconds": {
+      "real/train": 576.0,
+      "real/val": 96.0,
+      "real/test": 128.0,
+      "semreact/train": 4410.08,
+      "semreact/val": 373.36,
+      "semreact/test": 420.8,
+      "speaking/train": 1971.2,
+      "speaking/test": 230.4,
+      "speaking/val": 230.4
+    },
+    "semreact_frames": {
+      "train/0/0": 17617,
+      "train/0/1": 1929,
+      "train/0/2": 103,
+      "train/0/3": 660,
+      "train/1/0": 11968,
+      "train/1/1": 474,
+      "train/1/2": 307,
+      "train/1/3": 340,
+      "val/0/0": 2977,
+      "val/0/1": 274,
+      "val/0/2": 0,
+      "val/0/3": 38,
+      "val/1/0": 2422,
+      "val/1/1": 118,
+      "val/1/2": 0,
+      "val/1/3": 94,
+      "test/0/0": 3854,
+      "test/0/1": 455,
+      "test/0/2": 65,
+      "test/0/3": 116,
+      "test/1/0": 2096,
+      "test/1/1": 32,
+      "test/1/2": 102,
+      "test/1/3": 113
+    },
+    "expression_enabled": 0,
+    "jaw_values": 0,
+    "head_values": [
+      89730,
+      89772,
+      89772
+    ],
+    "gaze_values": [
+      80432,
+      80432,
+      80432,
+      80432
+    ]
+  },
+  "generation": {
+    "real_prepared": 34,
+    "real_eligible": 25,
+    "speaking_generated": 100,
+    "speaking_eligible": 95,
+    "new_semreact": 111,
+    "semreact_durations_s": 2790.64
+  },
+  "router": {
+    "v2": {
+      "dialogues": 13,
+      "confirmed": {
+        "matrix": [
+          [
+            4968,
+            20,
+            3,
+            129
+          ],
+          [
+            390,
+            3,
+            0,
+            0
+          ],
+          [
+            82,
+            0,
+            23,
+            18
+          ],
+          [
+            156,
+            0,
+            0,
+            24
+          ]
+        ],
+        "accuracy": 0.8627922971114168,
+        "per_class": [
+          {
+            "support": 5120,
+            "predicted": 5596,
+            "recall": 0.9703125,
+            "precision": 0.8877769835596855
+          },
+          {
+            "support": 393,
+            "predicted": 23,
+            "recall": 0.007633587786259542,
+            "precision": 0.13043478260869565
+          },
+          {
+            "support": 123,
+            "predicted": 26,
+            "recall": 0.18699186991869918,
+            "precision": 0.8846153846153846
+          },
+          {
+            "support": 180,
+            "predicted": 171,
+            "recall": 0.13333333333333333,
+            "precision": 0.14035087719298245
+          }
+        ],
+        "macro_recall": 0.324567822759573
+      },
+      "state": {
+        "matrix": [
+          [
+            5650,
+            442
+          ],
+          [
+            1210,
+            2050
+          ]
+        ],
+        "accuracy": 0.8233532934131736,
+        "per_class": [
+          {
+            "support": 6092,
+            "predicted": 6860,
+            "recall": 0.927445830597505,
+            "precision": 0.8236151603498543
+          },
+          {
+            "support": 3260,
+            "predicted": 2492,
+            "recall": 0.6288343558282209,
+            "precision": 0.8226324237560193
+          }
+        ],
+        "macro_recall": 0.7781400932128629
+      },
+      "idle_false_reaction_frames": 152,
+      "idle_reference_frames": 5120,
+      "events": {
+        "matches": [
+          {
+            "klass": 1,
+            "onset_error_ms": 720,
+            "end_error_ms": 120
+          },
+          {
+            "klass": 3,
+            "onset_error_ms": 440,
+            "end_error_ms": -680
+          },
+          {
+            "klass": 3,
+            "onset_error_ms": 0,
+            "end_error_ms": -1840
+          },
+          {
+            "klass": 2,
+            "onset_error_ms": 480,
+            "end_error_ms": 120
+          }
+        ],
+        "missed_by_class": [
+          0,
+          15,
+          4,
+          6
+        ],
+        "false_by_class": [
+          0,
+          2,
+          0,
+          7
+        ],
+        "onset_median_error_ms": 460.0,
+        "onset_median_abs_error_ms": 460.0,
+        "end_median_abs_error_ms": 400.0
+      }
+    },
+    "pilot": {
+      "dialogues": 13,
+      "confirmed": {
+        "matrix": [
+          [
+            3621,
+            1030,
+            281,
+            188
+          ],
+          [
+            30,
+            313,
+            11,
+            39
+          ],
+          [
+            6,
+            82,
+            35,
+            0
+          ],
+          [
+            81,
+            3,
+            33,
+            63
+          ]
+        ],
+        "accuracy": 0.6932599724896836,
+        "per_class": [
+          {
+            "support": 5120,
+            "predicted": 3738,
+            "recall": 0.7072265625,
+            "precision": 0.9686998394863563
+          },
+          {
+            "support": 393,
+            "predicted": 1428,
+            "recall": 0.7964376590330788,
+            "precision": 0.219187675070028
+          },
+          {
+            "support": 123,
+            "predicted": 360,
+            "recall": 0.2845528455284553,
+            "precision": 0.09722222222222222
+          },
+          {
+            "support": 180,
+            "predicted": 290,
+            "recall": 0.35,
+            "precision": 0.21724137931034482
+          }
+        ],
+        "macro_recall": 0.5345542667653835
+      },
+      "state": {
+        "matrix": [
+          [
+            5818,
+            274
+          ],
+          [
+            686,
+            2574
+          ]
+        ],
+        "accuracy": 0.8973481608212147,
+        "per_class": [
+          {
+            "support": 6092,
+            "predicted": 6504,
+            "recall": 0.9550229809586342,
+            "precision": 0.8945264452644527
+          },
+          {
+            "support": 3260,
+            "predicted": 2848,
+            "recall": 0.7895705521472393,
+            "precision": 0.9037921348314607
+          }
+        ],
+        "macro_recall": 0.8722967665529368
+      },
+      "idle_false_reaction_frames": 1499,
+      "idle_reference_frames": 5120,
+      "events": {
+        "matches": [
+          {
+            "klass": 1,
+            "onset_error_ms": -80,
+            "end_error_ms": -400
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -80,
+            "end_error_ms": 120
+          },
+          {
+            "klass": 2,
+            "onset_error_ms": 240,
+            "end_error_ms": 520
+          },
+          {
+            "klass": 2,
+            "onset_error_ms": -280,
+            "end_error_ms": -960
+          },
+          {
+            "klass": 3,
+            "onset_error_ms": 0,
+            "end_error_ms": -160
+          },
+          {
+            "klass": 3,
+            "onset_error_ms": -200,
+            "end_error_ms": 0
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -40,
+            "end_error_ms": -440
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -1000,
+            "end_error_ms": 440
+          },
+          {
+            "klass": 2,
+            "onset_error_ms": -400,
+            "end_error_ms": 0
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 240,
+            "end_error_ms": 0
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 0,
+            "end_error_ms": 600
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 400,
+            "end_error_ms": 0
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -1640,
+            "end_error_ms": 480
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -200,
+            "end_error_ms": 200
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 120,
+            "end_error_ms": 0
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 0,
+            "end_error_ms": -400
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -40,
+            "end_error_ms": 600
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 0,
+            "end_error_ms": 160
+          }
+        ],
+        "missed_by_class": [
+          0,
+          3,
+          2,
+          6
+        ],
+        "false_by_class": [
+          0,
+          37,
+          21,
+          13
+        ],
+        "onset_median_error_ms": -40.0,
+        "onset_median_abs_error_ms": 160.0,
+        "end_median_abs_error_ms": 300.0
+      }
+    },
+    "standard": {
+      "dialogues": 13,
+      "confirmed": {
+        "matrix": [
+          [
+            3629,
+            1038,
+            273,
+            180
+          ],
+          [
+            32,
+            313,
+            11,
+            37
+          ],
+          [
+            6,
+            82,
+            35,
+            0
+          ],
+          [
+            81,
+            3,
+            33,
+            63
+          ]
+        ],
+        "accuracy": 0.6946354883081155,
+        "per_class": [
+          {
+            "support": 5120,
+            "predicted": 3748,
+            "recall": 0.7087890625,
+            "precision": 0.9682497331910352
+          },
+          {
+            "support": 393,
+            "predicted": 1436,
+            "recall": 0.7964376590330788,
+            "precision": 0.217966573816156
+          },
+          {
+            "support": 123,
+            "predicted": 352,
+            "recall": 0.2845528455284553,
+            "precision": 0.09943181818181818
+          },
+          {
+            "support": 180,
+            "predicted": 280,
+            "recall": 0.35,
+            "precision": 0.225
+          }
+        ],
+        "macro_recall": 0.5349448917653835
+      },
+      "state": {
+        "matrix": [
+          [
+            5820,
+            272
+          ],
+          [
+            692,
+            2568
+          ]
+        ],
+        "accuracy": 0.8969204448246364,
+        "per_class": [
+          {
+            "support": 6092,
+            "predicted": 6512,
+            "recall": 0.9553512803676953,
+            "precision": 0.8937346437346437
+          },
+          {
+            "support": 3260,
+            "predicted": 2840,
+            "recall": 0.7877300613496933,
+            "precision": 0.9042253521126761
+          }
+        ],
+        "macro_recall": 0.8715406708586944
+      },
+      "idle_false_reaction_frames": 1491,
+      "idle_reference_frames": 5120,
+      "events": {
+        "matches": [
+          {
+            "klass": 1,
+            "onset_error_ms": -80,
+            "end_error_ms": -400
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -80,
+            "end_error_ms": 120
+          },
+          {
+            "klass": 2,
+            "onset_error_ms": 240,
+            "end_error_ms": 520
+          },
+          {
+            "klass": 2,
+            "onset_error_ms": -280,
+            "end_error_ms": -960
+          },
+          {
+            "klass": 3,
+            "onset_error_ms": 0,
+            "end_error_ms": -160
+          },
+          {
+            "klass": 3,
+            "onset_error_ms": -120,
+            "end_error_ms": 0
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -40,
+            "end_error_ms": -440
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -1000,
+            "end_error_ms": 440
+          },
+          {
+            "klass": 2,
+            "onset_error_ms": -400,
+            "end_error_ms": 0
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 240,
+            "end_error_ms": 0
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 0,
+            "end_error_ms": 600
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 400,
+            "end_error_ms": 0
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -1640,
+            "end_error_ms": 480
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -280,
+            "end_error_ms": 200
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 120,
+            "end_error_ms": 0
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 0,
+            "end_error_ms": -400
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": -40,
+            "end_error_ms": 600
+          },
+          {
+            "klass": 1,
+            "onset_error_ms": 0,
+            "end_error_ms": 160
+          }
+        ],
+        "missed_by_class": [
+          0,
+          3,
+          2,
+          6
+        ],
+        "false_by_class": [
+          0,
+          38,
+          20,
+          14
+        ],
+        "onset_median_error_ms": -40.0,
+        "onset_median_abs_error_ms": 120.0,
+        "end_median_abs_error_ms": 300.0
+      }
+    }
+  },
+  "real_original": {
+    "v2": {
+      "head_mae_deg": 6.625127465439617,
+      "head_acceleration_rms_rad_s2": 87.53593335897578,
+      "reference_head_acceleration_rms_rad_s2": 4.197631969381829,
+      "head_values": 1479,
+      "gaze_mae_deg": 8.289704684768953
+    },
+    "pilot": {
+      "head_mae_deg": 8.05779468311983,
+      "head_acceleration_rms_rad_s2": 50.79644325689769,
+      "reference_head_acceleration_rms_rad_s2": 4.197631969381829,
+      "head_values": 1479,
+      "gaze_mae_deg": 9.880692685804059
+    },
+    "standard": {
+      "head_mae_deg": 7.943432248871902,
+      "head_acceleration_rms_rad_s2": 55.96922594189125,
+      "reference_head_acceleration_rms_rad_s2": 4.197631969381829,
+      "head_values": 1479,
+      "gaze_mae_deg": 10.055908183897696
+    },
+    "matched-mlp": {
+      "head_mae_deg": 6.084108955236284,
+      "head_acceleration_rms_rad_s2": 40.033940347393894,
+      "reference_head_acceleration_rms_rad_s2": 4.197631969381829,
+      "head_values": 1479,
+      "gaze_mae_deg": 5.762711616533418
+    },
+    "double-euler": {
+      "head_mae_deg": 8.079224692880503,
+      "head_acceleration_rms_rad_s2": 53.18305780560015,
+      "reference_head_acceleration_rms_rad_s2": 4.197631969381829,
+      "head_values": 1479,
+      "gaze_mae_deg": 10.144772575747583
+    },
+    "recorded-history": {
+      "head_mae_deg": 6.493464083023536,
+      "head_acceleration_rms_rad_s2": 49.39641192527815,
+      "reference_head_acceleration_rms_rad_s2": 4.197631969381829,
+      "head_values": 1479,
+      "gaze_mae_deg": 7.026534497978226
+    }
+  },
+  "real_fresh": {
+    "v2": {
+      "head_mae_deg": 7.705854515875539,
+      "head_acceleration_rms_rad_s2": 91.03162905181559,
+      "reference_head_acceleration_rms_rad_s2": 4.670805997560957,
+      "head_values": 1488,
+      "gaze_mae_deg": 6.987660545232345
+    },
+    "pilot": {
+      "head_mae_deg": 8.58554252886003,
+      "head_acceleration_rms_rad_s2": 51.375508904810545,
+      "reference_head_acceleration_rms_rad_s2": 4.670805997560957,
+      "head_values": 1488,
+      "gaze_mae_deg": 6.946321298151601
+    },
+    "standard": {
+      "head_mae_deg": 8.334136374535099,
+      "head_acceleration_rms_rad_s2": 56.5853733686133,
+      "reference_head_acceleration_rms_rad_s2": 4.670805997560957,
+      "head_values": 1488,
+      "gaze_mae_deg": 7.056000140735081
+    },
+    "matched-mlp": {
+      "head_mae_deg": 6.820927971793759,
+      "head_acceleration_rms_rad_s2": 44.96497865859022,
+      "reference_head_acceleration_rms_rad_s2": 4.670805997560957,
+      "head_values": 1488,
+      "gaze_mae_deg": 6.186811076864904
+    }
+  },
+  "real_all": {
+    "v2": {
+      "head_mae_deg": 7.167130111563194,
+      "head_acceleration_rms_rad_s2": 89.30618847182835,
+      "reference_head_acceleration_rms_rad_s2": 4.441242606487551,
+      "head_values": 2967,
+      "gaze_mae_deg": 7.64264420974569
+    },
+    "pilot": {
+      "head_mae_deg": 8.322469032449597,
+      "head_acceleration_rms_rad_s2": 51.08767478423176,
+      "reference_head_acceleration_rms_rad_s2": 4.441242606487551,
+      "head_values": 2967,
+      "gaze_mae_deg": 8.422435099648172
+    },
+    "standard": {
+      "head_mae_deg": 8.139376886211585,
+      "head_acceleration_rms_rad_s2": 56.27907735780521,
+      "reference_head_acceleration_rms_rad_s2": 4.441242606487551,
+      "head_values": 2967,
+      "gaze_mae_deg": 8.565081671575504
+    },
+    "matched-mlp": {
+      "head_mae_deg": 6.453635984773704,
+      "head_acceleration_rms_rad_s2": 42.57838107248957,
+      "reference_head_acceleration_rms_rad_s2": 4.441242606487551,
+      "head_values": 2967,
+      "gaze_mae_deg": 5.973470983229593
+    }
+  },
+  "semreact": {
+    "v2-auto": {
+      "head_mae_deg": 4.396113464909215,
+      "head_acceleration_rms_rad_s2": 116.02387573417982,
+      "reference_head_acceleration_rms_rad_s2": 6.064725575292523,
+      "head_values": 372
+    },
+    "pilot-auto": {
+      "head_mae_deg": 3.9182153863291584,
+      "head_acceleration_rms_rad_s2": 88.44499068120547,
+      "reference_head_acceleration_rms_rad_s2": 6.064725575292523,
+      "head_values": 372
+    },
+    "standard-auto": {
+      "head_mae_deg": 4.030261105106723,
+      "head_acceleration_rms_rad_s2": 93.72454100749846,
+      "reference_head_acceleration_rms_rad_s2": 6.064725575292523,
+      "head_values": 372
+    },
+    "pilot-idle": {
+      "head_mae_deg": 4.135598682588147,
+      "head_acceleration_rms_rad_s2": 88.57260500502211,
+      "reference_head_acceleration_rms_rad_s2": 6.064725575292523,
+      "head_values": 372
+    },
+    "pilot-gold": {
+      "head_mae_deg": 3.519901417916821,
+      "head_acceleration_rms_rad_s2": 86.93898149810171,
+      "reference_head_acceleration_rms_rad_s2": 6.064725575292523,
+      "head_values": 372
+    },
+    "matched-mlp": {
+      "head_mae_deg": 1.9591585993766785,
+      "head_acceleration_rms_rad_s2": 32.47844429535286,
+      "reference_head_acceleration_rms_rad_s2": 6.064725575292523,
+      "head_values": 372
+    },
+    "double-euler": {
+      "head_mae_deg": 3.5461770796006724,
+      "head_acceleration_rms_rad_s2": 88.26027039322511,
+      "reference_head_acceleration_rms_rad_s2": 6.064725575292523,
+      "head_values": 372
+    },
+    "recorded-history": {
+      "head_mae_deg": 3.4804723416605303,
+      "head_acceleration_rms_rad_s2": 86.96416292910943,
+      "reference_head_acceleration_rms_rad_s2": 6.064725575292523,
+      "head_values": 372
+    }
+  },
+  "throughput": {
+    "benchmark-one": {
+      "steady_steps_per_s": 1.844542404744693,
+      "peak_allocated_bytes": 1029081088
+    },
+    "benchmark-two": {
+      "steady_steps_per_s": 2.7513341338738435,
+      "peak_allocated_bytes": 1176881664
+    }
+  },
+  "training": {
+    "standard": [
+      {
+        "step": 0,
+        "validation": {
+          "total": 5.202125072479248,
+          "flow": 3.16174578666687,
+          "clean": 1.0231690406799316,
+          "reaction": 2.6804590225219727,
+          "state": 1.400298833847046,
+          "velocity": 0.47298765182495117,
+          "acceleration": 1.2682533264160156
+        }
+      },
+      {
+        "step": 50,
+        "validation": {
+          "total": 3.455981731414795,
+          "flow": 2.3109052181243896,
+          "clean": 0.7877460718154907,
+          "reaction": 2.189936637878418,
+          "state": 0.10021629184484482,
+          "velocity": 0.49962282180786133,
+          "acceleration": 1.3898959159851074
+        }
+      },
+      {
+        "step": 100,
+        "validation": {
+          "total": 2.350602149963379,
+          "flow": 1.6090129613876343,
+          "clean": 0.5090184211730957,
+          "reaction": 1.346441626548767,
+          "state": 0.13673672080039978,
+          "velocity": 0.4572162628173828,
+          "acceleration": 1.3040289878845215
+        }
+      },
+      {
+        "step": 150,
+        "validation": {
+          "total": 1.7847964763641357,
+          "flow": 1.3183667659759521,
+          "clean": 0.3944288194179535,
+          "reaction": 0.841880202293396,
+          "state": 0.09097906202077866,
+          "velocity": 0.4000786244869232,
+          "acceleration": 1.1320252418518066
+        }
+      },
+      {
+        "step": 200,
+        "validation": {
+          "total": 1.5201830863952637,
+          "flow": 1.0848135948181152,
+          "clean": 0.31660962104797363,
+          "reaction": 0.8006719350814819,
+          "state": 0.07006713002920151,
+          "velocity": 0.33267685770988464,
+          "acceleration": 0.9418355822563171
+        }
+      },
+      {
+        "step": 250,
+        "validation": {
+          "total": 1.3156750202178955,
+          "flow": 0.9287354350090027,
+          "clean": 0.2520412802696228,
+          "reaction": 0.6936787962913513,
+          "state": 0.08020057529211044,
+          "velocity": 0.28775641322135925,
+          "acceleration": 0.823361873626709
+        }
+      },
+      {
+        "step": 300,
+        "validation": {
+          "total": 1.1695208549499512,
+          "flow": 0.8441746234893799,
+          "clean": 0.22499506175518036,
+          "reaction": 0.5752283930778503,
+          "state": 0.07546406239271164,
+          "velocity": 0.2645721435546875,
+          "acceleration": 0.7479018568992615
+        }
+      },
+      {
+        "step": 350,
+        "validation": {
+          "total": 1.1452441215515137,
+          "flow": 0.8686034083366394,
+          "clean": 0.23517704010009766,
+          "reaction": 0.4768773913383484,
+          "state": 0.07640399038791656,
+          "velocity": 0.2552335560321808,
+          "acceleration": 0.7165831327438354
+        }
+      }
+    ],
+    "temporal": [
+      {
+        "step": 0,
+        "validation": {
+          "total": 5.249527931213379,
+          "flow": 3.16174578666687,
+          "clean": 1.0231690406799316,
+          "reaction": 2.6804590225219727,
+          "state": 1.400298833847046,
+          "velocity": 0.47298765182495117,
+          "acceleration": 1.2682533264160156
+        }
+      },
+      {
+        "step": 50,
+        "validation": {
+          "total": 3.4770679473876953,
+          "flow": 2.2961795330047607,
+          "clean": 0.7817257642745972,
+          "reaction": 2.16265869140625,
+          "state": 0.09921365976333618,
+          "velocity": 0.4911721646785736,
+          "acceleration": 1.3654401302337646
+        }
+      },
+      {
+        "step": 100,
+        "validation": {
+          "total": 2.299098014831543,
+          "flow": 1.5053852796554565,
+          "clean": 0.4698207378387451,
+          "reaction": 1.3603190183639526,
+          "state": 0.13653595745563507,
+          "velocity": 0.44045186042785645,
+          "acceleration": 1.257220983505249
+        }
+      },
+      {
+        "step": 150,
+        "validation": {
+          "total": 1.8350963592529297,
+          "flow": 1.3373780250549316,
+          "clean": 0.3971477448940277,
+          "reaction": 0.8239263296127319,
+          "state": 0.09345951676368713,
+          "velocity": 0.3818356990814209,
+          "acceleration": 1.0743516683578491
+        }
+      },
+      {
+        "step": 200,
+        "validation": {
+          "total": 1.5281809568405151,
+          "flow": 1.0628334283828735,
+          "clean": 0.3049564063549042,
+          "reaction": 0.7965380549430847,
+          "state": 0.07092039287090302,
+          "velocity": 0.3093106150627136,
+          "acceleration": 0.8706387281417847
+        }
+      },
+      {
+        "step": 250,
+        "validation": {
+          "total": 1.314544916152954,
+          "flow": 0.8998088240623474,
+          "clean": 0.23799416422843933,
+          "reaction": 0.6930818557739258,
+          "state": 0.08251988887786865,
+          "velocity": 0.26237547397613525,
+          "acceleration": 0.7461814284324646
+        }
+      },
+      {
+        "step": 300,
+        "validation": {
+          "total": 1.1733225584030151,
+          "flow": 0.8210581541061401,
+          "clean": 0.21414491534233093,
+          "reaction": 0.5782265663146973,
+          "state": 0.07699934393167496,
+          "velocity": 0.24143235385417938,
+          "acceleration": 0.67769455909729
+        }
+      },
+      {
+        "step": 350,
+        "validation": {
+          "total": 1.144958257675171,
+          "flow": 0.8450736999511719,
+          "clean": 0.22413858771324158,
+          "reaction": 0.4738388955593109,
+          "state": 0.07854562997817993,
+          "velocity": 0.2327805459499359,
+          "acceleration": 0.6483597755432129
+        }
+      }
+    ],
+    "mlp": [
+      {
+        "step": 0,
+        "validation": {
+          "total": 2.353609085083008,
+          "flow": 2.353609085083008,
+          "clean": 2.353609085083008,
+          "reaction": 0.0,
+          "state": 0.0,
+          "velocity": 0.0,
+          "acceleration": 0.0
+        }
+      },
+      {
+        "step": 50,
+        "validation": {
+          "total": 1.9589303731918335,
+          "flow": 1.9589303731918335,
+          "clean": 1.9589303731918335,
+          "reaction": 0.0,
+          "state": 0.0,
+          "velocity": 0.0,
+          "acceleration": 0.0
+        }
+      },
+      {
+        "step": 100,
+        "validation": {
+          "total": 1.8766095638275146,
+          "flow": 1.8766095638275146,
+          "clean": 1.8766095638275146,
+          "reaction": 0.0,
+          "state": 0.0,
+          "velocity": 0.0,
+          "acceleration": 0.0
+        }
+      },
+      {
+        "step": 150,
+        "validation": {
+          "total": 1.9855260848999023,
+          "flow": 1.9855260848999023,
+          "clean": 1.9855260848999023,
+          "reaction": 0.0,
+          "state": 0.0,
+          "velocity": 0.0,
+          "acceleration": 0.0
+        }
+      },
+      {
+        "step": 200,
+        "validation": {
+          "total": 2.071492910385132,
+          "flow": 2.071492910385132,
+          "clean": 2.071492910385132,
+          "reaction": 0.0,
+          "state": 0.0,
+          "velocity": 0.0,
+          "acceleration": 0.0
+        }
+      },
+      {
+        "step": 250,
+        "validation": {
+          "total": 1.8469065427780151,
+          "flow": 1.8469065427780151,
+          "clean": 1.8469065427780151,
+          "reaction": 0.0,
+          "state": 0.0,
+          "velocity": 0.0,
+          "acceleration": 0.0
+        }
+      },
+      {
+        "step": 300,
+        "validation": {
+          "total": 1.7331123352050781,
+          "flow": 1.7331123352050781,
+          "clean": 1.7331123352050781,
+          "reaction": 0.0,
+          "state": 0.0,
+          "velocity": 0.0,
+          "acceleration": 0.0
+        }
+      },
+      {
+        "step": 350,
+        "validation": {
+          "total": 1.5656341314315796,
+          "flow": 1.5656341314315796,
+          "clean": 1.5656341314315796,
+          "reaction": 0.0,
+          "state": 0.0,
+          "velocity": 0.0,
+          "acceleration": 0.0
+        }
+      }
+    ]
+  },
+  "media": {
+    "held-out-motion-smoothness.mp4": {
+      "frames": 250,
+      "fps": 25,
+      "duration_s": 10.0,
+      "audio_channels": 2,
+      "clock_error_s": 0.0,
+      "audio_anchors": [
+        {
+          "channel": 0,
+          "offset_samples": 0,
+          "correlation": 0.9993880147245432
+        },
+        {
+          "channel": 0,
+          "offset_samples": 0,
+          "correlation": 0.9994089630383994
+        },
+        {
+          "channel": 0,
+          "offset_samples": 0,
+          "correlation": 0.9996665356554985
+        },
+        {
+          "channel": 1,
+          "offset_samples": 0,
+          "correlation": 0.9993864454634384
+        },
+        {
+          "channel": 1,
+          "offset_samples": 0,
+          "correlation": 0.9998311082557185
+        },
+        {
+          "channel": 1,
+          "offset_samples": 0,
+          "correlation": 0.999804255888764
+        }
+      ],
+      "silent_windows_checked": 0
+    },
+    "automatic-reactions.mp4": {
+      "frames": 250,
+      "fps": 25,
+      "duration_s": 10.0,
+      "audio_channels": 2,
+      "clock_error_s": 0.0,
+      "audio_anchors": [
+        {
+          "channel": 0,
+          "offset_samples": 0,
+          "correlation": 0.999818256682091
+        },
+        {
+          "channel": 0,
+          "offset_samples": 0,
+          "correlation": 0.9999738518162375
+        },
+        {
+          "channel": 1,
+          "offset_samples": 0,
+          "correlation": 0.9999689411522547
+        },
+        {
+          "channel": 1,
+          "offset_samples": 0,
+          "correlation": 0.999811884020013
+        },
+        {
+          "channel": 1,
+          "offset_samples": 0,
+          "correlation": 0.9998691670069808
+        }
+      ],
+      "silent_windows_checked": 1
+    },
+    "synthetic-speaking-pair.mp4": {
+      "frames": 320,
+      "fps": 25,
+      "duration_s": 12.8,
+      "audio_channels": 2,
+      "clock_error_s": 0.0,
+      "audio_anchors": [
+        {
+          "channel": 0,
+          "offset_samples": 0,
+          "correlation": 0.9998747555992917
+        },
+        {
+          "channel": 0,
+          "offset_samples": 0,
+          "correlation": 0.9999082047669781
+        },
+        {
+          "channel": 1,
+          "offset_samples": 0,
+          "correlation": 0.9997654157950652
+        },
+        {
+          "channel": 1,
+          "offset_samples": 0,
+          "correlation": 0.9999853976439705
+        },
+        {
+          "channel": 1,
+          "offset_samples": 0,
+          "correlation": 0.9999993270886871
+        }
+      ],
+      "silent_windows_checked": 1
+    },
+    "vocaset-reconstruction-1.mp4": {
+      "frames": 163,
+      "fps": 25,
+      "duration_s": 6.52,
+      "audio_channels": 1,
+      "clock_error_s": 0.0,
+      "audio_matches": [
+        {
+          "offset_samples": 0,
+          "correlation": 0.9999093136523042
+        }
+      ]
+    },
+    "vocaset-reconstruction-2.mp4": {
+      "frames": 116,
+      "fps": 25,
+      "duration_s": 4.64,
+      "audio_channels": 1,
+      "clock_error_s": 0.0,
+      "audio_matches": [
+        {
+          "offset_samples": 0,
+          "correlation": 0.9999241772807638
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "verified_cached_tracks": 451,
+    "regression_tests": 16,
+    "resume": {
+      "step": 4,
+      "parameter_tensors": 208,
+      "bitwise_equal": true
+    }
+  }
+}

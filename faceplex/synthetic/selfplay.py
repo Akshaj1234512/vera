@@ -81,7 +81,7 @@ def exchange(gen, silence, steps):
 
 @torch.inference_mode()
 def generate(extractor, tokenizer, voices, scenario_id, steps, seed):
-    topic, names, *prompts = SCENARIOS[scenario_id]
+    topic, names, *prompts = SCENARIOS[scenario_id] if isinstance(scenario_id, int) else scenario_id
     prefix, cache = voice_pair(voices, names)
     device = extractor.device
     torch.manual_seed(seed)

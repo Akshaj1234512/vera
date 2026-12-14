@@ -96,9 +96,11 @@ class MotionGenerator(nn.Module):
 
 def component_values(group):
     """Broadcast group order (head/eye, expression/jaw) into native FLAME order."""
-    values = group[..., 1:2].expand(*group.shape[:-1], DIM).clone()
-    values[..., list(HE)] = group[..., 0:1]
-    return values
+    head_eye, expression_jaw = group.split(1, dim=-1)
+    return torch.cat((expression_jaw.expand(*group.shape[:-1], 100),
+                      head_eye.expand(*group.shape[:-1], 3),
+                      expression_jaw,
+                      head_eye.expand(*group.shape[:-1], 4)),dim=-1)
 
 
 def training_path(clean, generator=None):
@@ -113,17 +115,18 @@ def training_path(clean, generator=None):
     return torch.lerp(noise, clean, u), time, clean-noise
 
 
-def euler_step(model, buffer, times, context, shared):
+def euler_step(model, buffer, times, context, shared, scale=1.):
     rate = times.new_zeros(times.shape)
     rate[:2, 1] = .25
     if shared:
         rate[:, 0] = .125
+    rate *= scale
     update = model.velocity(buffer, times.expand(len(buffer), -1, -1), context)
     return buffer + component_values(rate) * update.float(), times + rate
 
 
 @torch.inference_mode()
-def rollout(model, speech, controls, persona, styles, neutral, enabled, seed=1234, *, control_windows=None):
+def rollout(model, speech, controls, persona, styles, neutral, enabled, seed=1234, *, control_windows=None, substeps=1, reference_history=None):
     """Generate a track from supplied hidden windows, with a three-tick warm-up.
 
     Inputs are target-indexed and held at the boundaries. The caller controls
@@ -135,6 +138,8 @@ def rollout(model, speech, controls, persona, styles, neutral, enabled, seed=123
         raise ValueError("Expected two labeled motion frames per cached speech state")
     if control_windows is not None and control_windows.shape != (n, FRAMES, 3):
         raise ValueError("Expected one eight-frame conditioning plan per speech state")
+    if substeps < 1 or (reference_history is not None and reference_history.shape != (2*n,DIM)):
+        raise ValueError("Invalid Euler subdivision or reference-history dimensions")
     rng = torch.Generator(device=device).manual_seed(seed)
 
     def noise(count):
@@ -157,11 +162,13 @@ def rollout(model, speech, controls, persona, styles, neutral, enabled, seed=123
         labels = (controls[frame_indices] if control_windows is None else control_windows[max(tick, 0)])[None]
         context = model.context(speech[positions][None], history, old_labels, references, labels)
         for i in range(4):
-            buffer, times = euler_step(model, buffer, times, context, i < 2)
+            for _ in range(substeps):
+                buffer, times = euler_step(model, buffer, times, context, i < 2, 1/substeps)
         if tick >= 0:
             emitted = torch.where(enabled, buffer[:, :2], neutral)
             frames.append(emitted[0])
-            history = torch.cat((history[:, 2:], emitted), dim=1)
+            committed = emitted if reference_history is None else reference_history[2*tick:2*tick+2][None]
+            history = torch.cat((history[:, 2:], committed), dim=1)
             old_labels = torch.cat((old_labels[:, 2:], labels[:, :2]), dim=1)
         buffer = torch.cat((buffer[:, 2:], noise(2)), dim=1)
         times = torch.cat((times[2:], times.new_zeros((2, 2))), dim=0)

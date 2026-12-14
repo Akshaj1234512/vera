@@ -43,3 +43,5 @@ For Phase 1 controls, trajectories, and recordings, see the [visualization comma
 For the Phase 2 UniLS-Talk pilot, see the [real motion format, frozen splits, and preparation commands](../real_motion/README.md).
 
 Use the Kian model’s native actuator conventions for retargeting. For example, positive lower-lip slide commands move downward in Kian’s head.
+
+For the Phase 10A data gates, training pilot and Mac review commands, see [training preparation](../training_preparation/README.md).

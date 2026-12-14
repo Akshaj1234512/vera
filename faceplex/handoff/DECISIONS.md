@@ -51,3 +51,9 @@
 
 - Train the reaction and speaking/listening heads on cached SemReact features with a causal 25-state memory. Keep whole dialogues and their motion realizations in one split. Use a bounded coverage extension for the missing speaking tilt and keep the existing jaw and expression masks.
 - Use independent verified labels to diagnose the generator separately from the router. Retain the failed automatic reaction result in the pilot report. Full-data training and further motion optimization remain pending.
+
+## 2026-12-13 · Phase 10A · Approved by Rishabh in chat
+
+- Prepare and verify expanded real, speaking and SemReact data. Start around 100 conversations for each synthetic source. Use controlled pilots and report resource measurements before proposing the long Phase 10B run.
+- Revisit VOCASET fit convergence and distinguish timed mouth opening from exact lip contact. Enable jaw and expression supervision only for independently validated samples and coordinates. Preserve the 25 Hz model, the 27-actuator head, the adaptor and the frozen PersonaPlex checkpoint.
+- Use matched held-out MLP, all-idle and ground-truth reaction comparisons. Any extra temporal loss remains a documented experiment pending held-out evidence. Phase 10B requires explicit approval.

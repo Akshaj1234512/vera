@@ -62,7 +62,8 @@ def attach_audio(clips, audio, out, scratch):
         for section in np.array_split(np.arange(1600, len(track)-4800, 640), 3):
             start = max(section, key=lambda i: np.mean(track[i:i+3200]**2))
             anchor = track[start:start+3200]
-            if not np.any(anchor):
+            # Codec noise can dominate correlation in a near-silent source window.
+            if np.sqrt(np.mean(anchor**2)) < .001:
                 if np.mean(decoded[start+640:start+2560, ch]**2) > .005**2:
                     raise ValueError(f"Unexpected decoded audio in silent {out.name}, channel {ch}")
                 silent += 1
