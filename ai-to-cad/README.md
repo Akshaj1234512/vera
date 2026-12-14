@@ -2,6 +2,10 @@
 
 This six-second example maps NVIDIA Audio2Face-3D v3 speech predictions onto the 13 controls of the serviceable hero head at CAD revision 886e589. It uses the team's landmark pipeline at bd44a1e, Claire with neutral conditioning and seed 0. No FacePlex weights, Audio2Emotion or added blinks are used.
 
+**[Watch the six-second comparison with audio](demos/comparison.mp4)**
+
+The left panel shows the team's MuJoCo simulation. The right panel shows the same speech mapped to VERA's 13 CAD controls with a fixed neck and approximate skin motion. Both panels are simulations.
+
 ## Predict on Linux
 
 Use a checkout on the data disk. Run from ai-to-cad with Python 3.10 at /usr/bin/python3, uv, Git, FFmpeg, Mesa software EGL and a readable Audio2Face-3D-v3.0 model directory including the Claire assets. Obtain the weights separately under NVIDIA's terms. The script stages the pinned Git sources, environment and caches in work/. It uses CPU only. A shallow checkout needs access to origin for the speech revision.
