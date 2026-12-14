@@ -36,10 +36,11 @@ def derivative_terms(prediction, target, valid):
 
 
 class Joint(nn.Module):
-    def __init__(self, motion, router, temporal=False, mlp=False):
+    def __init__(self, motion, router, temporal=False, mlp=False, roll_history=False):
         super().__init__()
         self.motion, self.router = motion, router
         self.temporal, self.mlp = temporal, mlp
+        self.roll_history = roll_history
 
     def forward(self, batch, generator):
         motion, valid, speech, history, old, persona, style, control, pooled, labels, annotated = batch
@@ -50,7 +51,16 @@ class Joint(nn.Module):
             off = m.new_zeros(())
             return torch.stack((m,m,m,off,off,off,off))
         noisy, t, target = training_path(motion, generator)
-        velocity = self.motion(noisy,t,*context)
+        if self.roll_history and self.training:
+            first = self.motion(noisy[::2],t[::2],*(item[::2] for item in context))
+            estimate = noisy[::2] + (1-component_values(t[::2]))*first.detach().float()
+            use = torch.rand((len(first),1,1), device=first.device, generator=generator) < .5
+            previous = torch.where(use & valid[::2],estimate,history[1::2])
+            second = self.motion(noisy[1::2],t[1::2],speech[1::2],previous,old[1::2],
+                                 persona[1::2],style[1::2],control[1::2])
+            velocity = torch.stack((first,second),dim=1).flatten(0,1)
+        else:
+            velocity = self.motion(noisy,t,*context)
         clean = noisy + (1-component_values(t))*velocity.float()
         flow = masked_loss(velocity,target,valid)
         estimate = masked_loss(clean,motion,valid)
@@ -92,7 +102,7 @@ def run(cfg):
     if cfg.mlp:
         motion,router = MatchedMLP().to(device),None
     corpus = Corpus(cfg.root,stats)
-    model = Joint(motion,router,cfg.temporal,cfg.mlp).to(device)
+    model = Joint(motion,router,cfg.temporal,cfg.mlp,cfg.roll_history).to(device)
     groups = [dict(params=motion.parameters(), multiplier=1.)]
     if router is not None:
         groups.append(dict(params=router.parameters(), multiplier=cfg.router_lr))
@@ -100,6 +110,8 @@ def run(cfg):
     setting = dict(manifest=corpus.signature,base=origin,lr=cfg.lr,router_lr=cfg.router_lr,
                    steps=cfg.steps,warmup=cfg.warmup,seed=cfg.seed,world=world,batch=cfg.batch,
                    accum=cfg.accum,temporal=cfg.temporal,amp=not cfg.fp32,mlp=cfg.mlp)
+    if cfg.roll_history:
+        setting["roll_history"] = True
     logs = []
     best = math.inf
     completed = 0
@@ -208,6 +220,7 @@ def cli():
     p.add_argument("--from-scratch",action="store_true")
     p.add_argument("--fp32",action="store_true")
     p.add_argument("--temporal",action="store_true")
+    p.add_argument("--roll-history",action="store_true")
     p.add_argument("--mlp",action="store_true")
     cfg = p.parse_args()
     if min(cfg.steps,cfg.batch,cfg.accum,cfg.log_every)<1:

@@ -57,3 +57,8 @@
 - Prepare and verify expanded real, speaking and SemReact data. Start around 100 conversations for each synthetic source. Use controlled pilots and report resource measurements before proposing the long Phase 10B run.
 - Revisit VOCASET fit convergence and distinguish timed mouth opening from exact lip contact. Enable jaw and expression supervision only for independently validated samples and coordinates. Preserve the 25 Hz model, the 27-actuator head, the adaptor and the frozen PersonaPlex checkpoint.
 - Use matched held-out MLP, all-idle and ground-truth reaction comparisons. Any extra temporal loss remains a documented experiment pending held-out evidence. Phase 10B requires explicit approval.
+
+## 2026-12-13 · Phase 10A.2 · Approved by Rishabh in chat
+
+- Keep coefficient and exact-contact masks, and test supervised lower-face geometry independently. VOCASET is a single-speaker geometry source, with the original subject partition and disjoint sentence IDs. Preserve the 25 Hz model, the existing physical adaptor and Kian's simulator dynamics.
+- Test validation-only routing thresholds and controlled motion continuation before comparing on held-out samples. Train a short integrated pilot. Full-scale Phase 10B remains outside this approval.
