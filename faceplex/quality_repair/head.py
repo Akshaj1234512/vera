@@ -12,12 +12,13 @@ HEAD = slice(100, 103)
 GAZE = slice(104, 108)
 
 
-def stabilize_pose(motion, *, sigma_frames=1.3):
+def stabilize_pose(motion, *, sigma_frames=.8):
     """Reduce 25 Hz frame-to-frame pose jitter without editing oral channels.
 
-    The Gaussian kernel has unity gain at DC and preserves neutral pose. Its
-    short, symmetric window attenuates high-frequency sampler noise while
-    retaining longer head movements. Original FLAME tracks are never mutated.
+    The Gaussian kernel has unity gain at DC and preserves neutral pose. The
+    .8-frame default, selected from real validation clips, attenuates
+    high-frequency noise while limiting loss of gesture amplitude. Original
+    FLAME tracks are never mutated.
     """
     motion = np.asarray(motion)
     if motion.ndim != 2 or motion.shape[1] != 108 or not len(motion):

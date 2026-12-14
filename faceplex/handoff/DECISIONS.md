@@ -73,3 +73,10 @@
 
 - Rishabh inspected the Phase 10B videos and rejected them as visually unconvincing: mouth motion is too weak and head motion is jerky. Pause Phase 11 until the earlier project objectives are visibly and quantitatively convincing.
 - Reopen the completed Phase 0–10B output quality assessment, inspect actual rendered clips, make targeted fixes and verify on Kian. Keep Kian's stock 27-actuator simulator, original V3 checkpoint, and licensed datasets intact. Treat any separately calibrated mouth/head postprocessor as a documented experiment rather than a faithful FacePlex component or completed solution.
+
+## 2026-12-14 · Phase 10B quality continuation · Approved by Rishabh in chat
+
+- Continue repairing Phase 0–10B until the visual and scientific objectives are convincingly met; specifically do not advance to Phase 11. The new temporal acoustic mouth model, disjoint validation, conservative locked Kian correction, head and speaking-state experiments are recorded in [quality repair](../quality_repair/README.md).
+- Preserve original V3 and stock 27-actuator Kian. Keep experimental model weights, license-restricted VOCASET meshes and private video outputs on Jiachen's ignored data disk. No result is permitted to claim exact phoneme sync, natural blinking or successful reactions without actual independent evidence and visual review.
+- The temporal mouth model and locked retarget control were selected without accessing the old test. Once audit/test metrics were inspected, do not modify their locked parameters. A later tapered-offset post-lock hypothesis remains exploratory because no unused utterance-disjoint VOCASET sentence IDs remain to validate its deployment tradeoff independently.
+- Offline stereo voice-activity turn state can replace the unreliable speaking/listening bit while maintaining learned semantic categories. The separate multi-scale semantic router pilot missed the event-recall criterion and must not replace V3. Procedural gestures that increased validation head error were discarded. Natural blink quality is still a simulator limitation.

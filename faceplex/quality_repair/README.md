@@ -62,3 +62,44 @@ MUJOCO_GL=egl PYOPENGL_PLATFORM=egl PYTHONPATH="$PWD:$PWD/data/faceplex/models/u
 4. **Semantic reactions**: Phase 10B automatic router remained at 48.3% held-out event recall, 45.2% F1, with 6.4% idle false frames. These are lower than the desired reliable conversation reactions and need independent event-level checks and training improvement. The present repair did not change the router.
 
 **Do not approve Phase 11 merely because these four new clips exist.** Review the full audio-synchronized videos, then target the remaining failures using separate validation and never tune on the already-consumed 16-clip VOCASET test set.
+
+## December 14 continuation: temporal mouth, speech-state and Kian calibration
+
+The next experiment substantially improves geometry-based articulation while preserving the frozen V3 checkpoint and the original simulator. `viseme_data.py` prepares 149 licensed VOCASET train clips (94 cached and 55 newly prepared), plus 16 validation clips from two disjoint speakers and eight previously unused sentence IDs. `viseme_model.py` trains a compact temporal convolutional model against native mouth aperture and template-relative 3D lip/chin geometry, closure, opening and short-timescale release. The separate physical correction in `viseme_physical.py` works on Kian's existing jaw and six lip slide actuators; it does not change the simulator. Selection and physical thresholds used the new validation only. The frozen experiment includes saved model/config SHA256 hashes. **Do not refit or adjust the locked model based on the audit/test results.**
+
+| Metric | Original V3 | Previous correction | Locked temporal model |
+|---|---:|---:|---:|
+| Fresh 16-clip validation FLAME aperture MAE | 5.55 mm | 4.30 mm | **2.37 mm** |
+| Fresh validation FLAME opening recall | 23.5% | 37.0% | **83.0%** |
+| Fresh validation FLAME false openings | 5.3% | 6.5% | 14.7% |
+| Fresh validation Kian aperture MAE | 4.26 mm | 3.52 mm | **2.92 mm** |
+| Fresh validation Kian opening recall | 20.7% | 51.9% | **64.5%** |
+| Fresh validation Kian false openings | 5.7% | 16.1% | **6.3%** |
+| Fresh validation Kian closure recall | 82.2% | 64.4% | **82.2%** |
+| Fresh validation Kian releases | 9/47 | 17/47 | **19/47** |
+
+The locked model was evaluated once against five fresh audit utterances from previously used test speakers. They were never used for the latest selection. On this audit, **physical Kian opening recall improved 41.3% to 76.6%, false openings fell 9.0% to 5.1%, and closure recall increased 71.8% to 83.3%**. Release matches only improved 4/18 to 5/18. On the previously used 16-clip test set, Kian opening recall improved 33.9% to 67.5%, false openings fell 5.9% to 2.1%, and releases improved 8/55 to 26/55. This old test was already consumed by earlier models and is explicitly secondary evidence.
+
+On 22.56 s of unseen prerecorded speech, new FLAME own-speech median opening is 4.455 mm versus V3's negative 0.762 mm. Kian's own-speech median is only **1.943 mm** (V3 0.844 mm); the calibrated retargeting intentionally preserves closure, which loses much of FLAME's opening. Own-speech Kian openings at least 3 mm rose from 7.1% to 32.0%. Peer-only Kian median is 0.027 mm, with no false ≥3 mm peer-only openings. Full-width lip contact, natural rounding and exact phone timings remain unverified. A later exploratory tapered physical offset improved validation opening recall to 70.8% with 9.2% false openings, but it was **not adopted** after the model/audit lock. There are no unused sentence IDs left in this VOCASET subset for a completely fresh utterance-disjoint calibration and independent evaluation. A new licensed source is needed for a fair additional retarget selection.
+
+New private review MP4s under `data/faceplex/phase10b/quality-repair/`:
+
+- `viseme-holdout-fullres.mp4`: 4.32 s, four 640px-wide FLAME panels (including actual registered capture), three stock-physics Kian panels, all synchronized to native licensed audio. This is restricted data.
+- `viseme-unseen-fullres.mp4`: 22.56 s, three FLAME and three Kian close-up panels, own audio only. Contrast the original, previous repair and temporal model, particularly at strong vowel sounds and silence.
+- `semreact-scaled-semreact-112-0-0-temporal-full-face.mp4`, `semreact-scaled-semreact-004-0-0-temporal-full-face.mp4`, `unseen-prerecorded-speech-temporal-full-face.mp4`: four panels on the full Kian head, showing stock V3, improved model on stock Kian, calibrated physical correction, and the proposed audio-derived speaking state with offline stabilized head. The final variant has no fake blink mechanism.
+
+Each new MP4 was checked for 25 FPS audio synchronization and full-stream decode. Actual time-sampled rendered frames were visually inspected. We can see greater FLAME articulation and some larger Kian openings, but the complete physical head still lacks the facial expressivity and articulation quality required by the project.
+
+`state.py` uses the two separately recorded speech channels to recover speaking/listening turns, preserving V3's predicted semantic reaction categories. It needs 240 ms of future audio, and a full future clip for the oral model's gain normalization. On held-out real/SemReact dialogues, its state F1 increased **55.5% to 80.6%** and **85.0% to 92.1%**, respectively. Real-dialogue false speaking estimates increased slightly, from 30.1% to 32.2%. This is an offline turn-state repair only. `router.py` evaluated a learned multiscale semantic classifier, but validation event recall reached only 35.3%, so this alternative was rejected; original V3 semantic routing remains the reference.
+
+For head movement, the optional offline Gaussian smoother now defaults to **0.8 frames**, based on four real validation clips. That configuration preserved more gesture amplitude than the original 1.3-frame postfilter. In one held-out 10 s conversation, head jerk decreased 4.64° to 1.08° and total head range 12.98° to 10.70°. These are third-difference per-frame jerk units, not absolute physical angular jerk in deg/s³. This remains postprocessing, and natural gesture generation is an unresolved learning problem.
+
+Kian's present upper-eyelid mesh also displays visually unnatural white eyes at large simulated closures. `eyes.py` has an opt-in, much smaller 0.25-rad actuator micro-motion experiment, but **full natural blinking has not been achieved or enabled in the final temporal full-face reviews**. A separate `complete_review.py` demonstrates this diagnostic only.
+
+The explicit pass/fail scorecard is available with:
+
+```bash
+PYTHONPATH=. .venv-gpu/bin/python -m faceplex.quality_repair.acceptance
+```
+
+It deliberately marks missing phoneme contact, expressive brow/eye targets, and manual naturalness checks as incomplete. Stronger opening results alone do not satisfy the Phase 0–10B visual-quality goal. Phase 11 is still paused.

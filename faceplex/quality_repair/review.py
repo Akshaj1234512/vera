@@ -24,7 +24,7 @@ from ..training_preparation.dataset import load_tensor
 
 @torch.inference_mode()
 def run(device="cuda:0", destination=None):
-    """Compare true V3 output with an offline 1.3-frame Gaussian head filter.
+    """Compare true V3 output with an offline .8-frame Gaussian head filter.
 
     The chosen independent SemReact test window was selected for its high
     fraction of *own* speech, not by looking at model performance.
