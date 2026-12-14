@@ -68,3 +68,8 @@
 - Run 12,000 optimizer steps at effective batch 64 on the expanded masked corpus and validated VOCASET geometry. Keep PersonaPlex frozen, keep the original asymmetric denoising budgets, and preserve the Kian simulator and physical adaptor. Save validation checkpoints in a persistent tmux run.
 - Continue articulation from acoustic and geometric supervision with separate verified near-close and release targets. Keep unsupported channels and short unresolved contacts masked. Measure the offline 280 ms frontend separately from the 100 ms limited-lookahead frontend.
 - Select reaction thresholds and models on validation alone. Keep the 100,000-step run and Phase 11 outside this approval.
+
+## 2026-12-14 · Phase 10B visual-quality repair · Approved by Rishabh in chat
+
+- Rishabh inspected the Phase 10B videos and rejected them as visually unconvincing: mouth motion is too weak and head motion is jerky. Pause Phase 11 until the earlier project objectives are visibly and quantitatively convincing.
+- Reopen the completed Phase 0–10B output quality assessment, inspect actual rendered clips, make targeted fixes and verify on Kian. Keep Kian's stock 27-actuator simulator, original V3 checkpoint, and licensed datasets intact. Treat any separately calibrated mouth/head postprocessor as a documented experiment rather than a faithful FacePlex component or completed solution.
