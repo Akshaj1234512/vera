@@ -2,6 +2,8 @@
 
 **Audit complete. Lip-sync supervision remains blocked.** Preserve the current jaw and expression masks, the frozen UniLS-Talk splits and the approved head/gaze pilot. The [acceptance criteria](ACCEPTANCE.md) were recorded before the controlled evaluation. No input from Phase 7.5 is in a training split or a PersonaPlex feature cache.
 
+The subsequently licensed VOCASET pilot is documented in [official capture verification](VOCASET.md). It improved mouth opening estimates but left closure and timing supervision blocked. This report preserves the earlier access, PLRS and Multiface audit.
+
 ## VOCASET access and FLAME 2020 fit
 
 VOCASET is the strongest independent **candidate** for direct supervision. It has registered 60 FPS facial geometry and synchronized audio from 12 speakers reading scripted sentences. No authenticated scan/audio pairs were present on Jiachen. The official dataset download redirects to sign-in and requires registration and acceptance of a noncommercial, single-user license. See the [project](https://voca.is.tue.mpg.de/), [registration page](https://voca.is.tue.mpg.de/register.php), [download](https://voca.is.tue.mpg.de/download.php) and [license](https://voca.is.tue.mpg.de/license.html).

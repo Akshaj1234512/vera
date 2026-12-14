@@ -14,7 +14,7 @@ from ..adaptor.lip_geometry import flame_lip_gap
 
 
 def registered_template(path, flame):
-    """Read the official public VOCA example PLY and verify its triangle indexing."""
+    """Read a registered VOCA PLY and verify its triangle indexing."""
     with path.open("rb") as stream:
         header = []
         while line := stream.readline():
@@ -25,7 +25,7 @@ def registered_template(path, flame):
                     b"property float x", b"property float y", b"property float z", b"element face 9976",
                     b"property list uchar int vertex_indices", b"end_header"]
         if header != expected:
-            raise ValueError("Expected the binary registered VOCA example template")
+            raise ValueError(f"Expected a binary registered VOCA PLY: {path}")
         points = np.frombuffer(stream.read(5023*3*4), dtype="<f4").reshape(5023, 3)
         triangles = np.frombuffer(stream.read(), dtype=[("count", "u1"), ("vertices", "<i4", (3,))])
     if not np.all(triangles["count"] == 3) or not np.array_equal(triangles["vertices"], flame.faces):
@@ -42,7 +42,7 @@ def fit_identity(flame, neutral):
     return lstsq(basis, offset, cond=1e-7, lapack_driver="gelsd")[0].astype(np.float32)
 
 
-def fit_motion(flame, observations, neutral):
+def fit_motion(flame, observations, neutral, *, mouth_vertices=None):
     """Keep identity fixed and fit expression and jaw X by vertex displacement."""
     observations = np.asarray(observations, dtype=np.float32)
     if observations.ndim != 3 or observations.shape[1:] != (5023, 3) or len(observations) == 0:
@@ -55,7 +55,14 @@ def fit_motion(flame, observations, neutral):
     neutral_motion = np.zeros((1, 108), dtype=np.float32)
     fitted_neutral = flame.decode(neutral_motion, identity)[0]
     # Fit frame-to-neutral differences while preserving a single fitted identity.
-    targets = torch.from_numpy(observations - neutral + fitted_neutral)
+    targets = observations - neutral + fitted_neutral
+    weights = torch.ones(5023)
+    if mouth_vertices is not None:
+        # The scan is the reference for absolute contact. Preserve relative
+        # displacement elsewhere so a neutral identity residual cannot drive motion.
+        weights[mouth_vertices] = 6
+        targets[:, mouth_vertices] = observations[:, mouth_vertices]
+    targets = torch.from_numpy(targets)
     unit_jaw = neutral_motion.copy()
     unit_jaw[0, 103] = .001
     jaw = (flame.decode(unit_jaw, identity)[0] - fitted_neutral) / .001
@@ -70,7 +77,7 @@ def fit_motion(flame, observations, neutral):
         coefficients = value * torch.from_numpy(steps)
         vertices = model(shape=shape, expression=coefficients[:, :100], jaw_pose=coefficients[:, 100:])
         # Millimetre residuals with a weak coefficient penalty to select among near ties.
-        error = (1000 * (vertices - targets)).square().mean(dim=(1, 2)).sum()
+        error = ((1000 * (vertices - targets)).square() * weights[None, :, None]).mean(dim=(1, 2)).sum()
         error = error + 1e-7 * value.square().sum()
         error.backward()
         return float(error.detach()), value.grad.numpy().ravel().astype(np.float64)

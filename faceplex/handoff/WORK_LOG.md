@@ -124,3 +124,14 @@
 
 - Reconciled the existing Phase 7 report, artifact manifests and rendering entry point at `99c4132`. Added [Mac review commands](../semreact/README.md#review-the-saved-pilot-on-macos) for the three server-only videos and the tracked gesture plot. The SSH connection from the current host timed out before authentication, so the video checks are from the existing published verification and media manifest.
 - Reused the completed five-conversation pilot. No generation, training, simulation or mask changes were needed for this follow-up. Phase 8 has yet to begin.
+
+## 2026-12-13 · Codex · VOCASET access check
+
+- Jiachen's official VOCASET download request redirected to sign-in. Found no configured VOCASET access or licensed capture files in the project or user download locations. Created and checked empty, user-owned mode 0700 intake and derived-output directories under `data/faceplex/phase75/`. Both are Git-ignored.
+- The published license covers personal noncommercial research on computers controlled by the licensee or their organization and requires prior written permission for third-party access. Rishabh needs to sign in and confirm that the shared server and automated research workflow are covered before transferring a subset. Phase 7.5 fitting and timing validation remain blocked on authorized captures.
+
+## 2026-12-13 · Codex · Licensed VOCASET pilot
+
+- Verified all four official archives through ZIP member CRC and extracted them under the owner's private data-disk directory. Saved the SHA-256 list for Mac copy verification. The [pilot report](../lip_sync/VOCASET.md) records the data policy, precise commands and private review locations.
+- Selected two calibration clips and six held-out utterances with offline phone alignment. Froze a mouth-weighted FLAME 2020 fit using the calibration clips. Held-out median mouth RMS was 0.757 and 1.108 mm for the two speakers. The fit preserved 59 of 62 openings versus UniLS's 47. Neither of the two 16.7 ms native /b/ contacts survived the native-rate fit or the source's reduction to 25 Hz.
+- Ran the frozen PersonaPlex extractor in eager mode and verified one all-masked diagnostic cache. Decoded three private close-up videos and checked the two full-speed audio clocks. Six mask and baseline regressions passed. Jaw and expression remain blocked, so no VOCASET clip was added to training splits. Simulator and adaptor code are intact. Phase 8 has yet to begin.
