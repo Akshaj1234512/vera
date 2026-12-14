@@ -1,0 +1,75 @@
+{
+  "kind": "overfit",
+  "parameters": 36462700,
+  "checkpoint": "overfit-flow.pt",
+  "steps": 175,
+  "batch_size": 4,
+  "peak_lr": 0.00018,
+  "training_seconds": 6.001768477261066,
+  "first_gradient_norm": 25.143712997436523,
+  "train_crops": 4,
+  "validation_crops": 0,
+  "train_tracks": [
+    "V00_S0030_I00000128_P####_start_0224/0"
+  ],
+  "train_crops_by_source": {
+    "real": 4
+  },
+  "train_values_by_source": {
+    "real": 2800,
+    "semreact": 0,
+    "synthetic": 0
+  },
+  "jaw_expression_targets": 0,
+  "history": [
+    {
+      "step": 0,
+      "evaluation_loss": 2.4036049842834473,
+      "evaluation_clean_mse": 0.7521026134490967
+    },
+    {
+      "step": 25,
+      "evaluation_loss": 1.1188054084777832,
+      "evaluation_clean_mse": 0.362402081489563,
+      "training_loss_since_last": 1.3437305688858032
+    },
+    {
+      "step": 50,
+      "evaluation_loss": 1.1192854642868042,
+      "evaluation_clean_mse": 0.36062437295913696,
+      "training_loss_since_last": 1.0962921380996704
+    },
+    {
+      "step": 75,
+      "evaluation_loss": 1.0111726522445679,
+      "evaluation_clean_mse": 0.33543848991394043,
+      "training_loss_since_last": 0.996121346950531
+    },
+    {
+      "step": 100,
+      "evaluation_loss": 0.9371222257614136,
+      "evaluation_clean_mse": 0.2661261260509491,
+      "training_loss_since_last": 0.9623020887374878
+    },
+    {
+      "step": 125,
+      "evaluation_loss": 0.7749496698379517,
+      "evaluation_clean_mse": 0.21828949451446533,
+      "training_loss_since_last": 0.8716267347335815
+    },
+    {
+      "step": 150,
+      "evaluation_loss": 0.5984264612197876,
+      "evaluation_clean_mse": 0.1541278064250946,
+      "training_loss_since_last": 0.687873363494873
+    },
+    {
+      "step": 175,
+      "evaluation_loss": 0.5359156131744385,
+      "evaluation_clean_mse": 0.14536169171333313,
+      "training_loss_since_last": 0.58245450258255
+    }
+  ],
+  "peak_cuda_allocated": 689230848,
+  "peak_cuda_reserved": 729808896
+}

@@ -41,3 +41,8 @@
 
 - Keep jaw and expression targets masked. PLRS may rank candidates diagnostically. Closure, release and acoustic timing require independent validation against predeclared geometry and holdout criteria before enabling supervision.
 - VOCASET is the preferred independent candidate. Track separate single-speaker articulation and verified dyadic listening supervision. Multiface is a native-geometry reference pending a validated correspondence to FLAME 2020.
+
+## 2026-12-13 · Phase 8 · Approved by Rishabh in chat
+
+- Advance the architecture and masked pilot without reopening an extensive lip-sync investigation. The Phase 7.5 gate yielded no verified VOCASET jaw or expression targets. Revisit sample-level alignment, closure and separable coefficient eligibility before Phase 10 full training.
+- Keep the fixed UniLS-Talk head/gaze masks and allow only the verified SemReact analytic head offsets already marked valid. Synthetic speaking sequences stay diagnostic. Use verified labels and recorded PersonaPlex states during the Phase 8 pilot. Phase 9 will handle reaction decisions.
