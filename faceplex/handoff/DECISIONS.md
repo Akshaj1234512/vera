@@ -46,3 +46,8 @@
 
 - Advance the architecture and masked pilot without reopening an extensive lip-sync investigation. The Phase 7.5 gate yielded no verified VOCASET jaw or expression targets. Revisit sample-level alignment, closure and separable coefficient eligibility before Phase 10 full training.
 - Keep the fixed UniLS-Talk head/gaze masks and allow only the verified SemReact analytic head offsets already marked valid. Synthetic speaking sequences stay diagnostic. Use verified labels and recorded PersonaPlex states during the Phase 8 pilot. Phase 9 will handle reaction decisions.
+
+## 2026-12-13 · Phase 9 · Approved by Rishabh in chat
+
+- Train the reaction and speaking/listening heads on cached SemReact features with a causal 25-state memory. Keep whole dialogues and their motion realizations in one split. Use a bounded coverage extension for the missing speaking tilt and keep the existing jaw and expression masks.
+- Use independent verified labels to diagnose the generator separately from the router. Retain the failed automatic reaction result in the pilot report. Full-data training and further motion optimization remain pending.

@@ -123,15 +123,18 @@ def euler_step(model, buffer, times, context, shared):
 
 
 @torch.inference_mode()
-def rollout(model, speech, controls, persona, styles, neutral, enabled, seed=1234):
+def rollout(model, speech, controls, persona, styles, neutral, enabled, seed=1234, *, control_windows=None):
     """Generate a track from supplied hidden windows, with a three-tick warm-up.
 
     Inputs are target-indexed and held at the boundaries. The caller controls
     which hidden states are available. This offline runner uses recorded caches.
+    A router can provide per-tick control windows formed without future decisions.
     """
     n, device = len(speech), speech.device
     if not n or controls.shape != (2*n, 3) or styles.shape != (n, REF, DIM):
         raise ValueError("Expected two labeled motion frames per cached speech state")
+    if control_windows is not None and control_windows.shape != (n, FRAMES, 3):
+        raise ValueError("Expected one eight-frame conditioning plan per speech state")
     rng = torch.Generator(device=device).manual_seed(seed)
 
     def noise(count):
@@ -151,7 +154,7 @@ def rollout(model, speech, controls, persona, styles, neutral, enabled, seed=123
         frame_indices = (torch.arange(FRAMES, device=device) + 2*tick).clamp(0, 2*n-1)
         references = model.references(persona[None], warm_style(tick))
         # Past held boundary states are for warm-up only. Negative positions are discarded.
-        labels = controls[frame_indices][None]
+        labels = (controls[frame_indices] if control_windows is None else control_windows[max(tick, 0)])[None]
         context = model.context(speech[positions][None], history, old_labels, references, labels)
         for i in range(4):
             buffer, times = euler_step(model, buffer, times, context, i < 2)

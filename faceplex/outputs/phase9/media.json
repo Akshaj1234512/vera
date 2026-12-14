@@ -1,0 +1,97 @@
+{
+  "router-conversation-01": {
+    "frames": 382,
+    "fps": 25,
+    "duration_s": 15.28,
+    "audio_channels": 2,
+    "clock_error_s": 0.0,
+    "audio_anchors": [
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999743325759203
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999576360075505
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999279745574042
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999558843707074
+      }
+    ],
+    "silent_windows_checked": 2
+  },
+  "automatic-reaction-realizations": {
+    "frames": 382,
+    "fps": 25,
+    "duration_s": 15.28,
+    "audio_channels": 2,
+    "clock_error_s": 0.0,
+    "audio_anchors": [
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999743325759203
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999576360075505
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999279745574042
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999558843707074
+      }
+    ],
+    "silent_windows_checked": 2
+  },
+  "router-conversation-02": {
+    "frames": 786,
+    "fps": 25,
+    "duration_s": 31.44,
+    "audio_channels": 2,
+    "clock_error_s": 0.0,
+    "audio_anchors": [
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9999392349497037
+      },
+      {
+        "channel": 0,
+        "offset_samples": 0,
+        "correlation": 0.9998700187516218
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9999606518068959
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9998448113616737
+      },
+      {
+        "channel": 1,
+        "offset_samples": 0,
+        "correlation": 0.9995627727472373
+      }
+    ],
+    "silent_windows_checked": 1
+  }
+}
