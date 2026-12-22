@@ -182,7 +182,50 @@ python3.13 -m venv "$ROOT/studio"
 STUDIO="$ROOT/studio/bin/python"
 "$STUDIO" -m pip install bpy==5.2.5 numpy==2.5.5 scipy==1.18.1 pillow==13.0.0
 WORK=/absolute/path/to/disposable-authoring-copy
-cd "$WORK/cad/vera-hero-img2cad"
+```
+
+Run this read-only input check **before** creating or updating any registration files. It checks the original footage and lists the early source files needed to reach the first surface model. A missing item means the authoring copy is incomplete. Stop and restore it before proceeding.
+
+```sh
+"$CAD" - "$WORK" <<'PY'
+from pathlib import Path
+import hashlib, sys
+import cv2
+
+root = Path(sys.argv[1]).expanduser().resolve()
+video = Path.home() / "Downloads/hero-concept.mp4"
+expected = "eccee04338cac48cbffae5d83519abde2013b7930441c0e2de21a1ac9b633a3d"
+with video.open("rb") as stream:
+    if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+        raise SystemExit("Different video. Check crops and landmark picks.")
+cap = cv2.VideoCapture(str(video))
+count = 0
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    count += 1
+cap.release()
+if count != 383:
+    raise SystemExit(f"Decoded {count} of 383 frames")
+print("Original video verified. Decoded all 383 frames.")
+src = root / "cad/vera-hero-img2cad/source"
+scripts = ["observations", "fit", "views", "check_frame", "crown",
+           "front_detail", "side_detail", "surfaces", "model"]
+inputs = [root / "concept/hero-head/sculpt.py", *(src / (s + ".py") for s in scripts)]
+missing = [p.relative_to(root) for p in inputs if not p.is_file()]
+if missing:
+    for p in missing:
+        print("Missing", p)
+    raise SystemExit("Stop before registration. Restore the authoring inputs.")
+print("Listed source files present. Check the camera tool and later stages separately.")
+PY
+```
+
+Once the input check passes, run registration in the disposable copy.
+
+```sh
+cd "$WORK/cad/vera-hero-img2cad" || exit 1
 mkdir -p evidence parts
 "$CAD" source/fit.py
 "$CAD" source/views.py
@@ -296,6 +339,22 @@ These commands render the **seam-audit exterior**. For a new mechanical revision
 Use the [lead schedule](https://github.com/Akshaj1234512/vera/blob/886e589eb231b7827d946ae457252b06fde6f3aa/cad/hero-head/serviceable-head/wiring/lead-schedule.json) to check connectors, actual lead length, the two brow feedthroughs and strain relief. Thread brow terminals before fitting plug housings. The neutral STEP leads are static. Hide them for native joint playback and inspect the flexible paths separately. Check the roughly 1.84 mm brow bend radius with real wire. The model stops at the terminal card. Upstream wiring, control electronics, loaded facial torque, thermal behavior, repeated cable motion, complete teardown and skin performance require hardware work. Do a physical fit trial before committing to a full build.
 
 ## Reproduction record
+
+### Independent video-only test
+
+A fresh agent tried [the guide at d831099](https://github.com/Akshaj1234512/vera/blob/d83109984144fe5145886789e93d24ac0e89c6fa/docs/cad-generation/README.md) with the original video and a fresh Python environment. The test process had a separate home and work directory. Access checks denied the prior project and Autodesk data, network connections and Fusion's local MCP endpoint. The release ZIPs, earlier geometry, cached fits and authoring scripts were excluded.
+
+The video digest matched. All 383 frames decoded at 1600 × 900 and 24 fps. The first failing command was entering `cad/vera-hero-img2cad`. The directory was absent, and Python could not open `source/fit.py`. Registration never ran. **There was no candidate STEP to score for accuracy.** The successful tests below involving 34 selected views, 140 exterior parts and 558 assembly components used additional archived inputs.
+
+As a separate image check, the agent extracted four seed crops with its own windows. On the main head in frame 0, row 300 spanned 589 pixels including the hardware at grayscale thresholds 220, 230 and 240. That single measurement cannot establish depth, scale or a visual match.
+
+### What would make a new test meaningful
+
+1. Provide the starting sculpt, landmark and crop definitions, source programs and reproducible camera solver with version and arguments. Record manual choices as explicit inputs. A test with these inputs measures whether someone can replay the design from its sources. A video-only test must derive those choices independently.
+2. Freeze the candidate before exposing reference geometry. Check projections on held-out frames, full contours and local features using the same crop and scale. Report errors by view. A visually close exterior leaves hidden depth, scale, tolerances and actuation unresolved.
+3. Test the engineering build separately. Obtain the later panel and mechanism sources, supplier models, design parameters and Fusion setup described above. Compare actual solids and kinematics alongside part counts. The footage cannot specify hidden hardware uniquely.
+
+### Tests with the release and authoring archive
 
 All six checks in section 2 passed on the pinned export. The resulting JSON data matched the archived reports, including the 26 tab seats, 13 exposed-carrier removal paths, 46 mounting states and 14 harness states. The mounting-seat check took several minutes on this Mac.
 
