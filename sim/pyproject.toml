@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vera-sim"
+version = "0.1.0"
+description = "MuJoCo simulation of the VERA serviceable head (sim face from Xingrui's CAD, 16 channels)"
+requires-python = ">=3.10"
+dependencies = [
+    "mujoco>=3.2",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# for regenerating the meshes/model (sim/tools/export_meshes.py, build_mjcf.py, run_face_c.py, ...)
+tools = ["pillow", "trimesh", "fast-simplification", "scipy"]
+# (sim/tools/step_placements.py also needs OCP, e.g. cadquery-ocp; only for re-reading the full STEP)
+# test includes tools: sim/setup.sh regenerates the meshes before running the tests
+test = ["pytest>=8", "vera-sim[tools]"]
+
+[tool.setuptools]
+packages = ["vera_sim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,924 @@
+{
+ "settle_target_s": 0.1,
+ "joints": {
+  "Yaw table pivot": {
+   "I_body": 0.012290140295736829,
+   "I_eff": 0.012390140295736828,
+   "tau_g_max": 0.0,
+   "armature_raised_for_sag": false,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 41.7,
+   "damping": 1.44,
+   "armature": 0.0001,
+   "settle_up_s": 0.097,
+   "settle_down_s": 0.097,
+   "overshoot_up_pct": 3.85271190414614e-11,
+   "overshoot_down_pct": 9.834275075085196e-11,
+   "err_hi": 1.361133428190442e-13,
+   "err_lo": 4.107825191113079e-14,
+   "linear": false
+  },
+  "Pitch hinge": {
+   "I_body": 0.05804137673359917,
+   "I_eff": 0.11804137673359917,
+   "tau_g_max": 1.243773274650093,
+   "armature_raised_for_sag": true,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 397.0,
+   "damping": 13.7,
+   "armature": 0.06,
+   "settle_up_s": 0.095,
+   "settle_down_s": 0.095,
+   "overshoot_up_pct": 0.1430791520569686,
+   "overshoot_down_pct": 0.14231534944837476,
+   "err_hi": 0.0005349069512535776,
+   "err_lo": -0.0005336654740418778,
+   "linear": false
+  },
+  "Neck roll servo": {
+   "I_body": 0.05321424756747763,
+   "I_eff": 0.11521424756747763,
+   "tau_g_max": 0.8084357572517253,
+   "armature_raised_for_sag": true,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 388.0,
+   "damping": 13.4,
+   "armature": 0.062,
+   "settle_up_s": 0.095,
+   "settle_down_s": 0.095,
+   "overshoot_up_pct": 0.12570449095296085,
+   "overshoot_down_pct": 0.1282268091009491,
+   "err_hi": 0.00042637850347573836,
+   "err_lo": -0.0004212963636605893,
+   "linear": false
+  },
+  "Gaze yaw L": {
+   "I_body": 1.1912364419519128e-05,
+   "I_eff": 0.00011191236441951913,
+   "tau_g_max": 0.0,
+   "armature_raised_for_sag": false,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 0.376,
+   "damping": 0.013,
+   "armature": 0.0001,
+   "settle_up_s": 0.097,
+   "settle_down_s": 0.097,
+   "overshoot_up_pct": 9.945553869012396e-05,
+   "overshoot_down_pct": 0.0001388136985668067,
+   "err_hi": -2.7954566417243143e-07,
+   "err_lo": 2.0480399975930652e-07,
+   "linear": false
+  },
+  "Gaze yaw R": {
+   "I_body": 1.1866285185951946e-05,
+   "I_eff": 0.00011186628518595195,
+   "tau_g_max": 0.0,
+   "armature_raised_for_sag": false,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 0.376,
+   "damping": 0.013,
+   "armature": 0.0001,
+   "settle_up_s": 0.097,
+   "settle_down_s": 0.097,
+   "overshoot_up_pct": 0.00014579793500427062,
+   "overshoot_down_pct": 9.593695027855089e-05,
+   "err_hi": -1.8291959674732183e-07,
+   "err_lo": 3.020005723275432e-07,
+   "linear": false
+  },
+  "Gaze pitch L": {
+   "I_body": 1.0398798015542757e-05,
+   "I_eff": 0.0007403987980155427,
+   "tau_g_max": 0.004787733226330049,
+   "armature_raised_for_sag": true,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 2.49,
+   "damping": 0.0859,
+   "armature": 0.00073,
+   "settle_up_s": 0.094,
+   "settle_down_s": 0.097,
+   "overshoot_up_pct": 0.09154088274514453,
+   "overshoot_down_pct": 0.0001753836930502023,
+   "err_hi": 0.0006752617128893412,
+   "err_lo": 0.0018906453017140945,
+   "linear": false
+  },
+  "Gaze pitch R": {
+   "I_body": 1.0398797934886586e-05,
+   "I_eff": 0.0007403987979348865,
+   "tau_g_max": 0.004787733163689549,
+   "armature_raised_for_sag": true,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 2.49,
+   "damping": 0.0859,
+   "armature": 0.00073,
+   "settle_up_s": 0.094,
+   "settle_down_s": 0.097,
+   "overshoot_up_pct": 0.09153890404626433,
+   "overshoot_down_pct": 0.0001754213337582921,
+   "err_hi": 0.0006752621316492013,
+   "err_lo": 0.0018906453364381515,
+   "linear": false
+  },
+  "Brow L": {
+   "I_body": 1.2722676935106254e-06,
+   "I_eff": 0.00019127226769351062,
+   "tau_g_max": 0.00045989748596321706,
+   "armature_raised_for_sag": true,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 0.643,
+   "damping": 0.0222,
+   "armature": 0.00019,
+   "settle_up_s": 0.097,
+   "settle_down_s": 0.094,
+   "overshoot_up_pct": 0.0001596528969637794,
+   "overshoot_down_pct": 0.13787211043327363,
+   "err_hi": -0.0007152386579458853,
+   "err_lo": -0.000151029112310741,
+   "linear": false
+  },
+  "Brow R": {
+   "I_body": 1.2724054675181736e-06,
+   "I_eff": 0.00019127240546751818,
+   "tau_g_max": 0.00045830824176620205,
+   "armature_raised_for_sag": true,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 0.643,
+   "damping": 0.0222,
+   "armature": 0.00019,
+   "settle_up_s": 0.097,
+   "settle_down_s": 0.094,
+   "overshoot_up_pct": 0.00015969683905005377,
+   "overshoot_down_pct": 0.13696394582656696,
+   "err_hi": -0.0007127712528599978,
+   "err_lo": -0.00015051988340608613,
+   "linear": false
+  },
+  "Blink L": {
+   "I_body": 4.812889789661894e-06,
+   "I_eff": 0.0001648128897896619,
+   "tau_g_max": 0.0025783429411830993,
+   "armature_raised_for_sag": true,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 0.554,
+   "damping": 0.0191,
+   "armature": 0.00016,
+   "settle_up_s": 0.093,
+   "settle_down_s": 0.097,
+   "overshoot_up_pct": 0.17017162661035726,
+   "overshoot_down_pct": 0.00014107837728673817,
+   "err_hi": 0.0005924253213879238,
+   "err_lo": 0.002894054526020508,
+   "linear": false
+  },
+  "Blink R": {
+   "I_body": 4.812884875613911e-06,
+   "I_eff": 0.00016481288487561394,
+   "tau_g_max": 0.0025783413017185634,
+   "armature_raised_for_sag": true,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 0.554,
+   "damping": 0.0191,
+   "armature": 0.00016,
+   "settle_up_s": 0.093,
+   "settle_down_s": 0.097,
+   "overshoot_up_pct": 0.17016764415369048,
+   "overshoot_down_pct": 0.00014114921800130285,
+   "err_hi": 0.000592425320015022,
+   "err_lo": 0.002894016884231035,
+   "linear": false
+  },
+  "Jaw": {
+   "I_body": 0.00010698320790393974,
+   "I_eff": 0.00390698320790394,
+   "tau_g_max": 0.020572984952652078,
+   "armature_raised_for_sag": true,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 13.1,
+   "damping": 0.453,
+   "armature": 0.0038,
+   "settle_up_s": 0.096,
+   "settle_down_s": 0.097,
+   "overshoot_up_pct": 0.03752775894095476,
+   "overshoot_down_pct": 0.0001525706016679274,
+   "err_hi": 0.0007932396266408515,
+   "err_lo": 0.0015699479301474729,
+   "linear": false
+  },
+  "Corner L": {
+   "I_body": 0.008809283944539281,
+   "I_eff": 2.2088092839445395,
+   "tau_g_max": 0.0840102861237551,
+   "armature_raised_for_sag": false,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 7430.0,
+   "damping": 256.0,
+   "armature": 2.2,
+   "settle_up_s": 0.097,
+   "settle_down_s": 0.094,
+   "overshoot_up_pct": 0.00024052408350609808,
+   "overshoot_down_pct": 0.13126936731978658,
+   "err_hi": -1.1306905898675942e-05,
+   "err_lo": -1.4694711574725196e-06,
+   "linear": true
+  },
+  "Corner R": {
+   "I_body": 0.006128152403980458,
+   "I_eff": 2.2061281524039806,
+   "tau_g_max": 0.05770895561244445,
+   "armature_raised_for_sag": false,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 7420.0,
+   "damping": 256.0,
+   "armature": 2.2,
+   "settle_up_s": 0.097,
+   "settle_down_s": 0.095,
+   "overshoot_up_pct": 0.00017844309976406154,
+   "overshoot_down_pct": 0.09277216936051151,
+   "err_hi": -7.777457719636977e-06,
+   "err_lo": -1.0105576428343071e-06,
+   "linear": true
+  },
+  "Upper lip": {
+   "I_body": 0.00234093350283171,
+   "I_eff": 2.202340933502832,
+   "tau_g_max": 0.00037045835715257764,
+   "armature_raised_for_sag": false,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 7410.0,
+   "damping": 255.0,
+   "armature": 2.2,
+   "settle_up_s": 0.096,
+   "settle_down_s": 0.096,
+   "overshoot_up_pct": 0.0010932132669095992,
+   "overshoot_down_pct": 0.0003382820537095029,
+   "err_hi": 6.3749112351810244e-09,
+   "err_lo": -1.1647413031577801e-10,
+   "linear": true
+  },
+  "Lower lip": {
+   "I_body": 0.0025625029221751916,
+   "I_eff": 2.2025625029221754,
+   "tau_g_max": 0.00031983748237327447,
+   "armature_raised_for_sag": false,
+   "wn": 57.99999999999999,
+   "zeta": 1.0,
+   "kp": 7410.0,
+   "damping": 255.0,
+   "armature": 2.2,
+   "settle_up_s": 0.096,
+   "settle_down_s": 0.096,
+   "overshoot_up_pct": 0.0003102104086941425,
+   "overshoot_down_pct": 0.0003104239014559022,
+   "err_hi": -3.940709360000447e-08,
+   "err_lo": 3.682905797043235e-09,
+   "linear": true
+  }
+ },
+ "couplings": {
+  "Blink L": [
+   {
+    "joint": "Blink L motor",
+    "joint1": "Blink L motor",
+    "joint2": "Blink L",
+    "coef": [
+     7.870929768814667e-17,
+     1.0000000000000004,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "degree": 1,
+    "max_err_rad": 6.661338147750939e-16,
+    "max_err_deg": 3.81666561775622e-14,
+    "pure_rotation_residual": 7.105427357601002e-15,
+    "range_deg": [
+     0.0,
+     52.00000000000001
+    ],
+    "samples": 101
+   },
+   {
+    "joint": "Blink L crank pin",
+    "joint1": "Blink L crank pin",
+    "joint2": "Blink L",
+    "coef": [
+     -7.870929768814667e-17,
+     -1.0000000000000004,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "degree": 1,
+    "max_err_rad": 6.661338147750939e-16,
+    "max_err_deg": 3.81666561775622e-14,
+    "pure_rotation_residual": 1.0658141036401503e-14,
+    "range_deg": [
+     -52.0,
+     0.0
+    ],
+    "samples": 101
+   }
+  ],
+  "Blink R": [
+   {
+    "joint": "Blink R motor",
+    "joint1": "Blink R motor",
+    "joint2": "Blink R",
+    "coef": [
+     -7.870929768814667e-17,
+     -1.0000000000000004,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "degree": 1,
+    "max_err_rad": 6.661338147750939e-16,
+    "max_err_deg": 3.81666561775622e-14,
+    "pure_rotation_residual": 7.105427357601002e-15,
+    "range_deg": [
+     -52.00000000000001,
+     0.0
+    ],
+    "samples": 101
+   },
+   {
+    "joint": "Blink R crank pin",
+    "joint1": "Blink R crank pin",
+    "joint2": "Blink R",
+    "coef": [
+     7.870929768814667e-17,
+     1.0000000000000004,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "degree": 1,
+    "max_err_rad": 6.661338147750939e-16,
+    "max_err_deg": 3.81666561775622e-14,
+    "pure_rotation_residual": 1.0658141036401503e-14,
+    "range_deg": [
+     0.0,
+     52.0
+    ],
+    "samples": 101
+   }
+  ],
+  "Jaw": [
+   {
+    "joint": "Jaw motor",
+    "joint1": "Jaw motor",
+    "joint2": "Jaw",
+    "coef": [
+     -4.632756174924711e-17,
+     0.9999999999999999,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "degree": 1,
+    "max_err_rad": 1.6653345369377348e-16,
+    "max_err_deg": 9.54166404439055e-15,
+    "pure_rotation_residual": 7.105427357601002e-15,
+    "range_deg": [
+     0.0,
+     17.999999999999996
+    ],
+    "samples": 101
+   },
+   {
+    "joint": "Jaw motor rod pin",
+    "joint1": "Jaw motor rod pin",
+    "joint2": "Jaw",
+    "coef": [
+     3.070455786466114e-17,
+     -1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "degree": 1,
+    "max_err_rad": 1.1102230246251565e-16,
+    "max_err_deg": 6.3611093629270335e-15,
+    "pure_rotation_residual": 1.7763568394002505e-14,
+    "range_deg": [
+     -17.999999999999996,
+     0.0
+    ],
+    "samples": 101
+   },
+   {
+    "joint": "Jaw input",
+    "joint1": "Jaw input",
+    "joint2": "Jaw",
+    "coef": [
+     -4.632756174924711e-17,
+     0.9999999999999999,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "degree": 1,
+    "max_err_rad": 1.6653345369377348e-16,
+    "max_err_deg": 9.54166404439055e-15,
+    "pure_rotation_residual": 7.105427357601002e-15,
+    "range_deg": [
+     0.0,
+     17.999999999999996
+    ],
+    "samples": 101
+   },
+   {
+    "joint": "Jaw crank pin",
+    "joint1": "Jaw crank pin",
+    "joint2": "Jaw",
+    "coef": [
+     3.070455786466114e-17,
+     -1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "degree": 1,
+    "max_err_rad": 1.1102230246251565e-16,
+    "max_err_deg": 6.3611093629270335e-15,
+    "pure_rotation_residual": 1.1102230246251565e-14,
+    "range_deg": [
+     -17.999999999999996,
+     0.0
+    ],
+    "samples": 101
+   }
+  ],
+  "Corner L": [
+   {
+    "joint": "Corner L motor",
+    "joint1": "Corner L motor",
+    "joint2": "Corner L",
+    "coef": [
+     1.7150448876455818e-05,
+     148.41386534111706,
+     385.2492077759125,
+     240687.8317554057,
+     118604870.17090227
+    ],
+    "degree": 4,
+    "max_err_rad": 2.2845500907142657e-05,
+    "max_err_deg": 0.001308950782841568,
+    "pure_rotation_residual": 3.552713678800501e-15,
+    "range_deg": [
+     3.8757855150340146e-10,
+     26.63419525302299
+    ],
+    "samples": 101
+   },
+   {
+    "joint": "Corner L crank pin",
+    "joint1": "Corner L crank pin",
+    "joint2": "Corner L",
+    "coef": [
+     -2.4721939973515757e-05,
+     -148.33710167570993,
+     -5506.627712429144,
+     -108343.00668974247,
+     -184294083.16588098
+    ],
+    "degree": 4,
+    "max_err_rad": 3.308161018666933e-05,
+    "max_err_deg": 0.001895436643193144,
+    "pure_rotation_residual": 1.0658141036401503e-14,
+    "range_deg": [
+     -29.363046503720813,
+     -3.8757855150340146e-10
+    ],
+    "samples": 101
+   }
+  ],
+  "Corner R": [
+   {
+    "joint": "Corner R motor",
+    "joint1": "Corner R motor",
+    "joint2": "Corner R",
+    "coef": [
+     1.7150448876455818e-05,
+     148.41386534111706,
+     385.2492077759125,
+     240687.8317554057,
+     118604870.17090227
+    ],
+    "degree": 4,
+    "max_err_rad": 2.2845500907142657e-05,
+    "max_err_deg": 0.001308950782841568,
+    "pure_rotation_residual": 7.105427357601002e-15,
+    "range_deg": [
+     3.8757855150340146e-10,
+     26.63419525302299
+    ],
+    "samples": 101
+   },
+   {
+    "joint": "Corner R crank pin",
+    "joint1": "Corner R crank pin",
+    "joint2": "Corner R",
+    "coef": [
+     -2.4721939973161382e-05,
+     -148.33710167571132,
+     -5506.627712427529,
+     -108343.00669042247,
+     -184294083.16578278
+    ],
+    "degree": 4,
+    "max_err_rad": 3.308161018678035e-05,
+    "max_err_deg": 0.0018954366431995053,
+    "pure_rotation_residual": 1.2434497875801753e-14,
+    "range_deg": [
+     -29.363046503720803,
+     -3.8757855150340146e-10
+    ],
+    "samples": 101
+   }
+  ],
+  "Upper lip": [
+   {
+    "joint": "Upper lip motor",
+    "joint1": "Upper lip motor",
+    "joint2": "Upper lip",
+    "coef": [
+     3.6101357527089395e-06,
+     148.54171888167255,
+     131.7636184202354,
+     411159.8867743296,
+     75812294.30182299
+    ],
+    "degree": 4,
+    "max_err_rad": 4.379188663861111e-06,
+    "max_err_deg": 0.0002509090281307758,
+    "pure_rotation_residual": 7.105427357601002e-15,
+    "range_deg": [
+     3.047123290610384e-10,
+     20.93967180777769
+    ],
+    "samples": 101
+   },
+   {
+    "joint": "Upper lip crank pin",
+    "joint1": "Upper lip crank pin",
+    "joint2": "Upper lip",
+    "coef": [
+     -4.793785700656493e-06,
+     -148.52652902675777,
+     -4084.3415872407395,
+     -368518.45800206845,
+     -113536272.78062642
+    ],
+    "degree": 4,
+    "max_err_rad": 5.859704900856855e-06,
+    "max_err_deg": 0.0003357363600112223,
+    "pure_rotation_residual": 7.105427357601002e-15,
+    "range_deg": [
+     -22.280116514419518,
+     -3.047123290610384e-10
+    ],
+    "samples": 101
+   }
+  ],
+  "Lower lip": [
+   {
+    "joint": "Lower lip motor",
+    "joint1": "Lower lip motor",
+    "joint2": "Lower lip",
+    "coef": [
+     2.1783007577423097e-06,
+     148.55756954118044,
+     95.38962375849563,
+     438900.6671781188,
+     70462134.96962689
+    ],
+    "degree": 4,
+    "max_err_rad": 2.590852967554458e-06,
+    "max_err_deg": 0.00014844494037981524,
+    "pure_rotation_residual": 3.552713678800501e-15,
+    "range_deg": [
+     2.7815773641402017e-10,
+     19.114854096163516
+    ],
+    "samples": 101
+   },
+   {
+    "joint": "Lower lip crank pin",
+    "joint1": "Lower lip crank pin",
+    "joint2": "Lower lip",
+    "coef": [
+     -2.926091775660047e-06,
+     -148.54706033983325,
+     -4254.985525534517,
+     -403297.1971545797,
+     -108211350.48242064
+    ],
+    "degree": 4,
+    "max_err_rad": 3.5069898669526367e-06,
+    "max_err_deg": 0.00020093571817153219,
+    "pure_rotation_residual": 1.3322676295501878e-14,
+    "range_deg": [
+     -20.29607420693052,
+     -2.7815773641402017e-10
+    ],
+    "samples": 101
+   }
+  ],
+  "Yaw table pivot": [
+   {
+    "joint1": "Yaw table pivot",
+    "joint2": "Yaw servo",
+    "coef": [
+     0.0,
+     0.6689598682267885,
+     -0.017842047938262204,
+     -0.07596981884797248,
+     -0.0193350638151762
+    ],
+    "degree": 4,
+    "max_err_rad": 0.0005573084691651298,
+    "max_err_deg": 0.03193142317005871,
+    "range_deg": [
+     -30.0,
+     30.0
+    ],
+    "joint": "Yaw servo",
+    "crank_domain_rad": [
+     -0.8141446940423114,
+     0.911748967728764
+    ],
+    "samples": 401
+   },
+   {
+    "joint1": "Yaw output pin",
+    "joint2": "Yaw servo",
+    "coef": [
+     0.0,
+     -0.668244544970001,
+     -0.04188614787736049,
+     0.06504228059475418,
+     0.0035725448717878376
+    ],
+    "degree": 4,
+    "max_err_rad": 0.0003728904047454462,
+    "max_err_deg": 0.021365046412839112,
+    "range_deg": [
+     -33.91670374367172,
+     27.645635168650823
+    ],
+    "joint": "Yaw output pin",
+    "samples": 401
+   }
+  ],
+  "Pitch hinge": [
+   {
+    "joint1": "Pitch hinge",
+    "joint2": "Pitch servo",
+    "coef": [
+     0.0,
+     -0.5458145715811463,
+     0.2604157564367079,
+     -0.020219277255252542,
+     -5.414359740323453e-06
+    ],
+    "degree": 4,
+    "max_err_rad": 8.112214287925301e-05,
+    "max_err_deg": 0.0046479564120384415,
+    "range_deg": [
+     -16.0,
+     20.0
+    ],
+    "joint": "Pitch servo",
+    "crank_domain_rad": [
+     -0.5104357348261899,
+     0.7939237280513609
+    ],
+    "samples": 401
+   },
+   {
+    "joint1": "Pitch output pin",
+    "joint2": "Pitch servo",
+    "coef": [
+     0.0,
+     0.5455592912715332,
+     -0.07564281345911958,
+     -0.03946875386228429,
+     0.0003579119808290543
+    ],
+    "degree": 4,
+    "max_err_rad": 2.1619029940050938e-05,
+    "max_err_deg": 0.0012386791727318838,
+    "range_deg": [
+     -16.781177329363356,
+     20.960559555454605
+    ],
+    "joint": "Pitch output pin",
+    "samples": 401
+   }
+  ]
+ },
+ "neck_fourbar": {
+  "Yaw table pivot": {
+   "output": "Yaw table pivot",
+   "joints": {
+    "servo": "Yaw servo",
+    "horn": "Yaw horn pin",
+    "out_pin": "Yaw output pin"
+   },
+   "ground_body": "Neck base",
+   "crank_body": "Yaw motor crank",
+   "pushrod_body": "Yaw pushrod",
+   "rocker_body": "Yaw table",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lengths_mm": {
+    "ground": 55.0,
+    "crank": 20.0,
+    "rocker": 30.0,
+    "pushrod": 55.90169943749474
+   },
+   "grashof": true,
+   "shortest": "crank",
+   "branch_sigma": -1.0,
+   "axial_offsets_mm": {
+    "Yaw table pivot": 0.0,
+    "Yaw servo": 3.5,
+    "Yaw horn pin": 3.5,
+    "Yaw output pin": 3.5
+   },
+   "neutral": {
+    "mu_deg": 100.30484646876603,
+    "gamma_deg": 79.69515353123397
+   },
+   "assembly_range_deg": [
+    -53.016470552950935,
+    33.80611051048012
+   ],
+   "assembly_edge_found": [
+    true,
+    true
+   ],
+   "mu_min_deg": 30.0,
+   "feasible_range_deg": [
+    -53.016470552950935,
+    33.80611051048012
+   ],
+   "placeholder_range_deg": [
+    -30.0,
+    30.0
+   ],
+   "margin_limit_deg": [
+    null,
+    null
+   ],
+   "used_range_deg": [
+    -30.0,
+    30.0
+   ],
+   "clamped": false
+  },
+  "Pitch hinge": {
+   "output": "Pitch hinge",
+   "joints": {
+    "servo": "Pitch servo",
+    "horn": "Pitch horn pin",
+    "out_pin": "Pitch output pin"
+   },
+   "ground_body": "Yaw table",
+   "crank_body": "Pitch motor crank",
+   "pushrod_body": "Pitch pushrod",
+   "rocker_body": "Pitch carrier",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lengths_mm": {
+    "ground": 50.08991914547278,
+    "crank": 12.0,
+    "rocker": 22.0,
+    "pushrod": 58.83026432033091
+   },
+   "grashof": true,
+   "shortest": "crank",
+   "branch_sigma": 1.0,
+   "axial_offsets_mm": {
+    "Pitch hinge": 0.0,
+    "Pitch servo": 3.5,
+    "Pitch horn pin": 3.5,
+    "Pitch output pin": 3.5
+   },
+   "neutral": {
+    "mu_deg": 121.79891282429443,
+    "gamma_deg": 121.79891282429443
+   },
+   "assembly_range_deg": [
+    -17.84785602135789,
+    70.11461224063981
+   ],
+   "assembly_edge_found": [
+    true,
+    true
+   ],
+   "mu_min_deg": 30.0,
+   "feasible_range_deg": [
+    -17.84785602135789,
+    37.70712172697636
+   ],
+   "placeholder_range_deg": [
+    -20.0,
+    20.0
+   ],
+   "margin_limit_deg": [
+    -16.0,
+    null
+   ],
+   "used_range_deg": [
+    -16.0,
+    20.0
+   ],
+   "clamped": true
+  }
+ },
+ "kinematic_pin_gap_mm": {
+  "Blink L rocker pin": 4.32382029766234e-05,
+  "Blink R rocker pin": 4.32382029766234e-05,
+  "Jaw rocker rod pin": 1.5899003276961254e-14,
+  "Jaw output pin": 8.673617379884035e-15,
+  "Corner L output pin": 0.00016192812197893966,
+  "Corner R output pin": 0.00016192812196677285,
+  "Upper lip output pin": 3.310701127536466e-05,
+  "Lower lip output pin": 1.9902059833672173e-05,
+  "Yaw horn pin": 0.015905308023969604,
+  "Pitch horn pin": 0.003212306623913284
+ },
+ "eq_solref": [
+  0.002,
+  1.0
+ ],
+ "eq_solimp": [
+  0.99,
+  0.999,
+  0.001
+ ],
+ "body_mass_kg": {
+  "Neck base": 1.0856003504269434,
+  "Yaw motor crank": 0.001206837943065393,
+  "Yaw table": 0.6432083979100907,
+  "Pitch carrier": 0.3314621567347914,
+  "Head chassis": 3.4757980581315793,
+  "Gaze yaw L": 0.008506613768750601,
+  "Gaze pitch L": 0.03825283653570108,
+  "Blink L servo horn": 0.0005646752234288756,
+  "Blink L connecting rod": 0.0003454981634411801,
+  "Blink L": 0.021775118837378173,
+  "Brow L": 0.0044547893644617895,
+  "Gaze yaw R": 0.008213904956170179,
+  "Gaze pitch R": 0.03825283587179262,
+  "Blink R servo horn": 0.0005646752242086615,
+  "Blink R connecting rod": 0.00034549883411881283,
+  "Blink R": 0.02177512287951654,
+  "Brow R": 0.004451314722690939,
+  "Jaw motor horn": 0.0006266117999762076,
+  "Jaw motor link": 0.0003377503209001015,
+  "Jaw crank": 0.005735318541746676,
+  "Jaw coupler": 0.0007539117716973747,
+  "Corner L servo horn": 0.0005634589334683662,
+  "Corner L coupler": 0.000152000525220802,
+  "Corner L": 0.008405962093554655,
+  "Corner R servo horn": 0.0005634589874758833,
+  "Corner R coupler": 0.00015200070290503784,
+  "Corner R": 0.00572483032936984,
+  "Upper lip servo horn": 0.0005634589495093389,
+  "Upper lip coupler": 0.00018725058566824347,
+  "Upper lip": 0.0019016886064329504,
+  "Jaw": 0.07855843327030061,
+  "Lower lip servo horn": 0.000563458774967321,
+  "Lower lip coupler": 0.0001784382024292194,
+  "Lower lip": 0.002131973133451761,
+  "Pitch pushrod": 0.0007486019070585834,
+  "Pitch motor crank": 0.0009753469311676484,
+  "Yaw pushrod": 0.0007371820379739556
+ },
+ "total_mass_kg": 5.794339821933403
+}

@@ -1,1 +1,9 @@
 .DS_Store
+
+# VERA sim (sim/): local venv, generated meshes, raw STEP export, renders
+.venv/
+sim/assets/serviceable/meshes/
+sim/assets/serviceable/step_raw/
+sim/out/
+__pycache__/
+*.egg-info/
