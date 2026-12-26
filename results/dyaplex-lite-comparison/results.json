@@ -1,0 +1,396 @@
+{
+  "aggregate": {
+    "observed": {
+      "speaking_seconds": 8.116666666666667,
+      "speaking_jaw_audio_r": 0.2857936493670287,
+      "speaking_jaw_reference_r": 1.0,
+      "speaking_jaw_range_deg": 11.208342171026082,
+      "speaking_lip_actuator_range_mm": 4.990865038215289,
+      "listening_seconds": 7.941666666666666,
+      "listening_neck_speed_deg_s": 9.12782246297854,
+      "listening_neck_range_deg": 10.634780374651838,
+      "listening_neck_reference_r": 1.0,
+      "listening_gaze_range_deg": 16.00156339467515,
+      "listening_brow_range_deg": 0.9508376993735389,
+      "listening_lid_range_deg": 32.356859155202606
+    },
+    "head_face": {
+      "speaking_seconds": 8.116666666666667,
+      "speaking_jaw_audio_r": 0.06495157623353005,
+      "speaking_jaw_reference_r": 0.18637697899883932,
+      "speaking_jaw_range_deg": 9.274726765526147,
+      "speaking_lip_actuator_range_mm": 3.831565683171417,
+      "listening_seconds": 7.941666666666666,
+      "listening_neck_speed_deg_s": 11.275344921680345,
+      "listening_neck_range_deg": 11.186122436520177,
+      "listening_neck_reference_r": -0.2719239302102493,
+      "listening_gaze_range_deg": 12.38889870421375,
+      "listening_brow_range_deg": 1.1873473079894763,
+      "listening_lid_range_deg": 30.35148495113152
+    },
+    "lite": {
+      "speaking_seconds": 8.116666666666667,
+      "speaking_jaw_audio_r": 0.15880274188946478,
+      "speaking_jaw_reference_r": 0.43878866381766807,
+      "speaking_jaw_range_deg": 12.810903396798977,
+      "speaking_lip_actuator_range_mm": 3.4596401913144814,
+      "listening_seconds": 7.941666666666666,
+      "listening_neck_speed_deg_s": 9.537285139562146,
+      "listening_neck_range_deg": 10.371635544883132,
+      "listening_neck_reference_r": 0.21346881198387627,
+      "listening_gaze_range_deg": 9.84409074498835,
+      "listening_brow_range_deg": 0.7353812407730498,
+      "listening_lid_range_deg": 14.79112832876887
+    }
+  },
+  "per_clip": [
+    {
+      "clip": "S0062_P0092",
+      "pair": "V00_S0062_I00000462",
+      "agent": "V00_S0062_I00000462_P0092",
+      "partner": "V00_S0062_I00000462_P0093",
+      "start_s": 20,
+      "duration_s": 30,
+      "warm_start_s": 18.4,
+      "metrics": {
+        "observed": {
+          "speaking_seconds": 6.766666666666667,
+          "speaking_jaw_audio_r": 0.21036048783025288,
+          "speaking_jaw_reference_r": 1.0,
+          "speaking_jaw_range_deg": 4.779554724623757,
+          "speaking_lip_actuator_range_mm": 5.704629403196743,
+          "listening_seconds": 16.05,
+          "listening_neck_speed_deg_s": 16.7864777017819,
+          "listening_neck_range_deg": 9.414390427942692,
+          "listening_neck_reference_r": 0.9999999999999999,
+          "listening_gaze_range_deg": 24.70537364764878,
+          "listening_brow_range_deg": 0.9892027409082748,
+          "listening_lid_range_deg": 46.889513010245345
+        },
+        "head_face": {
+          "speaking_seconds": 6.766666666666667,
+          "speaking_jaw_audio_r": -0.08490121641004858,
+          "speaking_jaw_reference_r": 0.1828632062470378,
+          "speaking_jaw_range_deg": 7.764206255190851,
+          "speaking_lip_actuator_range_mm": 3.5791773607531683,
+          "listening_seconds": 16.05,
+          "listening_neck_speed_deg_s": 10.760794449520734,
+          "listening_neck_range_deg": 11.13469271712011,
+          "listening_neck_reference_r": 0.0008380118242676815,
+          "listening_gaze_range_deg": 12.10245267021267,
+          "listening_brow_range_deg": 1.3567569255985006,
+          "listening_lid_range_deg": 25.6709203981735
+        },
+        "lite": {
+          "speaking_seconds": 6.766666666666667,
+          "speaking_jaw_audio_r": -0.12109294013644856,
+          "speaking_jaw_reference_r": 0.050223032936568116,
+          "speaking_jaw_range_deg": 13.218015545175136,
+          "speaking_lip_actuator_range_mm": 4.939578021942392,
+          "listening_seconds": 16.05,
+          "listening_neck_speed_deg_s": 10.033311770461372,
+          "listening_neck_range_deg": 17.48209912384721,
+          "listening_neck_reference_r": -0.02406965215752857,
+          "listening_gaze_range_deg": 16.075595733696776,
+          "listening_brow_range_deg": 1.985870934368333,
+          "listening_lid_range_deg": 27.88508229228509
+        }
+      }
+    },
+    {
+      "clip": "S0062_P0093",
+      "pair": "V00_S0062_I00000462",
+      "agent": "V00_S0062_I00000462_P0093",
+      "partner": "V00_S0062_I00000462_P0092",
+      "start_s": 20,
+      "duration_s": 30,
+      "warm_start_s": 18.4,
+      "metrics": {
+        "observed": {
+          "speaking_seconds": 16.05,
+          "speaking_jaw_audio_r": 0.3301796037686506,
+          "speaking_jaw_reference_r": 1.0,
+          "speaking_jaw_range_deg": 6.697124532145509,
+          "speaking_lip_actuator_range_mm": 7.094376253659679,
+          "listening_seconds": 6.766666666666667,
+          "listening_neck_speed_deg_s": 8.412185171374073,
+          "listening_neck_range_deg": 9.061859320881299,
+          "listening_neck_reference_r": 1.0,
+          "listening_gaze_range_deg": 4.953556436552045,
+          "listening_brow_range_deg": 1.211634743198187,
+          "listening_lid_range_deg": 11.338614445836702
+        },
+        "head_face": {
+          "speaking_seconds": 16.05,
+          "speaking_jaw_audio_r": 0.0688231532942332,
+          "speaking_jaw_reference_r": 0.04660881561924014,
+          "speaking_jaw_range_deg": 8.859997199306942,
+          "speaking_lip_actuator_range_mm": 4.260543889650166,
+          "listening_seconds": 6.766666666666667,
+          "listening_neck_speed_deg_s": 14.899034949433172,
+          "listening_neck_range_deg": 16.53132232531863,
+          "listening_neck_reference_r": -0.11145589215842414,
+          "listening_gaze_range_deg": 13.418114825482103,
+          "listening_brow_range_deg": 1.6225653585133215,
+          "listening_lid_range_deg": 33.48988356206074
+        },
+        "lite": {
+          "speaking_seconds": 16.05,
+          "speaking_jaw_audio_r": 0.08942232801204829,
+          "speaking_jaw_reference_r": 0.3996146505050786,
+          "speaking_jaw_range_deg": 9.674472130261549,
+          "speaking_lip_actuator_range_mm": 3.339737495848249,
+          "listening_seconds": 6.766666666666667,
+          "listening_neck_speed_deg_s": 6.515902343251798,
+          "listening_neck_range_deg": 14.425616144168089,
+          "listening_neck_reference_r": 0.07913082601933505,
+          "listening_gaze_range_deg": 8.97720356939252,
+          "listening_brow_range_deg": 1.377390049609138,
+          "listening_lid_range_deg": 17.684307565036743
+        }
+      }
+    },
+    {
+      "clip": "S0589_P0742",
+      "pair": "V00_S0589_I00000309",
+      "agent": "V00_S0589_I00000309_P0742",
+      "partner": "V00_S0589_I00000309_P0743",
+      "start_s": 100,
+      "duration_s": 30,
+      "warm_start_s": 98.4,
+      "metrics": {
+        "observed": {
+          "speaking_seconds": 4.283333333333333,
+          "speaking_jaw_audio_r": -0.030448254730558188,
+          "speaking_jaw_reference_r": 1.0,
+          "speaking_jaw_range_deg": 18.20369864149568,
+          "speaking_lip_actuator_range_mm": 4.906040023290388,
+          "listening_seconds": 2.7666666666666666,
+          "listening_neck_speed_deg_s": 6.853711964092869,
+          "listening_neck_range_deg": 5.542140148829382,
+          "listening_neck_reference_r": 1.0,
+          "listening_gaze_range_deg": 14.860644212742573,
+          "listening_brow_range_deg": 1.2985726041489765,
+          "listening_lid_range_deg": 36.06986313467863
+        },
+        "head_face": {
+          "speaking_seconds": 4.283333333333333,
+          "speaking_jaw_audio_r": 0.42060214756866876,
+          "speaking_jaw_reference_r": 0.7099831426865675,
+          "speaking_jaw_range_deg": 15.050014512260736,
+          "speaking_lip_actuator_range_mm": 3.5546055486664363,
+          "listening_seconds": 2.7666666666666666,
+          "listening_neck_speed_deg_s": 12.647078648601687,
+          "listening_neck_range_deg": 7.428272751688488,
+          "listening_neck_reference_r": -0.1269565902148995,
+          "listening_gaze_range_deg": 9.53587497569389,
+          "listening_brow_range_deg": 0.6935260899598189,
+          "listening_lid_range_deg": 43.101346356458635
+        },
+        "lite": {
+          "speaking_seconds": 4.283333333333333,
+          "speaking_jaw_audio_r": 0.2381209186962326,
+          "speaking_jaw_reference_r": 0.621945784602345,
+          "speaking_jaw_range_deg": 19.079676842031787,
+          "speaking_lip_actuator_range_mm": 4.878340581996268,
+          "listening_seconds": 2.7666666666666666,
+          "listening_neck_speed_deg_s": 5.4532426781173715,
+          "listening_neck_range_deg": 2.873146677962028,
+          "listening_neck_reference_r": 0.2703127854341183,
+          "listening_gaze_range_deg": 13.155135040532386,
+          "listening_brow_range_deg": 0.4402099209229251,
+          "listening_lid_range_deg": 17.72084483263444
+        }
+      }
+    },
+    {
+      "clip": "S0589_P0743",
+      "pair": "V00_S0589_I00000309",
+      "agent": "V00_S0589_I00000309_P0743",
+      "partner": "V00_S0589_I00000309_P0742",
+      "start_s": 100,
+      "duration_s": 30,
+      "warm_start_s": 98.4,
+      "metrics": {
+        "observed": {
+          "speaking_seconds": 2.7666666666666666,
+          "speaking_jaw_audio_r": 0.5330608768940133,
+          "speaking_jaw_reference_r": 0.9999999999999998,
+          "speaking_jaw_range_deg": 13.11497023575834,
+          "speaking_lip_actuator_range_mm": 3.592265578939862,
+          "listening_seconds": 4.283333333333333,
+          "listening_neck_speed_deg_s": 7.028400847477949,
+          "listening_neck_range_deg": 7.077338297761512,
+          "listening_neck_reference_r": 1.0,
+          "listening_gaze_range_deg": 13.525878760185691,
+          "listening_brow_range_deg": 0.68011940009797,
+          "listening_lid_range_deg": 36.758721266392484
+        },
+        "head_face": {
+          "speaking_seconds": 2.7666666666666666,
+          "speaking_jaw_audio_r": -0.15356750796056728,
+          "speaking_jaw_reference_r": -0.07475260234502508,
+          "speaking_jaw_range_deg": 4.757504980390855,
+          "speaking_lip_actuator_range_mm": 4.193735422277309,
+          "listening_seconds": 4.283333333333333,
+          "listening_neck_speed_deg_s": 13.135376671013555,
+          "listening_neck_range_deg": 8.054241679723285,
+          "listening_neck_reference_r": -0.15199976875197943,
+          "listening_gaze_range_deg": 15.821240938149923,
+          "listening_brow_range_deg": 1.3206624922910122,
+          "listening_lid_range_deg": 35.94477936108048
+        },
+        "lite": {
+          "speaking_seconds": 2.7666666666666666,
+          "speaking_jaw_audio_r": 0.044765677113474456,
+          "speaking_jaw_reference_r": 0.21084817279782356,
+          "speaking_jaw_range_deg": 12.936929489383642,
+          "speaking_lip_actuator_range_mm": 2.832571177501653,
+          "listening_seconds": 4.283333333333333,
+          "listening_neck_speed_deg_s": 9.599951031892706,
+          "listening_neck_range_deg": 6.5270547424746965,
+          "listening_neck_reference_r": 0.19036605788415895,
+          "listening_gaze_range_deg": 4.8913728125586955,
+          "listening_brow_range_deg": 0.24025495192186583,
+          "listening_lid_range_deg": 17.923058048263208
+        }
+      }
+    },
+    {
+      "clip": "S0896_P0977",
+      "pair": "V00_S0896_I00000132",
+      "agent": "V00_S0896_I00000132_P0977",
+      "partner": "V00_S0896_I00000132_P0999",
+      "start_s": 95,
+      "duration_s": 30,
+      "warm_start_s": 93.4,
+      "metrics": {
+        "observed": {
+          "speaking_seconds": 6.316666666666666,
+          "speaking_jaw_audio_r": 0.5413591018067422,
+          "speaking_jaw_reference_r": 1.0,
+          "speaking_jaw_range_deg": 18.48207648456322,
+          "speaking_lip_actuator_range_mm": 4.997727587980673,
+          "listening_seconds": 12.866666666666667,
+          "listening_neck_speed_deg_s": 4.919098113308721,
+          "listening_neck_range_deg": 6.984248049953278,
+          "listening_neck_reference_r": 1.0,
+          "listening_gaze_range_deg": 19.3066158623915,
+          "listening_brow_range_deg": 0.8768273910667257,
+          "listening_lid_range_deg": 48.39015760873872
+        },
+        "head_face": {
+          "speaking_seconds": 6.316666666666666,
+          "speaking_jaw_audio_r": 0.2923339244145016,
+          "speaking_jaw_reference_r": 0.4522822633319021,
+          "speaking_jaw_range_deg": 9.46415588786346,
+          "speaking_lip_actuator_range_mm": 3.3373964486608907,
+          "listening_seconds": 12.866666666666667,
+          "listening_neck_speed_deg_s": 8.736130937675744,
+          "listening_neck_range_deg": 12.143437045111135,
+          "listening_neck_reference_r": -0.5359685537000068,
+          "listening_gaze_range_deg": 12.478814844121812,
+          "listening_brow_range_deg": 0.9786591285731097,
+          "listening_lid_range_deg": 29.478930344385542
+        },
+        "lite": {
+          "speaking_seconds": 6.316666666666666,
+          "speaking_jaw_audio_r": 0.5851859410329127,
+          "speaking_jaw_reference_r": 0.82300090652287,
+          "speaking_jaw_range_deg": 14.727221511245581,
+          "speaking_lip_actuator_range_mm": 1.8502918317741004,
+          "listening_seconds": 12.866666666666667,
+          "listening_neck_speed_deg_s": 7.476376154071281,
+          "listening_neck_range_deg": 5.8873408922352555,
+          "listening_neck_reference_r": 0.19531715973731217,
+          "listening_gaze_range_deg": 3.558757042440005,
+          "listening_brow_range_deg": 0.30322938065584887,
+          "listening_lid_range_deg": 1.7656934276802811
+        }
+      }
+    },
+    {
+      "clip": "S0896_P0999",
+      "pair": "V00_S0896_I00000132",
+      "agent": "V00_S0896_I00000132_P0999",
+      "partner": "V00_S0896_I00000132_P0977",
+      "start_s": 95,
+      "duration_s": 30,
+      "warm_start_s": 93.4,
+      "metrics": {
+        "observed": {
+          "speaking_seconds": 12.516666666666667,
+          "speaking_jaw_audio_r": 0.13025008063307156,
+          "speaking_jaw_reference_r": 1.0,
+          "speaking_jaw_range_deg": 5.972628407569981,
+          "speaking_lip_actuator_range_mm": 3.6501513822243914,
+          "listening_seconds": 4.916666666666667,
+          "listening_neck_speed_deg_s": 10.767060979835726,
+          "listening_neck_range_deg": 25.728706002542868,
+          "listening_neck_reference_r": 1.0,
+          "listening_gaze_range_deg": 18.6573114485303,
+          "listening_brow_range_deg": 0.6486693168210986,
+          "listening_lid_range_deg": 14.69428546532373
+        },
+        "head_face": {
+          "speaking_seconds": 12.516666666666667,
+          "speaking_jaw_audio_r": -0.15358104350560736,
+          "speaking_jaw_reference_r": -0.19872295154668657,
+          "speaking_jaw_range_deg": 9.752481758144029,
+          "speaking_lip_actuator_range_mm": 4.063935429020531,
+          "listening_seconds": 4.916666666666667,
+          "listening_neck_speed_deg_s": 7.473653873837181,
+          "listening_neck_range_deg": 11.824768100159414,
+          "listening_neck_reference_r": -0.7060007882604535,
+          "listening_gaze_range_deg": 10.976893971622095,
+          "listening_brow_range_deg": 1.1519138530010948,
+          "listening_lid_range_deg": 14.42304968463022
+        },
+        "lite": {
+          "speaking_seconds": 12.516666666666667,
+          "speaking_jaw_audio_r": 0.11641452661856914,
+          "speaking_jaw_reference_r": 0.5270994355413231,
+          "speaking_jaw_range_deg": 7.2291048626961745,
+          "speaking_lip_actuator_range_mm": 2.9173220388242287,
+          "listening_seconds": 4.916666666666667,
+          "listening_neck_speed_deg_s": 18.14492685957835,
+          "listening_neck_range_deg": 15.034555688611505,
+          "listening_neck_reference_r": 0.5697556949858618,
+          "listening_gaze_range_deg": 12.406480271309714,
+          "listening_brow_range_deg": 0.06533220716018741,
+          "listening_lid_range_deg": 5.767783806713473
+        }
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "clip": "S0062_P0092",
+      "start_s": 3.0,
+      "duration_s": 14,
+      "speaking_s": 5.3,
+      "listening_s": 5.25
+    },
+    {
+      "clip": "S0589_P0742",
+      "start_s": 0.0,
+      "duration_s": 14,
+      "speaking_s": 4.2,
+      "listening_s": 2.05
+    },
+    {
+      "clip": "S0896_P0977",
+      "start_s": 0.0,
+      "duration_s": 14,
+      "speaking_s": 4.3,
+      "listening_s": 4.5
+    }
+  ],
+  "sha256": {
+    "head_face_checkpoint": "cb16dff6e3f6cb1a12215c284228a5efe9e44f1670a976ca714197fee25d88ac",
+    "lite_motion_checkpoint": "96a1bfe22f782bccf9c7987428333c49359ed715d096210a5290ac352707eeac",
+    "lite_tokenizer_checkpoint": "b0386343efd0bc4093686c529d414bbc287336b4441e5c27c2121b7da7dfb67f",
+    "lite_hubert_weights": "062249fffb353eab67547a2fbc129f7c31a2f459faf641b19e8fb007cc5c48ad",
+    "frozen_suite": "5804b6d61a4ad70d72d7ef406cc56410328788e81143866280584e18fb28b4d4"
+  }
+}
